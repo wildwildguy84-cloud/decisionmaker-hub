@@ -103,9 +103,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
   background:#fff5e7;border:1px solid #efdcc0;border-radius:999px;padding:3px 9px
 }
 .card p{margin:13px 0 0 4px;font-size:13.5px;line-height:1.66;color:var(--ink-soft)}
-.card .meta{
-  display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0 4px
-}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0 4px}
 .card .meta span{
   font-size:11.5px;font-weight:700;color:#8a6a44;background:#fbf1e2;border:1px solid #f0e0c9;
   border-radius:8px;padding:5px 8px
@@ -117,7 +115,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 }
 .card .go .arrow{font-size:16px;transition:transform .16s ease}
 .card:hover .go .arrow{transform:translateX(3px)}
-/* ad slot */
+/* ad slot (광고 슬롯 번호를 넣기 전에는 보이지 않음) */
 .ad{margin:22px 0 0;text-align:center;min-height:90px}
 .ad[hidden]{display:none!important}
 .ad .ad-label{font-size:10.5px;color:#c9b192;letter-spacing:.06em;margin-bottom:6px}
@@ -135,44 +133,16 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 }
 .about-card h2 .accent{color:var(--accent-deep)}
 .about-card p{margin-top:12px;font-size:13.5px;line-height:1.78;color:var(--ink-soft)}
-.about-card .sign{
-  margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);
-  font-size:12.5px;color:var(--muted);line-height:1.7
-}
-.values{list-style:none;display:grid;grid-template-columns:1fr;gap:8px;margin:16px 0 0}
-.values li{
-  display:flex;align-items:baseline;gap:9px;background:#fdf5e9;border:1px solid #f0e0c9;
-  border-radius:12px;padding:11px 12px;font-size:12.5px;line-height:1.5
-}
-.values strong{color:var(--accent-deep);font-size:12.5px;white-space:nowrap}
-.values span{color:var(--ink-soft)}
-/* coming soon */
-.soon{
-  margin-top:16px;border:1px dashed #ddc3a0;border-radius:20px;background:rgba(255,251,243,.72);
-  padding:18px;text-align:center
-}
-.soon strong{display:block;font-size:14px;margin-bottom:6px;color:#7b5f3d}
-.soon span{font-size:12.5px;line-height:1.7;color:var(--muted)}
 /* footer */
-footer{margin-top:30px;text-align:center;font-size:11.5px;line-height:1.8;color:var(--muted)}
-footer a{color:#9a7749;text-decoration:none}
-footer .links{margin-bottom:10px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-footer .links a{border-bottom:1px solid #e6d3b8;padding-bottom:1px}
-footer .legal{
-  margin:0 auto 8px;max-width:34em;padding:10px 12px;border-radius:12px;
-  background:rgba(255,253,248,.7);border:1px solid #efe0c9;color:#9c8360;font-size:11px;line-height:1.7
-}
-footer p+p{margin-top:2px}
+footer{margin-top:32px;text-align:center;font-size:11.5px;line-height:1.9;color:var(--muted)}
+footer a{color:#9a7749;text-decoration:none;border-bottom:1px solid #e6d3b8;padding-bottom:1px}
 @media(min-width:640px){
   .wrap{padding:34px 0 52px}
   .cards{grid-template-columns:1fr 1fr;gap:16px}
   .card{padding:22px 20px 20px}
   .hero{padding:2px 4px 28px}
-  .values{grid-template-columns:repeat(3,1fr)}
 }
-@media(prefers-reduced-motion:reduce){
-  *{transition:none!important}
-}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -235,33 +205,16 @@ footer p+p{margin-top:2px}
   <section class="about" id="about">
     <p class="section-label">디시전메이커 소개</p>
     <div class="about-card">
-      <span class="eyebrow">ABOUT · 사이트 소개</span>
+      <span class="eyebrow">ABOUT</span>
       <h2>당신의 일상을 특별하게 만드는<br><span class="accent">심리·성향 테스트 연구소</span></h2>
-      <p>디시전메이커는 <strong>데이터와 재미를 결합해</strong> 이용자의 숨은 취향과 성향을 발견하는 공간입니다. 선택 하나하나를 모아 결과 문장으로 풀어 내고, 그 결과를 친구와 나눠 보는 순간까지 즐거움이 이어지도록 만들고 있습니다.</p>
-      <p>거창한 검사표 대신, 5분이면 끝나는 가벼운 질문으로 시작합니다. 정답은 없고, 오늘의 기분에 따라 결과가 달라지는 것도 이 사이트의 재미입니다.</p>
-      <ul class="values">
-        <li><strong>5분이면 끝</strong><span>가입·결제 없이 바로 시작</span></li>
-        <li><strong>데이터 + 이야기</strong><span>선택 통계를 결과 문장으로</span></li>
-        <li><strong>가볍게, 안전하게</strong><span>이름·연락처는 받지 않습니다</span></li>
-      </ul>
-      <p class="sign">운영: 디시전메이커 · 문의 <a href="mailto:wildwildguy84@gmail.com" style="color:#9a7749">wildwildguy84@gmail.com</a><br>※ 모든 결과는 재미를 위한 콘텐츠이며, 과학적으로 검증된 심리 검사가 아닙니다.</p>
+      <p>디시전메이커는 데이터와 재미를 결합해 이용자의 숨은 취향과 성향을 발견하는 공간입니다. 선택 하나하나를 모아 결과 문장으로 풀어 내고, 그 결과를 친구와 나눠 보는 순간까지 즐거움이 이어지도록 만들고 있습니다.</p>
+      <p>거창한 검사표 대신, 5분이면 끝나는 가벼운 질문으로 시작하세요. 정답은 없고, 오늘의 기분에 따라 결과가 달라지는 것도 이 사이트의 재미입니다.</p>
     </div>
   </section>
 
-  <div class="soon">
-    <strong>🛠️ 새로운 테스트를 준비하고 있어요</strong>
-    <span>연애 스타일, 소비 습관, 스트레스 유형 같은 테스트를 차례로 올릴 예정입니다.<br>북마크해 두고 다시 들러 주세요.</span>
-  </div>
-
   <footer>
-    <div class="links">
-      <a href="https://pastlife.decisionmaker.kr" target="_blank" rel="noopener">나의 전생은?</a>
-      <a href="https://career.decisionmaker.kr" target="_blank" rel="noopener">커리어 나침반</a>
-      <a href="/privacy.html">개인정보처리방침</a>
-      <a href="/privacy.html#copyright">저작권 안내</a>
-    </div>
-    <p class="legal">본 사이트(decisionmaker.kr)의 모든 테스트 문항, 결과 텍스트, 일러스트 및 디자인은 자체 제작 저작물이며, 무단 복제·스크래핑·상업적 도용을 금지합니다.</p>
-    <p>© 2026 디시전메이커 · 재미로 즐기는 콘텐츠이며 과학적으로 검증된 심리 검사가 아닙니다.</p>
+    <p>© 2026 DecisionMaker. All rights reserved.</p>
+    <p><a href="/terms.html">이용약관 및 개인정보처리방침</a></p>
   </footer>
 
 </div>
