@@ -122,6 +122,15 @@ details.faq a{color:#a86f2b;text-decoration:underline}
 .foot-nav a.support{text-decoration:none;font-weight:700;color:#f6e7b8;background:rgba(255,216,115,.12);border:1px solid rgba(255,216,115,.4);border-radius:999px;padding:6px 12px}
 .foot-nav a.support:hover{background:rgba(255,216,115,.22);color:#fff8e2}
 .foot-copy{font-size:12px;color:var(--chalkdim);line-height:1.8}
+/* 작업일지 바로가기 */
+.journal-link{display:flex;justify-content:center;margin:16px 0 0}
+.journal-link a{
+  display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;letter-spacing:-.2px;color:#f6e7b8;
+  background:rgba(255,216,115,.12);border:1.5px dashed rgba(255,216,115,.55);border-radius:999px;
+  padding:10px 18px;transition:background .15s ease,transform .15s ease
+}
+.journal-link a:hover{background:rgba(255,216,115,.24);transform:translateY(-1px)}
+.journal-link .new{font-size:10px;font-weight:800;color:#3a2f16;background:var(--accent);border-radius:999px;padding:2px 7px;letter-spacing:.02em}
 </style>
 </head>
 <body>
@@ -130,6 +139,7 @@ details.faq a{color:#a86f2b;text-decoration:underline}
 <h1>DecisionMaker</h1>
 <svg class="squiggle" width="180" height="14" viewBox="0 0 180 14"><path d="M4 8 Q 26 2 48 8 T 92 8 T 136 8 T 176 8" stroke="#ffd873" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
 <div class="hero">당신의 일상을 특별하게 만드는 심리 테스트 연구소 ✏️<br>데이터와 재미를 결합해 숨은 취향을 발견합니다</div>
+<div class="journal-link"><a href="/log.html">✍️ 엉뚱한 개발자의 작업일지 <span class="new">NEW</span></a></div>
 </header>
 
 <div class="board-wall">
@@ -262,6 +272,7 @@ details.faq a{color:#a86f2b;text-decoration:underline}
 
 <footer>
 <nav class="foot-nav" aria-label="사이트 정보">
+<a href="/log.html">✍️ 작업일지</a>
 <a href="/terms.html">이용약관</a>
 <a href="/privacy.html">개인정보처리방침</a>
 <a href="mailto:sk@decisionmaker.kr">문의 sk@decisionmaker.kr</a>
