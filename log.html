@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>✍️ 엉뚱한 개발자의 작업일지 | decisionmaker.kr</title>
-<meta name="description" content="1인 개발자가 직접 만들고 부딪히며 배운 것들 — 개발일지, 시행착오, 일상의 기록을 남기는 작업일지.">
+<meta name="description" content="1인 개발자가 직접 만들고 부딪히며 배운 것들 — About Me, 이커머스 스킬, 생각, 개발일지를 담는 작업일지.">
 <meta name="author" content="엉뚱한 개발자">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DecisionMaker">
 <meta property="og:title" content="✍️ 엉뚱한 개발자의 작업일지">
-<meta property="og:description" content="1인 개발자가 직접 만들고 부딪히며 배운 것들 — 개발일지, 시행착오, 일상의 기록.">
+<meta property="og:description" content="1인 개발자가 직접 만들고 부딪히며 배운 것들 — About Me, 이커머스 스킬, 생각, 개발일지의 기록.">
 <meta property="og:url" content="https://decisionmaker.kr/log.html">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://decisionmaker.kr/og-hub.png">
@@ -292,8 +292,10 @@ function renderMD(src){
 }
 
 /* ── 목록 ────────────────────────────────────────────── */
+var FIXED_CATS = ["About Me", "이커머스 스킬", "생각", "개발일지"];
 function categories(){
   var seen = {}, list = [];
+  FIXED_CATS.forEach(function(c){ seen[c] = 1; list.push(c); });
   state.posts.forEach(function(p){
     var c = (p.category || "").trim();
     if(!c || seen[c]) return;
@@ -301,16 +303,18 @@ function categories(){
   });
   return list;
 }
+function countHTML(n){
+  return n ? " <small>" + n + "</small>" : "";
+}
 function renderFilters(){
   var box = $("filters");
   var cats = categories();
-  if(!cats.length){ box.hidden = true; box.innerHTML = ""; return; }
   var total = state.posts.length;
-  var html = '<button type="button" class="chip" data-cat="all" aria-pressed="' + (state.category==="all") + '">전체 <small>' + total + "</small></button>";
+  var html = '<button type="button" class="chip" data-cat="all" aria-pressed="' + (state.category==="all") + '">전체' + countHTML(total) + "</button>";
   html += cats.map(function(c){
     var n = state.posts.filter(function(p){ return (p.category||"")===c; }).length;
     return '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (state.category===c) + '">'
-      + esc(c) + " <small>" + n + "</small></button>";
+      + esc(c) + countHTML(n) + "</button>";
   }).join("");
   box.innerHTML = html;
   box.hidden = false;
@@ -331,6 +335,13 @@ function renderList(){
     return state.category === "all" || (p.category || "") === state.category;
   });
   if(!list.length){
+    if(state.category !== "all"){
+      feed.innerHTML = '<div class="state"><div class="em">🌱</div>'
+        + "<h3>아직 이 카테고리에 올라온 글이 없어요.</h3>"
+        + "<p>‘" + esc(state.category) + "’에 첫 이야기를 준비하고 있습니다. 곧 이 자리에 글이 하나씩 올라옵니다.</p>"
+        + '<p style="margin-top:14px"><a class="btn-line" href="./log.html">전체 글 보기</a></p></div>';
+      return;
+    }
     feed.innerHTML = '<div class="state"><div class="em">🌱</div>'
       + "<h3>아직 발행된 글이 없습니다</h3>"
       + "<p>첫 이야기를 준비하고 있어요. 곧 이 자리에 개발일지가 하나씩 올라옵니다.</p></div>";
