@@ -200,11 +200,12 @@ function kstDate(v){
   var d = new Date(v);
   if(isNaN(d.getTime())) return "";
   try{
-    return new Intl.DateTimeFormat("ko-KR", { timeZone:"Asia/Seoul", year:"numeric", month:"2-digit", day:"2-digit" })
-      .format(d).replace(/\.\s*$/,"").replace(/\./g,".");
-  }catch(e){
-    return d.getFullYear() + "." + ("0"+(d.getMonth()+1)).slice(-2) + "." + ("0"+d.getDate()).slice(-2);
-  }
+    var parts = new Intl.DateTimeFormat("ko-KR", { timeZone:"Asia/Seoul", year:"numeric", month:"2-digit", day:"2-digit" }).formatToParts(d);
+    var o = {};
+    parts.forEach(function(p){ o[p.type] = p.value; });
+    if(o.year && o.month && o.day) return o.year + "." + o.month + "." + o.day;
+  }catch(e){}
+  return d.getFullYear() + "." + ("0"+(d.getMonth()+1)).slice(-2) + "." + ("0"+d.getDate()).slice(-2);
 }
 function catClass(cat){
   var pal = ["#ffd873","#9ed8b4","#f5b3a2","#b6c8f5","#e2b7ea","#ffcf9e"];
