@@ -8,10 +8,18 @@
     <copyright>© 2026 DecisionMaker</copyright>
     <managingEditor>sk@decisionmaker.kr (엉뚱한 개발자)</managingEditor>
     <generator>DecisionMaker 작업일지</generator>
-    <lastBuildDate>Thu, 10 Dec 2026 01:22:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 08:05:00 +0900</lastBuildDate>
     <atom:link href="https://decisionmaker.kr/rss.xml" rel="self" type="application/rss+xml" />
     <!-- 새 글은 최신 글이 위로 오도록 아래 형식의 <item> 을 추가합니다.
          (제목·설명의 &, <, > 는 &amp; &lt; &gt; 로 바꿔 주세요.) -->
+    <item>
+      <title>이커머스 실무자가 정리한 팔리는 상세페이지 5단계 구성법</title>
+      <link>https://decisionmaker.kr/log/ecommerce-detail-page-5-steps.html</link>
+      <guid isPermaLink="true">https://decisionmaker.kr/log/ecommerce-detail-page-5-steps.html</guid>
+      <description>설득의 순서 → 후킹과 문제 제기 → 변화와 증거 → 망설임 제거 → 실무 체크리스트. 상품컷·모델컷 선택 기준과 체급별 크기 비교 팁까지, 이커머스 실무에서 통했던 상세페이지 5단계 구성을 정리했습니다.</description>
+      <category>이커머스 스킬</category>
+      <pubDate>Thu, 10 Dec 2026 08:05:00 +0900</pubDate>
+    </item>
     <item>
       <title>스마트스토어·쿠팡·자사몰 정산 주기와 수수료 구조 비교</title>
       <link>https://decisionmaker.kr/log/ecommerce-settlement-and-fees.html</link>
