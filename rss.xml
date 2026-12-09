@@ -8,10 +8,18 @@
     <copyright>© 2026 DecisionMaker</copyright>
     <managingEditor>sk@decisionmaker.kr (엉뚱한 개발자)</managingEditor>
     <generator>DecisionMaker 작업일지</generator>
-    <lastBuildDate>Wed, 09 Dec 2026 13:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 13:40:00 +0900</lastBuildDate>
     <atom:link href="https://decisionmaker.kr/rss.xml" rel="self" type="application/rss+xml" />
     <!-- 새 글은 최신 글이 위로 오도록 아래 형식의 <item> 을 추가합니다.
          (제목·설명의 &, <, > 는 &amp; &lt; &gt; 로 바꿔 주세요.) -->
+    <item>
+      <title>이커머스 용어 정리: 주문부터 출고·정산·CS까지 핵심 개념</title>
+      <link>https://decisionmaker.kr/log/ecommerce-order-to-settlement-terms.html</link>
+      <guid isPermaLink="true">https://decisionmaker.kr/log/ecommerce-order-to-settlement-terms.html</guid>
+      <description>주문수집·주문접수·입금대기, 피킹·패킹·배송마감일, 안전재고·재고연동, 환불보류, 구매확정·실지급액까지. 이커머스 입점 셀러가 꼭 알아야 할 실무 용어를 주문·출고·CS·정산 4단계로 정리했습니다.</description>
+      <category>이커머스 스킬</category>
+      <pubDate>Wed, 09 Dec 2026 13:40:00 +0900</pubDate>
+    </item>
     <item>
       <title>정신 차려 보니 43, 대기업 이커머스 직장인이 제2의 인생을 준비하는 이유</title>
       <link>https://decisionmaker.kr/log/why-i-became-indie-dev.html</link>
