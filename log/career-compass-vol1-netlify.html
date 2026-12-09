@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>커리어 나침반 Vol. 1 — Netlify와의 조우</title>
+<meta name="description" content="첫 웹앱 '커리어 나침반'을 만들며 Netlify 무료 크레딧 소진부터 GitHub Pages 이사, decisionmaker.kr 도메인 등록(16,500원)까지 초보 1인 개발자가 겪은 솔직한 시행착오와 실전 팁을 정리했습니다.">
+<meta name="author" content="엉뚱한 개발자">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://decisionmaker.kr/log/career-compass-vol1-netlify.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DecisionMaker">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="커리어 나침반 Vol. 1 — Netlify와의 조우">
+<meta property="og:description" content="첫 웹앱 '커리어 나침반'을 만들며 Netlify 무료 크레딧 소진부터 GitHub Pages 이사, decisionmaker.kr 도메인 등록(16,500원)까지 초보 1인 개발자가 겪은 솔직한 시행착오와 실전 팁을 정리했습니다.">
+<meta property="og:url" content="https://decisionmaker.kr/log/career-compass-vol1-netlify.html">
+<meta property="og:image" content="https://decisionmaker.kr/log/img/career-vol1-hero.png">
+<meta property="og:image:width" content="900">
+<meta property="og:image:height" content="313">
+<meta property="og:image:alt" content="커리어 나침반 첫 화면 — 내 인생의 직업, 게임처럼 찾아보자">
+<meta property="article:published_time" content="2026-12-10T00:58:00+09:00">
+<meta property="article:modified_time" content="2026-12-10T00:58:00+09:00">
+<meta property="article:section" content="개발일지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="커리어 나침반 Vol. 1 — Netlify와의 조우">
+<meta name="twitter:description" content="Netlify 크레딧 소진부터 GitHub Pages 이사, decisionmaker.kr 도메인 등록까지. 초보 1인 개발자의 솔직한 시행착오 기록.">
+<meta name="twitter:image" content="https://decisionmaker.kr/log/img/career-vol1-hero.png">
+
+<link rel="alternate" type="application/rss+xml" title="엉뚱한 개발자의 작업일지 RSS" href="https://decisionmaker.kr/rss.xml">
+<link rel="sitemap" type="application/xml" href="https://decisionmaker.kr/sitemap.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23fdf6ec'/%3E%3Cpath d='M16 5l3.2 7.5 8.1.7-6.1 5.4 1.8 7.9-7-4.2-7 4.2 1.8-7.9-6.1-5.4 8.1-.7z' fill='%23c98a3d'/%3E%3C/svg%3E">
+
+<!-- 애드센스 사이트 코드 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6250048545024645" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "커리어 나침반 Vol. 1 — Netlify와의 조우",
+  "description": "첫 웹앱 '커리어 나침반'을 만들며 Netlify 무료 크레딧 소진부터 GitHub Pages 이사, decisionmaker.kr 도메인 등록(16,500원)까지 초보 1인 개발자가 겪은 솔직한 시행착오와 실전 팁을 정리했습니다.",
+  "datePublished": "2026-12-10T00:58:00+09:00",
+  "dateModified": "2026-12-10T00:58:00+09:00",
+  "inLanguage": "ko-KR",
+  "articleSection": "개발일지",
+  "author": {
+    "@type": "Person",
+    "name": "엉뚱한 개발자",
+    "url": "https://decisionmaker.kr/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DecisionMaker",
+    "url": "https://decisionmaker.kr/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://decisionmaker.kr/log/career-compass-vol1-netlify.html"
+  },
+  "image": "https://decisionmaker.kr/log/img/career-vol1-hero.png"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "decisionmaker.kr", "item": "https://decisionmaker.kr/" },
+    { "@type": "ListItem", "position": 2, "name": "엉뚱한 개발자의 작업일지", "item": "https://decisionmaker.kr/log.html" },
+    { "@type": "ListItem", "position": 3, "name": "커리어 나침반 Vol. 1 — Netlify와의 조우", "item": "https://decisionmaker.kr/log/career-compass-vol1-netlify.html" }
+  ]
+}
+</script>
+
+<style>
+:root{--board:#25332c;--board2:#1d2823;--chalk:#f2efe4;--chalkdim:#cfd8c9;--accent:#ffd873;--paper:#fffdf6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,-apple-system,sans-serif;color:var(--chalk);min-height:100vh;
+background:radial-gradient(ellipse at 20% 12%,#2e3d35 0%,var(--board) 45%,var(--board2) 100%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:7px 7px}
+a{color:inherit;text-decoration:none}
+.wrap{position:relative;max-width:820px;margin:0 auto;padding:18px 16px 44px;z-index:1}
+
+/* 상단 바 */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.home-btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#f6e7b8;
+background:rgba(255,216,115,.12);border:1px solid rgba(255,216,115,.4);border-radius:999px;padding:7px 13px;white-space:nowrap}
+.home-btn:hover{background:rgba(255,216,115,.22);color:#fff8e2}
+.topbar .site{font-size:11.5px;color:var(--chalkdim);letter-spacing:.04em}
+.list-link{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--chalkdim);padding:7px 4px}
+.list-link:hover{color:var(--accent)}
+.top-actions{display:flex;align-items:center;gap:8px}
+
+/* 글 종이 */
+.detail{background:var(--paper);color:#3a3630;border-radius:18px;padding:24px 22px 26px;box-shadow:0 18px 40px rgba(0,0,0,.36)}
+.detail .d-head{border-bottom:1px solid #ece1cf;padding-bottom:14px;margin-bottom:18px}
+.badge{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.02em;border-radius:999px;padding:4px 10px;
+background:#f7ead1;color:#8a5b28;border:1px solid #e6cfa9}
+.detail h1{font-size:clamp(21px,4.8vw,28px);line-height:1.45;letter-spacing:-.5px;margin:10px 0 9px;color:#2f2a22;font-weight:800}
+.detail .d-meta{font-size:11.5px;color:#9c8a72;letter-spacing:.02em}
+
+.article{font-size:15px;line-height:1.95;color:#463f36;word-break:keep-all;overflow-wrap:break-word}
+.article h2{color:#2f2a22;font-size:19px;line-height:1.5;margin:26px 0 12px;letter-spacing:-.3px;font-weight:800;scroll-margin-top:20px}
+.article p{margin:0 0 15px}
+.article strong{font-weight:800;color:#2f2a22}
+.article a{color:#a86f2b;text-decoration:underline;text-underline-offset:2px}
+.article hr{border:0;border-top:1px dashed #ddcbb0;margin:28px 0}
+.article ul{margin:0 0 15px 20px}
+.article li{margin:4px 0}
+.article blockquote{margin:0 0 16px;padding:12px 16px;border-left:3px solid #d8a341;background:#faf6ee;border-radius:0 10px 10px 0;color:#4a4234}
+.article blockquote p{margin:0}
+.article blockquote p+p{margin-top:6px}
+
+/* 💡 잠깐, 주석 박스 */
+.article .tip{margin:0 0 18px;padding:13px 16px;border-left:3px solid #d8a341;background:#faf6ee;border-radius:0 10px 10px 0;font-size:14px;line-height:1.85;color:#4a4234}
+.article .tip .tip-t{display:block;font-weight:800;color:#8a5a13;margin-bottom:4px;font-size:14px}
+.article .tip strong{color:#7d5210}
+
+.article .link-box{margin:22px 0;padding:14px 16px;border:1px solid #e7e2d9;border-radius:12px;background:#faf8f4;font-size:14.5px;line-height:1.7;color:#161616;font-weight:700}
+.article .link-box p{margin:0}
+.article figure{margin:0 0 18px}
+.article figure img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid #ece1cf;background:#f4efe6}
+.article figcaption{font-size:12px;line-height:1.65;color:#9c8a72;text-align:center;margin-top:7px}
+
+.detail .back{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px}
+.btn-line{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:#3a2f16;
+background:linear-gradient(180deg,#ffe08f,#f2c454);border-radius:10px;padding:10px 16px}
+.btn-ghost{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:#7b5f3d;
+background:#f8eedd;border:1px solid #e3cba6;border-radius:10px;padding:10px 15px}
+
+/* 푸터 */
+footer{margin-top:26px;text-align:center;font-size:12px;color:var(--chalkdim);line-height:1.9}
+footer .foot-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 15px;margin-bottom:10px;font-size:12px}
+footer .foot-nav a{color:var(--chalkdim);text-decoration:underline;text-underline-offset:3px}
+footer .foot-nav a:hover{color:var(--accent)}
+footer .foot-nav a.support{text-decoration:none;font-weight:700;color:#f6e7b8;background:rgba(255,216,115,.12);
+border:1px solid rgba(255,216,115,.4);border-radius:999px;padding:6px 12px}
+
+@media(max-width:520px){
+.wrap{padding:14px 12px 38px}
+.detail{padding:19px 15px 22px;border-radius:14px}
+.article{font-size:14.5px;line-height:1.92}
+.article h2{font-size:17.5px;margin-top:24px}
+.topbar .site{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar">
+  <a class="home-btn" href="https://decisionmaker.kr/">🏠 decisionmaker 메인으로</a>
+  <div class="top-actions">
+    <a class="list-link" href="https://decisionmaker.kr/log.html">← 작업일지 목록</a>
+    <span class="site">decisionmaker.kr</span>
+  </div>
+</div>
+
+<main>
+<article class="detail">
+  <div class="d-head">
+    <span class="badge">개발일지</span>
+    <h1>커리어 나침반 Vol. 1 — Netlify와의 조우</h1>
+    <div class="d-meta">2026.12.10 · 엉뚱한 개발자의 작업일지</div>
+  </div>
+
+  <div class="article">
+    <p>어느 날 문득 궁금해졌다.<br>“내가 지금 하는 일이 진짜 내 적성에 맞는 걸까?”</p>
+
+    <p>남이 만들어 놓은 적성 테스트를 해 보려다 보니 괜히 시시했다. 그래서 그냥 내가 직접 만들어 보기로 했다. 그렇게 시작한 첫 번째 작업물이 <strong>‘커리어 나침반’</strong>이다.</p>
+
+    <figure>
+      <img src="https://decisionmaker.kr/log/img/career-vol1-hero.png" alt="커리어 나침반 첫 화면 — 내 인생의 직업, 게임처럼 찾아보자" width="900" height="313">
+      <figcaption>커리어 나침반 첫 화면 — 21가지 직업, 15번의 선택 (career.decisionmaker.kr)</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2>1. 지루한 퀴즈 대신, 밸런스 게임으로</h2>
+    <p>처음엔 흔한 적성 검사처럼 점수를 매기는 퀴즈로 짰다. 그런데 내가 만들어 놓고도 재미가 없어서 중간에 끄게 되더라. 내가 지루하면 남들도 끝까지 안 누른다.</p>
+
+    <p>그래서 방식을 바꿨다. 딱딱한 질문 대신 21단계 양자택일 밸런스 게임으로 갈아탔다.<br>“더위는 참을 수 있어?”, “정해진 출퇴근 vs 자유롭고 유동적인 일정”.<br>결과도 뻔한 직업만 넣지 않고 ‘백수(휴식의 달인)’, ‘검객·검술 퍼포머’ 같은 의외의 직업을 섞어 뒀다.</p>
+
+    <figure>
+      <img src="https://decisionmaker.kr/log/img/career-vol1-card.png" alt="커리어 나침반 21단계 양자택일 밸런스 선택 화면" width="815" height="405" loading="lazy">
+      <figcaption>LEVEL 1 / 21 — ‘정해진 출퇴근 시간 vs 자유롭고 유동적인 일정’</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2>2. 내 컴퓨터 밖으로 꺼내 준 첫 도구, Netlify</h2>
+    <p>코드를 다 짰는데 막상 내 핸드폰이나 컴퓨터 안에서만 열리면 아무 소용이 없다. 남들도 링크만 누르면 들어올 수 있게 인터넷에 올려야 했다. 그때 피클(AI 비서)의 도움으로 <strong>Netlify(네틀리파이)</strong>라는 걸 처음 알게 됐다.</p>
+
+    <div class="tip">
+      <span class="tip-t">💡 잠깐, Netlify가 뭐냐면요</span>
+      내가 만든 HTML·이미지 파일을 올리면, 누구나 접속할 수 있는 웹사이트 주소(https://...)를 무료로 열어 주는 호스팅 서비스다. 서버를 따로 빌리거나 복잡한 설정을 하지 않아도 바로 사이트가 열린다.
+    </div>
+
+    <p>솔직히 지금도 기술적인 원리까지 완벽하게 감이 잡히는 건 아니다. 그냥 쉽게 이해하자면, 내가 만든 파일을 인터넷에 올려서 <strong>도메인 없이도 다른 사람이 접속할 수 있는 URL 주소를 만들어 주는 서비스</strong>다.</p>
+
+    <p>GitHub 계정과 연결해 두고, 코드를 고치고 배포하고 URL로 다시 들어가 테스트하고를 신나게 반복했다. 그런데 이때는 <strong>이 서비스가 배포할 때마다 크레딧이 닳는다는 걸 전혀 몰랐다.</strong></p>
+
+    <div class="tip">
+      <span class="tip-t">💡 잠깐, GitHub(깃허브)가 뭐냐면요</span>
+      개발자들이 코드를 저장해 두는 온라인 창고다. 수정 기록이 날짜별로 차곡차곡 남아서, Netlify 같은 서비스와 연결하면 창고에 새 코드를 넣는 순간 웹사이트도 자동으로 바뀐다.
+    </div>
+
+    <hr>
+
+    <h2>3. 크레딧이 다 닳고 나서야 배운 실전 팁</h2>
+    <p>수정과 재배포를 반복하고 방문자까지 조금씩 늘어나니, 순식간에 무료 한도(월 300 크레딧 중 390 소진)를 넘겨 버렸다. 결국 다음 달 초기화 전까지 추가 배포가 멈췄다.</p>
+
+    <p>여기서 정말 중요한 교훈을 하나 얻었다.<br><strong>배포하기 전에는 반드시 내 컴퓨터나 크롬 같은 로컬 브라우저에서 HTML 파일을 먼저 열어 보고, 이상이 없을 때만 배포해야 한다.</strong></p>
+
+    <div class="tip">
+      <span class="tip-t">💡 잠깐, 로컬 브라우저 확인이 뭐냐면요</span>
+      인터넷에 올리기 전에 내 컴퓨터나 핸드폰에 있는 크롬(Chrome) 같은 브라우저로 파일을 직접 열어 화면이 안 깨지는지 미리 보는 것이다. 공짜로 할 수 있는 사전 점검인데, 이걸 건너뛰고 수정할 때마다 배포하면 크레딧만 아깝게 날아간다.
+    </div>
+
+    <hr>
+
+    <h2>4. 악성 사이트처럼 보이던 주소, 그래서 내 도메인을 샀다</h2>
+    <p>결국 무료 횟수가 훨씬 여유로운 <strong>GitHub Pages(깃허브 페이지스)</strong>로 이사를 왔다.</p>
+
+    <div class="tip">
+      <span class="tip-t">💡 잠깐, GitHub Pages가 뭐냐면요</span>
+      아까 말한 코드 창고(GitHub)에서 “이 창고에 든 파일을 웹사이트로 보여 줘”라고 설정만 켜면 무료로 사이트를 띄워 주는 기능이다. Netlify보다 수정·배포 제한이 훨씬 널널해서 마음 놓고 고칠 수 있다.
+    </div>
+
+    <p>그런데 한 가지 문제가 더 있었다. Netlify에서 공짜로 준 주소(candid-platypus-f52255.netlify.app)가 영 이상한 형식이라, 내가 봐도 <strong>마치 악성 사이트처럼 보여서 아무도 안 들어올 것 같았다.</strong></p>
+
+    <p>그래서 아예 내 이름을 건 도메인을 사기로 했다. 호스팅케이알에서 1년에 <strong>16,500원</strong> 주고 <strong>decisionmaker.kr</strong>을 등록했다. 처음에는 설문조사만 올려두는 사이트를 염두에 두고 지은 이름인데, 막상 만들어 두고 보니 나랑도 잘 맞는 의미라 꽤 만족스럽다. 옛날 Netlify 주소로 들어오는 사람들도 새 주소(<strong>career.decisionmaker.kr</strong>)로 바로 넘어가게 연결해 뒀다.</p>
+
+    <div class="tip">
+      <span class="tip-t">💡 잠깐, 리다이렉트(301)랑 HTTPS가 뭐냐면요</span>
+      <strong>리다이렉트</strong>는 쉽게 말해 ‘이사 간 집 안내판’이다. 옛날 주소로 찾아와도 자동으로 새 주소로 데려다준다. <strong>HTTPS</strong>는 주소창 옆에 자물쇠 표시가 뜨는 보안 연결인데, 이게 켜져 있어야 방문자들이 “안전한 사이트구나” 하고 안심하고 들어온다.
+    </div>
+
+    <hr>
+
+    <h2>겪어 보고 정리한 선택 기준</h2>
+    <p>두 곳을 다 써 보니 이제는 대충 감이 온다.</p>
+
+    <ul>
+      <li><strong>Netlify</strong>: 도메인이나 복잡한 설정 없이 1분 만에 내 작업물을 인터넷에 띄워 보고 싶을 때 편하다.</li>
+      <li><strong>GitHub Pages</strong>: 계속 고치고 다듬으면서, 내 도메인까지 붙여 오래 운영할 때 훨씬 든든하다.</li>
+    </ul>
+
+    <p>처음엔 영어도 낯설고 용어도 어려워서 한참 헤맸는데, 부딪히면서 하나씩 찾다 보니 결국 사이트 하나가 떴다. 커리어 나침반은 그렇게 시작됐다.</p>
+
+    <div class="link-box"><p>👉 커리어 나침반 직접 해 보기 · <a href="https://career.decisionmaker.kr/" target="_blank" rel="noopener">https://career.decisionmaker.kr</a></p></div>
+  </div>
+
+  <div class="back">
+    <a class="btn-line" href="https://decisionmaker.kr/log.html">← 작업일지 목록으로</a>
+    <a class="btn-ghost" href="https://decisionmaker.kr/">🏠 메인으로</a>
+  </div>
+</article>
+</main>
+
+<footer>
+  <nav class="foot-nav" aria-label="사이트 정보">
+    <a href="https://decisionmaker.kr/">홈</a>
+    <a href="https://decisionmaker.kr/log.html">작업일지</a>
+    <a href="https://pastlife.decisionmaker.kr/">나의 전생은?</a>
+    <a href="https://career.decisionmaker.kr/">커리어 나침반</a>
+    <a href="https://decisionmaker.kr/terms.html">이용약관</a>
+    <a href="https://decisionmaker.kr/privacy.html">개인정보처리방침</a>
+    <a href="mailto:sk@decisionmaker.kr">문의 sk@decisionmaker.kr</a>
+    <a class="support" href="https://buymeacoffee.com/beingwell" target="_blank" rel="noopener noreferrer">☕ 후원하기</a>
+  </nav>
+  <p>© 2026 DecisionMaker · 엉뚱한 개발자의 작업일지</p>
+</footer>
+</div>
+</body>
+</html>
