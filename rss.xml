@@ -8,10 +8,18 @@
     <copyright>© 2026 DecisionMaker</copyright>
     <managingEditor>sk@decisionmaker.kr (엉뚱한 개발자)</managingEditor>
     <generator>DecisionMaker 작업일지</generator>
-    <lastBuildDate>Thu, 10 Dec 2026 00:58:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 01:22:00 +0900</lastBuildDate>
     <atom:link href="https://decisionmaker.kr/rss.xml" rel="self" type="application/rss+xml" />
     <!-- 새 글은 최신 글이 위로 오도록 아래 형식의 <item> 을 추가합니다.
          (제목·설명의 &, <, > 는 &amp; &lt; &gt; 로 바꿔 주세요.) -->
+    <item>
+      <title>스마트스토어·쿠팡·자사몰 정산 주기와 수수료 구조 비교</title>
+      <link>https://decisionmaker.kr/log/ecommerce-settlement-and-fees.html</link>
+      <guid isPermaLink="true">https://decisionmaker.kr/log/ecommerce-settlement-and-fees.html</guid>
+      <description>판매 수수료와 PG 수수료 구조, 채널별 정산 주기 차이를 실무 관점에서 비교하고 실지급액 기준 마진 계산·자금 회전 관리 체크리스트까지 정리했습니다.</description>
+      <category>이커머스 스킬</category>
+      <pubDate>Thu, 10 Dec 2026 01:22:00 +0900</pubDate>
+    </item>
     <item>
       <title>커리어 나침반 Vol. 1 — Netlify와의 조우</title>
       <link>https://decisionmaker.kr/log/career-compass-vol1-netlify.html</link>
