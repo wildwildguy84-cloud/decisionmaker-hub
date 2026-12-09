@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>엉뚱한 개발자의 작업일지 | DecisionMaker</title>
+    <link>https://decisionmaker.kr/log.html</link>
+    <description>대기업 이커머스 출신 1인 개발자의 작업일지, 생각, 그리고 실험들.</description>
+    <language>ko-KR</language>
+    <copyright>© 2026 DecisionMaker</copyright>
+    <managingEditor>sk@decisionmaker.kr (엉뚱한 개발자)</managingEditor>
+    <generator>DecisionMaker 작업일지</generator>
+    <lastBuildDate>Wed, 09 Dec 2026 11:10:00 +0900</lastBuildDate>
+    <atom:link href="https://decisionmaker.kr/rss.xml" rel="self" type="application/rss+xml" />
+    <!--
+      글을 발행하면 log.html 의 글과 함께 /log/{slug}.html 정적 페이지를 만들고,
+      아래 형식의 <item> 을 최신 글이 위로 오도록 추가합니다.
+      (제목·설명의 &, <, > 는 &amp; &lt; &gt; 로 바꿔 주세요.)
+
+      <item>
+        <title>글 제목</title>
+        <link>https://decisionmaker.kr/log/{slug}.html</link>
+        <guid isPermaLink="true">https://decisionmaker.kr/log/{slug}.html</guid>
+        <description>글 요약 한두 문장</description>
+        <category>개발일지</category>
+        <pubDate>Wed, 09 Dec 2026 09:00:00 +0900</pubDate>
+      </item>
+    -->
+  </channel>
+</rss>
