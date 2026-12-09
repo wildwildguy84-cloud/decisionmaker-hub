@@ -8,10 +8,18 @@
     <copyright>© 2026 DecisionMaker</copyright>
     <managingEditor>sk@decisionmaker.kr (엉뚱한 개발자)</managingEditor>
     <generator>DecisionMaker 작업일지</generator>
-    <lastBuildDate>Wed, 09 Dec 2026 13:40:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 00:58:00 +0900</lastBuildDate>
     <atom:link href="https://decisionmaker.kr/rss.xml" rel="self" type="application/rss+xml" />
     <!-- 새 글은 최신 글이 위로 오도록 아래 형식의 <item> 을 추가합니다.
          (제목·설명의 &, <, > 는 &amp; &lt; &gt; 로 바꿔 주세요.) -->
+    <item>
+      <title>커리어 나침반 Vol. 1 — Netlify와의 조우</title>
+      <link>https://decisionmaker.kr/log/career-compass-vol1-netlify.html</link>
+      <guid isPermaLink="true">https://decisionmaker.kr/log/career-compass-vol1-netlify.html</guid>
+      <description>첫 웹앱 '커리어 나침반'을 만들며 Netlify 무료 크레딧 소진부터 GitHub Pages 이사, decisionmaker.kr 도메인 등록(16,500원)까지. 초보 1인 개발자가 겪은 솔직한 시행착오와 실전 팁을 정리했습니다.</description>
+      <category>개발일지</category>
+      <pubDate>Thu, 10 Dec 2026 00:58:00 +0900</pubDate>
+    </item>
     <item>
       <title>이커머스 용어 정리: 주문부터 출고·정산·CS까지 핵심 개념</title>
       <link>https://decisionmaker.kr/log/ecommerce-order-to-settlement-terms.html</link>
