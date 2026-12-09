@@ -50,6 +50,7 @@ header.head .lead{font-size:13px;line-height:1.8;color:var(--chalkdim)}
 
 /* 카테고리 필터 */
 .filters{display:flex;gap:7px;overflow-x:auto;padding:16px 2px 6px;scrollbar-width:none}
+.filters[hidden]{display:none}
 .filters::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;font-family:inherit;font-size:12.5px;font-weight:800;color:#e6efdf;background:rgba(255,253,246,.07);
 border:1.5px solid rgba(242,239,228,.24);border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap;transition:all .15s ease}
@@ -294,14 +295,19 @@ function renderMD(src){
 
 /* ── 목록 ────────────────────────────────────────────── */
 var FIXED_CATS = ["About Me", "이커머스 스킬", "생각", "개발일지"];
+function catOf(p){ return String((p && p.category) || "").trim(); }
+/* 발행 글(posts)에 실제로 1건 이상 있는 카테고리만 돌려준다 — 빈 카테고리 탭은 만들지 않음 */
 function categories(){
   var seen = {}, list = [];
-  FIXED_CATS.forEach(function(c){ seen[c] = 1; list.push(c); });
-  state.posts.forEach(function(p){
-    var c = (p.category || "").trim();
+  function usedBy(c){
+    return state.posts.some(function(p){ return catOf(p) === c; });
+  }
+  function push(c){
     if(!c || seen[c]) return;
     seen[c] = 1; list.push(c);
-  });
+  }
+  FIXED_CATS.forEach(function(c){ if(usedBy(c)) push(c); });
+  state.posts.forEach(function(p){ push(catOf(p)); });
   return list;
 }
 function countHTML(n){
@@ -311,9 +317,15 @@ function renderFilters(){
   var box = $("filters");
   var cats = categories();
   var total = state.posts.length;
+  if(!total){
+    /* 발행된 글이 한 건도 없으면 필터 줄 자체를 감춘다 */
+    box.innerHTML = "";
+    box.hidden = true;
+    return;
+  }
   var html = '<button type="button" class="chip" data-cat="all" aria-pressed="' + (state.category==="all") + '">전체' + countHTML(total) + "</button>";
   html += cats.map(function(c){
-    var n = state.posts.filter(function(p){ return (p.category||"")===c; }).length;
+    var n = state.posts.filter(function(p){ return catOf(p)===c; }).length;
     return '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (state.category===c) + '">'
       + esc(c) + countHTML(n) + "</button>";
   }).join("");
@@ -333,7 +345,7 @@ function renderList(){
   $("pageLead").textContent = "만들고, 부딪히고, 배운 것들 — 1인 개발자의 기록";
   document.title = PAGE_TITLE;
   var list = state.posts.filter(function(p){
-    return state.category === "all" || (p.category || "") === state.category;
+    return state.category === "all" || catOf(p) === state.category;
   });
   if(!list.length){
     if(state.category !== "all"){
