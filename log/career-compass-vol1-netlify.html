@@ -146,17 +146,83 @@ border:1px solid rgba(255,216,115,.4);border-radius:999px;padding:6px 12px}
 .topbar .site{display:none}
 }
 </style>
+<style>
+/* ── decisionmaker.kr 공통 GNB ─────────────────────────────
+   index.html · log.html · log/*.html 에서 똑같이 쓰는 상단 메뉴.
+   페이지별 인라인 스타일과 충돌하지 않도록 .gnb 안에서만 변수를 정의한다. */
+.gnb{
+  --gnb-bg:rgba(24,34,29,.94);
+  --gnb-line:rgba(242,239,228,.20);
+  --gnb-chalk:#f2efe4;
+  --gnb-dim:#cfd8c9;
+  --gnb-gold:#ffd873;
+  position:sticky;top:0;z-index:90;
+  background:var(--gnb-bg);
+  -webkit-backdrop-filter:saturate(140%) blur(10px);
+  backdrop-filter:saturate(140%) blur(10px);
+  border-bottom:1px dashed var(--gnb-line);
+  font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,-apple-system,sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+.gnb *{box-sizing:border-box}
+.gnb-in{
+  max-width:var(--gnb-max,860px);margin:0 auto;padding:7px 14px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  min-height:52px;
+}
+.gnb-brand{
+  display:inline-flex;align-items:center;gap:7px;min-width:0;
+  font-size:13.5px;font-weight:800;letter-spacing:-.2px;
+  color:#f6e7b8;text-decoration:none;white-space:nowrap;
+}
+.gnb-brand .ico{font-size:15px;line-height:1}
+.gnb-brand:hover{color:#fff8e2}
+.gnb-links{display:flex;align-items:center;gap:2px;flex:0 0 auto}
+.gnb-links a{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:38px;padding:0 12px;border-radius:999px;
+  font-size:13px;font-weight:700;letter-spacing:-.1px;
+  color:var(--gnb-dim);text-decoration:none;white-space:nowrap;
+  transition:background .15s ease,color .15s ease;
+}
+.gnb-links a:hover{color:#fff;background:rgba(255,216,115,.14)}
+.gnb-links a[aria-current="page"]{
+  color:#3a2f16;font-weight:800;
+  background:linear-gradient(180deg,#ffe08f,#f2c454);
+  box-shadow:0 3px 10px rgba(0,0,0,.28);
+}
+.gnb-links a:focus-visible{outline:2px solid var(--gnb-gold);outline-offset:2px}
+
+@media(max-width:600px){
+  .gnb-in{padding:6px 8px;min-height:48px;gap:6px}
+  .gnb-brand{font-size:12.5px;letter-spacing:-.3px}
+  .gnb-links{flex:1;justify-content:flex-end;gap:0}
+  .gnb-links a{min-height:36px;padding:0 9px;font-size:12.5px}
+}
+@media(max-width:380px){
+  .gnb-brand .txt{display:none}
+}
+@media(max-width:360px){
+  .gnb-links a{padding:0 6px;font-size:12px}
+}
+</style>
 </head>
 <body>
+<nav class="gnb" aria-label="주요 메뉴" style="--gnb-max:820px">
+  <div class="gnb-in">
+    <a class="gnb-brand" href="https://decisionmaker.kr/"><span class="ico" aria-hidden="true">&#10022;</span><span class="txt">DecisionMaker</span></a>
+    <div class="gnb-links">
+      <a href="https://decisionmaker.kr/">홈</a>
+      <a href="https://decisionmaker.kr/log.html" aria-current="page">작업일지</a>
+      <a href="https://decisionmaker.kr/#apps">웹앱·게임</a>
+      <a href="https://decisionmaker.kr/log/why-i-became-indie-dev.html">About</a>
+    </div>
+  </div>
+</nav>
+
 <div class="wrap">
 
-<div class="topbar">
-  <a class="home-btn" href="https://decisionmaker.kr/">🏠 decisionmaker 메인으로</a>
-  <div class="top-actions">
-    <a class="list-link" href="https://decisionmaker.kr/log.html">← 작업일지 목록</a>
-    <span class="site">decisionmaker.kr</span>
-  </div>
-</div>
+
 
 <main>
 <article class="detail">
