@@ -192,6 +192,11 @@
   }
   function labelOf(el) {
     var t = el.getAttribute("data-track") || el.getAttribute("aria-label") || "";
+    if (!t) {
+      // 글 카드처럼 큰 덩어리를 누르면 안쪽 제목을 라벨로 쓴다(카드 전문이 라벨이 되지 않게)
+      var h = el.querySelector ? el.querySelector("h1,h2,h3,h4,.app-title,.p-title") : null;
+      if (h) t = (h.innerText || h.textContent || "").replace(/\s+/g, " ").trim();
+    }
     if (!t) t = (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim();
     if (!t) t = el.getAttribute("title") || "";
     if (!t) {
