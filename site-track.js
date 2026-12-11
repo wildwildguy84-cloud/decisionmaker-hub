@@ -1,0 +1,294 @@
+/*!
+ * site-track.js — decisionmaker.kr 익명 트래픽 기록
+ * ------------------------------------------------------------------
+ * 하는 일
+ *   · 페이지 진입(페이지뷰)과 링크·버튼 클릭을 Supabase public.game_events 에 남긴다.
+ *   · 남기는 값은 익명 통계뿐이다. 이름·전화번호·IP·쿠키 같은 개인 식별 정보는 쓰지 않는다
+ *     (개인정보처리방침 1항 "접속 환경 정보 — 브라우저·기기 종류, 화면 크기, 접속 시각, 유입 경로 등").
+ *
+ * 실제 테이블 컬럼 (2026-12-11 확인, past-life-game/supabase-setup.sql 과 동일)
+ *   id · game_id · session_id · event_type · question_id · question_text
+ *   · choice_text · result_key · meta(jsonb) · created_at
+ *
+ * 기록 형식
+ *   페이지뷰  game_id=site_view , event_type=pageview
+ *             result_key = 페이지 키(home/apps/log/log_post/about/faq/privacy/terms/other)
+ *             question_id = 작업일지 글 slug(있을 때) , question_text = 문서 제목
+ *             meta = { path, page, slug, ref, vw, vh }
+ *   클릭      game_id=site_click , event_type=click
+ *             result_key = 이동 대상(같은 사이트면 /경로, 바깥이면 호스트/경로, 버튼은 #버튼:라벨)
+ *             question_id = 누른 페이지 키 , question_text = 요소 라벨
+ *             choice_text = 원래 href , meta = { tag, label, href, path, page, sec }
+ *
+ * 붙이는 방법
+ *   <script defer src="/site-track.js"></script>  (모든 페이지 </body> 앞)
+ *
+ * 끄는 방법 (사장님 본인 점검용)
+ *   주소 끝에 ?notrack 을 붙이거나, 콘솔에서 localStorage.setItem("dm_track_off","1")
+ *   다시 켜려면 localStorage.removeItem("dm_track_off")
+ */
+(function () {
+  "use strict";
+
+  var SUPA_URL  = "https://bszikuqbrelwjmwcpkgd.supabase.co";
+  var SUPA_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJzemlrdXFicmVsd2ptd2Nwa2dkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMTc0MDYsImV4cCI6MjExMTg5MzQwNn0.ng1OTlHEHbM9tDNJp3mkXK6qupdC8J3cjzs4gjrTtuA";
+  var ENDPOINT   = SUPA_URL + "/rest/v1/game_events";
+
+  var GAME_VIEW  = "site_view";
+  var GAME_CLICK = "site_click";
+
+  var SID_KEY    = "dm_track_sid";
+  var OFF_KEY    = "dm_track_off";
+  var MIN_CLICK_GAP = 400;   // 같은 요소 연타 중복 방지(ms)
+
+  /* ── 작은 도우미 ───────────────────────────────────── */
+  function clip(s, n) {
+    s = String(s == null ? "" : s).replace(/\s+/g, " ").trim();
+    return s.length > n ? s.slice(0, n) : s;
+  }
+  function nowIso() { try { return new Date().toISOString(); } catch (e) { return ""; } }
+
+  /* ── 기록하지 않는 경우 ─────────────────────────────
+     · 사장님 점검용 끄기 스위치
+     · 크롤러·미리보기 봇·헤드리스 브라우저
+     · 오프라인
+  */
+  function shouldSkip() {
+    try {
+      if (localStorage.getItem(OFF_KEY) === "1") return true;
+    } catch (e) { /* 저장소 차단 → 계속 */ }
+    if (location.search.indexOf("notrack") >= 0) return true;
+    if (typeof navigator === "undefined") return true;
+    if (navigator.onLine === false) return true;
+    if (navigator.webdriver) return true;
+    var ua = navigator.userAgent || "";
+    // 사이트 미리보기(Lighthouse·모니터링)와 검색·SNS 크롤러는 통계에서 뺀다
+    if (/bot|crawler|spider|crawling|preview|headless|phantomjs|prerender|lighthouse|pagespeed|monitor/i.test(ua)) return true;
+    if (document.visibilityState === "prerender") return true;
+    return false;
+  }
+
+  /* ── 방문 세션 id (탭을 닫으면 새 세션) ───────────── */
+  var memSid = "";
+  function sessionId() {
+    try {
+      var v = sessionStorage.getItem(SID_KEY);
+      if (v) return v;
+      v = newId();
+      sessionStorage.setItem(SID_KEY, v);
+      return v;
+    } catch (e) {
+      if (!memSid) memSid = newId();
+      return memSid;
+    }
+  }
+  function newId() {
+    try {
+      if (window.crypto && crypto.randomUUID) return "s-" + crypto.randomUUID();
+    } catch (e) { /* 아래로 */ }
+    var r = "";
+    for (var i = 0; i < 4; i++) r += Math.random().toString(36).slice(2, 10);
+    return "s-" + r.slice(0, 32);
+  }
+
+  /* ── 지금 페이지가 어디인지 ───────────────────────── */
+  function pageInfo() {
+    var path = location.pathname || "/";
+    var p = path.toLowerCase();
+    var page = "other", slug = "";
+    var q = "";
+    try { q = new URLSearchParams(location.search || "").get("post") || new URLSearchParams(location.search || "").get("slug") || ""; }
+    catch (e) { q = ""; }
+
+    if (p === "/" || p === "/index.html") page = "home";
+    else if (p === "/apps.html") page = "apps";
+    else if (p === "/log.html" || p === "/log/") page = "log";
+    else if (p === "/about.html") page = "about";
+    else if (p === "/faq.html") page = "faq";
+    else if (p === "/privacy.html") page = "privacy";
+    else if (p === "/terms.html") page = "terms";
+    else if (p.indexOf("/log/") === 0) {
+      page = "log_post";
+      slug = p.slice(5).replace(/index\.html?$/, "").replace(/\.html?$/, "").replace(/\/+$/, "");
+    }
+
+    // 작업일지 상세는 목록 위에서 열린다(?post=slug / ?slug=slug)
+    if (q) { page = "log_post"; slug = q; }
+
+    return {
+      path: path + (location.search || ""),
+      page: page,
+      slug: clip(slug, 120).replace(/^\/+|\/+$/g, "")
+    };
+  }
+
+  /* ── 전송 (keepalive: 페이지를 떠나도 요청이 살아남는다) ── */
+  function send(payload) {
+    if (shouldSkip()) return;
+    try {
+      var body = JSON.stringify(payload);
+      var opt = {
+        method: "POST",
+        headers: {
+          "apikey": SUPA_ANON,
+          "Content-Type": "application/json",
+          "Prefer": "return=minimal"
+        },
+        body: body,
+        keepalive: body.length < 60000,
+        mode: "cors",
+        credentials: "omit",
+        cache: "no-store"
+      };
+      var r = fetch(ENDPOINT, opt);
+      if (r && r.catch) r.catch(function () { /* 통계 실패는 화면에 알리지 않는다 */ });
+    } catch (e) { /* 조용히 넘어간다 */ }
+  }
+
+  function viewport() {
+    return {
+      vw: window.innerWidth || 0,
+      vh: window.innerHeight || 0
+    };
+  }
+
+  /* ── 페이지뷰 ─────────────────────────────────────── */
+  var lastLogged = "";
+  function trackPageview(force) {
+    if (shouldSkip()) return;
+    var info = pageInfo();
+    var key = info.page + "|" + info.path;
+    if (!force && key === lastLogged) return;   // 같은 화면에서 두 번 세지 않는다
+    lastLogged = key;
+
+    var vp = viewport();
+    send({
+      game_id: GAME_VIEW,
+      session_id: sessionId(),
+      event_type: "pageview",
+      question_id: info.slug || null,
+      question_text: clip(document.title, 200) || null,
+      choice_text: null,
+      result_key: info.page,
+      meta: {
+        path: info.path,
+        page: info.page,
+        slug: info.slug || "",
+        ref: clip(document.referrer || "", 300),
+        vw: vp.vw,
+        vh: vp.vh,
+        ts: nowIso()
+      }
+    });
+  }
+
+  /* ── 클릭 ─────────────────────────────────────────── */
+  function closestEl(node, sel) {
+    while (node && node.nodeType === 1) {
+      if (node.matches ? node.matches(sel) : false) return node;
+      node = node.parentElement;
+    }
+    return null;
+  }
+  function labelOf(el) {
+    var t = el.getAttribute("data-track") || el.getAttribute("aria-label") || "";
+    if (!t) t = (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim();
+    if (!t) t = el.getAttribute("title") || "";
+    if (!t) {
+      var img = el.querySelector ? el.querySelector("img[alt]") : null;
+      if (img) t = img.getAttribute("alt") || "";
+    }
+    return clip(t, 90);
+  }
+  function sectionOf(el) {
+    var n = el, hops = 0;
+    while (n && n.nodeType === 1 && hops < 8) {
+      var tag = (n.tagName || "").toLowerCase();
+      if (tag === "nav" || tag === "footer" || tag === "header") {
+        return clip(n.getAttribute("aria-label") || tag, 40);
+      }
+      if (n.id) return "#" + clip(n.id, 40);
+      n = n.parentElement; hops++;
+    }
+    return "";
+  }
+  function destOf(href) {
+    if (!href) return "";
+    var raw = String(href).trim();
+    if (!raw || raw.charAt(0) === "#") return "#" + raw.replace(/^#/, "");
+    if (/^(javascript|data):/i.test(raw)) return "";
+    try {
+      var u = new URL(raw, location.href);
+      if (u.origin === location.origin) {
+        var h = u.pathname.replace(/\/index\.html$/, "/");
+        return clip(h + (u.search || ""), 200);
+      }
+      if (u.protocol === "mailto:") return "mailto";
+      if (u.protocol === "tel:") return "tel";
+      return clip(u.host + u.pathname + (u.search || ""), 200);
+    } catch (e) {
+      return clip(raw, 200);
+    }
+  }
+
+  var lastClickKey = "", lastClickAt = 0;
+  function onClick(ev) {
+    try {
+      if (!ev.target) return;
+      var el = closestEl(ev.target, "a,button,[role='button'],summary");
+      if (!el) return;
+
+      // 화면에 보이는 '누를 수 있는 것'이 맞는지: 링크는 href, 버튼은 언제나
+      var tag = (el.tagName || "").toLowerCase();
+      var rawHref = el.getAttribute ? (el.getAttribute("href") || "") : "";
+      if (tag === "a" && !rawHref) return;
+      if (el.disabled) return;
+
+      var label = labelOf(el);
+      var dest = tag === "a" ? destOf(rawHref) : ("#버튼:" + (label || tag));
+      if (!label && !dest) return;
+
+      var info = pageInfo();
+      var key = info.path + "|" + dest + "|" + label;
+      var t = Date.now();
+      if (key === lastClickKey && (t - lastClickAt) < MIN_CLICK_GAP) return;
+      lastClickKey = key; lastClickAt = t;
+
+      send({
+        game_id: GAME_CLICK,
+        session_id: sessionId(),
+        event_type: "click",
+        question_id: info.page,
+        question_text: label || null,
+        choice_text: clip(rawHref, 300) || null,
+        result_key: dest || null,
+        meta: {
+          tag: tag,
+          label: label,
+          href: clip(rawHref, 300),
+          path: info.path,
+          page: info.page,
+          slug: info.slug || "",
+          sec: sectionOf(el),
+          ts: nowIso()
+        }
+      });
+    } catch (e) { /* 클릭 기록 실패는 무시 */ }
+  }
+
+  /* ── 시작 ─────────────────────────────────────────── */
+  function boot() {
+    trackPageview();
+    // SPA처럼 주소만 바뀌는 경우(작업일지 상세 등)도 자동으로 다시 센다
+    window.addEventListener("popstate", function () { trackPageview(); });
+    window.addEventListener("hashchange", function () { trackPageview(); });
+    // click 한 번으로 마우스·터치·키보드(Enter)가 모두 잡힌다
+    document.addEventListener("click", onClick, true);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+
+  // 필요하면 다른 스크립트에서 직접 호출할 수 있게 열어 둔다
+  window.dmTrack = { pageview: function () { trackPageview(true); }, page: pageInfo };
+})();
