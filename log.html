@@ -205,6 +205,20 @@ function renderMD(src){
 
 /* ── 목록 ────────────────────────────────────────────── */
 var FIXED_CATS = ["About Me", "이커머스 스킬", "생각", "개발일지"];
+/* 정적 HTML(/log/<slug>.html)이 이미 있는 글 — 카드에서 바로 그 파일을 연다.
+   정적 파일이 없으면 예전처럼 log.html?post=<slug> 로 연다(admin에서 바로 발행한 새 글). */
+var STATIC_SLUGS = [
+  "why-i-became-indie-dev",
+  "ecommerce-order-to-settlement-terms",
+  "career-compass-vol1-netlify",
+  "ecommerce-settlement-and-fees",
+  "ecommerce-detail-page-5-steps"
+];
+function postHref(slug){
+  var s = String(slug || "");
+  if(STATIC_SLUGS.indexOf(s) >= 0) return "/log/" + encodeURIComponent(s) + ".html";
+  return "./log.html?post=" + encodeURIComponent(s);
+}
 function catOf(p){ return String((p && p.category) || "").trim(); }
 /* 발행 글(posts)에 실제로 1건 이상 있는 카테고리만 돌려준다 — 빈 카테고리 탭은 만들지 않음 */
 function categories(){
@@ -271,7 +285,7 @@ function renderList(){
     return;
   }
   feed.innerHTML = '<div class="list">' + list.map(function(p){
-    var href = "?post=" + encodeURIComponent(p.slug);
+    var href = postHref(p.slug);
     return '<a class="post-card" href="' + href + '">'
       + thumbHTML(p)
       + '<span class="card-body">'
