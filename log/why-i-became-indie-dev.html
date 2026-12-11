@@ -29,7 +29,7 @@
 
 <link rel="alternate" type="application/rss+xml" title="엉뚱한 개발자의 작업일지 RSS" href="https://decisionmaker.kr/rss.xml">
 <link rel="sitemap" type="application/xml" href="https://decisionmaker.kr/sitemap.xml">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23fdf6ec'/%3E%3Cpath d='M16 5l3.2 7.5 8.1.7-6.1 5.4 1.8 7.9-7-4.2-7 4.2 1.8-7.9-6.1-5.4 8.1-.7z' fill='%23c98a3d'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f8f9fb'/%3E%3Cpath d='M16 5l3.2 7.5 8.1.7-6.1 5.4 1.8 7.9-7-4.2-7 4.2 1.8-7.9-6.1-5.4 8.1-.7z' fill='%230f172a'/%3E%3C/svg%3E">
 
 <!-- 애드센스 사이트 코드 -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6250048545024645" crossorigin="anonymous"></script>
@@ -72,146 +72,23 @@
   ]
 }
 </script>
-
-<style>
-:root{--board:#25332c;--board2:#1d2823;--chalk:#f2efe4;--chalkdim:#cfd8c9;--accent:#ffd873;--paper:#fffdf6}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,-apple-system,sans-serif;color:var(--chalk);min-height:100vh;
-background:radial-gradient(ellipse at 20% 12%,#2e3d35 0%,var(--board) 45%,var(--board2) 100%)}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:7px 7px}
-a{color:inherit;text-decoration:none}
-.wrap{position:relative;max-width:820px;margin:0 auto;padding:18px 16px 44px;z-index:1}
-
-/* 상단 바 */
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.home-btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#f6e7b8;
-background:rgba(255,216,115,.12);border:1px solid rgba(255,216,115,.4);border-radius:999px;padding:7px 13px;white-space:nowrap}
-.home-btn:hover{background:rgba(255,216,115,.22);color:#fff8e2}
-.topbar .site{font-size:11.5px;color:var(--chalkdim);letter-spacing:.04em}
-.list-link{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--chalkdim);padding:7px 4px}
-.list-link:hover{color:var(--accent)}
-.top-actions{display:flex;align-items:center;gap:8px}
-
-/* 글 종이 */
-.detail{background:var(--paper);color:#3a3630;border-radius:18px;padding:24px 22px 26px;box-shadow:0 18px 40px rgba(0,0,0,.36)}
-.detail .d-head{border-bottom:1px solid #ece1cf;padding-bottom:14px;margin-bottom:18px}
-.badge{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.02em;border-radius:999px;padding:4px 10px;
-background:#f7ead1;color:#8a5b28;border:1px solid #e6cfa9}
-.detail h1{font-size:clamp(21px,4.8vw,28px);line-height:1.45;letter-spacing:-.5px;margin:10px 0 9px;color:#2f2a22;font-weight:800}
-.detail .d-meta{font-size:11.5px;color:#9c8a72;letter-spacing:.02em}
-
-.article{font-size:15px;line-height:1.95;color:#463f36;word-break:keep-all;overflow-wrap:break-word}
-.article h2{color:#2f2a22;font-size:19px;line-height:1.5;margin:26px 0 12px;letter-spacing:-.3px;font-weight:800;scroll-margin-top:20px}
-.article p{margin:0 0 15px}
-.article strong{font-weight:800;color:#2f2a22}
-.article a{color:#a86f2b;text-decoration:underline;text-underline-offset:2px}
-.article blockquote{margin:0 0 16px;padding:12px 16px;border-left:3px solid #d8a341;background:#faf6ee;border-radius:0 10px 10px 0;color:#4a4234;font-weight:700}
-.article blockquote p{margin:0}
-.article hr{border:0;border-top:1px dashed #ddcbb0;margin:28px 0}
-.article .quote-box{margin:0 0 16px;padding:12px 16px;background:#f7f5f0;border-radius:10px;font-weight:800;color:#161616}
-.article .quote-box p{margin:0}
-.article .link-box{margin:22px 0;padding:14px 16px;border:1px solid #e7e2d9;border-radius:12px;background:#faf8f4;font-size:14.5px;line-height:1.7;color:#161616;font-weight:700}
-.article .link-box p{margin:0}
-.article .dim{color:#6b655c;font-size:14px}
-
-.detail .back{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px}
-.btn-line{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:#3a2f16;
-background:linear-gradient(180deg,#ffe08f,#f2c454);border-radius:10px;padding:10px 16px}
-.btn-ghost{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:#7b5f3d;
-background:#f8eedd;border:1px solid #e3cba6;border-radius:10px;padding:10px 15px}
-
-/* 푸터 */
-footer{margin-top:26px;text-align:center;font-size:12px;color:var(--chalkdim);line-height:1.9}
-footer .foot-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 15px;margin-bottom:10px;font-size:12px}
-footer .foot-nav a{color:var(--chalkdim);text-decoration:underline;text-underline-offset:3px}
-footer .foot-nav a:hover{color:var(--accent)}
-footer .foot-nav a.support{text-decoration:none;font-weight:700;color:#f6e7b8;background:rgba(255,216,115,.12);
-border:1px solid rgba(255,216,115,.4);border-radius:999px;padding:6px 12px}
-
-@media(max-width:520px){
-.wrap{padding:14px 12px 38px}
-.detail{padding:19px 15px 22px;border-radius:14px}
-.article{font-size:14.5px;line-height:1.92}
-.article h2{font-size:17.5px;margin-top:24px}
-.topbar .site{display:none}
-}
-</style>
-<style>
-/* ── decisionmaker.kr 공통 GNB ─────────────────────────────
-   index.html · log.html · log/*.html 에서 똑같이 쓰는 상단 메뉴.
-   페이지별 인라인 스타일과 충돌하지 않도록 .gnb 안에서만 변수를 정의한다. */
-.gnb{
-  --gnb-bg:rgba(24,34,29,.94);
-  --gnb-line:rgba(242,239,228,.20);
-  --gnb-chalk:#f2efe4;
-  --gnb-dim:#cfd8c9;
-  --gnb-gold:#ffd873;
-  position:sticky;top:0;z-index:90;
-  background:var(--gnb-bg);
-  -webkit-backdrop-filter:saturate(140%) blur(10px);
-  backdrop-filter:saturate(140%) blur(10px);
-  border-bottom:1px dashed var(--gnb-line);
-  font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,-apple-system,sans-serif;
-  -webkit-text-size-adjust:100%;
-}
-.gnb *{box-sizing:border-box}
-.gnb-in{
-  max-width:var(--gnb-max,860px);margin:0 auto;padding:7px 14px;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  min-height:52px;
-}
-.gnb-brand{
-  display:inline-flex;align-items:center;gap:7px;min-width:0;
-  font-size:13.5px;font-weight:800;letter-spacing:-.2px;
-  color:#f6e7b8;text-decoration:none;white-space:nowrap;
-}
-.gnb-brand .ico{font-size:15px;line-height:1}
-.gnb-brand:hover{color:#fff8e2}
-.gnb-links{display:flex;align-items:center;gap:2px;flex:0 0 auto}
-.gnb-links a{
-  display:inline-flex;align-items:center;justify-content:center;
-  min-height:38px;padding:0 12px;border-radius:999px;
-  font-size:13px;font-weight:700;letter-spacing:-.1px;
-  color:var(--gnb-dim);text-decoration:none;white-space:nowrap;
-  transition:background .15s ease,color .15s ease;
-}
-.gnb-links a:hover{color:#fff;background:rgba(255,216,115,.14)}
-.gnb-links a[aria-current="page"]{
-  color:#3a2f16;font-weight:800;
-  background:linear-gradient(180deg,#ffe08f,#f2c454);
-  box-shadow:0 3px 10px rgba(0,0,0,.28);
-}
-.gnb-links a:focus-visible{outline:2px solid var(--gnb-gold);outline-offset:2px}
-
-@media(max-width:600px){
-  .gnb-in{padding:6px 8px;min-height:48px;gap:6px}
-  .gnb-brand{font-size:12.5px;letter-spacing:-.3px}
-  .gnb-links{flex:1;justify-content:flex-end;gap:0}
-  .gnb-links a{min-height:36px;padding:0 9px;font-size:12.5px}
-}
-@media(max-width:380px){
-  .gnb-brand .txt{display:none}
-}
-@media(max-width:360px){
-  .gnb-links a{padding:0 6px;font-size:12px}
-}
-</style>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
-<nav class="gnb" aria-label="주요 메뉴" style="--gnb-max:820px">
+<header class="site-header">
+  <a class="brand" href="https://decisionmaker.kr/"><span class="mark" aria-hidden="true">&#10022;</span>DecisionMaker</a>
+</header>
+
+<nav class="gnb" aria-label="주요 메뉴">
   <div class="gnb-in">
-    <a class="gnb-brand" href="https://decisionmaker.kr/"><span class="ico" aria-hidden="true">&#10022;</span><span class="txt">DecisionMaker</span></a>
-    <div class="gnb-links">
-      <a href="https://decisionmaker.kr/">홈</a>
-      <a href="https://decisionmaker.kr/#apps">웹앱·게임</a>
-      <a href="https://decisionmaker.kr/log.html" aria-current="page">작업일지</a>
-      <a href="https://decisionmaker.kr/about.html">About</a>
-    </div>
+    <a href="https://decisionmaker.kr/">Home</a>
+    <a href="https://decisionmaker.kr/#apps">Apps &amp; Games</a>
+    <a href="https://decisionmaker.kr/log.html" aria-current="page">Devlog</a>
+    <a href="https://decisionmaker.kr/about.html">About</a>
   </div>
 </nav>
 
-<div class="wrap">
+<div class="wrap wrap-article">
 
 
 
@@ -277,23 +154,26 @@ border:1px solid rgba(255,216,115,.4);border-radius:999px;padding:6px 12px}
 
   <div class="back">
     <a class="btn-line" href="https://decisionmaker.kr/log.html">← 작업일지 목록으로</a>
-    <a class="btn-ghost" href="https://decisionmaker.kr/">🏠 메인으로</a>
+    <a class="btn-ghost" href="https://decisionmaker.kr/">메인으로</a>
   </div>
 </article>
 </main>
 
-<footer>
-  <nav class="foot-nav" aria-label="사이트 정보">
-    <a href="https://decisionmaker.kr/">홈</a>
-    <a href="https://decisionmaker.kr/log.html">작업일지</a>
-    <a href="https://pastlife.decisionmaker.kr/">나의 전생은?</a>
-    <a href="https://career.decisionmaker.kr/">커리어 나침반</a>
-    <a href="https://decisionmaker.kr/terms.html">이용약관</a>
-    <a href="https://decisionmaker.kr/privacy.html">개인정보처리방침</a>
-    <a href="mailto:sk@decisionmaker.kr">문의 sk@decisionmaker.kr</a>
-    <a class="support" href="https://buymeacoffee.com/beingwell" target="_blank" rel="noopener noreferrer">☕ 후원하기</a>
-  </nav>
-  <p>© 2026 DecisionMaker · 엉뚱한 개발자의 작업일지</p>
+<footer class="site-footer">
+  <div class="foot-in">
+    <nav class="foot-nav" aria-label="사이트 정보">
+      <a href="/">홈</a>
+      <a href="/log.html">작업일지</a>
+      <a href="/about.html">About</a>
+      <a href="https://pastlife.decisionmaker.kr/">나의 전생은?</a>
+      <a href="https://career.decisionmaker.kr/">커리어 나침반</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="mailto:sk@decisionmaker.kr">문의 sk@decisionmaker.kr</a>
+      <a class="support" href="https://buymeacoffee.com/beingwell" target="_blank" rel="noopener noreferrer">☕ 후원하기</a>
+    </nav>
+    <p class="foot-copy">© 2026 DecisionMaker · 엉뚱한 개발자의 작업일지</p>
+  </div>
 </footer>
 </div>
 </body>
