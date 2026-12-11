@@ -26,10 +26,20 @@
  * 끄는 방법 (사장님 본인 점검용)
  *   주소 끝에 ?notrack 을 붙이거나, 콘솔에서 localStorage.setItem("dm_track_off","1")
  *   다시 켜려면 localStorage.removeItem("dm_track_off")
+ *
+ * 함께 켜는 외부 도구 (2026-12-11 추가)
+ *   · Google Analytics 4 (GA4)  — 측정 ID G-PKJFSR5489, gtag.js
+ *       유입 경로·체류시간·페이지 흐름, 애드센스 연결용
+ *   · Microsoft Clarity        — 프로젝트 ID zrb990sii6
+ *       히트맵·세션 레코딩(기본 마스킹 ON: 입력값·민감 정보는 가려짐)
+ *   위 도구도 아래 끄기 스위치(?notrack·dm_track_off)와 봇 예외를 그대로 따른다.
+ *   끄면 스크립트 자체를 불러오지 않으므로 쿠키도 생기지 않는다.
  */
 (function () {
   "use strict";
 
+  var GA4_ID     = "G-PKJFSR5489";
+  var CLARITY_ID = "zrb990sii6";
   var SUPA_URL  = "https://bszikuqbrelwjmwcpkgd.supabase.co";
   var SUPA_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJzemlrdXFicmVsd2ptd2Nwa2dkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMTc0MDYsImV4cCI6MjExMTg5MzQwNn0.ng1OTlHEHbM9tDNJp3mkXK6qupdC8J3cjzs4gjrTtuA";
   var ENDPOINT   = SUPA_URL + "/rest/v1/game_events";
@@ -180,6 +190,8 @@
         ts: nowIso()
       }
     });
+
+    gaPageview(info);
   }
 
   /* ── 클릭 ─────────────────────────────────────────── */
@@ -281,8 +293,66 @@
     } catch (e) { /* 클릭 기록 실패는 무시 */ }
   }
 
+  /* ── 외부 분석 도구 (GA4 · Clarity) ──────────────────
+     사이트 자체 통계와 같은 판단(shouldSkip)을 쓴다.
+     봇·미리보기·?notrack·dm_track_off 이면 아예 로드하지 않는다.
+  */
+  var vendorsOn = false;
+
+  function loadVendors() {
+    if (vendorsOn || shouldSkip()) return;
+    vendorsOn = true;
+    try { loadGA4(); } catch (e) { /* 광고 차단기 등으로 실패해도 화면은 그대로 */ }
+    try { loadClarity(); } catch (e) { /* 위와 같음 */ }
+  }
+
+  function loadGA4() {
+    if (!GA4_ID) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    gtag("js", new Date());
+    // 익명 통계 목적: 구글 신호·광고 개인화 신호는 끈다(리마케팅 쿠키 최소화)
+    gtag("config", GA4_ID, {
+      send_page_view: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA4_ID);
+    (document.head || document.documentElement).appendChild(s);
+  }
+
+  function loadClarity() {
+    if (!CLARITY_ID) return;
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, "clarity", "script", CLARITY_ID);
+  }
+
+  // 주소만 바뀌는 이동(작업일지 상세 등)을 GA4에도 페이지뷰로 남긴다
+  var gaSeen = "";
+  function gaPageview(info) {
+    if (!vendorsOn) return;
+    var key = info.page + "|" + info.path;
+    if (key === gaSeen) return;
+    gaSeen = key;
+    try {
+      gtag("event", "page_view", {
+        page_path: info.path,
+        page_title: document.title,
+        page_location: location.href
+      });
+    } catch (e) { /* 통계 실패는 무시 */ }
+  }
+
   /* ── 시작 ─────────────────────────────────────────── */
   function boot() {
+    loadVendors();
+    // 첫 화면은 GA4 config의 send_page_view가 이미 세므로 중복으로 보내지 않는다
+    try { var first = pageInfo(); gaSeen = first.page + "|" + first.path; } catch (e) { gaSeen = ""; }
     trackPageview();
     // SPA처럼 주소만 바뀌는 경우(작업일지 상세 등)도 자동으로 다시 센다
     window.addEventListener("popstate", function () { trackPageview(); });
@@ -295,5 +365,9 @@
   else boot();
 
   // 필요하면 다른 스크립트에서 직접 호출할 수 있게 열어 둔다
-  window.dmTrack = { pageview: function () { trackPageview(true); }, page: pageInfo };
+  window.dmTrack = {
+    pageview: function () { trackPageview(true); },
+    page: pageInfo,
+    vendors: function () { return vendorsOn; }
+  };
 })();

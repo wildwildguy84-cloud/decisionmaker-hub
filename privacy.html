@@ -95,6 +95,12 @@
       <li>브라우저 설정에서 쿠키 저장을 거부할 수 있습니다. 다만 쿠키를 차단하면 일부 기능이나 광고 표시가 제한될 수 있습니다.</li>
     </ul>
     <div class="note">사이트 자체는 광고 목적의 개인 식별 정보를 별도로 저장하지 않으며, 광고 관련 쿠키는 Google 및 광고 파트너의 정책에 따라 관리됩니다.</div>
+    <h3>이용 통계 도구(Google Analytics 4 · Microsoft Clarity)</h3>
+    <ul>
+      <li><b>Google Analytics 4</b>는 방문 수·유입 경로·체류 시간 같은 <b>익명 이용 통계</b>를 수집하며, 이를 위해 쿠키(_ga 등)를 사용합니다. 위치는 IP 기준 도시 수준으로만 집계되고, 광고 개인화를 위한 신호(Google 신호·광고 개인화)는 사용하지 않도록 설정되어 있습니다.</li>
+      <li><b>Microsoft Clarity</b>는 히트맵과 세션 레코딩으로 화면이 어떻게 쓰이는지 분석합니다. 입력값과 민감한 콘텐츠는 기본값으로 가려지며(마스킹), 기록은 Microsoft 정책에 따라 일정 기간 보관 후 파기됩니다.</li>
+      <li>두 도구 모두 주소 끝에 <code>?notrack</code>을 붙이거나 브라우저에 <code>dm_track_off</code> 값을 저장하면 실행되지 않습니다.</li>
+    </ul>
   </section>
 
   <section class="sec" id="p4">
@@ -102,6 +108,8 @@
     <p>사이트는 수집한 정보를 판매하거나 임의로 제3자에게 제공하지 않습니다. 다만 서비스 제공에 필요한 범위에서 아래 서비스를 이용합니다.</p>
     <ul>
       <li><b>Google LLC (AdSense)</b> — 광고 게재와 성과 측정</li>
+      <li><b>Google LLC (Analytics)</b> — 익명 이용 통계 분석</li>
+      <li><b>Microsoft Corporation (Clarity)</b> — 히트맵·세션 레코딩 분석</li>
       <li><b>GitHub, Inc. (GitHub Pages)</b> — 사이트 파일 호스팅</li>
       <li><b>Netlify, Inc.</b> — 테스트 페이지 호스팅</li>
       <li><b>Supabase</b> — 익명 참여 이벤트 저장</li>
