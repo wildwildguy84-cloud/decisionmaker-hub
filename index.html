@@ -21,255 +21,110 @@
 <meta name="twitter:description" content="재밌는 건 뭐든지 개발하는 1인 개발자 '엉뚱한 개발자'의 작업실. 웹게임, 웹앱, 실험적인 도구와 작업일지를 만나 보세요.">
 <meta name="twitter:image" content="https://decisionmaker.kr/og-hub.png">
 <link rel="canonical" href="https://decisionmaker.kr/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23fdf6ec'/%3E%3Cpath d='M16 5l3.2 7.5 8.1.7-6.1 5.4 1.8 7.9-7-4.2-7 4.2 1.8-7.9-6.1-5.4 8.1-.7z' fill='%23c98a3d'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f8f9fb'/%3E%3Cpath d='M16 5l3.2 7.5 8.1.7-6.1 5.4 1.8 7.9-7-4.2-7 4.2 1.8-7.9-6.1-5.4 8.1-.7z' fill='%230f172a'/%3E%3C/svg%3E">
 <!-- 애드센스 사이트 코드 (사이트 승인 전에는 광고가 게재되지 않습니다) -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6250048545024645" crossorigin="anonymous"></script>
 <link rel="sitemap" type="application/xml" href="https://decisionmaker.kr/sitemap.xml">
 <link rel="alternate" type="application/rss+xml" title="엉뚱한 개발자의 작업일지 RSS" href="https://decisionmaker.kr/rss.xml">
-<style>
-html{scroll-padding-top:70px}
-:root{--board:#25332c;--board2:#1d2823;--chalk:#f2efe4;--chalkdim:#cfd8c9;--accent:#ffd873;--pin:#e05a4e;--paper:#fffdf6}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Comic Sans MS','Chalkboard SE','Malgun Gothic',cursive,sans-serif;color:var(--chalk);min-height:100vh;
-background:radial-gradient(ellipse at 20% 15%,#2e3d35 0%,var(--board) 45%,var(--board2) 100%);}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;
-background-image:radial-gradient(#fff 1px,transparent 1px);background-size:7px 7px}
-.wrap{position:relative;max-width:760px;margin:0 auto;padding:30px 18px 40px;z-index:1}
-header{text-align:center;padding:26px 0 6px}
-h1{font-size:34px;letter-spacing:1px;text-shadow:0 0 8px rgba(242,239,228,.25)}
-.squiggle{display:block;margin:6px auto 10px}
-.hero{font-size:15px;color:var(--chalkdim);line-height:1.7;word-break:keep-all}
-.board-wall{position:relative;margin-top:26px;padding:26px 14px 12px}
-.wall-note{position:absolute;top:-4px;right:8px;font-size:13px;color:var(--accent);transform:rotate(3deg)}
-.row{display:flex;justify-content:center;gap:34px;flex-wrap:wrap}
-.polaroid{position:relative;width:280px;background:var(--paper);color:#3a3630;border-radius:4px;padding:12px 12px 16px;box-shadow:0 14px 30px rgba(0,0,0,.45)}
-.polaroid.one{transform:rotate(-3.4deg)}
-.polaroid.two{transform:rotate(2.6deg)}
-.polaroid:hover{transform:rotate(0) scale(1.03);z-index:5}
-.pin{position:absolute;top:-11px;left:50%;transform:translateX(-50%);width:22px;height:22px;border-radius:50%;
-background:radial-gradient(circle at 35% 30%,#ff8d84,var(--pin) 60%,#8f2f27);box-shadow:0 3px 5px rgba(0,0,0,.5)}
-.polaroid .shot{height:150px;display:flex;align-items:center;justify-content:center;font-size:56px;border-radius:3px}
-.p1 .shot{background:linear-gradient(135deg,#4c3a7d,#241d3e)}
-.p2 .shot{background:linear-gradient(135deg,#2b4a83,#16233f)}
-.p3 .shot{background:linear-gradient(135deg,#7b2c48,#2b0f1e)}
-.polaroid.three{transform:rotate(-1.6deg)}
-.new-badge{position:absolute;top:8px;right:8px;background:var(--pin);color:#fff;font-size:11px;font-weight:700;letter-spacing:.5px;border-radius:999px;padding:3px 8px;box-shadow:0 3px 8px rgba(0,0,0,.35)}
-.cap{margin-top:11px;text-align:center}
-.cap b{font-size:19px;display:block}
-.cap small{display:block;margin-top:4px;font-size:12.5px;color:#6d675e;line-height:1.55}
-.go{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:#fff;background:linear-gradient(90deg,#2563eb,#8b5cf6);border-radius:9px;padding:9px 18px;text-decoration:none}
-a{text-decoration:none;color:inherit}
-.chalk-arrow{position:absolute;height:56px;width:120px;pointer-events:none}
-.a1{left:-96px;top:38%;transform:rotate(14deg)}
-.a2{right:-96px;top:42%;transform:scaleX(-1) rotate(14deg)}
-.arrow-note{position:absolute;font-size:13px;color:var(--accent);white-space:nowrap}
-.n1{left:-130px;top:22%}
-.n2{right:-150px;top:64%}
-.tree{position:absolute;bottom:-6px;right:2px;width:112px;opacity:.95}
-@media(max-width:640px){
-.row{gap:46px}
-.polaroid.one{transform:rotate(-2.2deg)}
-.polaroid.two{transform:rotate(2deg)}
-.polaroid.three{transform:rotate(-1.4deg)}
-.chalk-arrow{width:76px;height:36px}
-.a1{left:-30px;top:-20px;transform:rotate(24deg)}
-.a2{right:-30px;top:auto;bottom:-22px;transform:scaleX(-1) rotate(22deg)}
-.arrow-note{font-size:11.5px}
-.n1{left:34px;top:-28px}
-.n2{right:8px;bottom:-30px}
-}
-footer{margin-top:26px;text-align:center;font-size:12.5px;color:var(--chalkdim)}
-/* --- 푸터 메뉴 --- */
-.foot-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin:4px 0 12px;font-size:12.5px}
-.foot-nav a{color:var(--chalkdim);text-decoration:underline;text-underline-offset:3px}
-.foot-nav a:hover{color:var(--accent)}
-.foot-nav a.support{text-decoration:none;font-weight:700;color:#f6e7b8;background:rgba(255,216,115,.12);border:1px solid rgba(255,216,115,.4);border-radius:999px;padding:6px 12px}
-.foot-nav a.support:hover{background:rgba(255,216,115,.22);color:#fff8e2}
-.foot-copy{font-size:12px;color:var(--chalkdim);line-height:1.8}
-
-/* --- 히어로 배너 (인디 게임 개발 블루마블) --- */
-.hero-banner{position:relative;margin:22px 0 0;border-radius:16px;overflow:hidden;line-height:0;
-background:#1d2823;border:1px solid rgba(255,216,115,.34);
-box-shadow:0 18px 40px rgba(0,0,0,.48)}
-.hero-banner::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:16px;
-box-shadow:inset 0 0 60px rgba(0,0,0,.30)}
-.hero-banner img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;object-position:50% 50%}
-@media(min-width:900px){
-.hero-banner{width:min(920px,calc(100vw - 56px));margin-left:50%;transform:translateX(-50%)}
-}
-@media(max-width:640px){
-.hero-banner{margin-top:16px;border-radius:13px}
-.hero-banner img{aspect-ratio:4/3;object-position:46% 50%}
-}
-/* 작업일지 바로가기 */
-.journal-link{display:flex;justify-content:center;margin:16px 0 0}
-.journal-link a{
-  display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;letter-spacing:-.2px;color:#f6e7b8;
-  background:rgba(255,216,115,.12);border:1.5px dashed rgba(255,216,115,.55);border-radius:999px;
-  padding:10px 18px;transition:background .15s ease,transform .15s ease
-}
-.journal-link a:hover{background:rgba(255,216,115,.24);transform:translateY(-1px)}
-.journal-link .new{font-size:10px;font-weight:800;color:#3a2f16;background:var(--accent);border-radius:999px;padding:2px 7px;letter-spacing:.02em}
-</style>
-<style>
-/* ── decisionmaker.kr 공통 GNB ─────────────────────────────
-   index.html · log.html · log/*.html 에서 똑같이 쓰는 상단 메뉴.
-   페이지별 인라인 스타일과 충돌하지 않도록 .gnb 안에서만 변수를 정의한다. */
-.gnb{
-  --gnb-bg:rgba(24,34,29,.94);
-  --gnb-line:rgba(242,239,228,.20);
-  --gnb-chalk:#f2efe4;
-  --gnb-dim:#cfd8c9;
-  --gnb-gold:#ffd873;
-  position:sticky;top:0;z-index:90;
-  background:var(--gnb-bg);
-  -webkit-backdrop-filter:saturate(140%) blur(10px);
-  backdrop-filter:saturate(140%) blur(10px);
-  border-bottom:1px dashed var(--gnb-line);
-  font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,-apple-system,sans-serif;
-  -webkit-text-size-adjust:100%;
-}
-.gnb *{box-sizing:border-box}
-.gnb-in{
-  max-width:var(--gnb-max,860px);margin:0 auto;padding:7px 14px;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  min-height:52px;
-}
-.gnb-brand{
-  display:inline-flex;align-items:center;gap:7px;min-width:0;
-  font-size:13.5px;font-weight:800;letter-spacing:-.2px;
-  color:#f6e7b8;text-decoration:none;white-space:nowrap;
-}
-.gnb-brand .ico{font-size:15px;line-height:1}
-.gnb-brand:hover{color:#fff8e2}
-.gnb-links{display:flex;align-items:center;gap:2px;flex:0 0 auto}
-.gnb-links a{
-  display:inline-flex;align-items:center;justify-content:center;
-  min-height:38px;padding:0 12px;border-radius:999px;
-  font-size:13px;font-weight:700;letter-spacing:-.1px;
-  color:var(--gnb-dim);text-decoration:none;white-space:nowrap;
-  transition:background .15s ease,color .15s ease;
-}
-.gnb-links a:hover{color:#fff;background:rgba(255,216,115,.14)}
-.gnb-links a[aria-current="page"]{
-  color:#3a2f16;font-weight:800;
-  background:linear-gradient(180deg,#ffe08f,#f2c454);
-  box-shadow:0 3px 10px rgba(0,0,0,.28);
-}
-.gnb-links a:focus-visible{outline:2px solid var(--gnb-gold);outline-offset:2px}
-
-@media(max-width:600px){
-  .gnb-in{padding:6px 8px;min-height:48px;gap:6px}
-  .gnb-brand{font-size:12.5px;letter-spacing:-.3px}
-  .gnb-links{flex:1;justify-content:flex-end;gap:0}
-  .gnb-links a{min-height:36px;padding:0 9px;font-size:12.5px}
-}
-@media(max-width:380px){
-  .gnb-brand .txt{display:none}
-}
-@media(max-width:360px){
-  .gnb-links a{padding:0 6px;font-size:12px}
-}
-</style>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
-<nav class="gnb" aria-label="주요 메뉴" style="--gnb-max:760px">
+
+<header class="site-header">
+  <a class="brand" href="https://decisionmaker.kr/"><span class="mark" aria-hidden="true">&#10022;</span>DecisionMaker</a>
+</header>
+
+<div class="hero-wrap">
+  <figure class="hero">
+    <img src="/hero-bluemarble.jpg" width="1400" height="467" fetchpriority="high" decoding="async" alt="인디 게임 개발 블루마블 — 주사위 4가 나와 CODING 칸에 선 1인 개발자 캐릭터, 옆을 지키는 AI 로봇들, 쉬어 가는 PARADISE REST 칸, 그리고 LAUNCH DAY">
+  </figure>
+</div>
+
+<nav class="gnb" aria-label="주요 메뉴">
   <div class="gnb-in">
-    <a class="gnb-brand" href="https://decisionmaker.kr/"><span class="ico" aria-hidden="true">&#10022;</span><span class="txt">DecisionMaker</span></a>
-    <div class="gnb-links">
-      <a href="https://decisionmaker.kr/" aria-current="page">홈</a>
-      <a href="https://decisionmaker.kr/#apps">웹앱·게임</a>
-      <a href="https://decisionmaker.kr/log.html">작업일지</a>
-      <a href="https://decisionmaker.kr/about.html">About</a>
-    </div>
+    <a href="https://decisionmaker.kr/" aria-current="page">Home</a>
+    <a href="https://decisionmaker.kr/#apps">Apps &amp; Games</a>
+    <a href="https://decisionmaker.kr/log.html">Devlog</a>
+    <a href="https://decisionmaker.kr/about.html">About</a>
   </div>
 </nav>
 
-<div class="wrap">
-<header>
-<h1>DecisionMaker</h1>
-<svg class="squiggle" width="180" height="14" viewBox="0 0 180 14"><path d="M4 8 Q 26 2 48 8 T 92 8 T 136 8 T 176 8" stroke="#ffd873" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
-<div class="hero">재밌는 건 뭐든지 개발하는 1인 개발자의 작업실 🛠️<br>게임, 웹앱, 실험적인 도구까지 생각나면 바로 만들어 봅니다</div>
-</header>
+<main class="page">
 
-<figure class="hero-banner">
-<img src="/hero-bluemarble.jpg" width="1400" height="467" fetchpriority="high" decoding="async" alt="인디 게임 개발 블루마블 — 주사위 4가 나와 CODING 칸에 선 1인 개발자 캐릭터, 옆을 지키는 AI 로봇들, 쉬어 가는 PARADISE REST 칸, 그리고 LAUNCH DAY">
-</figure>
+  <section class="intro">
+    <p class="eyebrow">Indie Studio</p>
+    <h1>재밌는 건 뭐든 만드는<br>1인 개발자의 작업실</h1>
+    <p class="lead">웹게임부터 실용적인 웹앱, 실험적인 도구까지 — 생각나면 바로 만들어 세상에 내놓습니다. 만든 것과 만드는 과정을 모두 여기에 둡니다.</p>
+  </section>
 
-<div class="journal-link"><a href="/log.html">✍️ 엉뚱한 개발자의 작업일지 <span class="new">NEW</span></a></div>
+  <section id="apps" aria-labelledby="appsTitle">
+    <div class="section-head">
+      <h2 id="appsTitle">직접 만든 웹앱과 게임</h2>
+      <span class="count">3개 공개 중</span>
+    </div>
 
-<div class="board-wall" id="apps">
-<div class="wall-note">오늘의 추천 테스트 ↓</div>
-<div class="row">
-<div class="polaroid one">
-<div class="pin"></div>
-<div class="shot p1">🔮</div>
-<div class="cap">
-<b>나의 전생은?</b>
-<small>전생의 나는 어떤 사람이었을까? 🔮<br>10번의 선택으로 만나는 20가지 전생!</small>
-<a class="go" href="https://pastlife.decisionmaker.kr/">전생 알아보기 →</a>
-</div>
-<svg class="chalk-arrow a1" viewBox="0 0 120 56"><path d="M6 46 Q 40 50 66 30 Q 88 14 104 20" stroke="#f2efe4" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-dasharray="1 7"/><path d="M96 12 L108 18 L98 28" stroke="#f2efe4" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
-<div class="arrow-note n1">이건 20가지 전생 테스트!</div>
-</div>
-<div class="polaroid two">
-<div class="pin"></div>
-<div class="shot p2">🧭</div>
-<div class="cap">
-<b>커리어 나침반</b>
-<small>내 커리어의 다음 목적지는 어디? 🧭<br>성향 테스트로 방향을 찾아드려요.</small>
-<a class="go" href="https://career.decisionmaker.kr/">커리어 나침반 시작 →</a>
-</div>
-<svg class="chalk-arrow a2" viewBox="0 0 120 56"><path d="M6 46 Q 40 50 66 30 Q 88 14 104 20" stroke="#f2efe4" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-dasharray="1 7"/><path d="M96 12 L108 18 L98 28" stroke="#f2efe4" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
-<div class="arrow-note n2">요건 커리어 방향 찾기!</div>
-</div>
-<div class="polaroid three">
-<div class="pin"></div>
-<div class="new-badge">NEW</div>
-<div class="shot p3">💘</div>
-<div class="cap">
-<b>나의 이상형은?</b>
-<small>20살로 돌아가 7년을 다시 산다면? 💘<br>20명의 인연을 만나는 육성·연애 시뮬레이션!</small>
-<a class="go" href="https://idealtype.decisionmaker.kr/">이상형 찾으러 가기 →</a>
-</div>
-</div>
-<svg class="tree" viewBox="0 0 140 110">
-<path d="M37 8 L58 40 L47 40 L66 72 L52 72 L70 104 L4 104 L22 72 L8 72 L27 40 L16 40 Z" fill="#2f6b4f" stroke="#8fceB0" stroke-width="2"/>
-<circle cx="30" cy="42" r="3" fill="#e05a4e"/><circle cx="46" cy="62" r="3" fill="#ffd873"/><circle cx="36" cy="84" r="3" fill="#e05a4e"/><circle cx="52" cy="92" r="3" fill="#8b5cf6"/>
-<path d="M33 104 L41 104 L39 112 L35 112 Z" fill="#8a5a2b"/>
-<circle cx="37" cy="6" r="4" fill="#ffd873"/>
-<g transform="translate(98 56)">
-<circle cx="0" cy="-16" r="9" fill="#c98a5a" stroke="#7a4a22" stroke-width="1.5"/>
-<circle cx="-3" cy="-18" r="1.4" fill="#4a3b2a"/><circle cx="3" cy="-18" r="1.4" fill="#4a3b2a"/>
-<path d="M-4 -13 Q0 -10 4 -13" stroke="#4a3b2a" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-<rect x="-7" y="-6" width="14" height="16" rx="7" fill="#c98a5a" stroke="#7a4a22" stroke-width="1.5"/>
-<circle cx="0" cy="-1" r="1.6" fill="#e05a4e"/><circle cx="-3" cy="4" r="1.6" fill="#4a7d4f"/><circle cx="3" cy="4" r="1.6" fill="#4a7d4f"/>
-<path d="M-7 10 L-11 18 M7 10 L11 18 M-4 10 L-5 20 M4 10 L5 20" stroke="#c98a5a" stroke-width="4" stroke-linecap="round"/>
-</g>
-<g transform="translate(126 62) rotate(12)">
-<path d="M0 34 Q-6 20 0 10 Q6 0 0 -8 Q-6 -16 0 -24" stroke="#e05a4e" stroke-width="6" fill="none" stroke-linecap="round"/>
-<path d="M0 34 Q-6 20 0 10 Q6 0 0 -8 Q-6 -16 0 -24" stroke="#fffdf6" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="3 6"/>
-</g>
-</svg>
-</div>
-</div>
+    <div class="app-grid">
 
-<footer>
-<nav class="foot-nav" aria-label="사이트 정보">
-<a href="/log.html">✍️ 작업일지</a>
-<a href="/terms.html">이용약관</a>
-<a href="/privacy.html">개인정보처리방침</a>
-<a href="mailto:sk@decisionmaker.kr">문의 sk@decisionmaker.kr</a>
-<a class="support" href="https://buymeacoffee.com/beingwell" target="_blank" rel="noopener noreferrer">☕ 후원하기</a>
-</nav>
-<p class="foot-copy">© 2026 DecisionMaker. All rights reserved.</p>
+      <article class="app-card t1">
+        <div class="shot" aria-hidden="true">🔮</div>
+        <div class="app-body">
+          <p class="app-meta">심리 테스트 · 20가지 결과</p>
+          <h3 class="app-title">나의 전생은?</h3>
+          <p class="app-desc">전생의 나는 어떤 사람이었을까? 10번의 선택으로 만나는 20가지 전생 이야기.</p>
+          <a class="app-link" href="https://pastlife.decisionmaker.kr/">전생 알아보기 <span class="arw" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="app-card t2">
+        <div class="shot" aria-hidden="true">🧭</div>
+        <div class="app-body">
+          <p class="app-meta">성향 테스트 · 커리어</p>
+          <h3 class="app-title">커리어 나침반</h3>
+          <p class="app-desc">내 커리어의 다음 목적지는 어디일까? 몇 가지 질문으로 지금의 방향을 정리해 봅니다.</p>
+          <a class="app-link" href="https://career.decisionmaker.kr/">커리어 나침반 시작 <span class="arw" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="app-card t3">
+        <span class="tag-new">NEW</span>
+        <div class="shot" aria-hidden="true">💘</div>
+        <div class="app-body">
+          <p class="app-meta">육성 · 연애 시뮬레이션</p>
+          <h3 class="app-title">나의 이상형은?</h3>
+          <p class="app-desc">20살로 돌아가 7년을 다시 산다면? 20명의 인연을 만나는 육성·연애 시뮬레이션.</p>
+          <a class="app-link" href="https://idealtype.decisionmaker.kr/">이상형 찾으러 가기 <span class="arw" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <div class="journal">
+    <p class="j-txt"><b>엉뚱한 개발자의 작업일지</b>만들고 부딪히며 배운 것을 매일 한 편씩 적어 둡니다.</p>
+    <a class="j-link" href="/log.html">작업일지 읽기 →</a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="foot-in">
+    <nav class="foot-nav" aria-label="사이트 정보">
+      <a href="/log.html">작업일지</a>
+      <a href="/about.html">About</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="mailto:sk@decisionmaker.kr">문의 sk@decisionmaker.kr</a>
+      <a class="support" href="https://buymeacoffee.com/beingwell" target="_blank" rel="noopener noreferrer">☕ 후원하기</a>
+    </nav>
+    <p class="foot-copy">© 2026 DecisionMaker. All rights reserved.</p>
+  </div>
 </footer>
-</div>
+
 <script>
-/* 웹앱·게임(#apps)으로 들어오거나 그 메뉴를 누르면 GNB 활성 색을 즉시 옮긴다.
-   홈으로 돌아오면 다시 '홈'이 활성화된다. */
+/* #apps로 들어오거나 그 메뉴를 누르면 GNB 활성 알약을 'Apps & Games'로 옮긴다.
+   홈으로 돌아오면 다시 'Home'이 활성화된다. */
 (function(){
-  var box=document.querySelector('.gnb-links');
+  var box=document.querySelector('.gnb-in');
   if(!box) return;
   var home=box.querySelector('a[href="https://decisionmaker.kr/"]');
   var apps=box.querySelector('a[href="https://decisionmaker.kr/#apps"]');
