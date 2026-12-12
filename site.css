@@ -130,6 +130,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .app-card.t1 .shot{background:linear-gradient(160deg,#f1f4ff 0%,#e3e9ff 100%)}
 .app-card.t2 .shot{background:linear-gradient(160deg,#f0fdf6 0%,#dcf7e9 100%)}
 .app-card.t3 .shot{background:linear-gradient(160deg,#fff5f6 0%,#ffe4e8 100%)}
+/* 사진·일러스트를 깔아 두는 카드 (예: 나의 전생은?) */
+.app-card .shot.has-img{padding:0;background:#15101f}
+.app-card .shot.has-img img{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:50% 42%;
+}
 .app-body{display:flex;flex-direction:column;flex:1;padding:22px 22px 24px}
 .app-meta{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 .app-title{margin-top:7px;font-size:19px;font-weight:800;letter-spacing:-.03em;color:var(--navy)}
