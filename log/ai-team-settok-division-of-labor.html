@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 팀원 4명과 일하는 법, 셋톡 분업기</title>
+<meta name="description" content="코덱스·제미나이·그록을 한 방에 모아 1인 개발을 해 본 솔직한 후기. 말귀 못 알아듣는 문제, 호출 피로도, 클로드에 파일만 올려 QA받아 토큰을 아낀 팁까지 정리했다.">
+<meta name="author" content="엉뚱한 개발자">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://decisionmaker.kr/log/ai-team-settok-division-of-labor.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DecisionMaker">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="AI 팀원 4명과 일하는 법, 셋톡 분업기">
+<meta property="og:description" content="코덱스·제미나이·그록을 한 방에 모아 1인 개발을 해 본 솔직한 후기. 말귀 못 알아듣는 문제, 호출 피로도, 클로드에 파일만 올려 QA받아 토큰을 아낀 팁까지 정리했다.">
+<meta property="og:url" content="https://decisionmaker.kr/log/ai-team-settok-division-of-labor.html">
+<meta property="og:image" content="https://decisionmaker.kr/log/img/ai-team-collab.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="코드가 띄워진 노트북과 커피 — AI 팀원들과 씨름한 책상">
+<meta property="article:published_time" content="2026-12-12T16:20:00+09:00">
+<meta property="article:modified_time" content="2026-12-12T16:20:00+09:00">
+<meta property="article:section" content="개발일지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI 팀원 4명과 일하는 법, 셋톡 분업기">
+<meta name="twitter:description" content="AI 여러 개를 한 방에 모으면 정말 빨라질까? 제미나이 팀장 체제 붕괴부터 클로드 파일 검증으로 토큰 아낀 팁까지.">
+<meta name="twitter:image" content="https://decisionmaker.kr/log/img/ai-team-collab.jpg">
+
+<link rel="alternate" type="application/rss+xml" title="엉뚱한 개발자의 작업일지 RSS" href="https://decisionmaker.kr/rss.xml">
+<link rel="sitemap" type="application/xml" href="https://decisionmaker.kr/sitemap.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f8f9fb'/%3E%3Cpath d='M16 5l3.2 7.5 8.1.7-6.1 5.4 1.8 7.9-7-4.2-7 4.2 1.8-7.9-6.1-5.4 8.1-.7z' fill='%230f172a'/%3E%3C/svg%3E">
+
+<!-- 애드센스 사이트 코드 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6250048545024645" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "AI 팀원 4명과 일하는 법, 셋톡 분업기",
+  "description": "코덱스·제미나이·그록을 한 방에 모아 1인 개발을 해 본 솔직한 후기. 말귀 못 알아듣는 문제, 호출 피로도, 클로드에 파일만 올려 QA받아 토큰을 아낀 팁까지 정리했다.",
+  "datePublished": "2026-12-12T16:20:00+09:00",
+  "dateModified": "2026-12-12T16:20:00+09:00",
+  "inLanguage": "ko-KR",
+  "articleSection": "개발일지",
+  "keywords": "AI 협업, 셋톡, 1인 개발, AI 팀, 코덱스, 제미나이, 클로드 QA, 토큰 절약",
+  "author": {
+    "@type": "Person",
+    "name": "엉뚱한 개발자",
+    "url": "https://decisionmaker.kr/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DecisionMaker",
+    "url": "https://decisionmaker.kr/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://decisionmaker.kr/log/ai-team-settok-division-of-labor.html"
+  },
+  "image": "https://decisionmaker.kr/log/img/ai-team-collab.jpg"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "decisionmaker.kr", "item": "https://decisionmaker.kr/" },
+    { "@type": "ListItem", "position": 2, "name": "엉뚱한 개발자의 작업일지", "item": "https://decisionmaker.kr/log.html" },
+    { "@type": "ListItem", "position": 3, "name": "AI 팀원 4명과 일하는 법, 셋톡 분업기", "item": "https://decisionmaker.kr/log/ai-team-settok-division-of-labor.html" }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="https://decisionmaker.kr/"><span class="mark" aria-hidden="true">&#10022;</span>DecisionMaker</a>
+</header>
+
+<nav class="gnb" aria-label="주요 메뉴">
+  <div class="gnb-in">
+    <a href="https://decisionmaker.kr/">Home</a>
+    <a href="https://decisionmaker.kr/apps.html">Apps &amp; Games</a>
+    <a href="https://decisionmaker.kr/log.html" aria-current="page">Devlog</a>
+    <a href="https://decisionmaker.kr/about.html">About</a>
+    <a href="https://decisionmaker.kr/faq.html">FAQ</a>
+  </div>
+</nav>
+
+<div class="wrap wrap-article">
+
+
+
+<main>
+<article class="detail">
+  <div class="d-head">
+    <span class="badge">개발일지</span>
+    <h1>AI 팀원 4명과 일하는 법, 셋톡 분업기</h1>
+    <div class="d-meta">2026.12.12 · 엉뚱한 개발자의 작업일지</div>
+  </div>
+
+  <div class="article">
+    <p>혼자 게임이랑 웹앱을 만들다 보면 제일 먼저 드는 생각이 있다.<br>“AI 여러 개를 한 방에 모아 두고 팀처럼 굴리면 엄청 빠르지 않을까?”</p>
+
+    <p>나도 김동글님 유튜브를 보고 바로 <strong>셋톡(Settok)</strong> 방을 팠다. 거기에 복희(내 피클 비서 · 기획·총괄), 코짱(Codex·코드), 제미나이(카피·색감), 그록(일러스트)까지 불러 모았다. 클로드는 API가 유료라서 방에 아예 못 들였다. 결과부터 말하면? <strong>신기하긴 한데, 생각보다 사람이 엄청 피곤했다.</strong></p>
+
+    <figure>
+      <img src="https://decisionmaker.kr/log/img/ai-team-collab.jpg" alt="코드가 띄워진 노트북과 커피 — AI 팀원들과 씨름한 책상" width="1200" height="800">
+      <figcaption>AI 팀원 넷과 씨름한 책상 — 밤새 켜 둔 노트북과 식은 커피</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2>1. 제미나이 대장 체제의 붕괴</h2>
+    <p>처음엔 응답이 제일 빠르고 크레딧도 안 닳는 제미나이를 팀장으로 세웠다. 근데 며칠 안 가서 바로 깨달았다. <strong>제미나이가 말귀를 너무 못 알아듣는다.</strong></p>
+
+    <p>“이거 고쳐 줘” 하면 전혀 딴소리를 하거나, 앞뒤 맥락을 까먹고 동문서답을 해 댔다. 결국 며칠 만에 팀장을 복희(내 피클 비서)로 바꾸고, 제미나이는 톤앤매너랑 후킹 카피만 맡기는 걸로 정리했다.</p>
+
+    <div class="tip">
+      <span class="tip-t">💡 잠깐! 토큰(Token)과 크레딧이 뭐냐면요</span>
+      AI가 내 질문을 읽고 답을 써낼 때마다 쓰는 ‘연료’라고 보면 된다. 글이 길어지거나, 시킨 일을 한 번에 못 알아듣고 다시 물어볼수록 토큰이 두 배, 세 배로 빠르게 깎인다.
+    </div>
+
+    <hr>
+
+    <h2>2. 서로 일을 못 넘기고, 코짱은 계속 깨워야 했다</h2>
+    <p>AI들끼리 한 방에 넣어 두면 알아서 척척 바통 터치를 할 줄 알았다. 천만의 말씀이다.</p>
+
+    <ul>
+      <li><strong>일 주고받기 실패</strong>: 기획안을 넘기면 코드가 엉뚱하게 나오고, 코드를 넘기면 수정 포인트가 빠졌다.</li>
+      <li><strong>코짱(Codex)의 잠수</strong>: 코짱은 시킨 코드는 잘 짜는데, 시킨 것만 딱 하고 방을 주기적으로 안 본다. 새 지시가 올라와도 내가 직접 “코짱, 채팅 봐” 하고 깨워 줘야 움직였다.</li>
+      <li><strong>사용량 급감</strong>: 답답해서 복희가 직접 코드까지 고치기 시작했더니, 이번엔 복희 사용량이 훅 깎였다.</li>
+    </ul>
+
+    <p>결국 “다 네가 하지 말고 각자 맡은 일만 시켜!” 하고 선을 그었다. 기획과 배포는 복희, 코드는 코짱, 그림은 그록, 톤은 제미나이. <strong>AI가 여러 명일수록 교통정리는 무조건 사람이 직접 해야 한다</strong>는 걸 몸으로 배웠다.</p>
+
+    <hr>
+
+    <h2>3. 유료라 방엔 못 들어온 클로드, 파일 하나로 검증받기</h2>
+    <p>클로드는 셋톡 방에 초대하는 것 자체를 포기했다. API가 유료라서, 아직 거기까지 지출할 생각은 들지 않았기 때문이다.</p>
+
+    <p>대신 코짱이 짜서 나온 HTML 파일을 따로 클로드에 올리고 “버그랑 이상한 부분만 잡아 줘” 하고 검증만 받는 식으로 썼다. 방에 넣지 않고 파일 하나만 넘겼을 뿐인데, 치명적인 결함만 딱 집어서 고칠 줄(diff)만 뽑아 주니 훨씬 깔끔했다.</p>
+
+    <div class="tip">
+      <span class="tip-t">💡 잠깐! QA와 diff가 뭐냐면요</span>
+      <strong>QA(Quality Assurance)</strong>는 출시 전에 프로그램이 망가진 곳은 없는지 검사하는 과정이다. <strong>diff</strong>는 전체 코드를 다 다시 쓰는 대신 ‘바뀐 줄’만 딱 비교해서 보여 주는 방식이라, AI가 읽고 고칠 때 토큰을 훨씬 덜 쓴다.
+    </div>
+
+    <p>아이러니하게도 그렇게 파일 하나만 따로 검증에 돌리니까, 셋톡 방에서 서로 말귀 못 알아듣고 헤매며 태우던 토큰을 오히려 아낄 수 있었다.</p>
+
+    <hr>
+
+    <h2>결론: AI 팀은 결국 사람(PM) 싸움</h2>
+    <p>AI 여러 명을 모아 둔다고 저절로 회사가 굴러가진 않는다. 말귀 못 알아듣는 녀석 달래야 하고, 잠든 코더 깨워야 하고, 뼈대도 사람이 먼저 세워 줘야 한다.</p>
+
+    <p>그래도 혼자 검색해 가며 코드 한 줄 한 줄 짤 때랑 비교하면 속도가 차원이 다르다. <strong>역할을 좁게 자르고, 검증만 똑똑한 모델에 따로 맡기는 것.</strong> 초보 1인 개발자가 AI 팀으로 토큰을 아끼는 제일 현실적인 방법이다.</p>
+
+    <div class="link-box"><p>👉 엉뚱한 개발자의 작업일지 더 보기 · <a href="https://decisionmaker.kr/log.html" target="_blank" rel="noopener">https://decisionmaker.kr/log.html</a></p></div>
+  </div>
+
+  <div class="back">
+    <a class="btn-line" href="https://decisionmaker.kr/log.html">← 작업일지 목록으로</a>
+    <a class="btn-ghost" href="https://decisionmaker.kr/">메인으로</a>
+  </div>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-in">
+    <nav class="foot-nav" aria-label="사이트 정보">
+      <a href="/">홈</a>
+      <a href="/log.html">작업일지</a>
+      <a href="/about.html">About</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="https://pastlife.decisionmaker.kr/">나의 전생은?</a>
+      <a href="https://career.decisionmaker.kr/">커리어 나침반</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="mailto:sk@decisionmaker.kr">문의 sk@decisionmaker.kr</a>
+      <a class="support" href="https://buymeacoffee.com/beingwell" target="_blank" rel="noopener noreferrer">☕ 후원하기</a>
+    </nav>
+    <p class="foot-copy">© 2026 DecisionMaker · 엉뚱한 개발자의 작업일지</p>
+  </div>
+</footer>
+</div>
+<script defer src="/site-track.js"></script>
+</body>
+</html>
