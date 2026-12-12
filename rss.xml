@@ -8,10 +8,18 @@
     <copyright>© 2026 DecisionMaker</copyright>
     <managingEditor>sk@decisionmaker.kr (엉뚱한 개발자)</managingEditor>
     <generator>DecisionMaker 작업일지</generator>
-    <lastBuildDate>Thu, 10 Dec 2026 08:05:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 16:20:00 +0900</lastBuildDate>
     <atom:link href="https://decisionmaker.kr/rss.xml" rel="self" type="application/rss+xml" />
     <!-- 새 글은 최신 글이 위로 오도록 아래 형식의 <item> 을 추가합니다.
          (제목·설명의 &, <, > 는 &amp; &lt; &gt; 로 바꿔 주세요.) -->
+    <item>
+      <title>AI 팀원 4명과 일하는 법, 셋톡 분업기</title>
+      <link>https://decisionmaker.kr/log/ai-team-settok-division-of-labor.html</link>
+      <guid isPermaLink="true">https://decisionmaker.kr/log/ai-team-settok-division-of-labor.html</guid>
+      <description>코덱스·제미나이·그록을 한 방에 모아 1인 개발을 해 본 솔직한 후기. 말귀 못 알아듣는 문제, 호출 피로도, 클로드에 파일만 올려 QA받아 토큰을 아낀 팁까지 정리했습니다.</description>
+      <category>개발일지</category>
+      <pubDate>Sat, 12 Dec 2026 16:20:00 +0900</pubDate>
+    </item>
     <item>
       <title>이커머스 실무자가 정리한 팔리는 상세페이지 5단계 구성법</title>
       <link>https://decisionmaker.kr/log/ecommerce-detail-page-5-steps.html</link>
