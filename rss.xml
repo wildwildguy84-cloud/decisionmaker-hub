@@ -8,10 +8,18 @@
     <copyright>© 2026 DecisionMaker</copyright>
     <managingEditor>sk@decisionmaker.kr (엉뚱한 개발자)</managingEditor>
     <generator>DecisionMaker 작업일지</generator>
-    <lastBuildDate>Sun, 13 Dec 2026 11:46:00 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 07:31:00 +0900</lastBuildDate>
     <atom:link href="https://decisionmaker.kr/rss.xml" rel="self" type="application/rss+xml" />
     <!-- 새 글은 최신 글이 위로 오도록 아래 형식의 <item> 을 추가합니다.
          (제목·설명의 &, <, > 는 &amp; &lt; &gt; 로 바꿔 주세요.) -->
+    <item>
+      <title>나의 전생은 v2, 타로 49장 개편기</title>
+      <link>https://decisionmaker.kr/log/past-life-vol2-tarot-49.html</link>
+      <guid isPermaLink="true">https://decisionmaker.kr/log/past-life-vol2-tarot-49.html</guid>
+      <description>'설문조사 같다'는 말 한마디에 v1을 버리고 49장 수채화 타로 일러스트로 판을 갈아엎었다. 실존 인물을 지우고 가상 아키타입 20종(히든 4종)과 전생 도감, 4축 성향 막대를 넣은 v2 개편기.</description>
+      <category>개발일지</category>
+      <pubDate>Mon, 14 Dec 2026 07:31:00 +0900</pubDate>
+    </item>
     <item>
       <title>짠왕 2등과 첫 수익 1만 원, 3곳 등록기</title>
       <link>https://decisionmaker.kr/log/jjanwang-2nd-first-income.html</link>
