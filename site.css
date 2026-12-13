@@ -115,7 +115,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .section-head .count{font-size:13px;color:var(--muted);white-space:nowrap;padding-bottom:3px}
 
 /* ── 앱 카드 그리드 ──────────────────────────────────────────── */
-.app-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.app-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+/* 카드 수가 홀수라 마지막 한 장이 남으면 가운데로 모은다 */
+.app-grid > .app-card:last-child:nth-child(2n+1){grid-column:1 / -1;justify-self:center;width:100%;max-width:664px}
 .app-card{
   display:flex;flex-direction:column;position:relative;
   background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);
@@ -124,12 +126,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 }
 .app-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--line-2)}
 .app-card .shot{
-  position:relative;height:150px;display:grid;place-items:center;
+  position:relative;height:226px;display:grid;place-items:center;
   font-size:50px;line-height:1;border-bottom:1px solid var(--line);
 }
 .app-card.t1 .shot{background:linear-gradient(160deg,#f1f4ff 0%,#e3e9ff 100%)}
 .app-card.t2 .shot{background:linear-gradient(160deg,#f0fdf6 0%,#dcf7e9 100%)}
 .app-card.t3 .shot{background:linear-gradient(160deg,#fff5f6 0%,#ffe4e8 100%)}
+.app-card.t4 .shot{background:linear-gradient(160deg,#f7f2ff 0%,#e6e1fa 100%)}
 /* 사진·일러스트를 깔아 두는 카드 (예: 나의 전생은?) */
 .app-card .shot.has-img{position:relative;padding:0;background:#15101f}
 .app-card .shot.has-img img{
@@ -476,6 +479,7 @@ details.faq p{font-size:14px;line-height:1.85;color:var(--muted);padding-left:26
 /* ── 반응형 ─────────────────────────────────────────────────── */
 @media(max-width:860px){
   .app-grid{grid-template-columns:1fr;max-width:560px}
+  .app-grid > .app-card:last-child:nth-child(2n+1){grid-column:auto;justify-self:stretch;max-width:none}
   .app-card .shot{height:132px;font-size:44px}
 }
 @media(max-width:700px){
