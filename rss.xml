@@ -8,10 +8,18 @@
     <copyright>© 2026 DecisionMaker</copyright>
     <managingEditor>sk@decisionmaker.kr (엉뚱한 개발자)</managingEditor>
     <generator>DecisionMaker 작업일지</generator>
-    <lastBuildDate>Sat, 12 Dec 2026 16:20:00 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 11:46:00 +0900</lastBuildDate>
     <atom:link href="https://decisionmaker.kr/rss.xml" rel="self" type="application/rss+xml" />
     <!-- 새 글은 최신 글이 위로 오도록 아래 형식의 <item> 을 추가합니다.
          (제목·설명의 &, <, > 는 &amp; &lt; &gt; 로 바꿔 주세요.) -->
+    <item>
+      <title>짠왕 2등과 첫 수익 1만 원, 3곳 등록기</title>
+      <link>https://decisionmaker.kr/log/jjanwang-2nd-first-income.html</link>
+      <guid isPermaLink="true">https://decisionmaker.kr/log/jjanwang-2nd-first-income.html</guid>
+      <description>짠앱 3주차 짠왕 2등으로 네이버페이 1만 원을 받았다. 1인 개발 첫 수익이 0에서 1만 원으로 움직인 날의 기록. 짠앱·드림보트·검은망고 세 곳에 같은 게임을 올려 보며 느낀 배지 정책 차이와 제각각인 홍보 방식을 정리했습니다.</description>
+      <category>개발일지</category>
+      <pubDate>Sun, 13 Dec 2026 11:46:00 +0900</pubDate>
+    </item>
     <item>
       <title>AI 팀원 4명과 일하는 법, 셋톡 분업기</title>
       <link>https://decisionmaker.kr/log/ai-team-settok-division-of-labor.html</link>
