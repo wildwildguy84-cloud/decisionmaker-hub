@@ -97,6 +97,208 @@
     return pool[pool.length - 1];
   }
 
+  /* ── the name you typed → the Korean name closest to it ───────────────
+     The surname and the given name are no longer drawn from a hash: the
+     one closest in sound to what you typed is picked, so "Smith" lands on
+     an S surname, "Sam" on an S·A given name, and a name typed in Hangul
+     (김민수) comes back as itself. Pure arithmetic on the strings, so the
+     same input always gives the same name. When nothing can be compared —
+     an empty box, a script with no Latin or Kana or Hangul in it — the old
+     hash draw is used instead. */
+
+  /* kana → romaji, so さくら can be compared with Sakura */
+  const KANA_ROMAJI = {
+    "\u3042": "a", "\u3044": "i", "\u3046": "u", "\u3048": "e", "\u304a": "o",
+    "\u304b": "ka", "\u304d": "ki", "\u304f": "ku", "\u3051": "ke", "\u3053": "ko",
+    "\u3055": "sa", "\u3057": "shi", "\u3059": "su", "\u305b": "se", "\u305d": "so",
+    "\u305f": "ta", "\u3061": "chi", "\u3064": "tsu", "\u3066": "te", "\u3068": "to",
+    "\u306a": "na", "\u306b": "ni", "\u306c": "nu", "\u306d": "ne", "\u306e": "no",
+    "\u306f": "ha", "\u3072": "hi", "\u3075": "fu", "\u3078": "he", "\u307b": "ho",
+    "\u307e": "ma", "\u307f": "mi", "\u3080": "mu", "\u3081": "me", "\u3082": "mo",
+    "\u3084": "ya", "\u3086": "yu", "\u3088": "yo",
+    "\u3089": "ra", "\u308a": "ri", "\u308b": "ru", "\u308c": "re", "\u308d": "ro",
+    "\u308f": "wa", "\u3092": "o", "\u3093": "n",
+    "\u304c": "ga", "\u304e": "gi", "\u3050": "gu", "\u3052": "ge", "\u3054": "go",
+    "\u3056": "za", "\u3058": "ji", "\u305a": "zu", "\u305c": "ze", "\u305e": "zo",
+    "\u3060": "da", "\u3062": "ji", "\u3065": "zu", "\u3067": "de", "\u3069": "do",
+    "\u3070": "ba", "\u3073": "bi", "\u3076": "bu", "\u3079": "be", "\u307c": "bo",
+    "\u3071": "pa", "\u3074": "pi", "\u3077": "pu", "\u307a": "pe", "\u307d": "po",
+    "\u3041": "a", "\u3043": "i", "\u3045": "u", "\u3047": "e", "\u3049": "o",
+    "\u3083": "ya", "\u3085": "yu", "\u3087": "yo", "\u3063": "", "\u30fc": ""
+  };
+
+  /* hangul → romaja, so a Hangul name that is not in the pools can still be
+     compared with Kim / Lee / Su-Jin rather than falling back to a draw */
+  const H_INIT = ["g", "kk", "n", "d", "tt", "r", "m", "b", "pp", "s", "ss", "", "j", "jj", "ch", "k", "t", "p", "h"];
+  const H_MED = ["a", "ae", "ya", "yae", "eo", "e", "yeo", "ye", "o", "wa", "wae", "oe", "yo", "u", "wo", "we", "wi", "yu", "eu", "ui", "i"];
+  const H_FIN = ["", "k", "k", "ks", "n", "nj", "nh", "t", "l", "lk", "lm", "lb", "ls", "lt", "lp", "lh", "m", "p", "ps", "t", "t", "ng", "t", "t", "k", "t", "p", "h"];
+
+  const isHangul = (ch) => /[\uac00-\ud7a3]/.test(ch);
+
+  function hangulOf(text) {
+    return Array.from(String(text || "")).filter(isHangul).join("");
+  }
+
+  function hangulToRomaja(text) {
+    let out = "";
+    for (const ch of String(text || "")) {
+      const c = ch.codePointAt(0);
+      if (c >= 0xac00 && c <= 0xd7a3) {
+        const i = c - 0xac00;
+        out += H_INIT[Math.floor(i / 588)] + H_MED[Math.floor((i % 588) / 28)] + H_FIN[i % 28];
+      } else {
+        out += ch;
+      }
+    }
+    return out;
+  }
+
+  // anything the pools can be compared with, as plain lowercase a-z
+  function latinize(text) {
+    let s = String(text || "");
+    if (s.normalize) s = s.normalize("NFKD").replace(/[\u0300-\u036f]/g, ""); // José → Jose
+    s = s.replace(/[\u30a1-\u30f6]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60)); // katakana → hiragana
+    s = s.replace(/[\u3041-\u3096]/g, (ch) => KANA_ROMAJI[ch] || "");
+    s = hangulToRomaja(s);
+    return s.toLowerCase().replace(/[^a-z]/g, "");
+  }
+
+  /* distance + the four signals the brief asks for: normalised Levenshtein,
+     a heavy first-letter bonus (with Korean's k/g, j/ch, p/b, r/l read as the
+     same ear), a vowel-skeleton match and a length penalty */
+  const EAR = { k: "k", g: "k", c: "j", j: "j", z: "j", s: "s", x: "s", p: "p", b: "p", v: "p", f: "p", t: "t", d: "t", r: "r", l: "r", m: "m", n: "n", h: "h", w: "w", y: "y", a: "a", e: "e", i: "i", o: "o", u: "u" };
+
+  function levenshtein(a, b) {
+    if (a === b) return 0;
+    const m = a.length, n = b.length;
+    if (!m) return n;
+    if (!n) return m;
+    let prev = new Array(n + 1);
+    let cur = new Array(n + 1);
+    for (let j = 0; j <= n; j++) prev[j] = j;
+    for (let i = 1; i <= m; i++) {
+      cur[0] = i;
+      for (let j = 1; j <= n; j++) {
+        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+      }
+      const swap = prev; prev = cur; cur = swap;
+    }
+    return prev[n];
+  }
+  function levSim(a, b) {
+    const m = Math.max(a.length, b.length);
+    if (!m) return 1;
+    return 1 - levenshtein(a, b) / m;
+  }
+
+  function soundScore(cand, input) {
+    if (!cand || !input) return null;
+    const lv = levSim(cand, input) * 0.50;
+    const isVowel = (ch) => "aeiou".indexOf(ch) >= 0;
+    const first = cand[0] === input[0] ? 0.45
+      : (isVowel(cand[0]) && isVowel(input[0]) ? 0.30
+        : (EAR[cand[0]] && EAR[cand[0]] === EAR[input[0]] ? 0.30 : 0));
+    const vowels = (s) => s.replace(/[^aeiouy]/g, "");
+    const vs = levSim(vowels(cand), vowels(input)) * 0.22;
+    const lenPen = (Math.abs(cand.length - input.length) / Math.max(cand.length, input.length)) * 0.12;
+    return lv + first + vs - lenPen;
+  }
+
+  // Hangul is compared as Hangul: exact, then first syllable, then shared syllables
+  function koScore(cand, input) {
+    if (!cand || !input) return null;
+    if (cand === input) return 1.4;
+    if (input.indexOf(cand) === 0) return 1.0;
+    if (input.indexOf(cand) > 0) return 0.6;
+    if (cand.indexOf(input) > 0) return 0.5;
+    const shared = Array.from(cand).filter((ch) => input.indexOf(ch) >= 0).length;
+    return 0.25 * (shared / Math.max(1, cand.length)) + 0.20 * levSim(cand, input);
+  }
+
+  function tokenScore(cand, candKo, token) {
+    const ko = hangulOf(token);
+    const lat = latinize(token);
+    const scores = [];
+    if (ko && candKo) scores.push(koScore(candKo, ko));
+    if (lat) scores.push(soundScore(String(cand).toLowerCase(), lat));
+    const live = scores.filter((s) => s !== null);
+    return live.length ? Math.max.apply(null, live) : null;
+  }
+
+  // highest score wins; a tie is broken by the hash of the input, so it stays put
+  function pickClosest(pool, scoreOf, tieKey) {
+    let best = -Infinity;
+    let tied = [];
+    pool.forEach((item) => {
+      const s = scoreOf(item);
+      if (s === null || s === undefined) return;
+      if (s > best + 1e-9) { best = s; tied = [item]; }
+      else if (s > best - 1e-9) tied.push(item);
+    });
+    if (!tied.length) return null;
+    return tied[hash32(tieKey) % tied.length];
+  }
+
+  const romanOfName = (n) => Array.from(n.ko).map((ch) => D.SYL_ROMAN[ch] || "").join("");
+
+  /* a Hangul name whose every syllable is in the syllable table is echoed as
+     itself (민수 → 敏秀) — the name you typed is the name you get */
+  function madeFromHangul(ko) {
+    const chars = Array.from(ko);
+    if (!chars.length || chars.length > 2) return null;
+    const parts = chars.map((ch) => D.SYL.find((s) => s.ko === ch));
+    if (parts.some((p) => !p)) return null;
+    return { ko: ko, hanja: parts.map((p) => p.hj[0][0]).join(""), g: "n" };
+  }
+
+  /* "김민수" typed as one word is a full Korean name, not a given name */
+  function splitHangulFullName(word) {
+    const ko = hangulOf(word);
+    if (ko !== word || Array.from(ko).length !== 3) return null;
+    const chars = Array.from(ko);
+    if (!D.SURNAMES.some((s) => s.ko === chars[0])) return null;
+    const rest = chars.slice(1).join("");
+    if (!Array.from(rest).every((ch) => D.SYL.some((s) => s.ko === ch))) return null;
+    return [chars[0], rest];
+  }
+
+  function parseName(name) {
+    const words = String(name || "").trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return { surname: "", given: "" };
+    if (words.length === 1) {
+      const split = splitHangulFullName(words[0]);
+      if (split) return { surname: split[0], given: split[1] };
+      return { surname: words[0], given: words[0] };
+    }
+    // Hangul written the Korean way (김 민수) — the surname is the first word
+    const head = words[0];
+    if (Array.from(hangulOf(head)).length === 1 && D.SURNAMES.some((s) => s.ko === hangulOf(head)) && hangulOf(words[words.length - 1]) === words[words.length - 1]) {
+      return { surname: head, given: words[words.length - 1] };
+    }
+    return { surname: words[words.length - 1], given: words[0] };
+  }
+
+  function matchGiven(token, pool, tieKey) {
+    const ko = hangulOf(token);
+    if (ko) {
+      const exact = pool.find((n) => n.ko === ko);
+      if (exact) return exact;
+      const made = madeFromHangul(ko);
+      if (made) return made;
+    }
+    if (!latinize(token)) return null;
+    return pickClosest(pool, (n) => tokenScore(romanOfName(n), n.ko, token), "given|" + token.toLowerCase() + "|" + tieKey);
+  }
+
+  function matchSurname(token, givenKo, tieKey) {
+    if (!hangulOf(token) && !latinize(token)) return null;
+    // the same syllable twice (민 민수) is never a real Korean name
+    const firstGiven = givenKo ? Array.from(givenKo)[0] : "";
+    const pool = D.SURNAMES.filter((s) => s.ko !== firstGiven);
+    return pickClosest(pool.length ? pool : D.SURNAMES, (s) => tokenScore(s.roman, s.ko, token), "surname|" + token.toLowerCase() + "|" + tieKey);
+  }
+
   /* ── the life ───────────────────────────────────────────────────────── */
   function buildLife(input) {
     const name = (input.name || "").trim().replace(/\s+/g, " ");
@@ -113,14 +315,25 @@
 
     const yi = yearInfo(y);
 
-    /* — surname — */
-    const surname = pickOne(rnd, D.SURNAMES, seed % 97);
-
-    /* — given name: a real two-syllable name, hanja and romanisation included — */
+    /* — the name: matched to the one you typed, or drawn if there is none — */
     // D.NAMES.g is "m" | "f" | "n", but vibe is "male" | "female" | "surprise"
     const gKey = vibe === "male" ? "m" : vibe === "female" ? "f" : null;
     const namePool = D.NAMES.filter((n) => (gKey ? n.g === gKey || n.g === "n" : true));
-    const nm = namePool[Math.floor(rnd() * namePool.length) % namePool.length];
+
+    // these two draws are kept even when the name is matched, so the six lines
+    // below (hometown, school, career …) stay exactly where they were before
+    const drawSurname = rnd();
+    const drawGiven = rnd();
+
+    // a tie between two equally close names is broken by the name only, so the
+    // same name keeps its surname when the birthday or the vibe changes
+    const nameKey = name.toLowerCase();
+
+    const parsed = parseName(name);
+    const nm = (parsed.given ? matchGiven(parsed.given, namePool, nameKey) : null)
+      || namePool[Math.floor(drawGiven * namePool.length) % namePool.length];
+    const surname = (parsed.surname ? matchSurname(parsed.surname, nm.ko, nameKey) : null)
+      || D.SURNAMES[Math.floor(drawSurname * D.SURNAMES.length + (seed % 97)) % D.SURNAMES.length];
     const givenKo = nm.ko;
     const givenHanja = nm.hanja;
     const givenRoman = Array.from(nm.ko).map((ch) => D.SYL_ROMAN[ch] || "").join("-");
