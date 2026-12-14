@@ -253,7 +253,7 @@ section[data-step].is-on { display: block; animation: rise 0.45s ease both; }
   box-shadow: inset 0 0 0 2px rgba(255, 253, 246, 0.35);
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
-.chip span:hover { border-color: var(--ink); box-shadow: inset 0 0 0 2px rgba(172, 52, 40, 0.12); }
+.chip span:hover { border-color: var(--seal); box-shadow: inset 0 0 0 2px rgba(172, 52, 40, 0.14), 0 0 0 1px rgba(172, 52, 40, 0.4); }
 .chip input:checked + span {
   background-color: var(--ink);
   background-image: linear-gradient(rgba(36, 31, 27, 0.9), rgba(23, 20, 17, 0.94)), var(--hanji);
@@ -287,7 +287,7 @@ section[data-step].is-on { display: block; animation: rise 0.45s ease both; }
 }
 .btn:hover {
   border-color: var(--seal);
-  box-shadow: inset 0 0 0 3px rgba(172, 52, 40, 0.14), 0 2px 0 rgba(30, 27, 25, 0.12);
+  box-shadow: inset 0 0 0 3px rgba(172, 52, 40, 0.16), 0 2px 0 rgba(30, 27, 25, 0.12), 0 0 0 1px rgba(172, 52, 40, 0.5);
 }
 .btn:active {
   transform: translateY(2px);
@@ -395,7 +395,7 @@ section[data-step].is-on { display: block; animation: rise 0.45s ease both; }
 }
 .opt:hover {
   border-color: var(--seal);
-  box-shadow: inset 0 0 0 3px rgba(172, 52, 40, 0.12), 0 2px 0 rgba(30, 27, 25, 0.08);
+  box-shadow: inset 0 0 0 3px rgba(172, 52, 40, 0.14), 0 0 0 1px rgba(172, 52, 40, 0.45), 0 2px 0 rgba(30, 27, 25, 0.08);
 }
 .opt:active { transform: translateY(2px); box-shadow: inset 0 2px 5px rgba(30, 27, 25, 0.2); }
 .opt-k {
