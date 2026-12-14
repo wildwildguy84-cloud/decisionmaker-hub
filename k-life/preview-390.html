@@ -8,14 +8,21 @@
 <style>
   body { margin: 0; padding: 16px; background: #2a2724; color: #ccc; font: 13px system-ui, sans-serif; }
   p { margin: 0 0 12px; }
-  .frames { display: flex; gap: 16px; }
+  .frames { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+  figure { margin: 0; }
+  figcaption { margin: 0 0 6px; color: #bbb; }
   iframe { width: 390px; height: 844px; border: 0; background: #f4ecdb; }
 </style>
 </head>
 <body>
-<p>390 × 844 phone frames — front and back of one card.</p>
+<p>390 × 844 phone frames — intro, quiz, result.</p>
 <div class="frames">
-  <iframe src="/k-life/?n=Sofia&y=1995&m=7&d=21&v=female&a=13020&notrack" title="k-life card 390x844"></iframe>
+  <figure><figcaption>intro</figcaption>
+    <iframe src="/k-life/?notrack" title="k-life intro 390x844"></iframe>
+  </figure>
+  <figure><figcaption>result (front)</figcaption>
+    <iframe src="/k-life/?n=Sofia&y=1995&m=7&d=21&v=female&a=13020&notrack" title="k-life result 390x844"></iframe>
+  </figure>
 </div>
 </body>
 </html>
