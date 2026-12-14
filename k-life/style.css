@@ -462,7 +462,6 @@ body[data-step="loading"] .notes { display: none; }
 
 @media (max-width: 560px) {
   .only-wide { display: none; }
-}
   .wrap { padding: 0 16px 48px; }
   .panel { padding: 18px; border-radius: 12px; }
   .row { grid-template-columns: 1fr 1fr; }
