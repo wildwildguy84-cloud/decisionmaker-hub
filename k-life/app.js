@@ -17,6 +17,13 @@
   const INK_MUTE = "#7a6c5c";
   const SEAL_RED = "#ac3428";
 
+  /* Font stacks. KLSerif is a small Latin face and KLKR a Korean subset, so a name
+     typed in Japanese, Chinese, Hangul outside the subset or with accents (José)
+     falls through to a system font that has the glyph instead of drawing a □. */
+  const F_SERIF = 'KLSerif, KLKR, "Noto Serif KR", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif SC", "Microsoft YaHei", "Noto Sans SC", "Segoe UI", Georgia, serif';
+  const F_KR = 'KLKR, KLSerif, "Noto Serif KR", "Noto Serif JP", "Noto Serif SC", "Apple SD Gothic Neo", "Malgun Gothic", serif';
+  const F_BRUSH = 'KLBrush, KLKR, "Noto Serif KR", "Noto Serif JP", serif';
+
   const TRACK = { url: "https://bszikuqbrelwjmwcpkgd.supabase.co/rest/v1/game_events", id: "k-life", anon: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJzemlrdXFicmVsd2ptd2Nwa2dkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMTc0MDYsImV4cCI6MjExMTg5MzQwNn0.ng1OTlHEHbM9tDNJp3mkXK6qupdC8J3cjzs4gjrTtuA" };
 
   /* ── deterministic bits ─────────────────────────────────────────────── */
@@ -110,7 +117,9 @@
     const surname = pickOne(rnd, D.SURNAMES, seed % 97);
 
     /* — given name: a real two-syllable name, hanja and romanisation included — */
-    const namePool = D.NAMES.filter((n) => vibe === "surprise" ? true : (n.g === vibe || n.g === "n"));
+    // D.NAMES.g is "m" | "f" | "n", but vibe is "male" | "female" | "surprise"
+    const gKey = vibe === "male" ? "m" : vibe === "female" ? "f" : null;
+    const namePool = D.NAMES.filter((n) => (gKey ? n.g === gKey || n.g === "n" : true));
     const nm = namePool[Math.floor(rnd() * namePool.length) % namePool.length];
     const givenKo = nm.ko;
     const givenHanja = nm.hanja;
@@ -119,7 +128,9 @@
 
     /* — the six lines — */
     const birthplace = pickOne(rnd, D.BIRTHPLACE, seed % 31);
-    const school = pickOne(rnd, D.SCHOOL, seed % 53);
+    // a women's university on a male card (and vice versa) reads like a mistake
+    const schoolPool = D.SCHOOL.filter((s) => !(vibe === "male" && /Womans University/.test(s)) && !(vibe === "female" && /Military Academy/.test(s)));
+    const school = pickOne(rnd, schoolPool, seed % 53);
     const servicePool = vibe === "male" ? D.MILITARY : vibe === "female" ? D.MILESTONE : (rnd() < 0.5 ? D.MILITARY : D.MILESTONE);
     const serviceLabel = vibe === "female" ? "SPECIAL MILESTONE" : (servicePool === D.MILESTONE ? "SPECIAL MILESTONE" : "MILITARY SERVICE");
     const service = chooseTagged(rnd, servicePool, score);
@@ -172,6 +183,21 @@
   const ink = (ctx, color) => { ctx.save(); ctx.globalCompositeOperation = "multiply"; ctx.fillStyle = color || INK; };
   const inkDone = (ctx) => ctx.restore();
 
+  function softVeil(ctx, cx, cy, rx, ry, alpha) {
+    ctx.save();
+    const g = ctx.createRadialGradient(0, 0, ry * 0.06, 0, 0, ry);
+    g.addColorStop(0, "rgba(255,251,243," + alpha + ")");
+    g.addColorStop(0.5, "rgba(255,251,243," + (alpha * 0.74) + ")");
+    g.addColorStop(1, "rgba(255,251,243,0)");
+    ctx.translate(cx, cy);
+    ctx.scale(rx / ry, 1);
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(0, 0, ry, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
   function roundRect(ctx, x, y, w, h, r) {
     ctx.beginPath();
     ctx.moveTo(x + r, y);
@@ -194,7 +220,7 @@
     c.globalCompositeOperation = "destination-out";
     c.fillStyle = "#000";
     const fs = Math.round(size * 0.365);
-    c.font = fs + "px KLKR, KLSerif, serif";
+    c.font = fs + "px " + F_KR;
     c.textAlign = "center";
     c.textBaseline = "middle";
     const step = fs * 1.16;
@@ -263,6 +289,11 @@
     const img = await loadImage("assets/" + life.yearInfo.animal.key + ".webp");
     ctx.drawImage(img, 0, 0, CARD_W, CARD_H);
 
+    /* the painting keeps its own light top-right corner, but a soft paper wash
+       (not a box) makes sure the type stays readable on every monitor and phone */
+    softVeil(ctx, 762, 132, 330, 150, 0.5);    // 1995 · NAME
+    softVeil(ctx, 806, 476, 246, 330, 0.46);   // brush name, seal, romanisation
+
     const RIGHT = 944;
     const AXIS = 800;
 
@@ -270,10 +301,10 @@
     const topText = life.year + " · " + (life.input.name || "UNNAMED").toUpperCase();
     let topSize = 30;
     ink(ctx);
-    ctx.font = topSize + "px KLSerif, serif";
+    ctx.font = topSize + "px " + F_SERIF;
     while (topSize > 12 && trackedWidth(ctx, topText, 6 * topSize / 30) > 700) {
       topSize -= 1;
-      ctx.font = topSize + "px KLSerif, serif";
+      ctx.font = topSize + "px " + F_SERIF;
     }
     ctx.textBaseline = "alphabetic";
     drawTracked(ctx, topText, RIGHT, 96 + (30 - topSize), 6 * topSize / 30, "right");
@@ -283,7 +314,7 @@
     const CALL_SIZE = 152;
     const CALL_TOP = 286;
     ink(ctx);
-    ctx.font = CALL_SIZE + "px KLBrush, serif";
+    ctx.font = CALL_SIZE + "px " + F_BRUSH;
     ctx.textAlign = "left";
     let y = CALL_TOP;
     for (const ch of life.givenKo) {
@@ -299,19 +330,19 @@
 
     /* romanised name · hanja, under the seal */
     ink(ctx, INK_SOFT);
-    ctx.font = "21px KLSerif, serif";
+    ctx.font = "21px " + F_SERIF;
     ctx.textBaseline = "alphabetic";
     const capY = sealTop + 104 + 30;
     const romanCap = life.givenRoman.toUpperCase();
     const rw = trackedWidth(ctx, romanCap, 2.6);
-    ctx.font = "21px KLKR, KLSerif, serif";
+    ctx.font = "21px " + F_KR;
     const hw = ctx.measureText(life.givenHanja).width;
     const total = rw + 22 + hw;
     const x = AXIS - total / 2;
-    ctx.font = "21px KLSerif, serif";
+    ctx.font = "21px " + F_SERIF;
     drawTracked(ctx, romanCap, x, capY, 2.6, "left");
     ctx.fillText("·", x + rw + 8, capY);
-    ctx.font = "21px KLKR, KLSerif, serif";
+    ctx.font = "21px " + F_KR;
     ctx.fillText(life.givenHanja, x + rw + 22, capY);
     inkDone(ctx);
 
