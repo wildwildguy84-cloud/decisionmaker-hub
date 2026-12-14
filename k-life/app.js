@@ -337,7 +337,7 @@
     drawSeal(ctx, AXIS, sealTop, 104, life.givenHanja.split(""), life.seed);
 
     /* romanised name · hanja, under the seal */
-    ink(ctx, INK_SOFT);
+    ctx.save();
     ctx.font = "21px " + F_SERIF;
     ctx.textBaseline = "alphabetic";
     const capY = sealTop + 104 + 30;
@@ -347,7 +347,27 @@
     const hw = ctx.measureText(life.givenHanja).width;
     const total = rw + 22 + hw;
     const x = AXIS - total / 2;
+
+    /* a cream halo behind the small line, so a painted whisker or petal crossing
+       it cannot eat into the letters; on bare paper it is invisible */
+    ctx.lineJoin = "round";
+    ctx.miterLimit = 2;
+    ctx.lineWidth = 3.6;
+    ctx.strokeStyle = "rgba(255,250,240,0.92)";
     ctx.font = "21px " + F_SERIF;
+    let hx = x;
+    for (const ch of romanCap) {
+      ctx.strokeText(ch, hx, capY);
+      hx += ctx.measureText(ch).width + 2.6;
+    }
+    ctx.strokeText("·", x + rw + 8, capY);
+    ctx.font = "21px " + F_KR;
+    ctx.strokeText(life.givenHanja, x + rw + 22, capY);
+    ctx.restore();
+
+    ink(ctx, INK_SOFT);
+    ctx.font = "21px " + F_SERIF;
+    ctx.textBaseline = "alphabetic";
     drawTracked(ctx, romanCap, x, capY, 2.6, "left");
     ctx.fillText("·", x + rw + 8, capY);
     ctx.font = "21px " + F_KR;
