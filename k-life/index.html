@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>If You Were Born in Korea — Your K-Multiverse ID | DecisionMaker</title>
+<meta name="description" content="Type your name and birthday, answer five quick questions, and get the Korean life you were supposed to live: a brush-written Korean name with hanja, a carved seal, your hometown, your impossible career and the mess you are currently in. Free, no sign-up, 30 seconds.">
+<meta name="author" content="DecisionMaker">
+<link rel="canonical" href="https://decisionmaker.kr/k-life/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DecisionMaker">
+<meta property="og:title" content="If You Were Born in Korea — Your K-Multiverse ID">
+<meta property="og:description" content="Your name, your birthday, five questions — and the Korean life you could have lived. Brush name, hanja, seal, hometown, career, and the relationship you are currently ruining.">
+<meta property="og:url" content="https://decisionmaker.kr/k-life/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://decisionmaker.kr/k-life/og-k-life.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A hanji ink-wash zodiac card with a brush-written Korean name and a red seal">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="If You Were Born in Korea — Your K-Multiverse ID">
+<meta name="twitter:description" content="Your name, your birthday, five questions — and the Korean life you could have lived.">
+<meta name="twitter:image" content="https://decisionmaker.kr/k-life/og-k-life.jpg">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f4ecdb'/%3E%3Crect x='9' y='7' width='14' height='18' fill='%23ac3428'/%3E%3Cpath d='M13 11h6M13 15h6M13 19h6' stroke='%23f4ecdb' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-step="intro">
+
+<div class="wrap">
+
+  <header class="topbar">
+    <a href="https://decisionmaker.kr/">← DecisionMaker</a>
+    <span class="right"><span>K-Life ID</span> <span class="dot">·</span> <span>12 zodiac</span><span class="only-wide"> <span class="dot">·</span> <span>5 elements</span></span></span>
+  </header>
+
+  <!-- ══ 1. intro ══════════════════════════════════════════════════════ -->
+  <section data-step="intro">
+    <div class="hero">
+      <p class="eyebrow">If you were born in Korea · 한국에서 태어났다면</p>
+      <h1>Meet the Korean you could have been.</h1>
+      <p>Your English name, your birthday, five fast questions. What comes out is a life you never got to live — a brush-written Korean name with its hanja, a red carved seal, your hometown, an impossible career, and the relationship you are currently ruining.</p>
+      <p class="fine">Free · No sign-up · Nothing saved · About 30 seconds</p>
+    </div>
+
+    <form class="panel" id="introForm" novalidate>
+      <div class="field">
+        <label for="name">Your name (English is fine)</label>
+        <input class="input" id="name" name="name" type="text" placeholder="Sam Smith" autocomplete="given-name" maxlength="34" required>
+      </div>
+
+      <div class="field">
+        <span class="label">Your birthday</span>
+        <div class="row">
+          <select class="select field-year" id="year" aria-label="Birth year"></select>
+          <select class="select" id="month" aria-label="Birth month (optional)"></select>
+          <select class="select" id="day" aria-label="Birth day (optional)"></select>
+        </div>
+        <p class="hint">The year alone is enough — it decides your zodiac animal and element (1992 → Water Monkey). Month and day just make it more specific.</p>
+      </div>
+
+      <div class="field">
+        <span class="label">Your vibe</span>
+        <div class="chips" role="radiogroup" aria-label="Vibe">
+          <label class="chip"><input type="radio" name="vibe" value="male" checked><span>Male</span></label>
+          <label class="chip"><input type="radio" name="vibe" value="female"><span>Female</span></label>
+          <label class="chip"><input type="radio" name="vibe" value="surprise"><span>Surprise me</span></label>
+        </div>
+        <p class="hint">Male and Female pick a name that reads that way, and a service record or a milestone to match.</p>
+      </div>
+
+      <button class="btn primary" type="submit">Weave my Korean life →</button>
+    </form>
+  </section>
+
+  <!-- ══ 2. quiz ═══════════════════════════════════════════════════════ -->
+  <section data-step="quiz">
+    <div class="quiz-head">
+      <span class="counter">Question <span id="qIndex">1 / 5</span></span>
+      <button class="linkbtn" id="qBack" type="button">← Back</button>
+    </div>
+    <div class="bar"><i id="qBar"></i></div>
+    <h2 class="q" id="qText">—</h2>
+    <div class="opts" id="qOptions"></div>
+  </section>
+
+  <!-- ══ 3. loading ════════════════════════════════════════════════════ -->
+  <section data-step="loading">
+    <div class="loading">
+      <div class="spinner" aria-hidden="true"></div>
+      <h2>Weaving your parallel life</h2>
+      <p id="loadLine">Reading your birthday in the old calendar…</p>
+    </div>
+  </section>
+
+  <!-- ══ 4. result ═════════════════════════════════════════════════════ -->
+  <section data-step="result">
+    <div class="result-head">
+      <span class="who" id="rName">—</span>
+    </div>
+
+    <div class="stage" id="cardStage" role="button" tabindex="0" aria-label="Your Korean life card — tap to flip between front and back">
+      <div class="flipper">
+        <div class="face front"><canvas id="cardFront" width="1024" height="1536" aria-label="Front of your Korean life card"></canvas></div>
+        <div class="face back"><canvas id="cardBack" width="1024" height="1536" aria-label="Back of your Korean life card"></canvas></div>
+      </div>
+    </div>
+    <p class="flip-hint" id="flipHint">Tap the card to see the back</p>
+
+    <div class="actions">
+      <button class="btn ghost" id="btnFront" type="button">Save front PNG</button>
+      <button class="btn ghost" id="btnBack" type="button">Save back PNG</button>
+      <button class="btn ghost" id="btnCopy" type="button">Copy link</button>
+      <button class="btn ghost" id="btnShare" type="button">Share</button>
+    </div>
+
+    <p class="meta">
+      <b id="rTag">—</b><br>
+      <span id="rSerial">—</span> · one of millions of lives nobody else was given
+    </p>
+
+    <div class="again">
+      <button class="btn ghost small" id="btnAgain" type="button">Try another name or birthday</button>
+    </div>
+  </section>
+
+  <!-- ══ notes ═════════════════════════════════════════════════════════ -->
+  <div class="notes">
+    <h2>How this works</h2>
+    <p>Your name, birthday and five answers are hashed into a single number. That number decides your Korean name, its hanja, your homepage, your career and your current disaster — so the same inputs always give the same life, and a different name gives a completely different one.</p>
+    <p>Nothing you type is sent to a server or kept in a cookie. Reload and it is gone, unless you use the link — the link carries your own answers, so you can send it to someone and they will see your exact card.</p>
+    <p>The front is a hanji ink-wash zodiac painting with your name brushed in vertically and a carved intaglio seal. Save either side as a PNG at 1024 × 1536 and it is yours.</p>
+  </div>
+
+  <footer class="site-foot">
+    <a href="https://decisionmaker.kr/">Home</a>
+    <a href="https://decisionmaker.kr/apps.html">Apps &amp; games</a>
+    <a href="https://decisionmaker.kr/privacy.html">Privacy</a>
+    <a href="https://decisionmaker.kr/faq.html">FAQ</a>
+    <span>Made by one person in Seoul · sk@decisionmaker.kr</span>
+  </footer>
+
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script defer src="/site-track.js"></script>
+</body>
+</html>

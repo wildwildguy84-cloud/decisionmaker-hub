@@ -1,0 +1,804 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   If You Were Born in Korea — engine & renderer
+   Everything runs in this page. No name, no birthday, no answer is stored
+   or sent anywhere; a hash of them picks a card and that is all.
+   ───────────────────────────────────────────────────────────────────────── */
+(function () {
+  "use strict";
+
+  const D = window.KLIFE_DATA;
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.prototype.slice.call((root || document).querySelectorAll(sel));
+
+  const CARD_W = 1024;
+  const CARD_H = 1536;
+  const INK = "#1e1b19";
+  const INK_SOFT = "#4e453c";
+  const INK_MUTE = "#7a6c5c";
+  const SEAL_RED = "#ac3428";
+
+  const TRACK = { url: "https://bszikuqbrelwjmwcpkgd.supabase.co/rest/v1/game_events", id: "k-life", anon: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJzemlrdXFicmVsd2ptd2Nwa2dkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMTc0MDYsImV4cCI6MjExMTg5MzQwNn0.ng1OTlHEHbM9tDNJp3mkXK6qupdC8J3cjzs4gjrTtuA" };
+
+  /* ── deterministic bits ─────────────────────────────────────────────── */
+  function hash32(str) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
+  }
+  function mulberry32(a) {
+    return function () {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  // salt keeps different pools from picking the same index in lockstep
+  function pickOne(rnd, arr, salt) {
+    const x = Math.floor(rnd() * arr.length + (salt || 0)) % arr.length;
+    return arr[x];
+  }
+
+  /* ── zodiac + element ───────────────────────────────────────────────── */
+  const ANIMAL_IDX = (y) => ((y - 4) % 12 + 12) % 12;
+  const ELEMENT_IDX = (y) => {
+    const d = y % 10;
+    return d === 4 || d === 5 ? 0 : d === 6 || d === 7 ? 1 : d === 8 || d === 9 ? 2 : d === 0 || d === 1 ? 3 : 4;
+  };
+  const STEM_KO = ["갑", "을", "병", "정", "무", "기", "경", "신", "임", "계"];
+  const STEM_HJ = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
+  function yearInfo(y) {
+    const a = D.ANIMALS[ANIMAL_IDX(y)];
+    const e = D.ELEMENTS[ELEMENT_IDX(y)];
+    const s = ((y - 4) % 10 + 10) % 10;
+    return {
+      animal: a, element: e,
+      ganjiKo: STEM_KO[s] + a.branchKo,
+      ganjiHanja: STEM_HJ[s] + a.hanja,
+      epithet: "THE " + e.en + " " + a.en
+    };
+  }
+
+  /* ── answers → taste profile ────────────────────────────────────────── */
+  function tasteTags(answers) {
+    const score = {};
+    answers.forEach((ai, qi) => {
+      const opt = D.QUIZ[qi] && D.QUIZ[qi].opts[ai];
+      if (!opt) return;
+      opt.t.forEach((t) => { score[t] = (score[t] || 0) + 1; });
+    });
+    return score;
+  }
+  // Answers tilt the draw instead of dictating it: every item keeps a base
+  // weight of 1, and each matching answer multiplies it. Same seed, same life.
+  function chooseTagged(rnd, pool, score) {
+    const weights = pool.map((item) => {
+      let s = 0;
+      (item.t || []).forEach((t) => { s += score[t] || 0; });
+      return Math.pow(1 + s, 2.2);
+    });
+    const total = weights.reduce((a, b) => a + b, 0);
+    let x = rnd() * total;
+    for (let i = 0; i < pool.length; i++) {
+      x -= weights[i];
+      if (x <= 0) return pool[i];
+    }
+    return pool[pool.length - 1];
+  }
+
+  /* ── the life ───────────────────────────────────────────────────────── */
+  function buildLife(input) {
+    const name = (input.name || "").trim().replace(/\s+/g, " ");
+    const y = input.year;
+    const m = input.month;
+    const d = input.day;
+    const vibe = input.vibe || "surprise";
+    const answers = input.answers.slice();
+
+    const key = [name.toLowerCase(), y, m || "", d || "", vibe, answers.join("")].join("|");
+    const seed = hash32(key);
+    const rnd = mulberry32(seed);
+    const score = tasteTags(answers);
+
+    const yi = yearInfo(y);
+
+    /* — surname — */
+    const surname = pickOne(rnd, D.SURNAMES, seed % 97);
+
+    /* — given name: a real two-syllable name, hanja and romanisation included — */
+    const namePool = D.NAMES.filter((n) => vibe === "surprise" ? true : (n.g === vibe || n.g === "n"));
+    const nm = namePool[Math.floor(rnd() * namePool.length) % namePool.length];
+    const givenKo = nm.ko;
+    const givenHanja = nm.hanja;
+    const givenRoman = Array.from(nm.ko).map((ch) => D.SYL_ROMAN[ch] || "").join("-");
+    const gloss = Array.from(nm.hanja).map((ch) => ch + " " + (D.HANJA_GLOSS[ch] || "")).join("  ·  ");
+
+    /* — the six lines — */
+    const birthplace = pickOne(rnd, D.BIRTHPLACE, seed % 31);
+    const school = pickOne(rnd, D.SCHOOL, seed % 53);
+    const servicePool = vibe === "male" ? D.MILITARY : vibe === "female" ? D.MILESTONE : (rnd() < 0.5 ? D.MILITARY : D.MILESTONE);
+    const serviceLabel = vibe === "female" ? "SPECIAL MILESTONE" : (servicePool === D.MILESTONE ? "SPECIAL MILESTONE" : "MILITARY SERVICE");
+    const service = chooseTagged(rnd, servicePool, score);
+    const career = chooseTagged(rnd, D.CAREER, score);
+    const recent = chooseTagged(rnd, D.RECENT, score);
+    const note = chooseTagged(rnd, D.LIFE_NOTE, score);
+
+    /* — serial — */
+    const code = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+    let serial = "";
+    for (let i = 0; i < 4; i++) serial += code[Math.floor(rnd() * code.length) % code.length];
+    serial = "KR-" + y + "-" + serial;
+
+    /* — how many lives could have produced this card — */
+    const combos = D.SURNAMES.length * D.NAMES.length *
+      D.BIRTHPLACE.length * D.SCHOOL.length * (D.MILITARY.length + D.MILESTONE.length) *
+      D.CAREER.length * D.RECENT.length * D.LIFE_NOTE.length;
+
+    const birthday = m && d ? y + "." + String(m).padStart(2, "0") + "." + String(d).padStart(2, "0") : String(y);
+
+    return {
+      year: y,
+      input: { name, year: y, month: m, day: d, vibe, answers },
+      key, seed,
+      surname, givenKo, givenRoman, givenHanja, gloss,
+      fullKo: surname.ko + givenKo,
+      fullHanja: surname.hanja + givenHanja,
+      fullRoman: surname.roman + " " + givenRoman,
+      yearInfo: yi,
+      birthplace, school, service, serviceLabel, career, recent, note,
+      serial, birthday, combos
+    };
+  }
+
+  /* ── canvas helpers ─────────────────────────────────────────────────── */
+  function trackedWidth(ctx, text, tracking) {
+    let w = 0;
+    for (const ch of text) w += ctx.measureText(ch).width + tracking;
+    return Math.max(0, w - tracking);
+  }
+  function drawTracked(ctx, text, x, y, tracking, align) {
+    const w = trackedWidth(ctx, text, tracking);
+    let cx = align === "right" ? x - w : align === "center" ? x - w / 2 : x;
+    for (const ch of text) {
+      ctx.fillText(ch, cx, y);
+      cx += ctx.measureText(ch).width + tracking;
+    }
+    return w;
+  }
+  const ink = (ctx, color) => { ctx.save(); ctx.globalCompositeOperation = "multiply"; ctx.fillStyle = color || INK; };
+  const inkDone = (ctx) => ctx.restore();
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawSeal(ctx, cx, top, size, chars, seed) {
+    const off = document.createElement("canvas");
+    off.width = off.height = size;
+    const c = off.getContext("2d");
+    c.fillStyle = SEAL_RED;
+    roundRect(c, 2, 2, size - 4, size - 4, Math.max(3, size / 16));
+    c.fill();
+
+    // carve the two characters out of the block (白文 intaglio)
+    c.globalCompositeOperation = "destination-out";
+    c.fillStyle = "#000";
+    const fs = Math.round(size * 0.365);
+    c.font = fs + "px KLKR, KLSerif, serif";
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    const step = fs * 1.16;
+    const startY = size / 2 - step * (chars.length - 1) / 2;
+    chars.forEach((ch, i) => {
+      c.fillText(ch, size / 2, startY + i * step);
+    });
+
+    // hand-pressed edges and dry ink: shave a little off, then speckle
+    const rnd = mulberry32(seed || 7);
+    c.globalAlpha = 0.55;
+    for (let i = 0; i < 60; i++) {
+      const a = rnd() * Math.PI * 2;
+      const rx = size * (0.42 + rnd() * 0.12);
+      c.beginPath();
+      c.arc(size / 2 + rx * Math.cos(a), size / 2 + rx * Math.sin(a), 0.7 + rnd() * 1.7, 0, Math.PI * 2);
+      c.fill();
+    }
+    c.globalAlpha = 0.18;
+    for (let i = 0; i < 180; i++) {
+      c.beginPath();
+      c.arc(rnd() * size, rnd() * size, 0.2 + rnd() * 0.7, 0, Math.PI * 2);
+      c.fill();
+    }
+    c.globalAlpha = 1;
+
+    ctx.save();
+    ctx.globalAlpha = 0.94;
+    ctx.globalCompositeOperation = "multiply";
+    ctx.drawImage(off, cx - size / 2, top);
+    ctx.restore();
+  }
+
+  const imageCache = {};
+  function loadImage(src) {
+    if (imageCache[src]) return imageCache[src];
+    imageCache[src] = new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = reject;
+      img.src = src;
+    });
+    return imageCache[src];
+  }
+
+  function wrapLines(ctx, text, maxWidth) {
+    const words = text.split(" ");
+    const lines = [];
+    let line = "";
+    words.forEach((w) => {
+      const test = line ? line + " " + w : w;
+      if (ctx.measureText(test).width <= maxWidth || !line) line = test;
+      else { lines.push(line); line = w; }
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  /* ── front card ─────────────────────────────────────────────────────── */
+  async function drawFront(canvas, life) {
+    const ctx = canvas.getContext("2d");
+    canvas.width = CARD_W;
+    canvas.height = CARD_H;
+    ctx.clearRect(0, 0, CARD_W, CARD_H);
+
+    const img = await loadImage("assets/" + life.yearInfo.animal.key + ".webp");
+    ctx.drawImage(img, 0, 0, CARD_W, CARD_H);
+
+    const RIGHT = 944;
+    const AXIS = 800;
+
+    /* top line — birth year · English name */
+    const topText = life.year + " · " + (life.input.name || "UNNAMED").toUpperCase();
+    let topSize = 30;
+    ink(ctx);
+    ctx.font = topSize + "px KLSerif, serif";
+    while (topSize > 12 && trackedWidth(ctx, topText, 6 * topSize / 30) > 700) {
+      topSize -= 1;
+      ctx.font = topSize + "px KLSerif, serif";
+    }
+    ctx.textBaseline = "alphabetic";
+    drawTracked(ctx, topText, RIGHT, 96 + (30 - topSize), 6 * topSize / 30, "right");
+    inkDone(ctx);
+
+    /* vertical brush calligraphy */
+    const CALL_SIZE = 152;
+    const CALL_TOP = 286;
+    ink(ctx);
+    ctx.font = CALL_SIZE + "px KLBrush, serif";
+    ctx.textAlign = "left";
+    let y = CALL_TOP;
+    for (const ch of life.givenKo) {
+      const w = ctx.measureText(ch).width;
+      ctx.fillText(ch, AXIS - w / 2, y);
+      y += CALL_SIZE * 1.06;
+    }
+    inkDone(ctx);
+
+    /* red seal under the name */
+    const sealTop = Math.round(y + CALL_SIZE * 0.16);
+    drawSeal(ctx, AXIS, sealTop, 104, life.givenHanja.split(""), life.seed);
+
+    /* romanised name · hanja, under the seal */
+    ink(ctx, INK_SOFT);
+    ctx.font = "21px KLSerif, serif";
+    ctx.textBaseline = "alphabetic";
+    const capY = sealTop + 104 + 30;
+    const romanCap = life.givenRoman.toUpperCase();
+    const rw = trackedWidth(ctx, romanCap, 2.6);
+    ctx.font = "21px KLKR, KLSerif, serif";
+    const hw = ctx.measureText(life.givenHanja).width;
+    const total = rw + 22 + hw;
+    const x = AXIS - total / 2;
+    ctx.font = "21px KLSerif, serif";
+    drawTracked(ctx, romanCap, x, capY, 2.6, "left");
+    ctx.fillText("·", x + rw + 8, capY);
+    ctx.font = "21px KLKR, KLSerif, serif";
+    ctx.fillText(life.givenHanja, x + rw + 22, capY);
+    inkDone(ctx);
+
+    /* bottom line — the epithet */
+    ink(ctx);
+    ctx.font = "24px KLSerif, serif";
+    drawTracked(ctx, life.yearInfo.epithet, RIGHT, 1468, 7, "right");
+    inkDone(ctx);
+
+    return canvas;
+  }
+
+  /* ── back card ──────────────────────────────────────────────────────── */
+  async function drawBack(canvas, life) {
+    const ctx = canvas.getContext("2d");
+    canvas.width = CARD_W;
+    canvas.height = CARD_H;
+    ctx.clearRect(0, 0, CARD_W, CARD_H);
+
+    const paper = await loadImage("assets/paper.webp");
+    ctx.drawImage(paper, 0, 0, CARD_W, CARD_H);
+
+    const CX = CARD_W / 2;
+
+    /* seal, top centre */
+    drawSeal(ctx, CX, 92, 104, life.givenHanja.split(""), life.seed + 3);
+
+    /* title block */
+    ink(ctx);
+    ctx.textBaseline = "alphabetic";
+    ctx.font = "29px KLSerif, serif";
+    drawTracked(ctx, "IF YOU WERE BORN IN KOREA", CX, 258, 8, "center");
+    inkDone(ctx);
+
+    ink(ctx, INK_MUTE);
+    ctx.font = "17px KLSerif, serif";
+    drawTracked(ctx, "KOREAN PARALLEL LIFE  ·  " + life.year + "  ·  " + life.yearInfo.epithet.replace("THE ", ""), CX, 296, 4.6, "center");
+    inkDone(ctx);
+
+    /* the name, big, horizontal */
+    ink(ctx);
+    ctx.font = "128px KLBrush, serif";
+    ctx.textAlign = "center";
+    ctx.fillText(life.givenKo, CX, 446);
+    ctx.textAlign = "left";
+    inkDone(ctx);
+
+    ink(ctx, INK_SOFT);
+    ctx.font = "24px KLSerif, serif";
+    const romanUp = life.givenRoman.toUpperCase();
+    const rw = trackedWidth(ctx, romanUp, 4.5);
+    ctx.font = "24px KLKR, KLSerif, serif";
+    const hw = ctx.measureText(life.givenHanja).width;
+    const total = rw + 30 + hw;
+    let x = CX - total / 2;
+    ctx.font = "24px KLSerif, serif";
+    drawTracked(ctx, romanUp, x, 508, 4.5, "left");
+    ctx.fillText("·", x + rw + 10, 508);
+    ctx.font = "24px KLKR, KLSerif, serif";
+    ctx.fillText(life.givenHanja, x + rw + 30, 508);
+    inkDone(ctx);
+
+    /* what the hanja means */
+    ink(ctx, INK_MUTE);
+    ctx.font = "17px KLKR, KLSerif, serif";
+    drawTracked(ctx, life.gloss, CX, 552, 1.4, "center");
+    inkDone(ctx);
+
+    /* divider */
+    ink(ctx, INK_MUTE);
+    ctx.globalAlpha = 0.5;
+    ctx.strokeStyle = INK_MUTE;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(CX - 150, 592);
+    ctx.lineTo(CX - 12, 592);
+    ctx.moveTo(CX + 12, 592);
+    ctx.lineTo(CX + 150, 592);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(CX, 592, 3, 0, Math.PI * 2);
+    ctx.fill();
+    inkDone(ctx);
+
+    /* the six lines */
+    const fields = [
+      ["BIRTHPLACE", life.birthplace + " (" + life.birthday + ")"],
+      ["UNIVERSITY & MAJOR", life.school],
+      [life.serviceLabel, life.service.v],
+      ["CAREER", life.career.v],
+      ["RECENT", life.recent.v],
+      ["LIFE NOTE", "\u201C" + life.note.v + "\u201D"]
+    ];
+
+    const top = 640;
+    const bottom = 1392;
+    const labelH = 24;
+    let vSize = 32;
+    let lineH = 41;
+    let blocks = [];
+    let contentH = 0;
+
+    // shrink the body text until six fields (some two or three lines long)
+    // fit between the divider and the footer
+    for (;;) {
+      ctx.font = vSize + "px KLSerif, serif";
+      blocks = fields.map(([label, value]) => ({ label, lines: wrapLines(ctx, value, 830) }));
+      contentH = blocks.reduce((sum, b) => sum + labelH + b.lines.length * lineH, 0);
+      if (contentH + 18 * (blocks.length - 1) <= bottom - top || vSize <= 24) break;
+      vSize -= 1;
+      lineH = Math.round(vSize * 1.28);
+    }
+    const gap = Math.max(16, (bottom - top - contentH) / (blocks.length - 1));
+    const baseDrop = 27 * (vSize / 32);
+
+    let cy = top;
+    blocks.forEach((b) => {
+      ink(ctx, INK_MUTE);
+      ctx.font = "14px KLSerif, serif";
+      ctx.globalAlpha = 0.95;
+      drawTracked(ctx, b.label, 97, cy, 3.2, "left");
+      inkDone(ctx);
+
+      ink(ctx);
+      ctx.font = vSize + "px KLSerif, serif";
+      b.lines.forEach((ln, i) => {
+        ctx.fillText(ln, 96, cy + labelH + baseDrop + i * lineH);
+      });
+      inkDone(ctx);
+
+      cy += labelH + b.lines.length * lineH + gap;
+    });
+
+    /* footer */
+    ink(ctx, INK_MUTE);
+    const footText = life.serial + "  ·  IF YOU WERE BORN IN KOREA  ·  DECISIONMAKER.KR/K-LIFE/";
+    let fSize = 14;
+    let fTrack = 3.4;
+    ctx.font = fSize + "px KLSerif, serif";
+    while (fSize > 9 && trackedWidth(ctx, footText, fTrack) > 850) {
+      fSize -= 1;
+      fTrack = 3.4 * fSize / 14;
+      ctx.font = fSize + "px KLSerif, serif";
+    }
+    drawTracked(ctx, footText, CX, 1462, fTrack, "center");
+    inkDone(ctx);
+
+    return canvas;
+  }
+
+  /* ── fonts ──────────────────────────────────────────────────────────── */
+  async function ensureFonts() {
+    if (!document.fonts || !document.fonts.load) return;
+    try {
+      await Promise.all([
+        document.fonts.load('152px KLBrush'),
+        document.fonts.load('32px KLSerif'),
+        document.fonts.load('32px KLKR'),
+        document.fonts.load('24px KLSerif')
+      ]);
+    } catch (e) { /* draw with the fallback if a font refuses */ }
+  }
+
+  /* ── tracking ───────────────────────────────────────────────────────── */
+  const sessionId = (function () {
+    try {
+      const k = "klife.sid";
+      let v = sessionStorage.getItem(k);
+      if (!v) { v = "s-" + Math.random().toString(36).slice(2) + Date.now().toString(36); sessionStorage.setItem(k, v); }
+      return v;
+    } catch (e) { return "s-anon"; }
+  })();
+  function track(type, extra) {
+    try {
+      if (location.search.indexOf("notrack") >= 0) return;
+      fetch(TRACK.url, {
+        method: "POST",
+        headers: {
+          apikey: TRACK.anon,
+          Authorization: "Bearer " + TRACK.anon,
+          "Content-Type": "application/json",
+          Prefer: "return=minimal"
+        },
+        body: JSON.stringify(Object.assign({ game_id: TRACK.id, session_id: sessionId, event_type: type }, extra || {})),
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) { /* statistics must never break the card */ }
+  }
+
+  /* ── UI ─────────────────────────────────────────────────────────────── */
+  const state = {
+    step: "intro",          // intro | quiz | loading | result
+    name: "",
+    year: 1995,
+    month: "",
+    day: "",
+    vibe: "surprise",
+    answers: [],
+    qi: 0,
+    life: null,
+    flipped: false
+  };
+
+  const front = $("#cardFront");
+  const back = $("#cardBack");
+
+  function showStep(name) {
+    state.step = name;
+    $$("section[data-step]").forEach((el) => {
+      el.classList.toggle("is-on", el.getAttribute("data-step") === name);
+    });
+    document.body.setAttribute("data-step", name);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function fillYears() {
+    const sel = $("#year");
+    if (!sel || sel.options.length) return;
+    const now = new Date().getFullYear();
+    let html = "";
+    for (let y = now; y >= 1930; y--) html += '<option value="' + y + '">' + y + "</option>";
+    sel.innerHTML = html;
+    sel.value = "1995";
+  }
+  function fillDays() {
+    const msel = $("#month");
+    const dsel = $("#day");
+    if (!msel || !dsel) return;
+    let mh = '<option value="">Month</option>';
+    for (let m = 1; m <= 12; m++) mh += '<option value="' + m + '">' + String(m).padStart(2, "0") + "</option>";
+    msel.innerHTML = mh;
+    let dh = '<option value="">Day</option>';
+    for (let d = 1; d <= 31; d++) dh += '<option value="' + d + '">' + String(d).padStart(2, "0") + "</option>";
+    dsel.innerHTML = dh;
+  }
+
+  function readForm() {
+    state.name = ($("#name").value || "").trim();
+    state.year = parseInt($("#year").value, 10) || 1995;
+    state.month = $("#month").value ? parseInt($("#month").value, 10) : "";
+    state.day = $("#day").value ? parseInt($("#day").value, 10) : "";
+    const checked = $('input[name="vibe"]:checked');
+    state.vibe = checked ? checked.value : "surprise";
+  }
+
+  function renderQuiz() {
+    const q = D.QUIZ[state.qi];
+    $("#qIndex").textContent = (state.qi + 1) + " / " + D.QUIZ.length;
+    $("#qText").textContent = q.q;
+    $("#qOptions").innerHTML = q.opts.map((o, i) =>
+      '<button type="button" class="opt" data-i="' + i + '"><span class="opt-k">' + "ABCD"[i] + "</span><span>" + o.l + "</span></button>"
+    ).join("");
+    $$("#qOptions .opt").forEach((btn) => {
+      btn.addEventListener("click", () => answer(parseInt(btn.getAttribute("data-i"), 10)));
+    });
+    const pct = Math.round((state.qi / D.QUIZ.length) * 100);
+    $("#qBar").style.width = pct + "%";
+  }
+
+  function answer(i) {
+    state.answers[state.qi] = i;
+    state.qi += 1;
+    if (state.qi < D.QUIZ.length) {
+      renderQuiz();
+    } else {
+      $("#qBar").style.width = "100%";
+      generate();
+    }
+  }
+
+  function backStep() {
+    if (state.qi > 0) {
+      state.qi -= 1;
+      renderQuiz();
+    } else {
+      showStep("intro");
+    }
+  }
+
+  async function generate() {
+    showStep("loading");
+    const lineEl = $("#loadLine");
+    let li = 0;
+    const timer = setInterval(() => {
+      li = (li + 1) % D.LOADING.length;
+      if (lineEl) lineEl.textContent = D.LOADING[li] + "…";
+    }, 620);
+
+    const started = Date.now();
+    state.life = buildLife({
+      name: state.name,
+      year: state.year,
+      month: state.month,
+      day: state.day,
+      vibe: state.vibe,
+      answers: state.answers
+    });
+    track("result", {
+      question_text: (state.name || "").slice(0, 60),
+      result_key: state.life.serial,
+      choice_text: state.life.givenKo,
+      meta: { vibe: state.vibe, year: state.year, animal: state.life.yearInfo.animal.key, element: state.life.yearInfo.element.en, answers: state.answers.join("") }
+    });
+
+    await ensureFonts();
+    await Promise.all([drawFront(front, state.life), drawBack(back, state.life)]);
+
+    const wait = Math.max(0, 1500 - (Date.now() - started));
+    setTimeout(() => {
+      clearInterval(timer);
+      paintResult();
+      showStep("result");
+      updateShareUrl();
+      track("reveal", { result_key: state.life.serial });
+    }, wait);
+  }
+
+  function paintResult() {
+    const l = state.life;
+    $("#rName").textContent = l.fullKo + " (" + l.fullRoman + ")";
+    $("#rSerial").textContent = l.serial;
+    $("#rTag").textContent = l.year + " · " + l.yearInfo.ganjiKo + " (" + l.yearInfo.ganjiHanja + ") · " + l.yearInfo.epithet;
+    $("#cardStage").classList.remove("flipped");
+    state.flipped = false;
+    $("#flipHint").textContent = "Tap the card to see the back";
+  }
+
+  function flip() {
+    state.flipped = !state.flipped;
+    $("#cardStage").classList.toggle("flipped", state.flipped);
+    $("#flipHint").textContent = state.flipped ? "Tap again for the front" : "Tap the card to see the back";
+    if (state.flipped) track("flip", { result_key: state.life ? state.life.serial : null });
+  }
+
+  function fileName(face) {
+    const l = state.life;
+    return "k-life-" + l.givenRoman.toLowerCase() + "-" + l.serial.toLowerCase() + "-" + face + ".png";
+  }
+
+  function saveCanvas(canvas, name) {
+    if (!canvas) return;
+    canvas.toBlob((blob) => {
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }, "image/png");
+  }
+
+  function shareUrl() {
+    const l = state.life;
+    if (!l) return location.href;
+    const p = new URLSearchParams();
+    if (l.input.name) p.set("n", l.input.name);
+    p.set("y", l.input.year);
+    if (l.input.month) p.set("m", l.input.month);
+    if (l.input.day) p.set("d", l.input.day);
+    p.set("v", l.input.vibe);
+    p.set("a", l.input.answers.join(""));
+    return location.origin + location.pathname + "?" + p.toString();
+  }
+
+  function updateShareUrl() {
+    try { history.replaceState(null, "", shareUrl()); } catch (e) { /* older browsers */ }
+  }
+
+  async function copyLink(btn) {
+    const url = shareUrl();
+    try {
+      await navigator.clipboard.writeText(url);
+      toast(btn, "Link copied");
+    } catch (e) {
+      window.prompt("Copy this link", url);
+    }
+    track("share", { result_key: state.life ? state.life.serial : null, meta: { how: "copy" } });
+  }
+
+  async function shareNative(btn) {
+    const url = shareUrl();
+    const l = state.life;
+    const text = l ? "I was " + l.fullRoman + " (" + l.fullKo + ") — " + l.yearInfo.epithet.replace("THE ", "the ") + ". Find out who you were if you'd been born in Korea:" : "";
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "If You Were Born in Korea", text: text, url: url });
+        track("share", { result_key: l ? l.serial : null, meta: { how: "native" } });
+      } catch (e) { /* user cancelled */ }
+    } else {
+      copyLink(btn);
+    }
+  }
+
+  function toast(el, msg) {
+    if (!el) return;
+    const old = el.getAttribute("data-label") || el.textContent;
+    el.setAttribute("data-label", old);
+    el.textContent = msg;
+    el.classList.add("is-ok");
+    setTimeout(() => {
+      el.textContent = el.getAttribute("data-label");
+      el.classList.remove("is-ok");
+    }, 1800);
+  }
+
+  function restart() {
+    state.answers = [];
+    state.qi = 0;
+    state.life = null;
+    showStep("intro");
+    try { history.replaceState(null, "", location.pathname); } catch (e) { /* ignore */ }
+  }
+
+  /* ── deep link ──────────────────────────────────────────────────────── */
+  function readUrl() {
+    const p = new URLSearchParams(location.search);
+    if (!p.get("y")) return false;
+    const y = parseInt(p.get("y"), 10);
+    if (!y || y < 1900 || y > 2100) return false;
+    const a = (p.get("a") || "").split("").map((c) => parseInt(c, 10)).filter((n) => !isNaN(n));
+    if (a.length !== D.QUIZ.length) return false;
+    state.name = p.get("n") || "";
+    state.year = y;
+    state.month = p.get("m") ? parseInt(p.get("m"), 10) : "";
+    state.day = p.get("d") ? parseInt(p.get("d"), 10) : "";
+    state.vibe = p.get("v") || "surprise";
+    state.answers = a;
+    state.qi = D.QUIZ.length;
+    return true;
+  }
+
+  /* ── boot ───────────────────────────────────────────────────────────── */
+  function boot() {
+    fillYears();
+    fillDays();
+
+    const form = $("#introForm");
+    if (form) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        readForm();
+        state.answers = [];
+        state.qi = 0;
+        track("start", { meta: { vibe: state.vibe, year: state.year, has_month: !!state.month } });
+        showStep("quiz");
+        renderQuiz();
+      });
+    }
+
+    $("#cardStage").addEventListener("click", (e) => {
+      if (e.target.closest("button, a")) return;
+      flip();
+    });
+    $("#cardStage").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); }
+    });
+
+    const bind = (sel, fn) => { const el = $(sel); if (el) el.addEventListener("click", fn); };
+    bind("#btnFront", (e) => { saveCanvas(front, fileName("front")); track("download", { result_key: state.life && state.life.serial, choice_text: "front" }); toast(e.currentTarget, "Saved"); });
+    bind("#btnBack", (e) => { saveCanvas(back, fileName("back")); track("download", { result_key: state.life && state.life.serial, choice_text: "back" }); toast(e.currentTarget, "Saved"); });
+    bind("#btnCopy", (e) => copyLink(e.currentTarget));
+    bind("#btnShare", (e) => shareNative(e.currentTarget));
+    bind("#btnAgain", restart);
+    bind("#qBack", backStep);
+    bind("#btnFlip", () => flip());
+
+    if (readUrl()) {
+      generate();
+    } else {
+      showStep("intro");
+    }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+
+  // small hook for tests / debugging
+  window.KLIFE = {
+    buildLife: buildLife,
+    state: state,
+    yearInfo: yearInfo,
+    render: async function (frontCanvas, backCanvas, life) {
+      await ensureFonts();
+      await Promise.all([drawFront(frontCanvas, life), drawBack(backCanvas, life)]);
+    }
+  };
+})();
