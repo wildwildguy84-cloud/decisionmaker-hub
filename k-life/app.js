@@ -346,10 +346,25 @@
     ctx.fillText(life.givenHanja, x + rw + 22, capY);
     inkDone(ctx);
 
-    /* bottom line — the epithet */
+    /* bottom line — the epithet. A thin paper-coloured halo under the letters
+       keeps it readable where the painting is dark (rock, peony, water). */
+    const epi = life.yearInfo.epithet;
+    ctx.font = "24px " + F_SERIF;
+    const epiW = trackedWidth(ctx, epi, 7);
+    let ex = RIGHT - epiW;
+    ctx.save();
+    ctx.lineJoin = "round";
+    ctx.miterLimit = 2;
+    ctx.lineWidth = 4.5;
+    ctx.strokeStyle = "rgba(255,250,240,0.92)";
+    for (const ch of epi) {
+      ctx.strokeText(ch, ex, 1468);
+      ex += ctx.measureText(ch).width + 7;
+    }
+    ctx.restore();
     ink(ctx);
-    ctx.font = "24px KLSerif, serif";
-    drawTracked(ctx, life.yearInfo.epithet, RIGHT, 1468, 7, "right");
+    ctx.font = "24px " + F_SERIF;
+    drawTracked(ctx, epi, RIGHT, 1468, 7, "right");
     inkDone(ctx);
 
     return canvas;
