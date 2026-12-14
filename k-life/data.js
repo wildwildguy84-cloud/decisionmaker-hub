@@ -251,13 +251,15 @@ window.KLIFE_DATA = (function () {
   ];
 
   /* 오행 — the heavenly stem of the birth year decides the element.
-     color: the old colour of that element (청 적 황 백 흑). */
+     key: the file suffix of the element's painting set
+          (assets/{animal}-{key}.webp); the plain {animal}.webp stays as fallback.
+     color: the traditional colour of that element (청 적 황 백 흑). */
   const ELEMENTS = [
-    { en: "WOOD",  ko: "목", hanja: "木", colour: "Blue-Green", colourKo: "청" },  // 4,5
-    { en: "FIRE",  ko: "화", hanja: "火", colour: "Red",        colourKo: "적" },  // 6,7
-    { en: "EARTH", ko: "토", hanja: "土", colour: "Yellow",     colourKo: "황" },  // 8,9
-    { en: "METAL", ko: "금", hanja: "金", colour: "White",      colourKo: "백" },  // 0,1
-    { en: "WATER", ko: "수", hanja: "水", colour: "Black",      colourKo: "흑" }   // 2,3
+    { key: "wood",  en: "WOOD",  ko: "목", hanja: "木", colour: "Blue-Green", colourKo: "청" },  // 4,5
+    { key: "fire",  en: "FIRE",  ko: "화", hanja: "火", colour: "Red",        colourKo: "적" },  // 6,7
+    { key: "earth", en: "EARTH", ko: "토", hanja: "土", colour: "Yellow",     colourKo: "황" },  // 8,9
+    { key: "metal", en: "METAL", ko: "금", hanja: "金", colour: "White",      colourKo: "백" },  // 0,1
+    { key: "water", en: "WATER", ko: "수", hanja: "水", colour: "Black",      colourKo: "흑" }   // 2,3
   ];
 
   /* ── 5 questions (~30 seconds) ───────────────────────────────────────── */

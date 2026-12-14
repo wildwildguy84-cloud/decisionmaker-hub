@@ -266,6 +266,38 @@
     return imageCache[src];
   }
 
+  /* ── front art: one painting per animal and per element ─────────────────
+     The five-element colours arrive in batches (wood first), so a year whose
+     element set is not painted yet must quietly take the plain {animal}.webp
+     instead of a broken card. assets/elements.json lists the batches that
+     exist, so an unpainted element is never even requested (no 404 noise);
+     if the manifest is missing or stale, the load failure falls back too. */
+  let elementBatches = null;
+  const artCache = {};
+  function loadElementBatches() {
+    if (!elementBatches) {
+      elementBatches = fetch("assets/elements.json", { cache: "no-cache" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((json) => new Set((json && json.elements) || []))
+        .catch(() => null);
+    }
+    return elementBatches;
+  }
+  async function frontArt(animalKey, elementKey) {
+    const memo = animalKey + "/" + (elementKey || "");
+    if (artCache[memo]) return artCache[memo];
+    const batches = await loadElementBatches();
+    const wanted = elementKey ? "assets/" + animalKey + "-" + elementKey + ".webp" : null;
+    if (wanted && (!batches || batches.has(elementKey))) {
+      try {
+        artCache[memo] = await loadImage(wanted);
+        return artCache[memo];
+      } catch (e) { /* not painted yet — fall through to the plain animal */ }
+    }
+    artCache[memo] = await loadImage("assets/" + animalKey + ".webp");
+    return artCache[memo];
+  }
+
   function wrapLines(ctx, text, maxWidth) {
     const words = text.split(" ");
     const lines = [];
@@ -286,7 +318,7 @@
     canvas.height = CARD_H;
     ctx.clearRect(0, 0, CARD_W, CARD_H);
 
-    const img = await loadImage("assets/" + life.yearInfo.animal.key + ".webp");
+    const img = await frontArt(life.yearInfo.animal.key, life.yearInfo.element.key);
     ctx.drawImage(img, 0, 0, CARD_W, CARD_H);
 
     /* the painting keeps its own light top-right corner, but a soft paper wash
@@ -802,6 +834,7 @@
   function boot() {
     fillYears();
     fillDays();
+    loadElementBatches();   // one tiny manifest, warmed before the first draw
 
     const form = $("#introForm");
     if (form) {
