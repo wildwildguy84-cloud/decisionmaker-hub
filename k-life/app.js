@@ -310,6 +310,13 @@
     drawTracked(ctx, topText, RIGHT, 96 + (30 - topSize), 6 * topSize / 30, "right");
     inkDone(ctx);
 
+    /* the English epithet sits under the year line, in the same clean corner
+       the brief keeps for type — the painting stays untouched, the caption reads */
+    ink(ctx, INK_SOFT);
+    ctx.font = "19px " + F_SERIF;
+    drawTracked(ctx, life.yearInfo.epithet, RIGHT, 140, 6, "right");
+    inkDone(ctx);
+
     /* vertical brush calligraphy */
     const CALL_SIZE = 152;
     const CALL_TOP = 286;
@@ -344,27 +351,6 @@
     ctx.fillText("·", x + rw + 8, capY);
     ctx.font = "21px " + F_KR;
     ctx.fillText(life.givenHanja, x + rw + 22, capY);
-    inkDone(ctx);
-
-    /* bottom line — the epithet. A thin paper-coloured halo under the letters
-       keeps it readable where the painting is dark (rock, peony, water). */
-    const epi = life.yearInfo.epithet;
-    ctx.font = "24px " + F_SERIF;
-    const epiW = trackedWidth(ctx, epi, 7);
-    let ex = RIGHT - epiW;
-    ctx.save();
-    ctx.lineJoin = "round";
-    ctx.miterLimit = 2;
-    ctx.lineWidth = 4.5;
-    ctx.strokeStyle = "rgba(255,250,240,0.92)";
-    for (const ch of epi) {
-      ctx.strokeText(ch, ex, 1468);
-      ex += ctx.measureText(ch).width + 7;
-    }
-    ctx.restore();
-    ink(ctx);
-    ctx.font = "24px " + F_SERIF;
-    drawTracked(ctx, epi, RIGHT, 1468, 7, "right");
     inkDone(ctx);
 
     return canvas;
