@@ -456,7 +456,7 @@ window.KLIFE_DATA = (function () {
 
   /* ── RECENT (what you're actually up to — the screenshot bait) ────────── */
   const RECENT = [
-    { v: "Broke up with your girlfriend three days ago — healing with 2 a.m. spicy tteokbokki and exactly one bottle of soju", t: ["night", "chaos"] },
+    { v: "Broke up three days ago — healing with 2 a.m. spicy tteokbokki and exactly one bottle of soju", t: ["night", "chaos"] },
     { v: "Still sharing a Netflix password with your ex in Gangnam; neither of you will blink first", t: ["chaos", "social"] },
     { v: "Ghosted a date because they called iced Americano \"just cold coffee\"", t: ["taste", "chaos"] },
     { v: "Happily married to a Seoul pastry chef; officially banned from touching the oven", t: ["home", "taste"] },

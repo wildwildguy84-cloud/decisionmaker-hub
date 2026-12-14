@@ -391,6 +391,35 @@ section[data-step].is-on { display: block; animation: rise 0.45s ease both; }
 .face.back { transform: rotateY(180deg); }
 .face canvas { width: 100%; height: 100%; display: block; }
 
+.toast {
+  text-align: center;
+  margin: 10px auto 0;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  color: #f7f1e3;
+  background: rgba(30, 27, 25, 0.92);
+  border-radius: 999px;
+  padding: 8px 16px;
+  width: fit-content;
+  max-width: 90%;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+  min-height: 0;
+  height: 0;
+  overflow: hidden;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.toast.is-on {
+  opacity: 1;
+  transform: translateY(0);
+  height: auto;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
 .flip-hint {
   text-align: center;
   font-size: 12px;

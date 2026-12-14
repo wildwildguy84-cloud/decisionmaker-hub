@@ -683,18 +683,18 @@
     try { history.replaceState(null, "", shareUrl()); } catch (e) { /* older browsers */ }
   }
 
-  async function copyLink(btn) {
+  async function copyLink() {
     const url = shareUrl();
     try {
       await navigator.clipboard.writeText(url);
-      toast(btn, "Link copied");
+      toast("Link copied — send it to anyone");
     } catch (e) {
       window.prompt("Copy this link", url);
     }
     track("share", { result_key: state.life ? state.life.serial : null, meta: { how: "copy" } });
   }
 
-  async function shareNative(btn) {
+  async function shareNative() {
     const url = shareUrl();
     const l = state.life;
     const text = l ? "I was " + l.fullRoman + " (" + l.fullKo + ") — " + l.yearInfo.epithet.replace("THE ", "the ") + ". Find out who you were if you'd been born in Korea:" : "";
@@ -704,20 +704,19 @@
         track("share", { result_key: l ? l.serial : null, meta: { how: "native" } });
       } catch (e) { /* user cancelled */ }
     } else {
-      copyLink(btn);
+      copyLink();
     }
   }
 
-  function toast(el, msg) {
+  let toastTimer = null;
+  // one small line above the buttons instead of swapping their labels
+  function toast(msg) {
+    const el = $("#toast");
     if (!el) return;
-    const old = el.getAttribute("data-label") || el.textContent;
-    el.setAttribute("data-label", old);
     el.textContent = msg;
-    el.classList.add("is-ok");
-    setTimeout(() => {
-      el.textContent = el.getAttribute("data-label");
-      el.classList.remove("is-ok");
-    }, 1800);
+    el.classList.add("is-on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("is-on"), 2200);
   }
 
   function restart() {
@@ -773,10 +772,10 @@
     });
 
     const bind = (sel, fn) => { const el = $(sel); if (el) el.addEventListener("click", fn); };
-    bind("#btnFront", (e) => { saveCanvas(front, fileName("front")); track("download", { result_key: state.life && state.life.serial, choice_text: "front" }); toast(e.currentTarget, "Saved"); });
-    bind("#btnBack", (e) => { saveCanvas(back, fileName("back")); track("download", { result_key: state.life && state.life.serial, choice_text: "back" }); toast(e.currentTarget, "Saved"); });
-    bind("#btnCopy", (e) => copyLink(e.currentTarget));
-    bind("#btnShare", (e) => shareNative(e.currentTarget));
+    bind("#btnFront", () => { saveCanvas(front, fileName("front")); track("download", { result_key: state.life && state.life.serial, choice_text: "front" }); toast("Front saved as a 1024 × 1536 PNG"); });
+    bind("#btnBack", () => { saveCanvas(back, fileName("back")); track("download", { result_key: state.life && state.life.serial, choice_text: "back" }); toast("Back saved as a 1024 × 1536 PNG"); });
+    bind("#btnCopy", () => copyLink());
+    bind("#btnShare", () => shareNative());
     bind("#btnAgain", restart);
     bind("#qBack", backStep);
     bind("#btnFlip", () => flip());
