@@ -133,6 +133,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .app-card.t2 .shot{background:linear-gradient(160deg,#f0fdf6 0%,#dcf7e9 100%)}
 .app-card.t3 .shot{background:linear-gradient(160deg,#fff5f6 0%,#ffe4e8 100%)}
 .app-card.t4 .shot{background:linear-gradient(160deg,#f7f2ff 0%,#e6e1fa 100%)}
+.app-card.t5 .shot{background:linear-gradient(160deg,#faf5e9 0%,#f0e4cb 100%)}
 /* 사진·일러스트를 깔아 두는 카드 (예: 나의 전생은?) */
 .app-card .shot.has-img{position:relative;padding:0;background:#15101f}
 .app-card .shot.has-img img{
