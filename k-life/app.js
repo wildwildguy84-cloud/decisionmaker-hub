@@ -291,8 +291,9 @@
 
     /* the painting keeps its own light top-right corner, but a soft paper wash
        (not a box) makes sure the type stays readable on every monitor and phone */
-    softVeil(ctx, 762, 132, 330, 150, 0.5);    // 1995 · NAME
-    softVeil(ctx, 806, 476, 246, 330, 0.46);   // brush name, seal, romanisation
+    softVeil(ctx, 762, 132, 330, 150, 0.5);    // 1995 · NAME + epithet
+    softVeil(ctx, 806, 476, 246, 330, 0.46);   // brush name, seal
+    softVeil(ctx, 792, 764, 218, 92, 0.55);    // romanisation · hanja
 
     const RIGHT = 944;
     const AXIS = 800;
