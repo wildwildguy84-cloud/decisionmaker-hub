@@ -690,3 +690,13 @@ body[data-step="loading"] .notes { display: none; }
   section[data-step].is-on { animation: none; }
   .spinner { animation-duration: 3s; }
 }
+
+/* ── ad slots (AdSense approval pending: kept hidden, zero space) ─────── */
+.ad-slot[hidden] { display: none; }
+.ad-slot {
+  margin: 24px auto;
+  width: 100%;
+  max-width: 100%;
+  text-align: center;
+  min-height: 90px;
+}
