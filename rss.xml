@@ -8,10 +8,26 @@
     <copyright>© 2026 DecisionMaker</copyright>
     <managingEditor>sk@decisionmaker.kr (엉뚱한 개발자)</managingEditor>
     <generator>DecisionMaker 작업일지</generator>
-    <lastBuildDate>Mon, 14 Dec 2026 07:31:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 18:30:00 +0900</lastBuildDate>
     <atom:link href="https://decisionmaker.kr/rss.xml" rel="self" type="application/rss+xml" />
     <!-- 새 글은 최신 글이 위로 오도록 아래 형식의 <item> 을 추가합니다.
          (제목·설명의 &, <, > 는 &amp; &lt; &gt; 로 바꿔 주세요.) -->
+    <item>
+      <title>커리어 나침반 Vol. 2 — DNS·메일·검색 등록기</title>
+      <link>https://decisionmaker.kr/log/career-compass-vol2-domain-dns-search.html</link>
+      <guid isPermaLink="true">https://decisionmaker.kr/log/career-compass-vol2-domain-dns-search.html</guid>
+      <description>도메인을 샀는데 끝이 아니었다. A레코드·CNAME으로 GitHub Pages를 연결하고 DNS 전파를 기다리고, 도메인 메일 포워딩과 구글·네이버 검색 등록까지. 1년 16,500원짜리 이름 하나에 붙은 숙제들.</description>
+      <category>개발일지</category>
+      <pubDate>Tue, 15 Dec 2026 18:20:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>반품·교환 CS, 클레임 방어 기준 4단계</title>
+      <link>https://decisionmaker.kr/log/ecommerce-return-cs-claim-defense.html</link>
+      <guid isPermaLink="true">https://decisionmaker.kr/log/ecommerce-return-cs-claim-defense.html</guid>
+      <description>반품 한 건에 왕복 배송비와 검수·재포장 비용이 붙는다. 단순 변심과 하자를 가르는 기준, 출고 전 증빙, 환불 보류·부분 환불 처리까지 — 온라인 셀러가 CS로 마진을 지키는 4단계.</description>
+      <category>이커머스 스킬</category>
+      <pubDate>Tue, 15 Dec 2026 18:10:00 +0900</pubDate>
+    </item>
     <item>
       <title>나의 전생은 v2, 타로 49장 개편기</title>
       <link>https://decisionmaker.kr/log/past-life-vol2-tarot-49.html</link>
