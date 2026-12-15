@@ -1,4 +1,4 @@
 {
   "note": "Element painting sets that exist in assets/{animal}-{element}.webp. app.js reads this so an unpainted element is never requested (no 404s) and falls back to {animal}.webp.",
-  "elements": ["wood"]
+  "elements": ["wood", "fire"]
 }
