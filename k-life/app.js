@@ -919,7 +919,8 @@
     await ensureFonts();
     await Promise.all([drawFront(front, state.life), drawBack(back, state.life)]);
 
-    const wait = Math.max(0, 1500 - (Date.now() - started));
+    // a beat of loading, not a wait: the card is usually drawn by now
+    const wait = Math.max(0, 650 - (Date.now() - started));
     setTimeout(() => {
       clearInterval(timer);
       paintResult();
@@ -1109,14 +1110,16 @@
     const y = parseInt(p.get("y"), 10);
     if (!y || y < 1900 || y > 2100) return false;
     const a = (p.get("a") || "").split("").map((c) => parseInt(c, 10)).filter((n) => !isNaN(n));
-    if (a.length !== D.QUIZ.length) return false;
+    // links made before the quiz was dropped carry five answers; links made now
+    // carry none. Any other length is a broken or hand-edited link.
+    if (!(a.length === 0 || a.length === D.QUIZ.length)) return false;
     state.name = p.get("n") || "";
     state.year = y;
     state.month = p.get("m") ? parseInt(p.get("m"), 10) : "";
     state.day = p.get("d") ? parseInt(p.get("d"), 10) : "";
     state.vibe = p.get("v") || "surprise";
     state.answers = a;
-    state.qi = D.QUIZ.length;
+    state.qi = a.length;
     return true;
   }
 
@@ -1131,11 +1134,13 @@
       form.addEventListener("submit", (e) => {
         e.preventDefault();
         readForm();
+        // No quiz any more: the card comes straight from the name and the
+        // birthday. The quiz screen and its render functions stay in the file
+        // (data-step="quiz"), they just have no route to them.
         state.answers = [];
         state.qi = 0;
         track("start", { meta: { vibe: state.vibe, year: state.year, has_month: !!state.month } });
-        showStep("quiz");
-        renderQuiz();
+        generate();
       });
     }
 
