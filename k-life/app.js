@@ -50,6 +50,8 @@
     return arr[x];
   }
 
+  const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+
   /* ── zodiac + element ───────────────────────────────────────────────── */
   const ANIMAL_IDX = (y) => ((y - 4) % 12 + 12) % 12;
   const ELEMENT_IDX = (y) => {
@@ -975,7 +977,7 @@
       name: "The " + title + " " + animal + " — the " + (EL_COLOUR[s] || "own") + " " + animal.toLowerCase() + " of " + y,
       combo: combo,
       stemHead: stem.hanja + " · " + stem.en,
-      stemBody: stem.image + ". " + stem.note,
+      stemBody: cap(stem.image) + ". " + stem.note,
       branchHead: branch.hanja + " · " + branch.ro,
       branchBody: animal + " · " + branch.hours + ". " + branch.meaning,
       element: note + " " + T[s] + " over " + T[b] + "."
