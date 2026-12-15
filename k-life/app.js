@@ -82,6 +82,27 @@
     });
     return score;
   }
+  /* ── era filter ───────────────────────────────────────────────────────
+     A line only reads right for some birth years: a 1960 card cannot have a
+     childhood memory of an airport that opened in 2001, and a 2005 card
+     cannot be twelve years married. Pools hold plain strings (BIRTHPLACE,
+     SCHOOL) and objects (everything else with a taste tag), so an item may
+     carry minYear / maxYear either way and both forms are accepted here.
+     A pool is never emptied by the filter: if nothing is left, the whole
+     pool is used, because a loose line is better than a missing one. */
+  function eraOk(item, y) {
+    if (!item || typeof item !== "object") return true;
+    if (item.minYear && y < item.minYear) return false;
+    if (item.maxYear && y > item.maxYear) return false;
+    return true;
+  }
+  function forYear(pool, y) {
+    const out = pool.filter((item) => eraOk(item, y));
+    return out.length ? out : pool;
+  }
+  // the text of an item, whether it is a bare string or { v: "…" }
+  const textOf = (item) => (item && typeof item === "object" ? item.v || "" : item || "");
+
   // Answers tilt the draw instead of dictating it: every item keeps a base
   // weight of 1, and each matching answer multiplies it. Same seed, same life.
   function chooseTagged(rnd, pool, score) {
@@ -341,17 +362,18 @@
     const givenRoman = Array.from(nm.ko).map((ch) => D.SYL_ROMAN[ch] || "").join("-");
     const gloss = Array.from(nm.hanja).map((ch) => ch + " " + (D.HANJA_GLOSS[ch] || "")).join("  ·  ");
 
-    /* — the six lines — */
-    const birthplace = pickOne(rnd, D.BIRTHPLACE, seed % 31);
+    /* — the six lines — (each pool narrowed to the birth years it fits) */
+    const birthplace = textOf(pickOne(rnd, forYear(D.BIRTHPLACE, y), seed % 31));
     // a women's university on a male card (and vice versa) reads like a mistake
-    const schoolPool = D.SCHOOL.filter((s) => !(vibe === "male" && /Womans University/.test(s)) && !(vibe === "female" && /Military Academy/.test(s)));
-    const school = pickOne(rnd, schoolPool, seed % 53);
-    const servicePool = vibe === "male" ? D.MILITARY : vibe === "female" ? D.MILESTONE : (rnd() < 0.5 ? D.MILITARY : D.MILESTONE);
-    const serviceLabel = vibe === "female" ? "SPECIAL MILESTONE" : (servicePool === D.MILESTONE ? "SPECIAL MILESTONE" : "MILITARY SERVICE");
-    const service = chooseTagged(rnd, servicePool, score);
-    const career = chooseTagged(rnd, D.CAREER, score);
-    const recent = chooseTagged(rnd, D.RECENT, score);
-    const note = chooseTagged(rnd, D.LIFE_NOTE, score);
+    const schoolPool = forYear(D.SCHOOL.filter((s) => !(vibe === "male" && /Womans University/.test(textOf(s))) && !(vibe === "female" && /Military Academy/.test(textOf(s)))), y);
+    const school = textOf(pickOne(rnd, schoolPool, seed % 53));
+    // the pool is chosen before the filter so the label keeps following the vibe
+    const serviceBase = vibe === "male" ? D.MILITARY : vibe === "female" ? D.MILESTONE : (rnd() < 0.5 ? D.MILITARY : D.MILESTONE);
+    const serviceLabel = vibe === "female" ? "SPECIAL MILESTONE" : (serviceBase === D.MILESTONE ? "SPECIAL MILESTONE" : "MILITARY SERVICE");
+    const service = chooseTagged(rnd, forYear(serviceBase, y), score);
+    const career = chooseTagged(rnd, forYear(D.CAREER, y), score);
+    const recent = chooseTagged(rnd, forYear(D.RECENT, y), score);
+    const note = chooseTagged(rnd, forYear(D.LIFE_NOTE, y), score);
 
     /* — serial — */
     const code = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
@@ -1176,6 +1198,7 @@
     buildLife: buildLife,
     state: state,
     yearInfo: yearInfo,
+    poolFor: forYear,   // the candidate pool a birth year is drawn from
     render: async function (frontCanvas, backCanvas, life) {
       await ensureFonts();
       await Promise.all([drawFront(frontCanvas, life), drawBack(backCanvas, life)]);
