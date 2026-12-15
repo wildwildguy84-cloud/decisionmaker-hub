@@ -139,6 +139,56 @@
       <span id="rSerial">—</span> · one of millions of lives nobody else was given
     </p>
 
+    <!-- ══ the guestbook: one-tap reactions, one-line notes, coffee ══════ -->
+    <section class="wall" id="wall" aria-labelledby="wallHead">
+      <p class="wall-eyebrow">The parallel-universe guestbook</p>
+      <h2 class="wall-head" id="wallHead">How did your Korean life land?</h2>
+      <p class="wall-sub">One tap, no sign-up. Notes are public — your typed name never is.</p>
+
+      <div class="reacts" id="reacts" role="group" aria-label="React to this card">
+        <button class="react" type="button" data-react="hilarious" aria-pressed="false">
+          <span class="r-face" aria-hidden="true">😂</span>
+          <span class="r-label">Hilarious</span>
+          <span class="r-count" data-count="hilarious">0</span>
+        </button>
+        <button class="react" type="button" data-react="spot-on" aria-pressed="false">
+          <span class="r-face" aria-hidden="true">🎯</span>
+          <span class="r-label">Spot On</span>
+          <span class="r-count" data-count="spot-on">0</span>
+        </button>
+        <button class="react" type="button" data-react="awesome" aria-pressed="false">
+          <span class="r-face" aria-hidden="true">🐉</span>
+          <span class="r-label">Awesome</span>
+          <span class="r-count" data-count="awesome">0</span>
+        </button>
+        <button class="react" type="button" data-react="coffee" aria-pressed="false">
+          <span class="r-face" aria-hidden="true">☕</span>
+          <span class="r-label">Bought Coffee</span>
+          <span class="r-count" data-count="coffee">0</span>
+        </button>
+      </div>
+
+      <form class="shout" id="shoutForm" novalidate>
+        <label class="shout-label" for="shoutText">Got your Korean name? Leave a quick note:</label>
+        <div class="shout-row">
+          <input class="input shout-input" id="shoutText" type="text" maxlength="110" autocomplete="off" spellcheck="false" placeholder="e.g. Fired from KBS, now runs a PC bang in Busan">
+          <button class="btn small shout-send" id="shoutSend" type="submit">Post</button>
+        </div>
+        <p class="shout-hint" id="shoutHint">Up to 110 characters · shows on the wall below · nothing else about you is attached</p>
+      </form>
+
+      <p class="shout-done" id="shoutDone" hidden>Thank you — your note is on the wall below.</p>
+      <p class="wall-empty" id="wallEmpty" hidden>No notes yet — yours would be the first. Until then, three examples:</p>
+
+      <ul class="shout-list" id="shoutList" aria-live="polite" aria-label="Recent notes"></ul>
+
+      <a class="wall-coffee" href="https://buymeacoffee.com/beingwell" target="_blank" rel="noopener noreferrer" data-track="k-life-buy-me-a-coffee">
+        <span class="wc-ic" aria-hidden="true">☕</span>
+        <span class="wc-txt"><b>Enjoyed your parallel life?</b> Fuel the next weird project — buy me a coffee</span>
+        <span class="wc-go" aria-hidden="true">→</span>
+      </a>
+    </section>
+
     <!-- AdSense slot 1: below card & sign block (enable by removing hidden + adding data-ad-slot) -->
     <div class="ad-slot" id="adSlotSign" data-ad-position="below-sign" hidden>
       <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6250048545024645" data-ad-slot="REPLACE_SLOT_1" data-ad-format="auto" data-full-width-responsive="true"></ins>

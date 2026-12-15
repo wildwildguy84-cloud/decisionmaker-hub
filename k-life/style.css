@@ -673,6 +673,202 @@ section[data-step="result"].is-on .stage {
   margin-top: 26px;
 }
 
+/* ── the guestbook under the card ───────────────────────────────────────
+   The card is the private part of this page; this is the public one. It has
+to feel like the same paper, so: hanji cards, hairline rules, one seal-red
+accent, no rounded-corner web app. */
+.wall {
+  width: min(92vw, 520px);
+  margin: 34px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+.wall-eyebrow {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--seal);
+}
+.wall-head {
+  margin: 9px 0 0;
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.wall-sub {
+  margin: 7px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.reacts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 18px;
+}
+.react {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 13px 4px 11px;
+  font-family: var(--serif);
+  font-size: 12px;
+  line-height: 1.25;
+  color: #3a332c;
+  background-color: rgba(251, 246, 234, 0.66);
+  background-image: linear-gradient(rgba(253, 248, 238, 0.6), rgba(247, 239, 223, 0.66)), var(--hanji);
+  background-size: auto, 300px auto;
+  border: 1.5px solid var(--ink-hair);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+.react:hover {
+  border-color: var(--seal);
+  box-shadow: inset 0 0 0 1px rgba(172, 52, 40, 0.24), 0 2px 6px rgba(30, 27, 25, 0.08);
+}
+.react:active { transform: translateY(1px); }
+.react:focus-visible { outline: 2px solid rgba(172, 52, 40, 0.55); outline-offset: 2px; }
+.react .r-face { font-size: 19px; line-height: 1.1; }
+.react .r-label { font-size: 12px; letter-spacing: 0.01em; color: #3a332c; }
+.react .r-count {
+  font-family: var(--serif);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+/* pressed: the seal is stamped on the card */
+.react.is-on {
+  border-color: var(--seal);
+  background-color: rgba(172, 52, 40, 0.09);
+  box-shadow: inset 0 0 0 1px rgba(172, 52, 40, 0.4);
+}
+.react.is-on .r-count { color: var(--seal); }
+
+.shout { margin-top: 22px; text-align: left; }
+.shout-label {
+  display: block;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  margin-bottom: 9px;
+}
+.shout-row { display: flex; gap: 8px; align-items: stretch; }
+.shout-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 15px;
+  padding: 11px 12px;
+}
+.shout-send {
+  flex: 0 0 auto;
+  font-size: 13.5px;
+  letter-spacing: 0.06em;
+  padding: 10px 16px;
+  color: #f8f2e4;
+  background-color: #ac3428;
+  background-image: linear-gradient(rgba(172, 52, 40, 0.94), rgba(141, 47, 36, 0.96)), var(--hanji);
+  background-size: auto, 300px auto;
+  border-color: #8d2f24;
+  box-shadow: inset 0 0 0 1px rgba(248, 242, 228, 0.26), 0 2px 0 rgba(30, 27, 25, 0.16);
+}
+.shout-send:hover {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px rgba(248, 242, 228, 0.34), 0 2px 0 rgba(30, 27, 25, 0.16);
+}
+.shout-send[disabled] { opacity: 0.55; cursor: default; }
+.shout-hint {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.shout-hint.is-bad { color: var(--seal); }
+.shout-done {
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--seal);
+}
+.shout-done[hidden] { display: none; }
+
+.shout-list { list-style: none; margin: 20px 0 0; padding: 0; }
+.shout-list[hidden] { display: none; }
+.note {
+  text-align: left;
+  padding: 12px 2px 11px;
+  border-bottom: 1px solid var(--line);
+}
+.note:first-child { border-top: 1px solid var(--line); }
+.note-txt {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: #2a2420;
+  overflow-wrap: anywhere;
+}
+.note-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 6px 0 0;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.note-name {
+  font-family: "KLKR", var(--serif);
+  color: var(--seal);
+  letter-spacing: 0.04em;
+}
+.note-tag { color: var(--muted); }
+.note-when { margin-left: auto; white-space: nowrap; color: rgba(111, 97, 84, 0.85); }
+.note.is-sample .note-txt { color: #4a423a; }
+.note-sample-tag {
+  font-style: italic;
+  letter-spacing: 0.02em;
+  color: rgba(111, 97, 84, 0.9);
+}
+.wall-empty {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  font-style: italic;
+}
+.wall-empty[hidden] { display: none; }
+
+.wall-coffee {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 14px 16px;
+  text-align: left;
+  text-decoration: none;
+  color: #4a3a26;
+  background-color: rgba(251, 244, 228, 0.85);
+  background-image: linear-gradient(rgba(253, 249, 239, 0.7), rgba(246, 236, 216, 0.8)), var(--hanji);
+  background-size: auto, 320px auto;
+  border: 1px dashed rgba(172, 52, 40, 0.42);
+  border-radius: 3px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.wall-coffee:hover { border-color: var(--seal); background-color: rgba(253, 248, 237, 0.95); }
+.wall-coffee .wc-ic { font-size: 20px; line-height: 1; flex: 0 0 auto; }
+.wall-coffee .wc-txt { flex: 1 1 auto; font-size: 13.5px; line-height: 1.55; }
+.wall-coffee .wc-txt b { display: block; font-size: 14.5px; font-weight: 400; color: var(--ink); }
+.wall-coffee .wc-go { flex: 0 0 auto; color: var(--seal); font-size: 15px; }
+
 /* ── below the card ──────────────────────────────────────────────────── */
 body[data-step="quiz"] .notes,
 body[data-step="loading"] .notes { display: none; }
@@ -716,6 +912,14 @@ body[data-step="loading"] .notes { display: none; }
   .sign-parts { grid-template-columns: 1fr; gap: 16px; }
   .sign { margin-top: 20px; padding-top: 22px; }
   .sign-combo { font-size: 16px; }
+  .wall { margin-top: 28px; }
+  .wall-eyebrow { font-size: 10.5px; letter-spacing: 0.15em; }
+  .reacts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .react { flex-direction: row; justify-content: center; gap: 7px; padding: 14px 8px; }
+  .react .r-face { font-size: 17px; }
+  .wall-head { font-size: 18.5px; }
+  .shout-row { flex-wrap: wrap; }
+  .shout-send { flex: 1 1 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

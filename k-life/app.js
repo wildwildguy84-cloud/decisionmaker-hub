@@ -823,6 +823,215 @@
     } catch (e) { /* statistics must never break the card */ }
   }
 
+  /* ── the guestbook: one-tap reactions and one-line notes ────────────────
+     Both are written to public.game_events — the table this site already
+     counts visits in — as game_id "k-life", event_type "reaction" or
+     "shoutout". Reading them back needs one SELECT policy on that table
+     (k-life-wall.sql, run once in the Supabase SQL editor); while the policy
+     is missing the read comes back empty and the wall shows three labelled
+     examples instead. A note carries only its own text and the Korean name
+     drawn on the card — never the name the visitor typed. */
+  const WALL = {
+    maxLen: 110,
+    show: 8,
+    hint: "Up to 110 characters · shows on the wall below · nothing else about you is attached",
+    samples: [
+      { text: "Got my Korean name and told my mother I am switching careers. She asked what a hanji card is.", name: "김서준", tag: "metal horse" },
+      { text: "A K-pop trainee who quit to open a dakgalbi place in Daegu. Honestly, I would have done the same.", name: "박하은", tag: "water monkey" },
+      { text: "My parallel life has a better apartment than my real one. I need a moment.", name: "이도윤", tag: "earth rabbit" }
+    ]
+  };
+  const wall = { counts: {}, notes: [], read: false, busy: false, posted: false, mine: {} };
+  const WALL_STORE = "klife.wall.v1";
+
+  /* One reaction per emoji and one note per browser session, remembered in
+     sessionStorage — otherwise a reload would let the same visitor stamp the
+     same count again. */
+  function wallStoreLoad() {
+    try {
+      const o = JSON.parse(sessionStorage.getItem(WALL_STORE) || "{}");
+      if (o && o.mine && typeof o.mine === "object") wall.mine = o.mine;
+      if (o && o.posted) wall.posted = true;
+    } catch (e) { /* storage blocked → the guards stay in memory */ }
+  }
+  function wallStoreSave() {
+    try { sessionStorage.setItem(WALL_STORE, JSON.stringify({ mine: wall.mine, posted: !!wall.posted })); } catch (e) { /* ignore */ }
+  }
+  function wallPaintPressed() {
+    $$("#reacts .react").forEach(function (b) {
+      if (wall.mine[b.getAttribute("data-react")]) {
+        b.classList.add("is-on");
+        b.setAttribute("aria-pressed", "true");
+      }
+    });
+  }
+
+  function wallEsc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function wallAgo(iso) {
+    const t = Date.parse(iso || "");
+    if (!t) return "";
+    const s = Math.max(0, (Date.now() - t) / 1000);
+    if (s < 90) return "just now";
+    if (s < 3600) return Math.floor(s / 60) + " min ago";
+    if (s < 86400) return Math.floor(s / 3600) + " h ago";
+    if (s < 86400 * 30) return Math.floor(s / 86400) + " d ago";
+    try { return new Date(t).toISOString().slice(0, 10); } catch (e) { return ""; }
+  }
+
+  function wallPaintCounts() {
+    $$("[data-count]").forEach(function (el) {
+      const k = el.getAttribute("data-count");
+      const n = wall.counts[k] || 0;
+      el.textContent = n > 999 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(n);
+    });
+  }
+
+  function wallPaintNotes() {
+    const list = $("#shoutList");
+    if (!list) return;
+    const rows = wall.notes.length
+      ? wall.notes.slice(0, WALL.show).map(function (n) { return { text: n.text, name: n.name, tag: n.tag, at: n.at, sample: false }; })
+      : WALL.samples.map(function (s) { return { text: s.text, name: s.name, tag: s.tag, at: "", sample: true }; });
+
+    const empty = $("#wallEmpty");
+    if (empty) empty.hidden = wall.notes.length > 0;
+
+    list.innerHTML = rows.map(function (n) {
+      return '<li class="note' + (n.sample ? " is-sample" : "") + '">' +
+        '<p class="note-txt">' + wallEsc(n.text) + "</p>" +
+        '<p class="note-meta">' +
+          (n.name ? '<span class="note-name">' + wallEsc(n.name) + "</span>" : "") +
+          (n.tag ? '<span class="note-tag">' + wallEsc(n.tag) + "</span>" : "") +
+          (n.sample
+            ? '<span class="note-sample-tag">example</span>'
+            : '<span class="note-when">' + wallEsc(n.at) + "</span>") +
+        "</p></li>";
+    }).join("");
+  }
+
+  async function loadWall() {
+    wallPaintNotes();
+    const q = TRACK.url +
+      "?game_id=eq.k-life&event_type=in.(shoutout,reaction)" +
+      "&select=event_type,choice_text,result_key,meta,created_at&order=created_at.desc&limit=200";
+    try {
+      const r = await fetch(q, {
+        headers: { apikey: TRACK.anon, Authorization: "Bearer " + TRACK.anon },
+        cache: "no-store"
+      });
+      if (!r.ok) throw new Error("read " + r.status);
+      const rows = await r.json();
+      const counts = {};
+      const notes = [];
+      (rows || []).forEach(function (row) {
+        const kind = String(row.event_type || "");
+        if (kind === "reaction") {
+          const k = String(row.choice_text || "").toLowerCase();
+          if (k) counts[k] = (counts[k] || 0) + 1;
+        } else if (kind === "shoutout" && row.choice_text) {
+          const m = row.meta || {};
+          notes.push({ text: row.choice_text, name: m.korean || "", tag: m.tag || "", at: wallAgo(row.created_at) });
+        }
+      });
+      wall.counts = counts;
+      wall.notes = notes;
+      wall.read = true;
+    } catch (e) {
+      wall.read = false;
+    }
+    wallPaintCounts();
+    wallPaintNotes();
+  }
+
+  function react(kind, btn) {
+    if (!kind || wall.mine[kind]) return;
+    wall.mine[kind] = true;
+    wallStoreSave();
+    wall.counts[kind] = (wall.counts[kind] || 0) + 1;
+    wallPaintCounts();
+    if (btn) { btn.classList.add("is-on"); btn.setAttribute("aria-pressed", "true"); }
+    track("reaction", { choice_text: kind, result_key: state.life ? state.life.serial : null });
+    toast(kind === "coffee" ? "Thank you ☕ — the coffee link is just below" : "Stamped. The multiverse thanks you");
+  }
+
+  function wallNoteName() { return state.life ? state.life.fullKo : ""; }
+  function wallNoteTag() { return state.life ? state.life.yearInfo.epithet.toLowerCase() : ""; }
+
+  async function postNote(text) {
+    const hint = $("#shoutHint");
+    const send = $("#shoutSend");
+    const t = String(text || "").replace(/\s+/g, " ").trim();
+    if (!t) {
+      if (hint) { hint.textContent = "Write a line first — even a short one."; hint.classList.add("is-bad"); }
+      return;
+    }
+    if (wall.busy) return;
+    wall.busy = true;
+    if (send) { send.disabled = true; send.textContent = "Posting…"; }
+    let ok = false;
+    try {
+      const r = await fetch(TRACK.url, {
+        method: "POST",
+        headers: {
+          apikey: TRACK.anon,
+          Authorization: "Bearer " + TRACK.anon,
+          "Content-Type": "application/json",
+          Prefer: "return=minimal"
+        },
+        body: JSON.stringify({
+          game_id: TRACK.id,
+          session_id: sessionId,
+          event_type: "shoutout",
+          question_id: null,
+          question_text: null,
+          choice_text: t.slice(0, WALL.maxLen),
+          result_key: state.life ? state.life.serial : null,
+          meta: { korean: wallNoteName(), tag: wallNoteTag() }
+        }),
+        keepalive: true
+      });
+      ok = r.ok;
+    } catch (e) { ok = false; }
+    wall.busy = false;
+
+    if (ok) {
+      wall.posted = true;
+      wallStoreSave();
+      wall.notes.unshift({ text: t.slice(0, WALL.maxLen), name: wallNoteName(), tag: wallNoteTag(), at: "just now" });
+      wallPaintNotes();
+      const form = $("#shoutForm");
+      const done = $("#shoutDone");
+      if (form) form.hidden = true;
+      if (done) done.hidden = false;
+      toast("Posted — thank you for writing on the wall");
+    } else {
+      if (send) { send.disabled = false; send.textContent = "Post"; }
+      if (hint) { hint.textContent = "That didn't go through. Try once more in a moment."; hint.classList.add("is-bad"); }
+    }
+  }
+
+  function wallResetForm() {
+    const form = $("#shoutForm");
+    const done = $("#shoutDone");
+    const send = $("#shoutSend");
+    const input = $("#shoutText");
+    const hint = $("#shoutHint");
+    if (form) form.hidden = false;
+    if (done) done.hidden = true;
+    if (send) { send.disabled = false; send.textContent = "Post"; }
+    if (input) input.value = "";
+    if (hint) { hint.textContent = WALL.hint; hint.classList.remove("is-bad"); }
+    // a note already written this session stays written
+    if (wall.posted) {
+      if (form) form.hidden = true;
+      if (done) { done.hidden = false; done.textContent = "You already left a note this visit — it is on the wall below."; }
+    }
+  }
+
   /* ── UI ─────────────────────────────────────────────────────────────── */
   const state = {
     step: "intro",          // intro | quiz | loading | result
@@ -948,6 +1157,8 @@
       paintResult();
       showStep("result");
       updateShareUrl();
+      wallResetForm();
+      loadWall();
       track("reveal", { result_key: state.life.serial });
     }, wait);
   }
@@ -1182,6 +1393,19 @@
     bind("#btnAgain", restart);
     bind("#qBack", backStep);
     bind("#btnFlip", () => flip());
+
+    $$("#reacts .react").forEach((b) => {
+      b.addEventListener("click", () => react(b.getAttribute("data-react"), b));
+    });
+    wallStoreLoad();
+    wallPaintPressed();
+    const wallForm = $("#shoutForm");
+    if (wallForm) {
+      wallForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!wall.posted) postNote($("#shoutText") ? $("#shoutText").value : "");
+      });
+    }
 
     if (readUrl()) {
       generate();
