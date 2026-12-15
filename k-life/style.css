@@ -442,7 +442,40 @@ section[data-step].is-on { display: block; animation: rise 0.45s ease both; }
   flex-wrap: wrap;
   text-align: center;
 }
-.result-head .who { font-size: 16.5px; color: #3a332c; }
+.result-head .who {
+  font-size: clamp(22px, 5.5vw, 28px);
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  max-width: 100%;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+/* the name's own label: a quiet line above it, so the name lands first */
+.r-eyebrow {
+  flex: 0 0 100%;
+  font-size: 12px;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+/* the reveal: the name arrives, then the card lands a beat later */
+@keyframes rHeadIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes rStageIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+section[data-step="result"].is-on .result-head {
+  animation: rHeadIn 0.35s ease-out both;
+}
+section[data-step="result"].is-on .stage {
+  animation: rStageIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
 .stage {
   margin: 16px auto 0;
   width: min(92vw, 400px);
@@ -688,6 +721,8 @@ body[data-step="loading"] .notes { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .flipper { transition: none; }
   section[data-step].is-on { animation: none; }
+  section[data-step="result"].is-on .result-head,
+  section[data-step="result"].is-on .stage { animation: none; }
   .spinner { animation-duration: 3s; }
 }
 
