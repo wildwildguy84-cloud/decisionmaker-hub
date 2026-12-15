@@ -927,11 +927,86 @@
     }, wait);
   }
 
+  /* ── the reading under the card ───────────────────────────────────────
+     A birth year is two characters (干支) and an animal. signs.js holds what
+     each character and each animal has stood for; the pair gets a sentence of
+     its own from the two elements — every year of the 60 falls into one of
+     five relations: the same force, one feeding the other, one out of the
+     other, or one holding the other down. */
+  const EL_ORDER = ["wood", "fire", "earth", "metal", "water"];
+  const EL_TITLE = { wood: "Wood", fire: "Fire", earth: "Earth", metal: "Metal", water: "Water" };
+  const EL_COLOUR = { wood: "blue", fire: "red", earth: "yellow", metal: "white", water: "black" };
+
+  function signReading(y) {
+    const S = window.KLIFE_SIGNS;
+    if (!S || !S.STEMS || !S.BRANCHES) return null;
+    const stem = S.STEMS[((y - 4) % 10 + 10) % 10];
+    const branch = S.BRANCHES[ANIMAL_IDX(y)];
+    if (!stem || !branch) return null;
+
+    const s = stem.el, b = branch.el;               // the two elements of the pair
+    const si = EL_ORDER.indexOf(s), bi = EL_ORDER.indexOf(b);
+    if (si < 0 || bi < 0) return null;
+    const ganji = stem.hanja + branch.hanja;
+    const T = EL_TITLE;
+
+    let combo;
+    if (s === b) {
+      combo = T[s] + " stacked on " + T[s] + " — the same force twice over. Self-contained, strong, and not easily talked out of anything.";
+    } else if ((bi + 1) % 5 === si) {          // the branch feeds the stem (水生木)
+      combo = T[b] + " feeding " + T[s] + " from underneath — the " + ganji + " shape. Something keeps refilling you: family, a hometown, a luck that shows up when the money runs out.";
+    } else if ((si + 1) % 5 === bi) {          // the stem feeds the branch
+      combo = T[s] + " pouring into " + T[b] + " — what you have moves outward. You give it away, spend it, teach it, and somehow it comes back.";
+    } else if ((si + 2) % 5 === bi) {          // the stem holds the branch down
+      combo = T[s] + " holding " + T[b] + " in hand — you keep what you have. Money, people, secrets. Rarely lost, occasionally gripped too tight.";
+    } else {                                    // the branch presses on the stem (木剋土)
+      combo = T[b] + " pressing on " + T[s] + " from below — the weight of duty and other people's rules. You carry more than you asked for, and get harder doing it.";
+    }
+
+    const elWord = D.ELEMENTS[ELEMENT_IDX(y)].en;   // WOOD
+    const animal = branch.animal;                    // Pig
+    const note = S.ELEMENT_NOTE && S.ELEMENT_NOTE[s] ? " " + S.ELEMENT_NOTE[s] : "";
+    const title = elWord.charAt(0) + elWord.slice(1).toLowerCase();
+
+    return {
+      ganji: ganji,
+      roman: stem.en + "-" + branch.ro,
+      ko: stem.ko + branch.ko,
+      name: "The " + title + " " + animal + " — the " + (EL_COLOUR[s] || "own") + " " + animal.toLowerCase() + " of " + y,
+      combo: combo,
+      stemHead: stem.hanja + " · " + stem.en,
+      stemBody: stem.image + ". " + stem.note,
+      branchHead: branch.hanja + " · " + branch.ro,
+      branchBody: animal + " · " + branch.hours + ". " + branch.meaning,
+      element: note + " " + T[s] + " over " + T[b] + "."
+    };
+  }
+
+  function paintSign(l) {
+    const block = $("#signBlock");
+    if (!block) return;
+    const r = l ? signReading(l.year) : null;
+    if (!r) { block.hidden = true; return; }
+    block.hidden = false;
+    const put = (sel, text) => { const el = $(sel); if (el) el.textContent = text; };
+    put("#signHanja", r.ganji);
+    put("#signRoman", r.roman);
+    put("#signKo", "· " + r.ko);
+    put("#signName", r.name);
+    put("#signCombo", r.combo);
+    put("#signStemHead", r.stemHead);
+    put("#signStem", r.stemBody);
+    put("#signBranchHead", r.branchHead);
+    put("#signBranch", r.branchBody);
+    put("#signElement", r.element);
+  }
+
   function paintResult() {
     const l = state.life;
     $("#rName").textContent = l.fullKo + " (" + l.fullRoman + ")";
     $("#rSerial").textContent = l.serial;
     $("#rTag").textContent = l.year + " · " + l.yearInfo.ganjiKo + " (" + l.yearInfo.ganjiHanja + ") · " + l.yearInfo.epithet;
+    paintSign(l);
     $("#cardStage").classList.remove("flipped");
     state.flipped = false;
     $("#flipHint").textContent = "Tap the card to see the back";

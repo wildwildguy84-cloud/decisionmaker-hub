@@ -116,8 +116,23 @@
       <button class="btn ghost" id="btnShare" type="button">Share</button>
     </div>
 
-    <p class="meta">
-      <b id="rTag">—</b><br>
+    <p class="meta meta-tag">
+      <b id="rTag">—</b>
+    </p>
+
+    <div class="sign" id="signBlock" aria-live="polite">
+      <div class="sign-hanja" id="signHanja">乙亥</div>
+      <div class="sign-roman"><span id="signRoman">EUL-HAE</span> <span class="sign-ko" id="signKo">—</span></div>
+      <div class="sign-name" id="signName">The Wood Pig — the blue pig of 1995</div>
+      <p class="sign-combo" id="signCombo"></p>
+      <dl class="sign-parts">
+        <div><dt id="signStemHead">乙 · EUL</dt><dd id="signStem"></dd></div>
+        <div><dt id="signBranchHead">亥 · HAE</dt><dd id="signBranch"></dd></div>
+      </dl>
+      <p class="sign-element" id="signElement"></p>
+    </div>
+
+    <p class="meta meta-serial">
       <span id="rSerial">—</span> · one of millions of lives nobody else was given
     </p>
 
@@ -144,6 +159,7 @@
 
 </div>
 
+<script src="signs.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
 <script defer src="/site-track.js"></script>

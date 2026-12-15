@@ -530,6 +530,110 @@ section[data-step].is-on { display: block; animation: rise 0.45s ease both; }
 }
 .meta b { font-weight: 400; color: #3a332c; letter-spacing: 0.06em; }
 
+/* ── the reading: the two characters and the animal ──────────────────────
+   The card labels the year in one line; below it the year gets explained.
+   label (rTag) · the characters, large as a brushed seal · romanisation ·
+   the pair's own sentence · each character · the element. */
+.meta-tag { margin-top: 20px; }
+.meta-tag b {
+  font-size: 14.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #4a3f34;
+}
+.meta-serial { margin-top: 24px; }
+
+.sign {
+  width: min(92vw, 520px);
+  margin: 24px auto 0;
+  padding: 26px 2px 0;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+.sign[hidden] { display: none; }
+
+.sign-hanja {
+  font-family: "KLBrush", "KLKR", var(--serif);
+  font-size: clamp(56px, 15.5vw, 88px);
+  line-height: 1.08;
+  letter-spacing: 0.1em;
+  text-indent: 0.05em;
+  color: var(--ink);
+  /* the Korean subset is a light face; a hairline of the same ink gives the
+     two characters the weight a brushed mark has */
+  -webkit-text-stroke: 0.5px currentColor;
+  margin: 0;
+}
+
+.sign-roman {
+  font-family: var(--serif);
+  font-size: 12.5px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 10px 0 0;
+}
+.sign-roman .sign-ko {
+  font-family: "KLKR", var(--serif);
+  font-size: 12.5px;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  margin-left: 6px;
+}
+
+.sign-name {
+  font-size: 20px;
+  line-height: 1.35;
+  margin: 12px 0 0;
+  color: var(--ink);
+}
+
+/* the one sentence only this pair gets — the point of the block, so the
+   largest body text on the page */
+.sign-combo {
+  text-align: left;
+  font-size: 17px;
+  line-height: 1.62;
+  color: var(--ink);
+  margin: 20px 0 0;
+}
+
+.sign-parts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 24px;
+  margin: 22px 0 0;
+  text-align: left;
+}
+.sign-parts > div {
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+}
+.sign-parts dt {
+  font-family: var(--serif);
+  font-size: 11.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--seal);
+  margin: 0 0 6px;
+}
+.sign-parts dd {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #3a332c;
+}
+
+.sign-element {
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 20px 0 0;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+
 .again {
   display: flex;
   justify-content: center;
@@ -576,6 +680,9 @@ body[data-step="loading"] .notes { display: none; }
   .row { grid-template-columns: 1fr 1fr; }
   .row .field-year { grid-column: 1 / -1; }
   .hero { padding-top: 18px; }
+  .sign-parts { grid-template-columns: 1fr; gap: 16px; }
+  .sign { margin-top: 20px; padding-top: 22px; }
+  .sign-combo { font-size: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
