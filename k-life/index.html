@@ -25,7 +25,17 @@
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f4ecdb'/%3E%3Crect x='9' y='7' width='14' height='18' fill='%23ac3428'/%3E%3Cpath d='M13 11h6M13 15h6M13 19h6' stroke='%23f4ecdb' stroke-width='1.6'/%3E%3C/svg%3E">
 <!-- 애드센스 사이트 코드 (사이트 승인 전에는 광고가 게재되지 않습니다) -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6250048545024645" crossorigin="anonymous"></script>
+<meta name="referrer" content="no-referrer">
+<script>
+(function () {
+  window.KLIFE_NO_TRACK = new URLSearchParams(location.search).has("notrack");
+  // Old result URLs contained inputs. Never render or forward them.
+  if (location.search || location.hash) {
+    try { history.replaceState(null, "", location.pathname); }
+    catch (e) { location.replace(location.pathname); }
+  }
+})();
+</script>
 <link rel="stylesheet" href="style.css">
 <style>
 /* ── About this test: the reading behind the card ─────────────────── */
@@ -54,13 +64,13 @@
       <p class="eyebrow">If you were born in Korea</p>
       <h1>Meet the Korean you could have been.</h1>
       <p>Your name — in any language, any script — and your birthday. What comes out is a life you never got to live — a brush-written Korean name with its hanja, a red carved seal, your hometown, an impossible career, and the relationship you are currently ruining.</p>
-      <p class="fine">Free · No sign-up · Nothing saved · About 30 seconds</p>
+      <p class="fine">Free · No sign-up · Card inputs stay on this page · About 30 seconds</p>
     </div>
 
     <form class="panel" id="introForm" novalidate>
       <div class="field">
         <label for="name">Your name (any language)</label>
-        <input class="input" id="name" name="name" type="text" placeholder="Sam Smith · さくら · José · Anna-Lena" autocomplete="given-name" maxlength="34" required>
+        <input class="input" id="name" type="text" placeholder="Sam Smith · さくら · José · Anna-Lena" autocomplete="off" maxlength="34" required>
       </div>
 
       <div class="field">
@@ -126,9 +136,11 @@
     <div class="actions">
       <button class="btn ghost" id="btnFront" type="button">Save front PNG</button>
       <button class="btn ghost" id="btnBack" type="button">Save back PNG</button>
-      <button class="btn ghost" id="btnCopy" type="button">Copy link</button>
-      <button class="btn ghost" id="btnShare" type="button">Share</button>
+      <button class="btn ghost" id="btnCopy" type="button">Copy game link</button>
+      <button class="btn ghost" id="btnShare" type="button">Share game</button>
     </div>
+
+    <p class="meta">Game links are safe to share. Saved card images may show your name or birth date.</p>
 
     <p class="meta meta-tag">
       <b id="rTag">—</b>
@@ -154,7 +166,7 @@
     <section class="wall" id="wall" aria-labelledby="wallHead">
       <p class="wall-eyebrow">The parallel-universe guestbook</p>
       <h2 class="wall-head" id="wallHead">How did your Korean life land?</h2>
-      <p class="wall-sub">One tap, no sign-up. Notes are public — your typed name never is.</p>
+      <p class="wall-sub">One tap, no sign-up. Notes are public. Do not include your real name or birthday.</p>
 
       <div class="reacts" id="reacts" role="group" aria-label="React to this card">
         <button class="react" type="button" data-react="hilarious" aria-pressed="false">
@@ -185,7 +197,7 @@
           <input class="input shout-input" id="shoutText" type="text" maxlength="110" autocomplete="off" spellcheck="false" placeholder="e.g. Fired from KBS, now runs a PC bang in Busan">
           <button class="btn small shout-send" id="shoutSend" type="submit">Post</button>
         </div>
-        <p class="shout-hint" id="shoutHint">Up to 110 characters · shows on the wall below · nothing else about you is attached</p>
+        <p class="shout-hint" id="shoutHint">Up to 110 characters · your note is public</p>
       </form>
 
       <p class="shout-done" id="shoutDone" hidden>Thank you — your note is on the wall below.</p>
@@ -221,7 +233,7 @@
   <div class="notes">
     <h2>How this works</h2>
     <p>Your name and birthday decide everything. The Korean name is matched to the one you typed; the rest comes from a hash of them — so the same name and birthday always give the same card.</p>
-    <p>Nothing you type is stored. We only count anonymous visits and shares. See <a href="https://decisionmaker.kr/privacy.html" style="color: inherit; text-decoration: underline; text-decoration-color: var(--ink-hair); text-underline-offset: 2px;">Privacy</a> for what is collected.</p>
+    <p>Your card inputs stay in this page. We count game actions without sending those inputs. Guestbook notes you submit are public. See <a href="https://decisionmaker.kr/privacy.html" style="color: inherit; text-decoration: underline; text-decoration-color: var(--ink-hair); text-underline-offset: 2px;">Privacy</a> for what is collected.</p>
 
     <h3 class="notes-h">The sixty-year wheel behind your card</h3>
     <p class="notes-p">Your birth year is read twice: once as one of the ten heavenly stems (甲 to 癸, gap to gye), once as one of the twelve earthly branches (子 to 亥, ja to hae). Ten times twelve makes sixty, the wheel a Korean almanac has turned for centuries, which is why one year can be named with two syllables and nothing else. 1995 is 乙亥, eul-hae: eul is a young sprout bending toward the light, hae is the pig that closes the twelve. The stem and the branch each carry one of the five elements, and where they meet is what makes a year feel like itself.</p>
@@ -235,7 +247,7 @@
     <h3 class="notes-h">What this is, and what it is not</h3>
     <p class="notes-p">This borrows the vocabulary of the Korean almanac — stems, branches, elements, the twelve animals — but performs no divination. No luck is counted, no future is predicted, and nothing is sold. It is a portrait of a life somebody else might have lived, drawn from a fixed hash of your name and birthday: the same two facts always return the same card, so you can close the tab and come back to it.</p>
 
-    <p class="notes-fine"><b>One thing worth knowing:</b> the link in your address bar carries the name, birthday and answers you typed — that is how the card is rebuilt on a phone that has never seen you, and why the same pair of facts always returns from a different device. Share it the way you would share your own name. <a href="https://decisionmaker.kr/privacy.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Privacy</a></p>
+    <p class="notes-fine"><b>Sharing:</b> the game link opens a fresh test; it does not include your card, name or birth date. Your downloaded card images can show your inputs, so check them before sharing. Older result links no longer open a card. Re-enter the same inputs to recreate yours.</p>
   </div>
 
   <footer class="site-foot">
@@ -246,7 +258,7 @@
 
 <script src="signs.js"></script>
 <script src="data.js"></script>
-<script src="app.js"></script>
-<script defer src="/site-track.js"></script>
+<script src="app.js?v=privacy-20261216"></script>
+
 </body>
 </html>

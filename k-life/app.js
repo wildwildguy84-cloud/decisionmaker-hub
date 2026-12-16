@@ -1,7 +1,6 @@
 /* ─────────────────────────────────────────────────────────────────────────
    If You Were Born in Korea — engine & renderer
-   Everything runs in this page. No name, no birthday, no answer is stored
-   or sent anywhere; a hash of them picks a card and that is all.
+   Card inputs stay in browser memory. Public guestbook notes are separate.
    ───────────────────────────────────────────────────────────────────────── */
 (function () {
   "use strict";
@@ -806,9 +805,9 @@
       return v;
     } catch (e) { return "s-anon"; }
   })();
-  function track(type, extra) {
+  function track(type, choice) {
     try {
-      if (location.search.indexOf("notrack") >= 0) return;
+      if (window.KLIFE_NO_TRACK) return;
       fetch(TRACK.url, {
         method: "POST",
         headers: {
@@ -817,7 +816,10 @@
           "Content-Type": "application/json",
           Prefer: "return=minimal"
         },
-        body: JSON.stringify(Object.assign({ game_id: TRACK.id, session_id: sessionId, event_type: type }, extra || {})),
+        body: JSON.stringify({
+          game_id: TRACK.id, session_id: sessionId, event_type: type,
+          choice_text: ["hilarious", "spot-on", "awesome", "coffee", "front", "back", "copy", "native"].includes(choice) ? choice : null
+        }),
         keepalive: true
       }).catch(function () {});
     } catch (e) { /* statistics must never break the card */ }
@@ -829,12 +831,11 @@
      "shoutout". Reading them back needs one SELECT policy on that table
      (k-life-wall.sql, run once in the Supabase SQL editor); while the policy
      is missing the read comes back empty and the wall shows three labelled
-     examples instead. A note carries only its own text and the Korean name
-     drawn on the card — never the name the visitor typed. */
+     examples instead. New notes carry only the text explicitly posted. */
   const WALL = {
     maxLen: 110,
     show: 8,
-    hint: "Up to 110 characters · shows on the wall below · nothing else about you is attached",
+    hint: "Up to 110 characters · your note is public",
     samples: [
       { text: "Got my Korean name and told my mother I am switching careers. She asked what a hanji card is.", name: "김서준", tag: "metal horse" },
       { text: "A K-pop trainee who quit to open a dakgalbi place in Daegu. Honestly, I would have done the same.", name: "박하은", tag: "water monkey" },
@@ -954,12 +955,10 @@
     wall.counts[kind] = (wall.counts[kind] || 0) + 1;
     wallPaintCounts();
     if (btn) { btn.classList.add("is-on"); btn.setAttribute("aria-pressed", "true"); }
-    track("reaction", { choice_text: kind, result_key: state.life ? state.life.serial : null });
+    track("reaction", kind);
     toast(kind === "coffee" ? "Thank you ☕ — the coffee link is just below" : "Stamped. The multiverse thanks you");
   }
 
-  function wallNoteName() { return state.life ? state.life.fullKo : ""; }
-  function wallNoteTag() { return state.life ? state.life.yearInfo.epithet.toLowerCase() : ""; }
 
   async function postNote(text) {
     const hint = $("#shoutHint");
@@ -989,8 +988,7 @@
           question_id: null,
           question_text: null,
           choice_text: t.slice(0, WALL.maxLen),
-          result_key: state.life ? state.life.serial : null,
-          meta: { korean: wallNoteName(), tag: wallNoteTag() }
+          result_key: null
         }),
         keepalive: true
       });
@@ -1001,7 +999,7 @@
     if (ok) {
       wall.posted = true;
       wallStoreSave();
-      wall.notes.unshift({ text: t.slice(0, WALL.maxLen), name: wallNoteName(), tag: wallNoteTag(), at: "just now" });
+      wall.notes.unshift({ text: t.slice(0, WALL.maxLen), name: "", tag: "", at: "just now" });
       wallPaintNotes();
       const form = $("#shoutForm");
       const done = $("#shoutDone");
@@ -1140,12 +1138,7 @@
       vibe: state.vibe,
       answers: state.answers
     });
-    track("result", {
-      question_text: (state.name || "").slice(0, 60),
-      result_key: state.life.serial,
-      choice_text: state.life.givenKo,
-      meta: { vibe: state.vibe, year: state.year, animal: state.life.yearInfo.animal.key, element: state.life.yearInfo.element.en, answers: state.answers.join("") }
-    });
+    track("result");
 
     await ensureFonts();
     await Promise.all([drawFront(front, state.life), drawBack(back, state.life)]);
@@ -1156,10 +1149,9 @@
       clearInterval(timer);
       paintResult();
       showStep("result");
-      updateShareUrl();
       wallResetForm();
       loadWall();
-      track("reveal", { result_key: state.life.serial });
+      track("reveal");
     }, wait);
   }
 
@@ -1252,7 +1244,7 @@
     state.flipped = !state.flipped;
     $("#cardStage").classList.toggle("flipped", state.flipped);
     $("#flipHint").textContent = state.flipped ? "Tap again for the front" : "Tap the card to see the back";
-    if (state.flipped) track("flip", { result_key: state.life ? state.life.serial : null });
+    if (state.flipped) track("flip");
   }
 
   function fileName(face) {
@@ -1276,41 +1268,27 @@
   }
 
   function shareUrl() {
-    const l = state.life;
-    if (!l) return location.href;
-    const p = new URLSearchParams();
-    if (l.input.name) p.set("n", l.input.name);
-    p.set("y", l.input.year);
-    if (l.input.month) p.set("m", l.input.month);
-    if (l.input.day) p.set("d", l.input.day);
-    p.set("v", l.input.vibe);
-    p.set("a", l.input.answers.join(""));
-    return location.origin + location.pathname + "?" + p.toString();
-  }
-
-  function updateShareUrl() {
-    try { history.replaceState(null, "", shareUrl()); } catch (e) { /* older browsers */ }
+    return location.origin + "/k-life/";
   }
 
   async function copyLink() {
     const url = shareUrl();
     try {
       await navigator.clipboard.writeText(url);
-      toast("Link copied — send it to anyone");
+      toast("Game link copied — your card was not shared");
     } catch (e) {
-      window.prompt("Copy this link", url);
+      window.prompt("Copy the game link", url);
     }
-    track("share", { result_key: state.life ? state.life.serial : null, meta: { how: "copy" } });
+    track("share", "copy");
   }
 
   async function shareNative() {
     const url = shareUrl();
-    const l = state.life;
-    const text = l ? "I was " + l.fullRoman + " (" + l.fullKo + ") — " + l.yearInfo.epithet.replace("THE ", "the ") + ". Find out who you were if you'd been born in Korea:" : "";
+    const text = "Find out who you were if you had been born in Korea:";
     if (navigator.share) {
       try {
         await navigator.share({ title: "If You Were Born in Korea", text: text, url: url });
-        track("share", { result_key: l ? l.serial : null, meta: { how: "native" } });
+        track("share", "native");
       } catch (e) { /* user cancelled */ }
     } else {
       copyLink();
@@ -1336,25 +1314,6 @@
     try { history.replaceState(null, "", location.pathname); } catch (e) { /* ignore */ }
   }
 
-  /* ── deep link ──────────────────────────────────────────────────────── */
-  function readUrl() {
-    const p = new URLSearchParams(location.search);
-    if (!p.get("y")) return false;
-    const y = parseInt(p.get("y"), 10);
-    if (!y || y < 1900 || y > 2100) return false;
-    const a = (p.get("a") || "").split("").map((c) => parseInt(c, 10)).filter((n) => !isNaN(n));
-    // links made before the quiz was dropped carry five answers; links made now
-    // carry none. Any other length is a broken or hand-edited link.
-    if (!(a.length === 0 || a.length === D.QUIZ.length)) return false;
-    state.name = p.get("n") || "";
-    state.year = y;
-    state.month = p.get("m") ? parseInt(p.get("m"), 10) : "";
-    state.day = p.get("d") ? parseInt(p.get("d"), 10) : "";
-    state.vibe = p.get("v") || "surprise";
-    state.answers = a;
-    state.qi = a.length;
-    return true;
-  }
 
   /* ── boot ───────────────────────────────────────────────────────────── */
   function boot() {
@@ -1372,7 +1331,7 @@
         // (data-step="quiz"), they just have no route to them.
         state.answers = [];
         state.qi = 0;
-        track("start", { meta: { vibe: state.vibe, year: state.year, has_month: !!state.month } });
+        track("start");
         generate();
       });
     }
@@ -1386,8 +1345,8 @@
     });
 
     const bind = (sel, fn) => { const el = $(sel); if (el) el.addEventListener("click", fn); };
-    bind("#btnFront", () => { saveCanvas(front, fileName("front")); track("download", { result_key: state.life && state.life.serial, choice_text: "front" }); toast("Front saved as a 1024 × 1536 PNG"); });
-    bind("#btnBack", () => { saveCanvas(back, fileName("back")); track("download", { result_key: state.life && state.life.serial, choice_text: "back" }); toast("Back saved as a 1024 × 1536 PNG"); });
+    bind("#btnFront", () => { saveCanvas(front, fileName("front")); track("download", "front"); toast("Front saved as a 1024 × 1536 PNG"); });
+    bind("#btnBack", () => { saveCanvas(back, fileName("back")); track("download", "back"); toast("Back saved as a 1024 × 1536 PNG"); });
     bind("#btnCopy", () => copyLink());
     bind("#btnShare", () => shareNative());
     bind("#btnAgain", restart);
@@ -1407,11 +1366,7 @@
       });
     }
 
-    if (readUrl()) {
-      generate();
-    } else {
-      showStep("intro");
-    }
+    showStep("intro");
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
