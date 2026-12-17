@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>웹게임 배포 5곳, 어디서 돈이 될까</title>
+<meta name="description" content="짠앱·드림보트·검은망고에 세 게임을 올리고 나흘 뒤 숫자를 뽑았다. 짠왕 2등 상금 1만 원, 리뷰를 받고 고친 v1.1과 v2.1.2, 조회 27·클릭 5·후기 0이던 검은망고까지. 새로 뜯어본 토스 미니앱과 유튜브 플레이어블 조건도 같은 잣대로 정리했다.">
+<meta name="author" content="엉뚱한 개발자">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://decisionmaker.kr/log/game-platforms-compare-5.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DecisionMaker">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="내 게임 어디에 올려야 돈이 될까? — 짠앱·드림보트·검은망고·토스·유튜브 비교기">
+<meta property="og:description" content="짠앱·드림보트·검은망고에 세 게임을 올리고 나흘 뒤 숫자를 뽑았다. 짠왕 2등 상금 1만 원, 리뷰를 받고 고친 v1.1과 v2.1.2, 조회 27·클릭 5·후기 0이던 검은망고까지. 새로 뜯어본 토스 미니앱과 유튜브 플레이어블 조건도 같은 잣대로 정리했다.">
+<meta property="og:url" content="https://decisionmaker.kr/log/game-platforms-compare-5.html">
+<meta property="og:image" content="https://decisionmaker.kr/log/img/platform-compare-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="웹게임 배포 5곳, 어디서 돈이 될까 — 짠앱·드림보트·검은망고·토스 미니앱·유튜브 플레이어블 비교">
+<meta property="article:published_time" content="2026-12-17T17:20:00+09:00">
+<meta property="article:modified_time" content="2026-12-17T17:20:00+09:00">
+<meta property="article:section" content="개발일지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="내 게임 어디에 올려야 돈이 될까? — 짠앱·드림보트·검은망고·토스·유튜브 비교기">
+<meta name="twitter:description" content="짠앱·드림보트·검은망고에 세 게임을 올리고 나흘 뒤 숫자를 뽑았다. 짠왕 2등 1만 원, 리뷰로 고친 v1.1·v2.1.2, 조회 27·클릭 5·후기 0이던 검은망고. 새로 뜯어본 토스 미니앱과 유튜브 플레이어블 조건까지 같은 잣대로 정리했다.">
+<meta name="twitter:image" content="https://decisionmaker.kr/log/img/platform-compare-og.jpg">
+
+<link rel="alternate" type="application/rss+xml" title="엉뚱한 개발자의 작업일지 RSS" href="https://decisionmaker.kr/rss.xml">
+<link rel="sitemap" type="application/xml" href="https://decisionmaker.kr/sitemap.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f8f9fb'/%3E%3Cpath d='M16 5l3.2 7.5 8.1.7-6.1 5.4 1.8 7.9-7-4.2-7 4.2 1.8-7.9-6.1-5.4 8.1-.7z' fill='%230f172a'/%3E%3C/svg%3E">
+
+<!-- 애드센스 사이트 코드 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6250048545024645" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "내 게임 어디에 올려야 돈이 될까? — 짠앱·드림보트·검은망고·토스·유튜브 비교기",
+  "description": "짠앱·드림보트·검은망고에 세 게임을 올리고 나흘 뒤 숫자를 뽑았다. 짠왕 2등 상금 1만 원, 리뷰를 받고 고친 v1.1과 v2.1.2, 조회 27·클릭 5·후기 0이던 검은망고까지. 새로 뜯어본 토스 미니앱과 유튜브 플레이어블 조건도 같은 잣대로 정리했다.",
+  "datePublished": "2026-12-17T17:20:00+09:00",
+  "dateModified": "2026-12-17T17:20:00+09:00",
+  "inLanguage": "ko-KR",
+  "articleSection": "개발일지",
+  "keywords": "웹게임 배포, 짠앱, 드림보트, 검은망고, 토스 미니앱, 앱인토스, 유튜브 플레이어블, YouTube Playables, 1인 개발, 웹게임, 수익화, decisionmaker",
+  "author": {
+    "@type": "Person",
+    "name": "엉뚱한 개발자",
+    "url": "https://decisionmaker.kr/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DecisionMaker",
+    "url": "https://decisionmaker.kr/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://decisionmaker.kr/log/game-platforms-compare-5.html"
+  },
+  "image": "https://decisionmaker.kr/log/img/platform-compare-og.jpg"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "decisionmaker.kr", "item": "https://decisionmaker.kr/" },
+    { "@type": "ListItem", "position": 2, "name": "엉뚱한 개발자의 작업일지", "item": "https://decisionmaker.kr/log.html" },
+    { "@type": "ListItem", "position": 3, "name": "내 게임 어디에 올려야 돈이 될까? — 짠앱·드림보트·검은망고·토스·유튜브 비교기", "item": "https://decisionmaker.kr/log/game-platforms-compare-5.html" }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="https://decisionmaker.kr/"><span class="mark" aria-hidden="true">&#10022;</span>DecisionMaker</a>
+</header>
+
+<nav class="gnb" aria-label="주요 메뉴">
+  <div class="gnb-in">
+    <a href="https://decisionmaker.kr/">Home</a>
+    <a href="https://decisionmaker.kr/apps.html">Apps &amp; Games</a>
+    <a href="https://decisionmaker.kr/log.html" aria-current="page">Devlog</a>
+    <a href="https://decisionmaker.kr/about.html">About</a>
+    <a href="https://decisionmaker.kr/faq.html">FAQ</a>
+  </div>
+</nav>
+
+<div class="wrap wrap-article">
+
+<main>
+<article class="detail">
+  <div class="d-head">
+    <span class="badge">개발일지</span>
+    <h1>내 게임 어디에 올려야 돈이 될까? — 짠앱·드림보트·검은망고·토스·유튜브 비교기</h1>
+    <div class="d-meta">2026.12.17 · 엉뚱한 개발자의 작업일지</div>
+  </div>
+
+  <div class="article">
+    <p>12월 12일 밤, 만든 게임 세 개를 세 곳에 한꺼번에 올렸다. 짠앱, 드림보트, 검은망고. 하루 만에 끝날 줄 알았는데 플랫폼마다 요구하는 게 달라서 자정을 넘겼다.</p>
+
+    <p>나흘 뒤 숫자를 뽑아 봤다. 사람이 어디서 오는지, 돈이 어디서 붙는지가 생각보다 또렷하게 갈렸다. 한 곳은 상금이 들어왔고, 한 곳은 리뷰가 왔고, 한 곳은 조용했다.</p>
+
+    <p>12월 16일에는 토스 미니앱과 유튜브 플레이어블 조건까지 뜯어봤다. 다섯 곳을 같은 잣대로 놓고 쓴 기록이다.</p>
+
+    <figure>
+    <img src="https://decisionmaker.kr/log/img/platform-compare-5channels.png" alt="웹게임 배포 채널 5곳 한눈 비교 — 올리는 방법·돈 되는 조건·지금 내 상태" width="1400" height="1190">
+    <figcaption>웹게임 배포 채널 5곳 한눈 비교 — 짠앱·드림보트·검은망고는 직접 올려 봤고, 토스 미니앱과 유튜브 플레이어블은 조건을 뜯어봤다</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2>1. 짠앱 — 새 콘텐츠를 만들게 하는 곳</h2>
+
+    <p>웹앱 링크만 그대로 넣으면 되는 곳이다. 카카오 로그인 하나면 등록이 끝나고, 지금 세 게임이 다 공개돼 있다. 일반 유저가 노는 플랫폼이라 주간 순위인 '짠왕'이 있고 상금이 붙는다.</p>
+
+    <p>「나의 이상형은?」이 3주차 짠왕 2등에 올라 네이버페이 1만 원 상금을 탔다. 이 프로젝트의 첫 수익이었다. 금액만 보면 커피 몇 잔이지만, 받은 날 기분은 그 정도가 아니었다.</p>
+
+    <blockquote>"계속 뉴컨텐츠(새 콘텐츠)를 제작할 동기를 준다."</blockquote>
+
+    <p>매주 순위가 갱신되는 판에서 내 게임이 어디쯤인지 보이는 게 큼직하다. 혼자 만들면 알 길이 없는 걸 등수가 대신 알려 준다.</p>
+
+    <p>아쉬운 건 검수다. 소개 문구나 스크린샷, 아이콘을 고치면 확인 대기를 거친다. 12월 16일 전생 아이콘을 바꿨다가 심사 보류가 걸려 목록과 차트에서 가려지기도 했다.</p>
+
+    <hr>
+
+    <h2>2. 드림보트 — 피드백이 오는 곳</h2>
+
+    <p>구글 로그인으로 게임 카테고리에 올린다. 여기는 순위보다 사람이 남기는 글이 핵심이다. 다른 서비스에 피드백을 여섯 곳 채우면 운영자가 내 게임 소개 글을 대신 써 준다. 그 소개 글로 들어온 사람들이 리뷰를 남긴다.</p>
+
+    <p>히든게임, 모찌콩, Worlds to Keep, 비니 같은 분들이 리뷰를 남겼다. 그중 몇 개는 지금도 기억에 남는다. 가족도 구체적으로 짚어 주기 어려운 걸, 세 판 해 본 사람이 정확히 짚어 줬다.</p>
+
+    <blockquote>"지금은 사람들 피드백이 와서 가장 재밌다."</blockquote>
+
+    <p>리뷰는 그대로 업데이트가 됐다. 운세 결과의 '행복 0% / 행운 100%'가 차갑게 읽힌다는 말에 '잠시 쉼 / 가득'으로 바꿨고, 전생의 0.56초 자동 넘김은 2초 유지와 '다음' 버튼으로 손으로 넘기게 고쳤다. v1.1, v2.1.2가 그렇게 나왔다.</p>
+
+    <p>대신 품앗이다. 남의 서비스를 써 보고 피드백을 남겨야 다음 소개 글이 온다.</p>
+
+    <div class="tip">
+      <span class="tip-t">💡 잠깐! 품앗이 구조가 뭐야?</span>
+      내 게임을 소개받는 대신 남의 서비스를 직접 써 보고 피드백을 남기는 방식이다. 돈 대신 시간을 내는 셈이라, 서로의 글이 서로의 유입이 된다.
+    </div>
+
+    <hr>
+
+    <h2>3. 검은망고 — 아직은 잘 모르겠다</h2>
+
+    <p>구글 로그인에 휴대폰 인증까지 하면 서비스를 접수할 수 있다. 세 게임을 다 올렸고 배지도 받았다. 그런데 나흘 동안의 숫자가 이랬다.</p>
+
+    <ul>
+      <li>세 게임 합산 조회 27회</li>
+      <li>공식 링크 클릭 5회 (이동률 18.5%)</li>
+      <li>후기 0건</li>
+    </ul>
+
+    <p>클릭률만 보면 나쁘지 않다. 다섯 중 하나는 내 사이트까지 왔다는 뜻이니까. 문제는 들어온 사람이 27명이라는 것이다. 회원 1,600명, 게임 680개짜리 신생 플랫폼이라 안에서만 돌면 판이 작다.</p>
+
+    <p>받은 비즈머니 5,000원은 상시 목록 광고에 클릭당 320원으로 걸었다. 첫날 1클릭, 그 뒤 47시간 동안 0클릭. 잔액은 4,680원 그대로다.</p>
+
+    <blockquote>"아직은 잘 모르겠다."</blockquote>
+
+    <p>나쁘다고 단정할 곳은 아니다. 커버와 아이콘, 미리보기를 무료로 고쳐 주는 개선은 오히려 빨랐다. 다만 지금 단계에서 여기에 시간을 더 쓰기보다, 외부에서 사람을 데려오는 쪽이 먼저라는 생각이 들었다.</p>
+
+    <hr>
+
+    <h2>4. 새로 뜯어본 두 곳 — 토스와 유튜브</h2>
+
+    <p>여기부터는 아직 올리지 못한 곳이다.</p>
+
+    <p><strong>토스 미니앱(앱인토스)</strong></p>
+
+    <ul>
+      <li>만 19세 이상이면 사업자 없이 .ait 번들로 출시할 수 있다.</li>
+      <li>누적 광고 수익 5,000원을 넘으면 5영업일 안에 사업자 등록이 필요하다.</li>
+      <li>게임 카테고리는 등급분류를 먼저 받아야 한다.</li>
+      <li>외부 사이트로 나가는 유도와 iframe은 금지다.</li>
+    </ul>
+
+    <p>수익은 어떤가. 개발자가 공개한 사례를 보니 14개 미니앱을 4주(27일) 굴려 총 13,365원이었다. 자연 유입 500명은 넘어야 인앱 광고가 열리고, 운영비 30%를 떼고 70%가 정산된다. 추천 자리에 오르기 전에는 이 정도라는 뜻이다.</p>
+
+    <figure>
+    <img src="https://decisionmaker.kr/log/img/platform-ecpm-toss.png" alt="토스 미니앱 eCPM 비교 — 운세·타로·사주 12,000~15,600원 vs 퍼즐 788~1,400원" width="1240" height="820">
+    <figcaption>토스 미니앱 공개 실측 — 같은 광고라도 운세·타로는 12,000~15,600원, 퍼즐은 788~1,400원 (개발자 공개 사례 14개 미니앱·4주 13,365원)</figcaption>
+    </figure>
+
+    <p>그런데 같은 사례에서 장르별 단가가 갈렸다. 타로·사주·운세 쪽 eCPM이 퍼즐보다 열 배 넘게 높았다. 내 게임이 운세 쪽이라 단가는 유리한 자리다.</p>
+
+    <div class="tip">
+      <span class="tip-t">💡 잠깐! eCPM과 등급분류가 뭐야?</span>
+      eCPM은 광고 1,000번 노출에 붙는 값이다. 숫자가 높을수록 같은 노출로 더 벌린다. 등급분류는 게임물관리위원회 같은 기관이 게임 등급을 매기는 절차로, 게임을 스토어에 올리려면 이 등급이 먼저 있어야 한다.
+    </div>
+
+    <p><strong>유튜브 플레이어블</strong></p>
+
+    <ul>
+      <li>아직 초대제다. 구글 관심 신청서를 내고 승인을 받아야 한다.</li>
+      <li>광고 수익 정산은 선별된 크리에이터만 하는 시범 운영이라 요율이 공개되지 않았다.</li>
+      <li>모든 리소스를 ZIP 번들에 담아야 하고, 외부 통신과 외부 링크는 금지다.</li>
+    </ul>
+
+    <p>세 번째가 제일 무겁다. 지금 게임 중엔 서버를 안 쓰는 「나의 이상형은?」이 그나마 맞다.</p>
+
+    <div class="tip">
+      <span class="tip-t">💡 잠깐! Early Access가 뭐야?</span>
+      정식 공개 전에 초대받은 사람만 써 보는 단계다. 문이 좁은 대신, 들어가면 경쟁자가 적다. 지금 유튜브 게임은 이 단계라 아무나 올릴 수는 없다.
+    </div>
+
+    <p>두 곳은 당장의 수익보다 <strong>앞으로 도전하고 싶은 채널</strong>로 보고 있다. 사업자 등록과 등급분류, 번들 작업이 남아 있어서 순서를 미뤘을 뿐이다.</p>
+
+    <hr>
+
+    <h2>5. 그래서 지금 뭘 할까</h2>
+
+    <p>다섯 곳을 놓고 보면 역할이 겹치지 않는다.</p>
+
+    <ul>
+      <li>돈이 실제로 들어온 곳은 짠앱 상금 하나</li>
+      <li>게임을 고쳐 준 건 드림보트 리뷰</li>
+      <li>검은망고는 조용하고, 토스·유튜브는 조건이 남았다</li>
+    </ul>
+
+    <p>그래서 순서를 이렇게 잡았다. 내 사이트에 애드센스와 외부 유입을 붙이고, 드림보트 리뷰로 게임을 깎고, 짠앱 순위로 만드는 재미를 챙긴다. 토스와 유튜브는 그다음이다.</p>
+
+    <p>채널을 늘리는 건 쉽다. 어려운 건 채널마다 사람이 있게 만드는 일이다. 사람이 없는 곳엔 다섯 개를 올려도 숫자만 다섯 배가 된다.</p>
+
+    <hr>
+
+    <p>지금도 챗GPT로 새 게임을 하나 개발 중이다. 이 글을 쓰는 동안에도 조금씩 손대고 있다. 빨리 완성해서 공개하고 싶다.</p>
+
+    <p>다음에 이 자리에 그 게임 이야기가 올라올 때, 다섯 곳 중 어디에 먼저 올렸고 숫자가 어떻게 나왔는지 같이 적을 생각이다.</p>
+
+    <div class="link-box"><p>👉 세 게임 모아 보기 — <a href="https://decisionmaker.kr/apps.html" target="_blank" rel="noopener">decisionmaker.kr/apps.html</a><br>👉 드림보트 프로필 — <a href="https://dreamboat.kr/u/decisionmaker" target="_blank" rel="noopener">dreamboat.kr/u/decisionmaker</a></p></div>
+
+    <p>채널은 다섯 개인데, 아직 돈이 되는 건 한 곳이다. 나머지 네 곳은 다음 판을 위해 적어 둔다.</p>
+  </div>
+
+  <div class="back">
+    <a class="btn-line" href="https://decisionmaker.kr/log.html">← 작업일지 목록으로</a>
+    <a class="btn-ghost" href="https://decisionmaker.kr/">메인으로</a>
+  </div>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-in">
+    <nav class="foot-nav" aria-label="사이트 정보">
+      <a href="/">홈</a>
+      <a href="/log.html">작업일지</a>
+      <a href="/about.html">About</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="https://pastlife.decisionmaker.kr/">나의 전생은?</a>
+      <a href="https://career.decisionmaker.kr/">나의 직업은?</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="mailto:sk@decisionmaker.kr">문의 sk@decisionmaker.kr</a>
+      <a class="support" href="https://buymeacoffee.com/beingwell" target="_blank" rel="noopener noreferrer">☕ 후원하기</a>
+    </nav>
+    <p class="foot-copy">© 2026 DecisionMaker · 엉뚱한 개발자의 작업일지</p>
+  </div>
+</footer>
+</div>
+<script defer src="/site-track.js"></script>
+</body>
+</html>
