@@ -8,10 +8,18 @@
     <copyright>© 2026 DecisionMaker</copyright>
     <managingEditor>sk@decisionmaker.kr (엉뚱한 개발자)</managingEditor>
     <generator>DecisionMaker 작업일지</generator>
-    <lastBuildDate>Thu, 17 Dec 2026 17:20:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 06:30:00 +0900</lastBuildDate>
     <atom:link href="https://decisionmaker.kr/rss.xml" rel="self" type="application/rss+xml" />
     <!-- 새 글은 최신 글이 위로 오도록 아래 형식의 <item> 을 추가합니다.
          (제목·설명의 &, <, > 는 &amp; &lt; &gt; 로 바꿔 주세요.) -->
+    <item>
+      <title>나의 이상형은? Vol. 1 — 121개 에셋 대이동과 짠왕 2등의 시작</title>
+      <link>https://decisionmaker.kr/log/ideal-type-vol1-assets-121.html</link>
+      <guid isPermaLink="true">https://decisionmaker.kr/log/ideal-type-vol1-assets-121.html</guid>
+      <description>이상형을 설문 대신 7년 육성으로 물은 「나의 이상형은?」. 35MB 단일 HTML을 그림·음원 121개로 떼어 내 GitHub Pages에 올리고, 프린세스 메이커식 가로 풀버전을 접어 390px 세로 v9.15로 배포했다. 골드를 만원으로 통일한 v9.16과 짠앱 3주차 짠왕 2등 1만 원까지의 기록.</description>
+      <category>개발일지</category>
+      <pubDate>Fri, 18 Dec 2026 06:30:00 +0900</pubDate>
+    </item>
     <item>
       <title>내 게임 어디에 올려야 돈이 될까? — 짠앱·드림보트·검은망고·토스·유튜브 비교기</title>
       <link>https://decisionmaker.kr/log/game-platforms-compare-5.html</link>
