@@ -8,10 +8,18 @@
     <copyright>© 2026 DecisionMaker</copyright>
     <managingEditor>sk@decisionmaker.kr (엉뚱한 개발자)</managingEditor>
     <generator>DecisionMaker 작업일지</generator>
-    <lastBuildDate>Thu, 17 Dec 2026 14:20:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 14:30:00 +0900</lastBuildDate>
     <atom:link href="https://decisionmaker.kr/rss.xml" rel="self" type="application/rss+xml" />
     <!-- 새 글은 최신 글이 위로 오도록 아래 형식의 <item> 을 추가합니다.
          (제목·설명의 &, <, > 는 &amp; &lt; &gt; 로 바꿔 주세요.) -->
+    <item>
+      <title>1원이라도 벌어보자 — 수익 0원 시절, AI 월세 9만 원 막기 (프롤로그)</title>
+      <link>https://decisionmaker.kr/log/monetization-prologue-ai-cost.html</link>
+      <guid isPermaLink="true">https://decisionmaker.kr/log/monetization-prologue-ai-cost.html</guid>
+      <description>첫 수익 1만 원이 들어오기 직전, 수익 0원 시절에 적어 둔 초반 생존기. ChatGPT Plus·Genspark·Grok·Kling 구독료를 까 보고, GitHub Pages와 ImprovMX 무료 포워딩으로 호스팅·메일을 0원으로 막은 뒤 애드센스와 짠앱 첫 도전에 나섰던 기록.</description>
+      <category>개발일지</category>
+      <pubDate>Thu, 17 Dec 2026 14:30:00 +0900</pubDate>
+    </item>
     <item>
       <title>나의 전생은? Vol. 1 — AI 팀원들과 밤샘 결사, 21종 전생 탄생기</title>
       <link>https://decisionmaker.kr/log/past-life-vol1-birth.html</link>
