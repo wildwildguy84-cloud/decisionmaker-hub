@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>운세 게임 2,560경로, 유저 리뷰로 고치다</title>
+<meta name="description" content="점신으로 오늘의 운세를 보다가 그날 밤에 만들어 배포한 「나의 운세는?」. 행복한 사람에겐 행운을 덜 주고 지금 힘든 사람에겐 행운을 크게 채우는 다섯 결과, 2,560경로를 파이썬으로 전수 검증해 고르게 나눈 과정, 유저가 짚은 네 가지를 고친 v1.1 기록.">
+<meta name="author" content="엉뚱한 개발자">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://decisionmaker.kr/log/fortune-2560-paths-v11.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DecisionMaker">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2,560갈래 운명을 고르게 나눈 밤 — 「나의 운세는?」 v1.1">
+<meta property="og:description" content="점신으로 오늘의 운세를 보다가 그날 밤에 만들어 배포한 「나의 운세는?」. 행복한 사람에겐 행운을 덜 주고 지금 힘든 사람에겐 행운을 크게 채우는 다섯 결과, 2,560경로를 파이썬으로 전수 검증해 고르게 나눈 과정, 유저가 짚은 네 가지를 고친 v1.1 기록.">
+<meta property="og:url" content="https://decisionmaker.kr/log/fortune-2560-paths-v11.html">
+<meta property="og:image" content="https://decisionmaker.kr/log/img/fortune-cover-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="「나의 운세는?」 표지 — 오늘 밤 꿈이 건네는 행운의 토템과 결과 다섯 가지">
+<meta property="article:published_time" content="2026-12-17T09:35:00+09:00">
+<meta property="article:modified_time" content="2026-12-17T09:35:00+09:00">
+<meta property="article:section" content="개발일지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2,560갈래 운명을 고르게 나눈 밤 — 「나의 운세는?」 v1.1">
+<meta name="twitter:description" content="점신으로 오늘의 운세를 보다가 그날 밤에 만든 「나의 운세는?」. 2,560경로를 파이썬으로 전수 검증해 고르게 나누고, 유저 리뷰가 짚은 네 가지를 고친 v1.1 기록.">
+<meta name="twitter:image" content="https://decisionmaker.kr/log/img/fortune-cover-og.jpg">
+
+<link rel="alternate" type="application/rss+xml" title="엉뚱한 개발자의 작업일지 RSS" href="https://decisionmaker.kr/rss.xml">
+<link rel="sitemap" type="application/xml" href="https://decisionmaker.kr/sitemap.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f8f9fb'/%3E%3Cpath d='M16 5l3.2 7.5 8.1.7-6.1 5.4 1.8 7.9-7-4.2-7 4.2 1.8-7.9-6.1-5.4 8.1-.7z' fill='%230f172a'/%3E%3C/svg%3E">
+
+<!-- 애드센스 사이트 코드 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6250048545024645" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "2,560갈래 운명을 고르게 나눈 밤 — 「나의 운세는?」 v1.1",
+  "description": "점신으로 오늘의 운세를 보다가 그날 밤에 만들어 배포한 「나의 운세는?」. 행복한 사람에겐 행운을 덜 주고 지금 힘든 사람에겐 행운을 크게 채우는 다섯 결과, 2,560경로를 파이썬으로 전수 검증해 고르게 나눈 과정, 유저가 짚은 네 가지를 고친 v1.1 기록.",
+  "datePublished": "2026-12-17T09:35:00+09:00",
+  "dateModified": "2026-12-17T09:35:00+09:00",
+  "inLanguage": "ko-KR",
+  "articleSection": "개발일지",
+  "keywords": "나의 운세는, 웹게임, 유저 리뷰, 드림보트, 1인 개발, 2,560경로, 결정론, 타로, 운세 테스트, decisionmaker",
+  "author": {
+    "@type": "Person",
+    "name": "엉뚱한 개발자",
+    "url": "https://decisionmaker.kr/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DecisionMaker",
+    "url": "https://decisionmaker.kr/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://decisionmaker.kr/log/fortune-2560-paths-v11.html"
+  },
+  "image": "https://decisionmaker.kr/log/img/fortune-cover-og.jpg"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "decisionmaker.kr", "item": "https://decisionmaker.kr/" },
+    { "@type": "ListItem", "position": 2, "name": "엉뚱한 개발자의 작업일지", "item": "https://decisionmaker.kr/log.html" },
+    { "@type": "ListItem", "position": 3, "name": "2,560갈래 운명을 고르게 나눈 밤 — 「나의 운세는?」 v1.1", "item": "https://decisionmaker.kr/log/fortune-2560-paths-v11.html" }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="https://decisionmaker.kr/"><span class="mark" aria-hidden="true">&#10022;</span>DecisionMaker</a>
+</header>
+
+<nav class="gnb" aria-label="주요 메뉴">
+  <div class="gnb-in">
+    <a href="https://decisionmaker.kr/">Home</a>
+    <a href="https://decisionmaker.kr/apps.html">Apps &amp; Games</a>
+    <a href="https://decisionmaker.kr/log.html" aria-current="page">Devlog</a>
+    <a href="https://decisionmaker.kr/about.html">About</a>
+    <a href="https://decisionmaker.kr/faq.html">FAQ</a>
+  </div>
+</nav>
+
+<div class="wrap wrap-article">
+
+<main>
+<article class="detail">
+  <div class="d-head">
+    <span class="badge">개발일지</span>
+    <h1>2,560갈래 운명을 고르게 나눈 밤 — 「나의 운세는?」 v1.1</h1>
+    <div class="d-meta">2026.12.17 · 엉뚱한 개발자의 작업일지</div>
+  </div>
+
+  <div class="article">
+    <p>12월 13일 저녁, 폰으로 오늘의 운세를 보고 있었다. 점신이라는 앱이다. 별자리 운세부터 오늘의 금전운까지 줄줄이 읽다가 문득 이런 생각이 들었다. 어, 이거 나도 만들어 보고 싶은데.</p>
+
+    <p>그날 오후 기획을 잡고 밤까지 만들었다. 해가 진 뒤에 주소가 열렸다. <strong>fortune.decisionmaker.kr</strong>, 「나의 운세는?」이다. 잠들기 전에 꿈속 갈림길을 일곱 번 고르면 결과 카드 한 장이 나오는 게임이다.</p>
+
+    <p>새로 만들 때마다 같은 실수를 반복하지 않으려고, 시작 전에 기존 세 게임의 흠부터 적어 봤다. 읽을 글자가 많아 피곤하고, 폰에서 잘리고, 공유할 이유가 약하다. 이번엔 그 셋을 먼저 지우고 시작했다.</p>
+
+    <figure>
+    <img src="https://decisionmaker.kr/log/img/fortune-cover-og.jpg" alt="「나의 운세는?」 표지 — 오늘 밤 꿈이 건네는 행운의 토템과 결과 다섯 가지" width="1200" height="630">
+    <figcaption>「나의 운세는?」 표지 — 꿈속 일곱 번의 선택으로 오늘의 행운의 색과 동물 토템을 찾는 웹게임</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2>행운은 덜 줘도 괜찮은 사람들</h2>
+
+    <p>결과는 다섯 가지다. 온전한 행복, 따뜻한 여유, 절묘한 균형, 설레는 도약, 거침없는 행운. 이름부터가 좋다·나쁘다로 갈라지지 않는다. 처음부터 행복과 행운을 따로 세는 쪽으로 잡았다.</p>
+
+    <p>인터뷰에서 이렇게 답했다.</p>
+
+    <blockquote>"행복한 사람은 이미 행복하니까 행운이 좀 덜 있어도 행복하지 않나. 그리고 현재가 행복하지 않은 사람은 행운을 빌어주고 싶었다. 근데 그거를 유저가 모르는 편이 재밌다고 생각했다."</blockquote>
+
+    <p>행복이 가득한 사람에게는 행운이 조금 비어도 된다. 지금 행복이 잠시 쉬고 있는 사람에게는 행운을 크게 채워 준다. 운세가 가장 센 「거침없는 행운」 카드에 붙는 문장이 "행운은 도전하는 사람의 몫입니다"인 이유도 그래서다. 축하가 아니라 응원인 셈이다.</p>
+
+    <p>그래서 카드 아래 붙어 있던 힌트부터 뺐다. '머무는 쪽', '나아가는 쪽'. 힌트가 눈에 보이면 사람은 자기 마음 대신 힌트를 고른다. 결과가 어떻게 나오는지 모른 채 고르는 편이 재밌다고 봤다.</p>
+
+    <hr>
+
+    <h2>2,560갈래를 고르게 나눈 밤</h2>
+
+    <p>문제는 균형이었다. 문항마다 점수를 다르게 주고 그 합으로 다섯 칸을 나누면, 사람이 몰리는 칸과 아무도 안 가는 칸이 생긴다. 그래서 일곱 문항에 1·2·2·2·3·3·4점을 주고, 합계 17점을 5·7·9·11에서 끊었다. 다섯 칸은 26·24·28·24·26으로 갈렸다. 가장 적은 칸이 18.8%, 가장 많은 칸이 21.9%다.</p>
+
+    <p>여기에 기분 4종과 '지금 가장 먼저 떠오르는 사람' 5종을 곱하면 2,560갈래다. 파이썬으로 전부 돌려 봤다. 결과는 520·480·560·480·520, 행운의 색 8종은 각각 320번, 동물 토템 7종은 320~384번. 빈 칸은 0개였다.</p>
+
+    <div class="tip">
+      <span class="tip-t">💡 잠깐! 가중치·컷오프·전수 검증이 뭐야?</span>
+      문항마다 몇 점을 줄지 정한 값이 가중치, 점수 합이 어디서 갈리는지 정한 기준선이 컷오프다. 전수 검증은 2,560가지를 하나도 빼지 않고 전부 실행해 세어 보는 일이다. 몇 개만 뽑아 확인하는 것과는 다르다.
+    </div>
+
+    <p>드림보트 운영자가 "같은 기분에 같은 카드를 고르면 결과가 항상 같냐"고 물어서 코드를 확인해 답했다. 맞다. 입력값만으로 결과가 정해진다. 새로고침해도 운명은 바뀌지 않는다.</p>
+
+    <hr>
+
+    <h2>세 판 해 본 사람이 네 가지를 짚었다</h2>
+
+    <p>12월 14일, 드림보트 「나의 운세는?」 페이지에 첫 리뷰가 붙었다. 히든게임님이 세 판을 플레이하고 수채화 톤과 행운의 색 포인트, 진행 막대를 칭찬한 뒤 아쉬운 점을 네 개 적어 줬다.</p>
+
+    <ul>
+      <li>'행복 0% / 행운 100%' 비율이 차갑게 읽힌다</li>
+      <li>3·4번째 꿈 문장이 마침표로 끝나 흐름이 멈칫한다</li>
+      <li>앞으로 돌아갈 '이전' 버튼이 없다</li>
+      <li>PC 크롬에서 공유 버튼이 아무 반응이 없다</li>
+    </ul>
+
+    <p>전부 맞는 말이었다. 첫 번째는 내가 만든 화면인데도 그렇게 읽어 본 적이 없었다. 숫자로 채운 막대는 정확하지만 다정하지는 않다.</p>
+
+    <p>12월 16일 아침, 네 가지를 한 번에 고쳐 v1.1로 올렸다. 0%는 '잠시 쉼', 100%는 '가득'으로 바꿨다. 3·4번째 문장은 호흡을 맞췄고, '← 이전' 버튼을 붙여 점수가 다시 계산되게 했다. PC에서는 클립보드에 복사하고 토스트로 알려 준다.</p>
+
+    <figure>
+    <img src="https://decisionmaker.kr/log/img/fortune-v11-result.jpg" alt="v1.1 결과 화면 — 행복 0% '잠시 쉼', 행운 100% '가득'" width="780" height="1688">
+    <figcaption>v1.1 결과 화면 — 행복 0%는 '잠시 쉼', 행운 100%는 '가득'. 행운의 색과 동물 토템이 함께 나온다</figcaption>
+    </figure>
+
+    <p>전생 게임에서 정한 원칙도 하나 보탰다. 결과 화면에 <strong>'이 운세로 이어진 선택'</strong> 세 줄. 일곱 번의 선택 중 어디가 이 결과를 만들었는지 짚어 준다. 결과를 넘길 때마다 따라오던 가이드도 접어서 화면 끝으로 옮겼다.</p>
+
+    <p>리뷰를 받고 든 생각은 이랬다.</p>
+
+    <blockquote>"사람들이 꽤 진지하게 이걸 해줘서 좋았고 책임감이 생겼다."</blockquote>
+
+    <p>세 판을 해 준 사람은 나보다 이 게임을 오래 들여다본 셈이다. 만든 사람은 자기가 아는 화면만 계속 보게 되니까.</p>
+
+    <hr>
+
+    <p>운세는 맞히는 게임이 아니다. 밤에 잠깐 열어서 카드 한 장에 한 번 웃고 닫는 물건이다. 세 판을 해 준 사람이 있었다는 건 그 물건이 이미 쓸모를 증명했다는 뜻이다.</p>
+
+    <p>결과를 손으로 넘기게 하고, 결과 화면에 이어진 선택을 짚어 주는 것. 이제 게임을 만들 때마다 기본값으로 넣는 두 가지다. 다음 차례는 「나의 직업은?」이다.</p>
+
+    <div class="link-box"><p>👉 「나의 운세는?」 v1.1 — <a href="https://fortune.decisionmaker.kr" target="_blank" rel="noopener">fortune.decisionmaker.kr</a><br>👉 세 테스트는 <a href="https://decisionmaker.kr/apps.html" target="_blank" rel="noopener">decisionmaker.kr/apps.html</a> 에서 한 번에</p></div>
+
+    <p>행운이 가득한 날에도, 잠시 쉼인 날에도 이 게임이 하는 말은 하나다. 오늘 하루도 고르는 사람의 편이라고.</p>
+  </div>
+
+  <div class="back">
+    <a class="btn-line" href="https://decisionmaker.kr/log.html">← 작업일지 목록으로</a>
+    <a class="btn-ghost" href="https://decisionmaker.kr/">메인으로</a>
+  </div>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-in">
+    <nav class="foot-nav" aria-label="사이트 정보">
+      <a href="/">홈</a>
+      <a href="/log.html">작업일지</a>
+      <a href="/about.html">About</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="https://pastlife.decisionmaker.kr/">나의 전생은?</a>
+      <a href="https://career.decisionmaker.kr/">나의 직업은?</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="mailto:sk@decisionmaker.kr">문의 sk@decisionmaker.kr</a>
+      <a class="support" href="https://buymeacoffee.com/beingwell" target="_blank" rel="noopener noreferrer">☕ 후원하기</a>
+    </nav>
+    <p class="foot-copy">© 2026 DecisionMaker · 엉뚱한 개발자의 작업일지</p>
+  </div>
+</footer>
+</div>
+<script defer src="/site-track.js"></script>
+</body>
+</html>
