@@ -8,10 +8,18 @@
     <copyright>© 2026 DecisionMaker</copyright>
     <managingEditor>sk@decisionmaker.kr (엉뚱한 개발자)</managingEditor>
     <generator>DecisionMaker 작업일지</generator>
-    <lastBuildDate>Fri, 18 Dec 2026 06:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 09:00:00 +0900</lastBuildDate>
     <atom:link href="https://decisionmaker.kr/rss.xml" rel="self" type="application/rss+xml" />
     <!-- 새 글은 최신 글이 위로 오도록 아래 형식의 <item> 을 추가합니다.
          (제목·설명의 &, <, > 는 &amp; &lt; &gt; 로 바꿔 주세요.) -->
+    <item>
+      <title>젤리대전 — 세균전·상어·미사일, 하루 만의 제작기</title>
+      <link>https://decisionmaker.kr/log/jelly-battle-one-day-build.html</link>
+      <guid isPermaLink="true">https://decisionmaker.kr/log/jelly-battle-one-day-build.html</guid>
+      <description>부모님이 부담 없이 즐길 게임을 만들고 싶어 하루 만에 만든 8×8 보드게임 「젤리대전」. 상대 젤리를 바꾼 누적 개수로 승부를 가르고, 시뮬레이션으로 밸런스를 잡았다. 상어·미사일 아이템과 유령 젤리 버그를 지나, '규칙이 너무 어렵다'는 가족의 한마디에 스와이프를 덜어 내기까지.</description>
+      <category>개발일지</category>
+      <pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
     <item>
       <title>나의 이상형은? Vol. 1 — 121개 에셋 대이동과 짠왕 2등의 시작</title>
       <link>https://decisionmaker.kr/log/ideal-type-vol1-assets-121.html</link>
