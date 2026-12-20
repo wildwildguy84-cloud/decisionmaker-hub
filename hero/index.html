@@ -271,6 +271,14 @@
       <div class="axes-list" id="axesList"></div>
       <div class="led-title" data-i18n="keyChoicesTitle">이 결과로 이어진 선택</div>
       <div class="led-list" id="ledList"></div>
+      <button class="led-toggle" id="ledToggle" type="button" aria-expanded="false" aria-controls="ledAll">
+        <span id="ledToggleText" data-i18n="ledShowAll">내가 고른 8개 선택 모두 보기</span>
+        <span class="led-toggle-arrow" id="ledToggleArrow" aria-hidden="true">▾</span>
+      </button>
+      <div class="led-all" id="ledAll" hidden>
+        <div class="led-all-note" data-i18n="ledAllNote">Q1~Q8 · 내가 고른 선택과 성향 기여</div>
+        <div class="led-all-list" id="ledAllList"></div>
+      </div>
     </div>
 
     <div class="result-actions" id="resultActions">

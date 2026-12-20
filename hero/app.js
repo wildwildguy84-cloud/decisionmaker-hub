@@ -120,6 +120,8 @@
       resultTag: '성향 판독 완료!', flipBtn: '카드 뒤집기', flipBackBtn: '앞면 보기',
       statsTitle: '능력치', skillTitle: '고유 능력', storyTitle: '고유 서사', rivalTitle: '호적수',
       axesTitle: '성향 판독', keyChoicesTitle: '이 결과로 이어진 선택',
+      ledShowAll: '내가 고른 8개 선택 모두 보기', ledHideAll: '접기',
+      ledAllNote: 'Q1~Q8 · 내가 고른 선택과 성향 기여',
       shareBtn: '공유하기', againBtn: '다시 도전',
       edgeGuard: '수호 쪽 경계', edgeShift: '변혁 쪽 경계',
       codexKicker: 'ORACLE COMICS · ROSTER', codexTitle: '40종 캐릭터 도감',
@@ -145,6 +147,8 @@
       resultTag: 'VERDICT IS IN!', flipBtn: 'FLIP CARD', flipBackBtn: 'FRONT OF CARD',
       statsTitle: 'STATS', skillTitle: 'SIGNATURE ABILITY', storyTitle: 'ORIGIN STORY', rivalTitle: 'RIVAL',
       axesTitle: 'TENDENCY READOUT', keyChoicesTitle: 'CHOICES THAT LED HERE',
+      ledShowAll: 'VIEW ALL 8 OF MY CHOICES', ledHideAll: 'COLLAPSE',
+      ledAllNote: 'Q1–Q8 · YOUR CHOICES AND TENDENCY CONTRIBUTION',
       shareBtn: 'SHARE', againBtn: 'PLAY AGAIN',
       edgeGuard: 'GUARD-LEANING EDGE', edgeShift: 'TRANSFORM-LEANING EDGE',
       codexKicker: 'ORACLE COMICS · ROSTER', codexTitle: 'THE 40 CHARACTERS',
@@ -175,6 +179,7 @@
     locked: false,
     timer: null,
     flipped: false,
+    choicesOpen: false,
     codexFilter: 'all',
     sheetCharId: null,
     rivalContext: null
@@ -469,6 +474,7 @@
     state.result = null;
     state.locked = false;
     state.flipped = false;
+    state.choicesOpen = false;
     $('flipCard').classList.remove('is-flipped');
     setScreen('quiz');
     renderQuestionView(true);
@@ -562,6 +568,7 @@
     state.result = state.quiz.getResult();
     if (!state.result) return;
     state.flipped = false;
+    state.choicesOpen = false;
     $('flipCard').classList.remove('is-flipped');
     setScreen('result');
     renderResult();
@@ -677,7 +684,49 @@
       '</div>';
     }
     $('ledList').innerHTML = ledHtml;
+
+    /* all 8 choices (collapsed by default) with each choice's tendency contribution */
+    var allHtml = '';
+    if (r.allChoices) {
+      for (var k = 0; k < r.allChoices.length; k++) {
+        var ac = r.allChoices[k];
+        var acScene = lang === 'ko' ? ac.q.sceneKo : ac.q.sceneEn;
+        var acLabel = lang === 'ko' ? ac.opt.labelKo : ac.opt.labelEn;
+        allHtml += '<div class="led-row led-all-row' + (ac.isKey ? ' is-key' : '') + '">' +
+          '<span class="led-no">Q' + ac.q.no + '</span>' +
+          '<div class="led-body">' +
+            '<div class="led-q">' + esc(acScene) + '</div>' +
+            '<div class="led-a">' + esc(acLabel) + '</div>' +
+          '</div>' +
+          '<span class="led-contrib" data-axis="' + ac.axis + '">' + esc(axisContribution(ac.axis, ac.delta)) + '</span>' +
+        '</div>';
+      }
+    }
+    $('ledAllList').innerHTML = allHtml;
+    applyLedToggle();
     $('resultStep').textContent = '8 / 8';
+  }
+
+  function axisContribution(axisKey, dv) {
+    var ax = null;
+    for (var i = 0; i < H.AXES.length; i++) if (H.AXES[i].key === axisKey) ax = H.AXES[i];
+    if (!ax) return '';
+    var posName = state.lang === 'ko' ? ax.posKo : ax.posEn;
+    var negName = state.lang === 'ko' ? ax.negKo : ax.negEn;
+    var label = dv > 0 ? posName : negName;
+    return label + ' ' + (dv > 0 ? '+' : '−') + Math.abs(dv);
+  }
+
+  function applyLedToggle() {
+    var btn = $('ledToggle');
+    var panel = $('ledAll');
+    if (!btn || !panel) return;
+    panel.hidden = !state.choicesOpen;
+    btn.setAttribute('aria-expanded', state.choicesOpen ? 'true' : 'false');
+    var txt = $('ledToggleText');
+    if (txt) txt.textContent = t(state.choicesOpen ? 'ledHideAll' : 'ledShowAll');
+    var arrow = $('ledToggleArrow');
+    if (arrow) arrow.textContent = state.choicesOpen ? '▴' : '▾';
   }
 
   function setFlipped(flipped) {
@@ -976,6 +1025,10 @@
     $('flipBackBtn').addEventListener('click', function () { setFlipped(false); });
     $('rivalBtn').addEventListener('click', function () {
       if (state.result) openRivalFor(state.result.char);
+    });
+    $('ledToggle').addEventListener('click', function () {
+      state.choicesOpen = !state.choicesOpen;
+      applyLedToggle();
     });
 
     $('codexFilters').addEventListener('click', function (ev) {

@@ -33,74 +33,74 @@
   var QUESTIONS = [
     {
       id: 'q1', no: 1, sceneKo: '찢어진 밤하늘', sceneEn: 'THE TORN SKY',
-      textKo: '자정, 도시 한복판의 하늘이 찢어지고 거대한 그림자가 내려앉는다. 골목에는 아직 대피하지 못한 사람들이 갇혀 있다.',
-      textEn: 'Midnight. The sky splits open above the city and a colossal shadow descends. People are still trapped in the alleys below.',
+      textKo: '자정, 하늘이 찢어지고 거대한 그림자가 내려앉는다. 골목엔 사람들이 갇혔다.',
+      textEn: 'Midnight. The sky splits open and a giant shadow falls. People are trapped in the alleys.',
       opts: [
-        { id: 'a', labelKo: '무너지는 건물을 두 어깨로 받치고, 마지막 사람이 빠져나갈 때까지 버틴다.', labelEn: 'I brace the collapsing building on my shoulders and hold until the last person is out.', delta: { A: 2 } },
-        { id: 'b', labelKo: '이 혼란을 기회로 삼아, 그림자의 힘을 빼앗아 도시의 새 주인이 된다.', labelEn: 'I turn the chaos to my advantage, seize the shadow power, and take the city for myself.', delta: { A: -2 } }
+        { id: 'a', labelKo: '무너지는 건물을 어깨로 받치고, 끝까지 버틴다.', labelEn: 'I hold up the collapsing building until everyone is out.', delta: { A: 2 } },
+        { id: 'b', labelKo: '그림자의 힘을 빼앗아 도시의 새 주인이 된다.', labelEn: 'I seize the shadow’s power and take the city for myself.', delta: { A: -2 } }
       ]
     },
     {
       id: 'q2', no: 2, sceneKo: '봉인된 지하', sceneEn: 'THE SEALED DOOR',
-      textKo: '도시 아래 잊힌 지하, 봉인된 문이 당신 앞에서 열린다. 안쪽에서 속삭임이 흘러나온다. “손을 대는 자에게, 도시의 모든 법을 다시 쓸 힘을 주겠다.”',
-      textEn: 'In a forgotten vault beneath the city, a sealed door swings open before you. A whisper drifts out: “Touch what lies inside, and you may rewrite every law of the city.”',
+      textKo: '지하의 봉인된 문이 열린다. “손댄 자에게 도시의 법을 다시 쓸 힘을 주겠다.”',
+      textEn: 'A sealed door opens underground. A whisper: “Touch it, and you can rewrite every law.”',
       opts: [
-        { id: 'a', labelKo: '문을 도로 닫고 봉인을 걸어, 이 힘이 세상에 나오지 못하게 지킨다.', labelEn: 'I shut the door and set the seal, keeping this power from ever reaching the world.', delta: { A: 2 } },
-        { id: 'b', labelKo: '봉인을 깨고, 낡은 법을 모두 걷어 내 내 이름으로 다시 쓴다.', labelEn: 'I break the seal, tear up the old laws, and write new ones in my own name.', delta: { A: -2 } }
+        { id: 'a', labelKo: '문을 닫고 봉인을 걸어 세상에 내보내지 않는다.', labelEn: 'I shut the door and seal the power away for good.', delta: { A: 2 } },
+        { id: 'b', labelKo: '봉인을 깨고, 내 이름으로 법을 다시 쓴다.', labelEn: 'I break the seal and rewrite the laws in my own name.', delta: { A: -2 } }
       ]
     },
     {
       id: 'q3', no: 3, sceneKo: '궐기한 광장', sceneEn: 'THE RISING SQUARE',
-      textKo: '부패한 지도자가 드러나자 광장의 시민들이 궐기했다. 곳곳에 불이 번지고 약탈이 이어져, 도시는 걷잡을 수 없는 혼란에 빠졌다.',
-      textEn: 'The corrupt leader has been exposed, and the square has risen in revolt. Fires and looting spread as the city slides into chaos.',
+      textKo: '부패한 지도자가 드러나자 시민들이 궐기했다. 불과 약탈이 도시를 삼킨다.',
+      textEn: 'The corrupt leader is exposed and the square rises. Fires and looting engulf the city.',
       opts: [
-        { id: 'a', labelKo: '거리를 먼저 수습하고, 지도자를 법정에 세워 도시를 다시 세운다.', labelEn: 'I bring the streets back under control and put the leader on trial — rebuild what was.', delta: { A: 1 } },
-        { id: 'b', labelKo: '이참에 도시를 통째로 허물고, 재 위에 내가 그리는 새 세상을 세운다.', labelEn: 'Let it all come down — from the ashes I raise a brand-new world as I see it.', delta: { A: -1 } }
+        { id: 'a', labelKo: '거리를 수습하고, 지도자를 법정에 세운다.', labelEn: 'I restore the streets and put the leader on trial.', delta: { A: 1 } },
+        { id: 'b', labelKo: '도시를 통째로 허물고, 재 위에 새 세상을 세운다.', labelEn: 'Let it all fall — I’ll build a new world from the ashes.', delta: { A: -1 } }
       ]
     },
     {
       id: 'q4', no: 4, sceneKo: '연맹의 규약집', sceneEn: 'THE LEAGUE CHARTER',
-      textKo: '도시 연맹에 합류한 첫날, 두꺼운 규약집을 받았다. 제1조 — “모든 출동은 본부의 승인을 받은 뒤에만 나선다.”',
-      textEn: 'First day in the City League, and they hand you a thick charter. Article One: “No mission begins without approval from headquarters.”',
+      textKo: '연맹 첫날, 두꺼운 규약집을 받았다. 제1조 — “출동은 본부 승인 뒤에만.”',
+      textEn: 'First day in the League: a thick charter. Article One — “No mission without headquarters’ approval.”',
       opts: [
-        { id: 'a', labelKo: '규약집에 서명하고, 지시가 떨어질 때까지 본부에서 기다린다.', labelEn: 'I sign the charter and wait at headquarters until the call comes through.', delta: { B: 1 } },
-        { id: 'b', labelKo: '규약집은 접어서 주머니에 넣고, 내가 옳다 싶으면 혼자 먼저 뛴다.', labelEn: 'I fold the charter into my pocket, and the moment I know I am right, I run in alone.', delta: { B: -1 } }
+        { id: 'a', labelKo: '규약집에 서명하고, 본부 지시를 기다린다.', labelEn: 'I sign the charter and wait for the call.', delta: { B: 1 } },
+        { id: 'b', labelKo: '규약집은 접어 넣고, 옳다 싶으면 먼저 뛴다.', labelEn: 'I pocket the charter and run in whenever I know I’m right.', delta: { B: -1 } }
       ]
     },
     {
       id: 'q5', no: 5, sceneKo: '검은 가면의 아지트', sceneEn: 'THE HIDEOUT',
-      textKo: '아지트 정문 앞, 안에는 인질과 경비병이 가득하다. 들어갈 문은 하나뿐이고, 경비병들은 당신의 얼굴을 알고 있다.',
-      textEn: 'At the hideout gate, hostages and a roomful of sentries wait inside. There is only one way in, and they all know your face.',
+      textKo: '아지트 문은 하나뿐. 안엔 인질과 경비병이 가득하고, 그들은 내 얼굴을 안다.',
+      textEn: 'One door. Hostages and sentries inside — and they all know your face.',
       opts: [
-        { id: 'a', labelKo: '문을 박차고 곧장 돌진해, 힘으로 밀어붙여 끝장을 본다.', labelEn: 'I kick the door in, charge straight ahead, and settle it with brute force.', delta: { C: 1 } },
-        { id: 'b', labelKo: '경비가 지칠 때까지 기다렸다가, 위장과 함정으로 안에서부터 무너뜨린다.', labelEn: 'I wait until the sentries tire, then slip in disguised and bring it down from within.', delta: { C: -1 } }
+        { id: 'a', labelKo: '문을 박차고 곧장 돌진해 힘으로 끝낸다.', labelEn: 'I kick the door in and settle it with brute force.', delta: { C: 1 } },
+        { id: 'b', labelKo: '위장해 잠입하고, 함정으로 안에서 무너뜨린다.', labelEn: 'I slip in disguised and bring it down from within.', delta: { C: -1 } }
       ]
     },
     {
       id: 'q6', no: 6, sceneKo: '가면이 벗겨진 밤', sceneEn: 'THE UNMASKED NIGHT',
-      textKo: '도시를 삼키려던 검은 가면이 무릎을 꿇었다. 그는 비웃으며 속삭인다. “법정에 세워 봐라. 난 세 번 만에 나오고, 네 증인들은 사라질 거다.”',
-      textEn: 'The masked mastermind who tried to swallow the city is on his knees. He sneers: “Take me to court. I will be out in three days, and your witnesses will disappear.”',
+      textKo: '검은 가면이 무릎을 꿇고 비웃는다. “법정에 세워 봐라. 난 사흘 만에 나오지.”',
+      textEn: 'The masked mastermind kneels, sneering: “Take me to court. I’ll be out in three days.”',
       opts: [
-        { id: 'a', labelKo: '법정까지 직접 끌고 가, 모든 죄를 세상이 보는 앞에서 묻는다.', labelEn: 'I drag him to court and make him answer for every crime before the whole city.', delta: { A: 1 } },
-        { id: 'b', labelKo: '재판은 기다려 줄 수 없다며, 그 자리에서 내 손으로 심판한다.', labelEn: 'I will not wait for a courtroom — I pass sentence on him right here, with my own hands.', delta: { A: -1 } }
+        { id: 'a', labelKo: '법정으로 끌고 가, 도시 앞에서 모든 죄를 묻는다.', labelEn: 'I drag him to court and make him answer before the whole city.', delta: { A: 1 } },
+        { id: 'b', labelKo: '재판은 사양한다. 이 자리에서 내 손으로 심판한다.', labelEn: 'No courtroom. I pass sentence right here, with my own hands.', delta: { A: -1 } }
       ]
     },
     {
       id: 'q7', no: 7, sceneKo: '최후의 결전', sceneEn: 'THE FINAL HOUR',
-      textKo: '최후의 결전을 앞둔 밤, 당신 곁의 동료가 적에게 사로잡혔다. 같은 시각, 도시 전체를 구할 단 한 번의 기회가 세 시간 뒤에 온다.',
-      textEn: 'The night before the final battle, your partner is taken by the enemy. At the same moment, the one chance to save the whole city arrives in three hours.',
+      textKo: '결전 전날 밤, 동료가 사로잡혔다. 세 시간 뒤, 도시를 구할 단 한 번의 기회.',
+      textEn: 'Your partner is captured the night before the final battle. In three hours: one chance to save the city.',
       opts: [
-        { id: 'a', labelKo: '기회는 놓치더라도, 지금 곁의 동료를 구하러 간다.', labelEn: 'The chance can wait — I go to save my partner now.', delta: { D: 1 } },
-        { id: 'b', labelKo: '동료도 도시를 바랄 거라 믿고, 결전의 자리로 향한다.', labelEn: 'I trust my partner wants the city saved too, and head for the final battle.', delta: { D: -1 } }
+        { id: 'a', labelKo: '기회는 접고, 지금 동료를 구하러 간다.', labelEn: 'The chance can wait. I go save my partner now.', delta: { D: 1 } },
+        { id: 'b', labelKo: '동료도 도시를 바랄 거라 믿고, 결전의 자리로 간다.', labelEn: 'I trust my partner wants the city saved too — and head to the battle.', delta: { D: -1 } }
       ]
     },
     {
       id: 'q8', no: 8, sceneKo: '야간 순찰', sceneEn: 'NIGHT PATROL',
-      textKo: '한밤중, 도시 반대편에서 경보가 울린다. 당신에게는 정해진 구역과 시간표, 무전 채널이 있다. 반대편은 다른 팀의 담당 구역이다.',
-      textEn: 'At midnight, an alarm sounds on the far side of the city. You have an assigned district, a schedule, and a radio channel. The far side belongs to another team.',
+      textKo: '한밤중, 반대편 구역에 경보가 울린다. 내 구역은 여기, 저쪽은 다른 팀 담당이다.',
+      textEn: 'Midnight. An alarm sounds on the far side of town. That district belongs to another team.',
       opts: [
-        { id: 'a', labelKo: '내 구역과 시간표를 지키고, 무전으로 본부에 상황을 알린다.', labelEn: 'I keep to my district and schedule, and report to headquarters on the radio.', delta: { B: 1 } },
-        { id: 'b', labelKo: '구역이고 뭐고 무시하고, 혼자 반대편 골목으로 뛰어넘어 간다.', labelEn: 'District or not, I leap across the rooftops and head over alone.', delta: { B: -1 } }
+        { id: 'a', labelKo: '내 구역을 지키고, 무전으로 본부에 알린다.', labelEn: 'I stay in my district and report to headquarters by radio.', delta: { B: 1 } },
+        { id: 'b', labelKo: '구역 따위 무시하고, 반대편 골목으로 뛰어간다.', labelEn: 'District or not, I head over alone.', delta: { B: -1 } }
       ]
     }
   ];
@@ -791,11 +791,27 @@
       rows.push({ q: qq, opt: opt, axis: axisKey, score: score, index: qi });
     }
     rows.sort(function (a, b) { return (b.score - a.score) || (a.index - b.index); });
-    var keyChoices = rows.slice(0, 3).map(function (r) { return { q: r.q, opt: r.opt, axis: r.axis }; });
+    var keyRows = rows.slice(0, 3);
+    var keyChoices = keyRows.map(function (r) { return { q: r.q, opt: r.opt, axis: r.axis }; });
+    var keySet = {};
+    for (var ki = 0; ki < keyRows.length; ki++) keySet[keyRows[ki].index] = true;
+
+    // all 8 choices in question order, with each choice's tendency contribution
+    var allChoices = [];
+    for (var ai2 = 0; ai2 < QUIZ_LENGTH; ai2++) {
+      var aq = QUESTIONS[ai2];
+      var aopt = null;
+      for (var aj = 0; aj < aq.opts.length; aj++) if (aq.opts[aj].id === answerList[ai2]) aopt = aq.opts[aj];
+      var aAxis = Object.keys(aopt.delta)[0];
+      allChoices.push({
+        q: aq, opt: aopt, axis: aAxis, delta: aopt.delta[aAxis],
+        isKey: !!keySet[ai2]
+      });
+    }
 
     return {
       char: char, rival: rival, faction: char.faction,
-      profile: prof, axisPct: pct, keyChoices: keyChoices,
+      profile: prof, axisPct: pct, keyChoices: keyChoices, allChoices: allChoices,
       answers: answerList.slice()
     };
   }
