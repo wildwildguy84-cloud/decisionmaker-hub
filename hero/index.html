@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2e8cf">
+  <title>HERO vs VILLAIN — 40종 오리지널 코믹북 성향 테스트 | DecisionMaker</title>
+  <meta name="description" content="8개의 질문으로 당신 안에 숨은 40명의 오리지널 영웅과 빌런을 깨웁니다. 히어로 15 · 다크 히어로 10 · 빌런 15 — 카드를 뒤집어 능력치와 고유 서사, 호적수까지 확인하는 코믹북 성향 테스트.">
+  <meta name="author" content="엉뚱한 개발자">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DecisionMaker">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="HERO vs VILLAIN — 40종 오리지널 코믹북 성향 테스트">
+  <meta property="og:description" content="8개의 질문으로 깨어나는 당신 안의 캐릭터. 40명의 오리지널 영웅과 빌런 중 당신은 누구일까요? 회원가입 없이 딱 8문항.">
+  <meta property="og:url" content="https://decisionmaker.kr/hero/">
+  <meta property="og:image" content="https://decisionmaker.kr/hero/og-hero.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="HERO vs VILLAIN — 40종 오리지널 코믹북 성향 테스트">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HERO vs VILLAIN — 40종 오리지널 코믹북 성향 테스트">
+  <meta name="twitter:description" content="8개의 질문으로 깨어나는 당신 안의 캐릭터. 40명의 오리지널 영웅과 빌런 중 당신은 누구일까요?">
+  <meta name="twitter:image" content="https://decisionmaker.kr/hero/og-hero.jpg">
+  <link rel="canonical" href="https://decisionmaker.kr/hero/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314110f'/%3E%3Cpath d='M16 5l3.2 7.5 8.1.7-6.1 5.4 1.8 7.9-7-4.2-7 4.2 1.8-7.9-6.1-5.4 8.1-.7z' fill='%23ffd21f'/%3E%3C/svg%3E">
+  <!-- 애드센스 사이트 코드 (사이트 승인 전에는 광고가 게재되지 않습니다) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6250048545024645" crossorigin="anonymous"></script>
+  <!-- GA4 · Clarity (?notrack · dm_track_off 이면 전송하지 않음) -->
+  <script>
+    (function () {
+      var off = false;
+      try { if (location.search.indexOf('notrack') >= 0) off = true; } catch (e) {}
+      try { if (localStorage.getItem('dm_track_off') === '1') off = true; } catch (e) {}
+      if (off) return;
+      try {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        gtag('js', new Date());
+        gtag('config', 'G-PKJFSR5489', { send_page_view: true, allow_google_signals: false, allow_ad_personalization_signals: false });
+        var s = document.createElement('script'); s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-PKJFSR5489';
+        document.head.appendChild(s);
+      } catch (e) {}
+      try {
+        (function (c, l, a, r, i, t, y) {
+          c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+          t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+          y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, 'clarity', 'script', 'zrb990sii6');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" class="app" data-screen="start">
+
+  <!-- ============================================================ MASTHEAD -->
+  <header class="masthead">
+    <div class="mast-brand">ORACLE COMICS</div>
+    <div class="mast-issue">ISSUE #1 · 40 ORIGINALS</div>
+    <div class="lang" id="langSwitch" role="group" aria-label="Language">
+      <button class="lang-btn is-on" id="langKo" type="button" data-lang="ko" aria-pressed="true">KO</button>
+      <button class="lang-btn" id="langEn" type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <!-- =============================================================== START -->
+  <section class="screen start-screen" id="screenStart" aria-label="HERO vs VILLAIN start">
+    <div class="cover" id="cover">
+      <!-- CSS/SVG placeholder cover (no external art needed); assets/cover.jpg overrides it when present -->
+      <div class="cover-art" id="coverArt" aria-hidden="true">
+        <div class="cover-side cover-side-hero"></div>
+        <div class="cover-side cover-side-villain"></div>
+        <div class="cover-rays" aria-hidden="true"></div>
+        <div class="cover-dots" aria-hidden="true"></div>
+        <div class="cover-glyph cover-glyph-hero" id="coverGlyphHero"></div>
+        <div class="cover-glyph cover-glyph-villain" id="coverGlyphVillain"></div>
+        <div class="cover-burst" aria-hidden="true"></div>
+      </div>
+      <img class="cover-img" id="coverImg" alt="" hidden>
+      <div class="cover-shade" aria-hidden="true"></div>
+
+      <div class="cover-logo" role="img" aria-label="HERO vs VILLAIN">
+        <span class="logo-hero">HERO</span>
+        <span class="logo-vs">VS</span>
+        <span class="logo-villain">VILLAIN</span>
+      </div>
+
+      <div class="caption-box cover-caption">
+        <span data-i18n="coverCaption">어느 날, 당신 안에서 40명의 영웅과 빌런이 깨어난다…</span>
+      </div>
+
+      <div class="speech cover-speech">
+        <span class="speech-tag">THE ORACLE</span>
+        <span data-i18n="startSpeech">8개의 질문으로 당신 안에 숨은 캐릭터를 깨웁니다. 히어로일지 빌런일지, 끝나야 압니다.</span>
+      </div>
+
+      <div class="cover-stamp">
+        <span data-i18n="coverSub">오리지널 코믹북 성향 테스트 · 딱 8문항</span>
+      </div>
+    </div>
+
+    <div class="cover-blurb" aria-hidden="true">
+      <div class="blurb-cell"><strong>8</strong><span data-i18n="promise1">개의 질문</span></div>
+      <div class="blurb-cell"><strong>40</strong><span data-i18n="promise2">명의 오리지널</span></div>
+      <div class="blurb-cell"><strong>0</strong><span data-i18n="promise3">개의 정답 힌트</span></div>
+    </div>
+
+    <div class="start-actions">
+      <button class="comic-btn btn-primary" id="startBtn" type="button">
+        <span data-i18n="startCta">성향 테스트 시작!</span>
+        <span class="btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <div class="start-sub-row">
+        <button class="comic-btn btn-secondary" id="codexBtn" type="button">
+          <span data-i18n="codexBtn">40종 캐릭터 도감 보기</span>
+        </button>
+      </div>
+      <div class="start-foot" data-i18n="startFoot">오리지널 캐릭터 40종 (히어로 15 · 다크 히어로 10 · 빌런 15) · 8문항</div>
+    </div>
+  </section>
+
+  <!-- ================================================================ QUIZ -->
+  <section class="screen quiz-screen" id="screenQuiz" aria-label="Questions" hidden>
+    <div class="page-head">
+      <button class="back-btn" id="quizBack" type="button" aria-label="Back">
+        <span aria-hidden="true">←</span> <span data-i18n="backBtn">이전</span>
+      </button>
+      <div class="q-count">
+        <span class="q-count-label" id="qCountLabel" data-i18n="questionLabel">질문</span>
+        <span class="q-num" id="qNum">1</span>
+        <span class="q-total">/ 8</span>
+      </div>
+      <div class="progress-dots" id="progressDots" aria-hidden="true"></div>
+    </div>
+
+    <div class="scene-strip">
+      <span class="scene-chip" id="qSceneNo">SCENE 01</span>
+      <span class="scene-name" id="qScene"></span>
+      <span class="sfx-badge" id="quizSfx" aria-hidden="true">WHOOSH!</span>
+    </div>
+
+    <div class="comic-page" id="questionPanel">
+      <figure class="oracle-cut" id="oracleCut">
+        <div class="oracle-cut-fallback" aria-hidden="true">
+          <span class="oc-rays"></span>
+          <span class="oc-orb"></span>
+          <span class="oc-dots"></span>
+        </div>
+        <img class="oracle-cut-img" id="oracleImg" alt="" hidden>
+        <figcaption class="oracle-cut-tag" aria-hidden="true">
+          <span class="ot-main">THE ORACLE</span>
+          <span class="ot-cut" id="oracleCutLabel">CUT 01</span>
+        </figcaption>
+      </figure>
+
+      <div class="q-bubble-zone">
+        <div class="q-speech" id="questionSpeech">
+          <div class="q-kicker" id="qKicker" data-i18n="oracleSays">오라클의 질문</div>
+          <p class="question-text" id="questionText" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="answer-zone">
+      <div class="answer-hint" data-i18n="answerHint">정답은 없어요. 오늘의 당신, 본능대로 골라 보세요.</div>
+      <div class="answer-list" id="answerList">
+        <button class="ans-btn" type="button" data-opt="a">
+          <span class="ans-letter" aria-hidden="true">A</span>
+          <span class="ans-label" id="optA"></span>
+        </button>
+        <button class="ans-btn" type="button" data-opt="b">
+          <span class="ans-letter" aria-hidden="true">B</span>
+          <span class="ans-label" id="optB"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================== RESULT -->
+  <section class="screen result-screen" id="screenResult" aria-label="Result" hidden>
+    <div class="page-head result-head">
+      <span class="result-tag" data-i18n="resultTag">성향 판독 완료!</span>
+      <span class="result-step" id="resultStep">8 / 8</span>
+    </div>
+
+    <div class="flip-scene" id="flipScene">
+      <div class="flip-card" id="flipCard">
+
+        <!-- FRONT -->
+        <div class="card-face card-front" id="cardFront">
+          <div class="art-frame" id="frontArt">
+            <div class="art-placeholder" id="frontPlaceholder"></div>
+            <img class="art-img" id="frontImg" alt="" hidden>
+            <div class="faction-badge" id="frontBadge">HERO</div>
+            <div class="card-no" id="frontNo">No. 01 / 40</div>
+            <div class="front-quote-wrap">
+              <div class="speech front-quote"><span id="frontQuote"></span></div>
+            </div>
+          </div>
+          <div class="nameplate">
+            <div class="nameplate-eyebrow" id="frontEyebrow"></div>
+            <h1 class="char-name" id="frontName" aria-live="polite"></h1>
+            <div class="char-sub" id="frontSub"></div>
+          </div>
+          <button class="comic-btn btn-flip" id="flipBtn" type="button">
+            <span data-i18n="flipBtn">카드 뒤집기</span>
+            <span class="btn-arrow" aria-hidden="true">↻</span>
+          </button>
+        </div>
+
+        <!-- BACK -->
+        <div class="card-face card-back" id="cardBack">
+          <div class="back-head">
+            <div class="back-badge" id="backBadge"></div>
+            <div class="back-name" id="backName"></div>
+          </div>
+
+          <div class="back-section stats-block">
+            <div class="section-title" data-i18n="statsTitle">능력치</div>
+            <div class="stats-list" id="statsList"></div>
+          </div>
+
+          <div class="back-section skill-block">
+            <div class="section-title" data-i18n="skillTitle">고유 능력</div>
+            <div class="skill-name" id="skillName"></div>
+            <p class="skill-desc" id="skillDesc"></p>
+          </div>
+
+          <div class="back-section story-block">
+            <div class="section-title" data-i18n="storyTitle">고유 서사</div>
+            <p class="story-text" id="storyText"></p>
+          </div>
+
+          <div class="back-section rival-block">
+            <div class="section-title" data-i18n="rivalTitle">호적수</div>
+            <button class="rival-card-btn" id="rivalBtn" type="button">
+              <span class="rival-thumb" id="rivalThumb"></span>
+              <span class="rival-texts">
+                <span class="rival-name" id="rivalName"></span>
+                <span class="rival-line" id="rivalLine"></span>
+              </span>
+              <span class="rival-arrow" aria-hidden="true">›</span>
+            </button>
+          </div>
+
+          <div class="back-stamp" aria-hidden="true">
+            <span class="bs-line"></span>
+            <span class="bs-text">ORACLE COMICS · ORIGINAL 40</span>
+            <span class="bs-bars"></span>
+          </div>
+
+          <button class="comic-btn btn-flip btn-flip-back" id="flipBackBtn" type="button">
+            <span data-i18n="flipBackBtn">카드 앞면 보기</span>
+            <span class="btn-arrow" aria-hidden="true">↺</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="caption-box verdict-line" id="verdictLine"></div>
+
+    <div class="readout" id="readout">
+      <div class="readout-head">
+        <span class="readout-title" data-i18n="axesTitle">성향 판독</span>
+        <span class="readout-faction" id="readoutFaction"></span>
+      </div>
+      <div class="axes-list" id="axesList"></div>
+      <div class="led-title" data-i18n="keyChoicesTitle">이 결과로 이어진 선택</div>
+      <div class="led-list" id="ledList"></div>
+    </div>
+
+    <div class="result-actions" id="resultActions">
+      <button class="comic-btn btn-primary" id="shareBtn" type="button" aria-label="Share result">
+        <span class="share-ico" aria-hidden="true">↗</span>
+        <span data-i18n="shareBtn">공유하기</span>
+      </button>
+      <div class="result-sub-actions">
+        <button class="comic-btn btn-mini btn-dark" id="againBtn" type="button" data-i18n="againBtn">다시 도전</button>
+        <button class="comic-btn btn-mini btn-ghost-dark" id="codexBtn2" type="button" data-i18n="codexBtnShort">40종 도감</button>
+      </div>
+    </div>
+
+    <div class="result-footer" id="resultFooter">
+      <a class="comic-btn btn-mini btn-ghost-dark result-apps-link" id="appsLink" href="https://decisionmaker.kr/apps.html">
+        <span aria-hidden="true">←</span>
+        <span data-i18n="backToApps">Apps &amp; Games로 돌아가기</span>
+      </a>
+      <a class="result-support" id="supportLink" href="https://buymeacoffee.com/beingwell" target="_blank" rel="noopener noreferrer">
+        <span data-i18n="supportLink">☕ 개발자 응원하기 (커피 한 잔)</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- comic toast -->
+  <div class="comic-toast" id="comicToast" role="status" aria-live="polite" hidden></div>
+
+  <!-- =================================================== CODEX (40 PREVIEW) -->
+  <div class="modal" id="codexModal" hidden role="dialog" aria-modal="true" aria-labelledby="codexTitle">
+    <div class="modal-card codex-card">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker" data-i18n="codexKicker">ORACLE COMICS · ROSTER</div>
+          <h2 class="modal-title" id="codexTitle" data-i18n="codexTitle">40종 캐릭터 도감</h2>
+        </div>
+        <button class="modal-x" type="button" data-close="codexModal" aria-label="Close">×</button>
+      </div>
+      <div class="codex-filters" id="codexFilters">
+        <button class="codex-chip is-on" type="button" data-filter="all" data-i18n="filterAll">전체 40</button>
+        <button class="codex-chip" type="button" data-filter="hero" data-i18n="filterHero">히어로 15</button>
+        <button class="codex-chip" type="button" data-filter="dark" data-i18n="filterDark">다크 히어로 10</button>
+        <button class="codex-chip" type="button" data-filter="villain" data-i18n="filterVillain">빌런 15</button>
+      </div>
+      <div class="modal-body codex-body">
+        <div class="codex-grid" id="codexGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================== CHARACTER SHEET MODAL -->
+  <div class="modal modal-top" id="charModal" hidden role="dialog" aria-modal="true" aria-labelledby="charSheetName">
+    <div class="modal-card sheet-card">
+      <div class="modal-head sheet-floating-head">
+        <span class="modal-kicker" data-i18n="sheetKicker">CHARACTER FILE</span>
+        <button class="modal-x" type="button" data-close="charModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body sheet-body" id="charSheetBody"></div>
+    </div>
+  </div>
+
+  <!-- ================================================== RIVAL PREVIEW MODAL -->
+  <div class="modal modal-top" id="rivalModal" hidden role="dialog" aria-modal="true" aria-labelledby="rivalModalTitle">
+    <div class="modal-card rival-preview-card">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker" data-i18n="rivalKicker">RIVAL PREVIEW</div>
+          <h2 class="modal-title" id="rivalModalTitle" data-i18n="rivalModalTitle">나의 호적수</h2>
+        </div>
+        <button class="modal-x" type="button" data-close="rivalModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="rivalPreviewBody"></div>
+      <div class="rival-preview-actions">
+        <button class="comic-btn btn-mini btn-primary" id="rivalOpenFull" type="button" data-i18n="rivalOpen">전체 프로필 보기</button>
+        <button class="comic-btn btn-mini btn-ghost-dark" type="button" data-close="rivalModal" data-i18n="close">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================================================== SHARE SHEET -->
+  <div class="modal" id="shareModal" hidden role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="modal-card share-card">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker" data-i18n="shareKicker">SHARE TEXT</div>
+          <h2 class="modal-title" id="shareTitle" data-i18n="shareTitle">친구에게 보내기</h2>
+        </div>
+        <button class="modal-x" type="button" data-close="shareModal" aria-label="Close">×</button>
+      </div>
+      <p class="modal-sub" data-i18n="shareSheetSub">아래 문구를 길게 눌러 복사해 친구에게 보내 줘!</p>
+      <div class="share-text" id="shareText" tabindex="0"></div>
+      <button class="comic-btn btn-mini btn-dark modal-done" type="button" data-close="shareModal" data-i18n="shareClose">확인</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
