@@ -8,10 +8,18 @@
     <copyright>© 2026 DecisionMaker</copyright>
     <managingEditor>sk@decisionmaker.kr (엉뚱한 개발자)</managingEditor>
     <generator>DecisionMaker 작업일지</generator>
-    <lastBuildDate>Sat, 19 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 06:30:00 +0900</lastBuildDate>
     <atom:link href="https://decisionmaker.kr/rss.xml" rel="self" type="application/rss+xml" />
     <!-- 새 글은 최신 글이 위로 오도록 아래 형식의 <item> 을 추가합니다.
          (제목·설명의 &, <, > 는 &amp; &lt; &gt; 로 바꿔 주세요.) -->
+    <item>
+      <title>HERO vs VILLAIN — 마블·DC 32명을 버리고 오리지널 40종을 벼려낸 날</title>
+      <link>https://decisionmaker.kr/log/hero-vs-villain-40-originals.html</link>
+      <guid isPermaLink="true">https://decisionmaker.kr/log/hero-vs-villain-40-originals.html</guid>
+      <description>둠스데이 보다 짜증이 나서 시작한 코믹북 마인드리딩 게임 「HERO vs VILLAIN」. 마블·DC 32명으로 시작했다가 저작권·상표권 리스크를 짚고 35장을 전부 버렸다. 지키는 쪽과 바꾸는 쪽 5:5의 다크 히어로, 호적수 20쌍, 오리지널 40종을 벼려낸 하루의 기록.</description>
+      <category>개발일지</category>
+      <pubDate>Mon, 21 Dec 2026 06:30:00 +0900</pubDate>
+    </item>
     <item>
       <title>젤리대전 — 세균전·상어·미사일, 하루 만의 제작기</title>
       <link>https://decisionmaker.kr/log/jelly-battle-one-day-build.html</link>
