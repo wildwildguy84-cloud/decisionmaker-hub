@@ -217,7 +217,6 @@
   /* Four 16:9 comic-book cuts of the Oracle's crystal orb, one per two questions:
    * q1-q2 -> oracle_q1, q3-q4 -> oracle_q2, q5-q6 -> oracle_q3, q7-q8 -> oracle_q4. */
   var ORACLE_CUTS = ['oracle_q1.jpg', 'oracle_q2.jpg', 'oracle_q3.jpg', 'oracle_q4.jpg'];
-  var oracleSeq = 0;
 
   function oracleCutIndex(no) {
     var idx = Math.floor((no - 1) / 2);
@@ -230,6 +229,118 @@
     return state.lang === 'ko' ? '오라클의 수정 마법 구슬' : "The Oracle's crystal orb";
   }
 
+  /* ------------------------------------------------------------ art loader
+   * 2026-12-20 모바일·인앱 브라우저(인스타그램 웹뷰, 느린 5G)에서 이미지 요청이
+   * 한 번 끊겼을 때 문양(placeholder)만 남고 그림이 끝내 안 뜨던 문제 대응.
+   *  - 분리된 new Image() probe 제거 → 화면의 <img>에 직접 바인딩
+   *  - 경로 끝 슬래시가 없는 주소(/hero)로 열려도 assets/ 가 깨지지 않는 절대 경로
+   *  - onerror·지연(타임아웃) 시 캐시버스터를 붙여 최대 2회 재시도
+   *  - 그래도 실패하면 online 복귀·탭 복귀 시점에 한 번 더 시도
+   *  - img.onload + naturalWidth > 0 을 확인한 뒤에만 has-art 표시 */
+  var artSeq = 0;
+  var ART_RETRY_MAX = 2;
+  var ART_RETRY_DELAY = [350, 900];
+  var ART_TIMEOUT = [10000, 15000, 20000];
+  var artRetryQueue = [];
+
+  var ART_BASE = (function () {
+    try {
+      var base = document.baseURI || location.href;
+      var u = new URL(base);
+      var path = u.pathname || '/';
+      if ((u.protocol === 'http:' || u.protocol === 'https:') &&
+          !/\/$/.test(path) && !/\.html?$/i.test(path)) {
+        /* https://decisionmaker.kr/hero 처럼 끝 슬래시가 없으면 상대경로
+         * assets/ 가 https://decisionmaker.kr/assets/ 로 풀려 404 가 난다. */
+        return u.origin + path + '/assets/';
+      }
+      return new URL('assets/', base).href;
+    } catch (e) {
+      return 'assets/';
+    }
+  })();
+
+  function artUrl(file, attempt) {
+    return ART_BASE + file + (attempt ? ('?r=' + attempt + '&t=' + Date.now()) : '');
+  }
+
+  function retryPendingArt() {
+    var q = artRetryQueue.slice();
+    artRetryQueue.length = 0;
+    for (var i = 0; i < q.length; i++) { try { q[i](); } catch (e) {} }
+  }
+
+  if (typeof window !== 'undefined' && window.addEventListener) {
+    window.addEventListener('online', retryPendingArt);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) retryPendingArt();
+    });
+  }
+
+  function bindArt(frame, img, file, alt, cls, tokenAttr, fileAttr) {
+    var token = String(++artSeq);
+    frame.setAttribute(tokenAttr, token);
+    frame.classList.remove(cls);
+    img.hidden = true;
+    img.alt = alt || '';
+    try { img.loading = 'eager'; } catch (e) {}
+    var attempt = 0;
+    var timer = null;
+
+    function isCurrent() { return frame.getAttribute(tokenAttr) === token; }
+    function clearTimer() { if (timer) { clearTimeout(timer); timer = null; } }
+    function detach() { img.onload = null; img.onerror = null; }
+
+    function finish() {
+      clearTimer();
+      detach();
+      frame.classList.add(cls);
+      img.hidden = false;
+      frame.setAttribute(fileAttr, file);
+    }
+
+    function scheduleRetry() {
+      if (!isCurrent()) return;
+      if (attempt >= ART_RETRY_MAX) {
+        /* 최종 실패 — 문양을 남긴 채로 온라인 복귀·탭 복귀 때 한 번 더 시도 */
+        artRetryQueue.push(function () {
+          if (!isCurrent() || frame.classList.contains(cls)) return;
+          attempt = 0;
+          start();
+        });
+        return;
+      }
+      attempt += 1;
+      var delay = ART_RETRY_DELAY[attempt - 1] || 900;
+      timer = setTimeout(start, delay);
+    }
+
+    function onFail(myAttempt) {
+      if (!isCurrent() || myAttempt !== attempt) return;
+      clearTimer();
+      detach();
+      scheduleRetry();
+    }
+
+    function start() {
+      if (!isCurrent()) return;
+      clearTimer();
+      detach();
+      var myAttempt = attempt;
+      img.onload = function () {
+        if (!isCurrent() || myAttempt !== attempt) return;
+        if (img.naturalWidth > 0) finish();
+        else onFail(myAttempt);
+      };
+      img.onerror = function () { onFail(myAttempt); };
+      img.src = artUrl(file, attempt);
+      if (img.complete && img.naturalWidth > 0) { finish(); return; }
+      timer = setTimeout(function () { onFail(myAttempt); }, ART_TIMEOUT[Math.min(attempt, ART_TIMEOUT.length - 1)]);
+    }
+
+    start();
+  }
+
   function attachOracleArt(no) {
     var fig = $('oracleCut');
     var img = $('oracleImg');
@@ -238,73 +349,34 @@
     var file = ORACLE_CUTS[idx];
     var label = $('oracleCutLabel');
     if (label) label.textContent = 'CUT ' + pad2(idx + 1);
-    img.alt = oracleAlt();
-    if (fig.getAttribute('data-oracle-file') === file && fig.classList.contains('has-art')) return;
-    var token = String(++oracleSeq);
-    fig.setAttribute('data-oracle-token', token);
-    fig.classList.remove('has-art');
-    img.hidden = true;
-    img.removeAttribute('src');
-    var probe = new Image();
-    probe.onload = function () {
-      if (fig.getAttribute('data-oracle-token') !== token) return;
-      img.src = probe.src;
-      img.alt = oracleAlt();
-      img.hidden = false;
-      fig.classList.add('has-art');
-      fig.setAttribute('data-oracle-file', file);
-    };
-    probe.onerror = function () {};
-    probe.src = 'assets/' + file;
+    var alt = oracleAlt();
+    if (fig.getAttribute('data-oracle-file') === file && fig.classList.contains('has-art')) {
+      img.alt = alt;
+      return;
+    }
+    bindArt(fig, img, file, alt, 'has-art', 'data-oracle-token', 'data-oracle-file');
   }
 
+  var oraclePreload = [];
   function preloadOracleCuts() {
     for (var i = 0; i < ORACLE_CUTS.length; i++) {
       var im = new Image();
-      im.src = 'assets/' + ORACLE_CUTS[i];
+      im.src = artUrl(ORACLE_CUTS[i], 0);
+      oraclePreload.push(im); /* Safari 인앱 브라우저에서 GC 로 사라지지 않게 참조 유지 */
     }
   }
 
-  /* ------------------------------------------------------------- art probe */
-
-  var artSeq = 0;
+  /* ------------------------------------------------------------- art loader */
 
   function attachArt(frame, img, file, alt) {
-    var token = String(++artSeq);
-    frame.setAttribute('data-art-token', token);
-    frame.classList.remove('has-art');
-    img.hidden = true;
-    img.removeAttribute('src');
-    img.alt = alt || '';
-    var probe = new Image();
-    probe.onload = function () {
-      if (frame.getAttribute('data-art-token') !== token) return;
-      img.src = probe.src;
-      img.alt = alt || '';
-      img.hidden = false;
-      frame.classList.add('has-art');
-    };
-    probe.onerror = function () {};
-    probe.src = 'assets/' + file;
+    bindArt(frame, img, file, alt, 'has-art', 'data-art-token', 'data-art-file');
   }
 
   function attachCoverArt() {
     var cover = $('cover');
     var img = $('coverImg');
-    var token = String(++artSeq);
-    cover.setAttribute('data-art-token', token);
-    cover.classList.remove('has-cover');
-    img.hidden = true;
-    var probe = new Image();
-    probe.onload = function () {
-      if (cover.getAttribute('data-art-token') !== token) return;
-      img.src = probe.src;
-      img.alt = '';
-      img.hidden = false;
-      cover.classList.add('has-cover');
-    };
-    probe.onerror = function () {};
-    probe.src = 'assets/cover.jpg';
+    if (!cover || !img) return;
+    bindArt(cover, img, 'cover.jpg', '', 'has-cover', 'data-art-token', 'data-art-file');
   }
 
   function placeholderHTML(c) {
