@@ -134,6 +134,10 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #lastText b{color:#5E3A72}
 #lastText.warn{color:#C41E4B}
+.banner.blocked{background:linear-gradient(180deg,#FFF9F0,#FFE8D0);
+  box-shadow:0 3px 0 #F0B27A,0 6px 14px -10px rgba(224,86,28,.65),inset 0 1px 0 #FFF}
+.banner.blocked .dot{background:#FF8A2B;box-shadow:0 0 0 2px rgba(255,138,43,.3)}
+.banner.blocked #statusText{color:#B4460A;white-space:normal;overflow:visible;line-height:1.3}
 
 /* ── board ──────────────────────────────── */
 #bwrap{flex:1 1 auto;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;margin:1px 0}
@@ -419,12 +423,13 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .legend .g i{color:#3E9A1C}
 .legend .p i{color:#D82E7C}
 .legend .m i{color:#D24E14}
+.legend.hide-for-block{visibility:hidden}
 
 /* ── items: charged bottom slots ────────── */
 .items{flex:0 0 auto;display:flex;gap:6px;min-width:0}
 .items.locked .item{filter:saturate(.45);opacity:.72}
 .item{
-  flex:1;min-width:0;display:flex;align-items:center;gap:7px;height:54px;padding:0 8px 0 10px;
+  position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:7px;height:54px;padding:0 8px 0 10px;
   border:0;border-radius:16px;cursor:pointer;font-family:inherit;text-align:left;color:#4A1B5E;
   background:linear-gradient(180deg,#FFFFFF,#F4ECFF);
   box-shadow:0 3px 0 #D6C5EA,0 8px 14px -10px rgba(74,27,94,.5),inset 0 1px 0 #FFF;
@@ -455,6 +460,74 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .item.on .iemo{filter:none;opacity:1}
 .item.gain{animation:itemGain .8s cubic-bezier(.2,1.3,.4,1)}
 @keyframes itemGain{0%{transform:scale(1)}35%{transform:scale(1.07)}60%{transform:scale(.98)}100%{transform:scale(1)}}
+
+/* charged & actually usable this turn: soft glow border, sheen sweep, short "사용 가능" label */
+.item.usable{z-index:1}
+.item.usable[data-item="shark"]{
+  background:linear-gradient(180deg,#FFFFFF,#E6FCF5);
+  box-shadow:0 3px 0 #9FDCCF,0 0 0 2px #5FE0C4,0 0 16px -2px rgba(46,216,182,.8),0 8px 14px -10px rgba(74,27,94,.5),inset 0 1px 0 #FFF;
+}
+.item.usable[data-item="missile"]{
+  background:linear-gradient(180deg,#FFFFFF,#FFF0E2);
+  box-shadow:0 3px 0 #E8B48F,0 0 0 2px #FFA45C,0 0 16px -2px rgba(255,138,43,.85),0 8px 14px -10px rgba(74,27,94,.5),inset 0 1px 0 #FFF;
+}
+.item.usable::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 34%,rgba(255,255,255,.85) 48%,rgba(255,255,255,.15) 58%,rgba(255,255,255,0) 70%);
+  background-size:240% 100%;background-repeat:no-repeat;
+  animation:itemSheen 2.6s linear infinite;
+}
+@keyframes itemSheen{0%{background-position:170% 0}100%{background-position:-70% 0}}
+.item.usable .itxt small{color:#0C7E6A}
+.item.usable[data-item="missile"] .itxt small{color:#B4460A}
+.item.usable .icnt{animation:cntGlow 1.6s ease-in-out infinite}
+@keyframes cntGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
+/* charged but not usable right now (shark with no + cell): visibly greyed out */
+.item.stalled{filter:saturate(.35);opacity:.66}
+.item.stalled.ready .icnt{background:#EDE7F5;color:#8B7899;box-shadow:inset 0 0 0 1.5px #D6C9E6}
+.item.stalled .itxt small{color:#8B7899}
+/* blocked: no + cell, missile ready → strong pulse + bubble pointing at the missile slot */
+.item.blocked[data-item="missile"]{
+  z-index:2;background:linear-gradient(180deg,#FFF6EA,#FFDDB8);
+  box-shadow:0 3px 0 #D07A35,0 0 0 3px #FF8A2B,0 0 12px 0 rgba(255,120,30,.6),inset 0 1px 0 #FFF;
+  animation:blockedPulse .8s ease-in-out infinite;
+}
+.item.blocked[data-item="missile"]::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.9) 48%,rgba(255,255,255,.2) 58%,rgba(255,255,255,0) 72%);
+  background-size:240% 100%;background-repeat:no-repeat;
+  animation:itemSheen 1.4s linear infinite;
+}
+@keyframes blockedPulse{
+  0%,100%{box-shadow:0 3px 0 #D07A35,0 0 0 3px #FF9E4D,0 0 10px 0 rgba(255,120,30,.55),inset 0 1px 0 #FFF}
+  50%{box-shadow:0 3px 0 #D07A35,0 0 0 4.5px #FF6A00,0 0 26px 5px rgba(255,110,20,.95),inset 0 1px 0 #FFF}
+}
+.item.blocked[data-item="missile"] .iemo{animation:rocketBob .55s ease-in-out infinite}
+@keyframes rocketBob{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-4px) rotate(-8deg)}}
+.item.blocked[data-item="missile"] .itxt small{color:#B4460A}
+.item.blocked[data-item="missile"] .icnt{background:#FFD9B0;color:#7A2E00;box-shadow:inset 0 0 0 1.5px #FF9E4D}
+.item .ibubble{
+  display:none;position:absolute;left:50%;bottom:calc(100% + 7px);transform:translateX(-50%);z-index:30;
+  align-items:center;white-space:nowrap;pointer-events:none;
+  padding:4px 10px 3px;border-radius:99px;line-height:1.2;
+  font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:11.5px;color:#FFFFFF;
+  background:linear-gradient(180deg,#FF9E4D,#E0561C);
+  box-shadow:0 0 0 2px #FFFFFF,0 4px 12px -2px rgba(224,86,28,.8);
+  animation:bubbleBob .9s ease-in-out infinite;
+}
+.item .ibubble::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);
+  border:5px solid transparent;border-top-color:#E0561C;margin-top:-1px}
+.item.blocked .ibubble{display:inline-flex}
+@keyframes bubbleBob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-3px)}}
+.item.hintshake{animation:itemShake .55s ease-in-out}
+@keyframes itemShake{
+  0%,100%{transform:translateX(0)}
+  18%{transform:translateX(-5px) rotate(-1.2deg)}
+  36%{transform:translateX(5px) rotate(1.2deg)}
+  54%{transform:translateX(-4px) rotate(-.8deg)}
+  72%{transform:translateX(4px) rotate(.8deg)}
+  88%{transform:translateX(-2px)}
+}
 
 /* ── difficulty ─────────────────────────── */
 .diff{flex:0 0 auto;display:flex;gap:5px;padding:4px;border-radius:16px;
@@ -568,6 +641,7 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
       <span class="icnt" id="cntShark">×0</span>
     </button>
     <button class="item" id="itemMissile" data-item="missile" type="button" aria-pressed="false">
+      <span class="ibubble" id="bubbleMissile" aria-hidden="true">🚀 막혔어요! 미사일 사용</span>
       <span class="iemo" aria-hidden="true">🚀</span>
       <span class="itxt"><b>미사일</b><small id="subMissile">5턴마다 · 다음 4턴</small></span>
       <span class="icnt" id="cntMissile">×0</span>
@@ -655,6 +729,7 @@ var lastText= document.getElementById('lastText');
 var legAEl  = document.getElementById('legA');
 var legBEl  = document.getElementById('legB');
 var itemsEl = document.getElementById('items');
+var legendEl = document.querySelector('.legend');
 var itemBtn = { shark: document.getElementById('itemShark'), missile: document.getElementById('itemMissile') };
 var itemCntEl = { shark: document.getElementById('cntShark'), missile: document.getElementById('cntMissile') };
 var itemSubEl = { shark: document.getElementById('subShark'), missile: document.getElementById('subMissile') };
@@ -829,6 +904,27 @@ function legalActions(b, p){
   return legalPlacements(b, p).concat(legalSharks(b, p), legalMissiles(b, p));
 }
 
+/* items p will be granted at the start of its next own turn (pending charge) */
+function pendingChargeIds(p){
+  var n = turnNo[p] + 1, out = [];
+  for(var i=0;i<ITEM_IDS.length;i++){
+    var it = ITEMS[ITEM_IDS[i]];
+    if(n % it.every === 0 && itemCount[p][it.id] < it.cap) out.push(it.id);
+  }
+  return out;
+}
+/* legal actions p will have once its next turn starts and the pending charge lands.
+   Used for pass / game-over checks so a player blocked with 0 + cells is never skipped
+   or ended when the missile charge due this turn would let them break through. */
+function actionsAfterCharge(b, p){
+  var pend = pendingChargeIds(p);
+  if(!pend.length) return legalActions(b, p);
+  for(var i=0;i<pend.length;i++) itemCount[p][pend[i]]++;
+  var acts = legalActions(b, p);
+  for(var j=0;j<pend.length;j++) itemCount[p][pend[j]]--;
+  return acts;
+}
+
 /* ─────────────────────────── action resolution ─────────────────────────── */
 function applyAction(b, a){
   if(!a) return null;
@@ -993,7 +1089,8 @@ function settleAfter(b, mover){
 
 function endReason(b, moveCount){
   if(isFull(b)) return 'full';
-  if(!legalActions(b, ME).length && !legalActions(b, AI).length) return 'stuck';
+  /* a side with a missile (or a missile charge due at the start of its turn) can always break through */
+  if(!actionsAfterCharge(b, ME).length && !actionsAfterCharge(b, AI).length) return 'stuck';
   if(moveCount >= MAX_MOVES) return 'limit';
   return null;
 }
@@ -1191,22 +1288,87 @@ function restartAnim(el, cls){
 }
 
 /* ─────────────────────────── item slots ─────────────────────────── */
+/* does my jelly at (r,c) have any direction a missile can hit (flip or fill)? */
+function hasShootDir(r, c){
+  if(!bd || bd[r][c] !== ME) return false;
+  for(var i=0;i<ATK.length;i++){
+    var o = rayOutcome(bd, ME, r, c, ATK[i].id);
+    if(o.flips.length + o.fills.length) return true;
+  }
+  return false;
+}
+/* my jelly whose best missile ray changes the most cells (null when none can fire) */
+function bestMissileSource(){
+  if(!bd) return null;
+  var best = null, bestScore = 0;
+  for(var r=0;r<N;r++)for(var c=0;c<N;c++){
+    if(bd[r][c] !== ME) continue;
+    var score = 0;
+    for(var i=0;i<ATK.length;i++){
+      var o = rayOutcome(bd, ME, r, c, ATK[i].id);
+      var v = o.flips.length*2 + o.fills.length;
+      if(v > score) score = v;
+    }
+    if(score > bestScore){ bestScore = score; best = [r, c]; }
+  }
+  return best;
+}
+/* my turn, no empty + cell next to my jellies, but a missile ray is ready to break through */
+function isBlockedNow(){
+  if(!bd || over || busy || turn !== ME) return false;
+  if(legalPlacements(bd, ME).length > 0) return false;
+  return legalMissiles(bd, ME).length > 0;
+}
+
+var shakeTimer = null;
+function shakeMissileBtn(){
+  var b = itemBtn.missile; if(!b) return;
+  b.classList.remove('hintshake');
+  void b.offsetWidth;
+  b.classList.add('hintshake');
+  if(shakeTimer) clearTimeout(shakeTimer);
+  shakeTimer = setTimeout(function(){ b.classList.remove('hintshake'); }, 640);
+}
+
 function updateItemUI(){
+  var idle = !over && !busy && turn === ME && !!bd;
+  var plusN = bd ? legalPlacements(bd, ME).length : 0;
+  var canShark = idle && plusN > 0 && itemCountOf(ME, 'shark') > 0 && legalSharks(bd, ME).length > 0;
+  var canMissile = idle && itemCountOf(ME, 'missile') > 0 && legalMissiles(bd, ME).length > 0;
+  var blockedHint = idle && !activeItem && plusN === 0 && canMissile;
   for(var i=0;i<ITEM_IDS.length;i++){
     var id = ITEM_IDS[i], btn = itemBtn[id], it = ITEMS[id];
     if(!btn) continue;
     var n = itemCountOf(ME, id);
-    btn.classList.toggle('on', activeItem === id);
-    btn.classList.toggle('ready', n > 0 && activeItem !== id);
+    var isOn = activeItem === id;
+    var canNow = id === 'shark' ? canShark : canMissile;
+    var isBlocked = blockedHint && id === 'missile';
+    var usable = idle && n > 0 && !isOn && canNow && !isBlocked;
+    var stalled = idle && n > 0 && !isOn && !canNow && !isBlocked;
+    btn.classList.toggle('on', isOn);
+    btn.classList.toggle('ready', n > 0 && !isOn);
+    btn.classList.toggle('usable', usable);
+    btn.classList.toggle('stalled', stalled);
+    btn.classList.toggle('blocked', isBlocked);
     btn.classList.toggle('empty', n <= 0);
-    btn.setAttribute('aria-pressed', activeItem === id ? 'true' : 'false');
+    btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
     if(itemCntEl[id]) itemCntEl[id].textContent = '×' + n;
     if(itemSubEl[id]){
-      if(n >= it.cap) itemSubEl[id].textContent = it.every + '턴마다 · 가득 참';
-      else itemSubEl[id].textContent = it.every + '턴마다 · 다음 ' + turnsToCharge(ME, id) + '턴';
+      if(isBlocked){
+        itemSubEl[id].textContent = '👇 눌러서 돌파!';
+      }else if(usable){
+        itemSubEl[id].textContent = '✨ 사용 가능!';
+      }else if(stalled){
+        itemSubEl[id].textContent = (id === 'shark' && plusN === 0) ? '사용 불가 · +칸 없음' : '사용 불가 · 대상 없음';
+      }else if(n >= it.cap){
+        itemSubEl[id].textContent = it.every + '턴마다 · 가득 참';
+      }else{
+        itemSubEl[id].textContent = it.every + '턴마다 · 다음 ' + turnsToCharge(ME, id) + '턴';
+      }
     }
   }
-  if(itemsEl) itemsEl.classList.toggle('locked', !(turn === ME && !busy && !over));
+  if(itemsEl) itemsEl.classList.toggle('locked', !idle);
+  if(legendEl) legendEl.classList.toggle('hide-for-block', blockedHint);
   if(appEl){
     appEl.dataset.turn = (turn === ME) ? 'me' : 'ai';
     appEl.dataset.busy = busy ? '1' : '0';
@@ -1215,6 +1377,10 @@ function updateItemUI(){
     appEl.dataset.turnAi = String(turnNo[AI]);
     appEl.dataset.shark = String(itemCountOf(ME, 'shark'));
     appEl.dataset.missile = String(itemCountOf(ME, 'missile'));
+    appEl.dataset.plus = String(plusN);
+    appEl.dataset.blocked = blockedHint ? '1' : '0';
+    appEl.dataset.usableShark = (idle && canShark) ? '1' : '0';
+    appEl.dataset.usableMissile = (idle && canMissile) ? '1' : '0';
   }
 }
 
@@ -1229,8 +1395,30 @@ function toggleItem(id){
     toast(ITEMS[id].icon + ' ' + ITEMS[id].name + ' 충전 중! ' + turnsToCharge(ME, id) + '턴 뒤에 +1');
     return;
   }
+  var plusN = legalPlacements(bd, ME).length;
+  if(id === 'shark' && legalSharks(bd, ME).length === 0){
+    sfx.nope();
+    if(plusN === 0){
+      var canBreak = legalMissiles(bd, ME).length > 0;
+      toast(canBreak ? '🦈 빈 + 칸이 없어 상어는 못 써요! 🚀 미사일로 돌파하세요' : '🦈 빈 + 칸이 없어 지금은 상어를 쓸 수 없어요');
+      if(canBreak) shakeMissileBtn();
+    }else{
+      toast('🦈 지금은 상어로 바꿀 상대 젤리가 없어요');
+    }
+    return;
+  }
+  if(id === 'missile' && legalMissiles(bd, ME).length === 0){
+    sfx.nope();
+    toast('🚀 지금은 미사일로 쏠 대상이 없어요');
+    return;
+  }
   activeItem = id;
   sharkCell = null; selected = null; previewDir = null;
+  /* blocked with no + cell: jump straight to a jelly that can fire so the direction arrows show at once */
+  if(id === 'missile' && plusN === 0){
+    var pick = bestMissileSource();
+    if(pick) selected = {r: pick[0], c: pick[1]};
+  }
   sfx.sel();
   updateClasses(); guideForTurn();
 }
@@ -1510,9 +1698,11 @@ var GUIDE_SHARK_IDLE = '🦈 상어: 빈 ＋ 칸을 탭하세요';
 var GUIDE_MISSILE_IDLE = '🚀 미사일: 내 젤리를 탭하세요';
 var GUIDE_SHARK_PICK = '🦈 화살표 탭 = 미리보기 · 다시 탭 = 발사';
 var GUIDE_MISSILE_PICK = '🚀 화살표 탭 = 미리보기 · 다시 탭 = 발사';
+var blockedShown = false;
 function guideForTurn(){
   if(over || turn !== ME) return;
   statusEl.classList.remove('missile');
+  statusEl.classList.remove('blocked');
   if(activeItem === 'shark'){
     if(sharkCell && isPlusCell(bd, ME, sharkCell.r, sharkCell.c)){
       if(previewDir){
@@ -1553,6 +1743,13 @@ function guideForTurn(){
     }
     return;
   }
+  if(isBlockedNow()){
+    setStatus('빈 + 칸이 없어요! 아래 🚀 미사일을 눌러 돌파하세요', false, false);
+    statusEl.classList.add('blocked');
+    if(!blockedShown){ blockedShown = true; setTimeout(shakeMissileBtn, 80); }
+    return;
+  }
+  blockedShown = false;
   setStatus(GUIDE_PLACE, false, false);
 }
 
@@ -1934,6 +2131,9 @@ function newGame(){
   scMe = 0; scAi = 0; moves = 0;
   turn = ME; over = false; busy = false; lastMove = null;
   sharkCell = null; selected = null; previewDir = null; activeItem = null;
+  blockedShown = false;
+  statusEl.classList.remove('blocked');
+  if(itemBtn.missile) itemBtn.missile.classList.remove('hintshake');
   closeSheet();
   var junk = board.querySelectorAll('.rush,.spark,.drop,.bitering,.flamep,.combo');
   for(var q=0;q<junk.length;q++) junk[q].remove();
@@ -2004,6 +2204,20 @@ function onCellTap(r,c){
     }
     sfx.nope();
     toast(v === 0 ? '🚀 미사일은 이미 놓인 내 젤리에서 발사해요' : '🚀 먼저 내 젤리를 탭하세요');
+    return;
+  }
+
+  /* blocked: no + cell to place and a missile is ready → one tap on my jelly jumps straight to missile targeting */
+  if(isBlockedNow()){
+    if(v === ME && hasShootDir(r, c)){
+      activeItem = 'missile'; selected = {r:r, c:c}; previewDir = null; sharkCell = null;
+      sfx.sel(); updateClasses(); guideForTurn();
+      return;
+    }
+    sfx.nope();
+    if(v === ME) toast('🚀 이 젤리에서는 쏠 방향이 없어요 · 다른 내 젤리를 탭하세요');
+    else toast('빈 + 칸이 없어요! 아래 🚀 미사일을 눌러 돌파하세요');
+    shakeMissileBtn();
     return;
   }
 
@@ -2109,8 +2323,10 @@ function commitMove(a, res, who){
 function advanceTurn(){
   activeItem = null; sharkCell = null; selected = null; previewDir = null;
   var next  = other(turn);
-  if(legalActions(bd, next).length === 0){
-    if(legalActions(bd, other(next)).length === 0){ finish(); return; }
+  /* count the item charge next receives at the start of its turn: blocked with 0 + cells is fine
+     as long as a missile (already held or charged now) can break through — never pass/end it */
+  if(actionsAfterCharge(bd, next).length === 0){
+    if(actionsAfterCharge(bd, other(next)).length === 0){ finish(); return; }
     toast(next === AI ? 'AI가 둘 곳이 없어 패스!' : '내가 둘 곳이 없어 패스');
     sfx.pass();
     next = other(next);
