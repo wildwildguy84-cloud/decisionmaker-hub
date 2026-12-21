@@ -24,6 +24,16 @@
 <meta name="twitter:description" content="빈 칸을 한 번 탭하면 주위 8칸의 상대 젤리가 내 젤리로 바뀝니다. 상어·미사일 아이템과 난이도 3단으로 즐기는 8×8 젤리 전염 퍼즐 게임.">
 <meta name="twitter:image" content="https://decisionmaker.kr/jelly/assets/jelly-og.jpg">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/jelly-icon-192.png">
+<!-- 3D 스프라이트 preload (128x128 WebP) -->
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/jelly-blue.webp">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/jelly-red.webp">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-shark.webp">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-missile.webp">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-king.webp">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-lightning.webp">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-shark.webp">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-bomber.webp">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-final-king.webp">
 <!-- GA4 · Clarity (?notrack · dm_track_off 이면 전송하지 않음) -->
 <script>
   (function () {
@@ -90,7 +100,7 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   display:flex;align-items:center;gap:6px;
 }
 .brand h1 .t{
-  background:linear-gradient(96deg,#12B79A,#1FD3B4 28%,#FF5C93 68%,#D2246B);
+  background:linear-gradient(96deg,#1E7FE8,#4DB5FF 28%,#FF5C93 68%,#D2246B);
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 .heroThumb{flex:0 0 auto;width:30px;height:30px;border-radius:9px;object-fit:cover;display:block;
@@ -114,7 +124,7 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .side{display:flex;flex-direction:column;align-items:center;min-width:42px}
 .side b{font-size:23px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums;
   font-family:Barlow Condensed,Pretendard,sans-serif}
-.side b.mine{color:#0C9C82;text-shadow:0 1px 0 #FFF}
+.side b.mine{color:#1B72DB;text-shadow:0 1px 0 #FFF}
 .side b.ai{color:#E02355;text-shadow:0 1px 0 #FFF}
 .side small{font-size:9px;font-weight:800;color:#7A5C92;margin-top:1px}
 .gauge{
@@ -122,7 +132,7 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   background:#E7DCF3;box-shadow:inset 0 2px 3px rgba(74,27,94,.18);
 }
 .gauge i{display:block;height:100%}
-.gauge .me{background:linear-gradient(180deg,#5CF2D4,#0FBE9F);transition:width .34s cubic-bezier(.2,.9,.3,1)}
+.gauge .me{background:linear-gradient(180deg,#7CC8FF,#1E7FE8);transition:width .34s cubic-bezier(.2,.9,.3,1)}
 .gauge .ai{background:linear-gradient(180deg,#FF7FA2,#DE2A5B);flex:1;transition:width .34s cubic-bezier(.2,.9,.3,1)}
 
 /* ── banner (status line + last move line) ── */
@@ -131,14 +141,14 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   background:linear-gradient(180deg,#FFFFFF,#F1F8FF);
   box-shadow:0 3px 0 #D5E4F0,inset 0 1px 0 #FFF}
 .banner .brow{display:flex;align-items:center;gap:6px;min-width:0}
-.banner .dot{flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:#0FBE9F;box-shadow:0 0 0 2px rgba(15,190,159,.22)}
+.banner .dot{flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:#1E8BE6;box-shadow:0 0 0 2px rgba(30,139,230,.24)}
 .banner.ai-t .dot{background:#DE2A5B;box-shadow:0 0 0 2px rgba(222,42,91,.22)}
-.banner.pv{background:linear-gradient(180deg,#FFFFFF,#E9FBF5);box-shadow:0 3px 0 #A9E4D6,0 6px 14px -10px rgba(12,156,130,.6),inset 0 1px 0 #FFF}
+.banner.pv{background:linear-gradient(180deg,#FFFFFF,#EAF4FF);box-shadow:0 3px 0 #A9C6E6,0 6px 14px -10px rgba(30,127,232,.6),inset 0 1px 0 #FFF}
 .banner.pv .dot{background:#FFB020;box-shadow:0 0 0 2px rgba(255,176,32,.28)}
 #statusText{flex:1;min-width:0;font-size:12px;font-weight:800;color:#6B4E85;line-height:1.25;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .banner.ai-t #statusText{color:#C41E4B}
-.banner.pv #statusText{color:#0C7E6A}
+.banner.pv #statusText{color:#1565C0}
 .banner.pv.missile #statusText{color:#B4460A}
 .banner:not(.ai-t).missile #statusText{color:#B4460A}
 #lastText{font-size:10.5px;font-weight:800;color:#7A5C92;line-height:1.25;padding-left:12px;
@@ -180,17 +190,17 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 /* empty floor cells 8-adjacent to one of my jellies: tap once to place right away */
 .cell.tapcopy{animation:tapCopyPulse 2.8s ease-in-out infinite}
 @keyframes tapCopyPulse{
-  0%,100%{box-shadow:inset 0 2px 4px rgba(74,27,94,.13),inset 0 0 0 1.5px rgba(79,191,34,.28)}
-  50%{box-shadow:inset 0 2px 4px rgba(74,27,94,.13),inset 0 0 0 2px rgba(79,191,34,.72)}
+  0%,100%{box-shadow:inset 0 2px 4px rgba(74,27,94,.13),inset 0 0 0 1.5px rgba(30,139,230,.28)}
+  50%{box-shadow:inset 0 2px 4px rgba(74,27,94,.13),inset 0 0 0 2px rgba(30,139,230,.72)}
 }
 .cell.tapcopy::after{
   position:absolute;inset:0;display:grid;place-items:center;line-height:1;pointer-events:none;
   font-family:Jua,Pretendard,sans-serif;font-weight:400;
   text-shadow:0 1px 0 rgba(255,255,255,.75);
-  content:"+";font-size:calc(var(--cs)*.46);color:rgba(79,191,34,.5)}
+  content:"+";font-size:calc(var(--cs)*.46);color:rgba(30,139,230,.55)}
 .cell.tapcopy::before{
   content:"";position:absolute;left:50%;bottom:9%;width:4px;height:4px;margin-left:-2px;border-radius:50%;pointer-events:none;
-  background:rgba(79,191,34,.6)}
+  background:rgba(30,139,230,.65)}
 .cell.last::before{
   content:"";position:absolute;top:4px;right:4px;width:5px;height:5px;border-radius:50%;
   background:#FFD34E;box-shadow:0 0 6px #FFB020;z-index:6;
@@ -215,7 +225,7 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 }
 /* missile item ON: the chosen my jelly */
 .cell.shot-center{box-shadow:inset 0 0 0 2.5px #E0561C,inset 0 0 0 5px rgba(255,255,255,.85),0 0 14px -2px rgba(224,86,28,.85)}
-.pjelly.fill{opacity:.4;animation:none;box-shadow:0 0 0 2px #FFFFFF,0 0 0 4px #0C9C82,inset 0 -5px 9px rgba(0,120,100,.26)}
+.pjelly.fill{opacity:.4;animation:none;filter:drop-shadow(0 0 2px #FFFFFF) drop-shadow(0 0 3px #1E7FE8)}
 .cell.pvc::after,.cell.pvc::before{display:none}
 /* 4-way arrow chips around the chosen cell (shark: mint, missile: orange) */
 .dirchips{position:absolute;inset:0;z-index:12;pointer-events:none}
@@ -277,15 +287,11 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   border:2px dashed rgba(224,86,28,calc(var(--aimA)*.9))}
 .cell.aim-path-sh{box-shadow:inset 0 0 0 1.5px rgba(12,156,130,calc(var(--aimA)*.45))}
 .cell.aim-path-mi{box-shadow:inset 0 0 0 1.5px rgba(224,86,28,calc(var(--aimA)*.45))}
-.pjelly{position:absolute;inset:6%;border-radius:50% 50% 45% 45%/46% 46% 54% 54%;
-  display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:5;opacity:.58;
-  background:
-    radial-gradient(70% 55% at 32% 18%, rgba(255,255,255,.85), rgba(255,255,255,0) 60%),
-    radial-gradient(125% 105% at 30% 10%, #B6FFF2 0%, #4FF3D5 26%, #17CDAC 58%, #06A88B 100%);
-  box-shadow:0 0 0 2px #FFFFFF,0 0 0 4px #0C9C82,0 0 12px rgba(12,156,130,.7),inset 0 -5px 9px rgba(0,120,100,.26);
+.pjelly{position:absolute;inset:4%;display:block;pointer-events:none;z-index:5;opacity:.56;
+  filter:drop-shadow(0 0 2px #FFFFFF) drop-shadow(0 0 3px #1E7FE8);
   animation:pvPulse 1s ease-in-out infinite;
 }
-.pjelly svg{width:64%;height:64%;display:block;opacity:.85;position:relative}
+.pjelly .jimg{width:100%;height:100%;display:block;object-fit:contain}
 @keyframes pvPulse{0%,100%{transform:scale(.97)}50%{transform:scale(1.04)}}
 .pvbadge{position:absolute;left:50%;top:-8px;transform:translateX(-50%);z-index:7;pointer-events:none;
   font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:10px;line-height:1;white-space:nowrap;
@@ -294,8 +300,8 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .pvbadge.zero{background:linear-gradient(180deg,#FFFFFF,#E9E1F4);color:#7A5C92}
 .cell.shapehit{animation:shapeHit .72s ease-out}
 @keyframes shapeHit{
-  0%{box-shadow:inset 0 0 0 3px #2ED8B6,0 0 18px 2px rgba(46,216,182,.95)}
-  100%{box-shadow:inset 0 0 0 0 rgba(46,216,182,0),0 0 0 0 rgba(46,216,182,0)}
+  0%{box-shadow:inset 0 0 0 3px #3AA0FF,0 0 18px 2px rgba(58,160,255,.95)}
+  100%{box-shadow:inset 0 0 0 0 rgba(58,160,255,0),0 0 0 0 rgba(58,160,255,0)}
 }
 .jelly.willflip::after{
   content:"";position:absolute;inset:-13%;border-radius:50%;pointer-events:none;
@@ -309,47 +315,32 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
 
 .jelly{
-  position:absolute;inset:6%;border-radius:50% 50% 45% 45%/46% 46% 54% 54%;
-  display:flex;align-items:center;justify-content:center;
-  transform-origin:50% 80%;pointer-events:none;
+  position:absolute;inset:4%;display:block;pointer-events:none;
+  transform-origin:50% 84%;will-change:transform;
 }
 .jelly::before{
-  content:"";position:absolute;left:15%;top:8%;width:36%;height:23%;border-radius:50%;
-  background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,255,255,0));
-  transform:rotate(-18deg);filter:blur(.4px);pointer-events:none;
+  content:"";position:absolute;left:16%;right:16%;bottom:1%;height:12%;border-radius:50%;z-index:0;
+  background:radial-gradient(closest-side, rgba(70,30,110,.30), rgba(70,30,110,0));pointer-events:none;
 }
-.jelly[data-p="1"]{
-  background:
-    radial-gradient(70% 55% at 32% 18%, rgba(255,255,255,.85), rgba(255,255,255,0) 60%),
-    radial-gradient(125% 105% at 30% 10%, #B6FFF2 0%, #4FF3D5 26%, #17CDAC 58%, #06A88B 100%);
-  box-shadow:
-    0 3px 0 #068E77,
-    0 7px 11px rgba(6,150,125,.34),
-    inset 0 -5px 9px rgba(0,120,100,.26),
-    inset 0 3px 5px rgba(255,255,255,.6);
+.jelly .jimg{
+  position:relative;z-index:1;width:100%;height:100%;display:block;object-fit:contain;
+  pointer-events:none;-webkit-user-drag:none;
 }
-.jelly[data-p="2"]{
-  background:
-    radial-gradient(70% 55% at 32% 18%, rgba(255,255,255,.85), rgba(255,255,255,0) 60%),
-    radial-gradient(125% 105% at 30% 10%, #FFC2D3 0%, #FF6E92 26%, #F5265C 58%, #C00B3B 100%);
-  box-shadow:
-    0 3px 0 #A80B33,
-    0 7px 11px rgba(200,20,60,.34),
-    inset 0 -5px 9px rgba(120,0,30,.28),
-    inset 0 3px 5px rgba(255,255,255,.55);
-}
-.jelly svg{width:64%;height:64%;display:block;opacity:.85;position:relative}
-.jelly.fresh{animation:jPop .38s cubic-bezier(.2,1.5,.4,1)}
+.jelly.fresh{animation:jPop .4s cubic-bezier(.2,1.5,.4,1) both}
 @keyframes jPop{
-  0%{transform:scale(.2,.2);opacity:0}
-  55%{transform:scale(1.2,.84);opacity:1}
-  75%{transform:scale(.93,1.09)}
+  0%{transform:scale(.2,.15) translateY(16%);opacity:0}
+  45%{transform:scale(1.18,.78) translateY(-3%);opacity:1}
+  66%{transform:scale(.9,1.13) translateY(0)}
+  84%{transform:scale(1.06,.95)}
   100%{transform:scale(1,1)}
 }
-.jelly.flip{animation:jFlip .5s cubic-bezier(.3,1.5,.4,1)}
+.jelly.flip{animation:jFlip .5s cubic-bezier(.28,1.4,.4,1) both}
 @keyframes jFlip{
-  0%{transform:scale(1,1)}20%{transform:scale(1.35,.64)}
-  45%{transform:scale(.76,1.26)}68%{transform:scale(1.12,.9)}100%{transform:scale(1,1)}
+  0%{transform:scale(1,1) rotate(0)}
+  22%{transform:scale(1.32,.66) rotate(-7deg)}
+  48%{transform:scale(.76,1.26) rotate(6deg)}
+  72%{transform:scale(1.12,.9) rotate(-2deg)}
+  100%{transform:scale(1,1) rotate(0)}
 }
 
 .spark{position:absolute;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:8;
@@ -359,23 +350,23 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.15)}
 }
 
-/* ── shark rush / missile launch attack ─────────────────────────── */
+/* ── shark rush / missile launch attack (3D sprite) ─────────────── */
 .rush{position:absolute;left:0;top:0;z-index:10;pointer-events:none;will-change:transform;
   transform-origin:50% 50%}
-.rush svg{width:100%;height:100%;display:block;overflow:visible}
-.shark{filter:drop-shadow(0 4px 6px rgba(20,60,120,.35))}
-.shark .tail{transform-box:view-box;transform-origin:14px 25px;animation:sharkTail .16s ease-in-out infinite alternate}
-@keyframes sharkTail{0%{transform:rotate(-10deg)}100%{transform:rotate(10deg)}}
-.shark .jaw{transform-box:view-box;transform-origin:60px 30px}
-.shark.bite .jaw{animation:sharkChomp .17s ease-out}
-@keyframes sharkChomp{0%{transform:scaleY(1)}42%{transform:scaleY(1.75)}100%{transform:scaleY(1)}}
-.missile{filter:drop-shadow(0 4px 7px rgba(140,50,10,.4))}
-.missile .flame{transform-box:view-box;transform-origin:22px 24px;animation:flameFlick .11s ease-in-out infinite alternate}
-@keyframes flameFlick{0%{transform:scaleX(1.05) scaleY(1)}100%{transform:scaleX(.72) scaleY(.86)}}
+.rushW{width:100%;height:100%;will-change:transform;transform-origin:50% 50%}
+.rush .rushImg{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none;-webkit-user-drag:none;
+  filter:drop-shadow(0 3px 4px rgba(20,40,80,.35))}
+.rush.shark .rushW{animation:sharkWob .2s ease-in-out infinite alternate}
+@keyframes sharkWob{0%{transform:rotate(calc(var(--rDeg) - 5deg)) translateY(-4%)}100%{transform:rotate(calc(var(--rDeg) + 5deg)) translateY(4%)}}
+.rush.missile .rushW{animation:missileWob .1s linear infinite alternate}
+@keyframes missileWob{0%{transform:rotate(calc(var(--rDeg) - 2.5deg))}100%{transform:rotate(calc(var(--rDeg) + 2.5deg))}}
+.rush.shark.bite .rushImg{animation:sharkBite .18s ease-out}
+@keyframes sharkBite{0%{transform:scale(1)}45%{transform:scale(1.22,.82) rotate(-4deg)}100%{transform:scale(1)}}
 .bitering{position:absolute;z-index:9;pointer-events:none;border-radius:50%;
   transform:translate(-50%,-50%) scale(.45);opacity:1;border:3px solid #FFE066;
   box-shadow:0 0 14px rgba(255,224,102,.9),inset 0 0 10px rgba(255,224,102,.55);
   animation:biteRing .46s cubic-bezier(.2,.8,.3,1) forwards}
+.bitering.me{border-color:#3AA0FF;box-shadow:0 0 14px rgba(58,160,255,.9),inset 0 0 10px rgba(58,160,255,.55)}
 .bitering.ai{border-color:#FF7FA2;box-shadow:0 0 14px rgba(255,127,162,.9),inset 0 0 10px rgba(255,127,162,.5)}
 .bitering.boom{border-color:#FF9E2E;box-shadow:0 0 20px rgba(255,158,46,.95),inset 0 0 12px rgba(255,158,46,.6)}
 @keyframes biteRing{0%{transform:translate(-50%,-50%) scale(.45);opacity:1}70%{opacity:.85}100%{transform:translate(-50%,-50%) scale(1.4);opacity:0}}
@@ -387,6 +378,40 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 }
 .flamep{position:absolute;z-index:9;pointer-events:none;border-radius:50%;animation:flamepFade .42s ease-out forwards}
 @keyframes flamepFade{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
+/* water spray droplets left behind by the shark */
+.spray{position:absolute;z-index:9;pointer-events:none;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
+  background:radial-gradient(circle at 35% 30%, #FFFFFF 0%, #C8ECFF 45%, rgba(140,210,255,0) 78%);
+  box-shadow:0 0 6px rgba(180,230,255,.85);animation:sprayFly .5s cubic-bezier(.2,.8,.4,1) forwards}
+@keyframes sprayFly{0%{opacity:.95;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.25)}}
+/* missile impact shockwave ring */
+.shock{position:absolute;z-index:11;pointer-events:none;border-radius:50%;
+  transform:translate(-50%,-50%) scale(.15);opacity:1;
+  background:radial-gradient(closest-side, rgba(255,248,210,.95) 0%, rgba(255,180,70,.75) 42%, rgba(255,90,30,0) 72%);
+  border:3px solid rgba(255,242,196,.95);
+  animation:shockRing .52s cubic-bezier(.15,.8,.3,1) forwards}
+@keyframes shockRing{0%{transform:translate(-50%,-50%) scale(.15);opacity:1}60%{opacity:.8}100%{transform:translate(-50%,-50%) scale(1.35);opacity:0}}
+/* "+N 전염!" mini popup at the infection wave */
+.minipop{position:absolute;z-index:12;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;
+  font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:calc(var(--cs)*.52);line-height:1;color:#FFFFFF;
+  -webkit-text-stroke:calc(var(--cs)*.055) #1B72DB;paint-order:stroke fill;
+  filter:drop-shadow(0 2px 0 rgba(10,40,90,.25));
+  animation:miniPop .9s cubic-bezier(.2,1.5,.4,1) forwards}
+.minipop.ai{-webkit-text-stroke-color:#D2246B;filter:drop-shadow(0 2px 0 rgba(90,10,40,.25))}
+@keyframes miniPop{
+  0%{opacity:0;transform:translate(-50%,-30%) scale(.4)}
+  18%{opacity:1;transform:translate(-50%,-70%) scale(1.16)}
+  32%{transform:translate(-50%,-76%) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-175%) scale(.95)}
+}
+/* board micro-shake for shark rush / missile impact */
+@keyframes boardShake{
+  0%,100%{transform:translate(0,0) rotate(0)}
+  15%{transform:translate(-2.5px,1.5px) rotate(-.25deg)}
+  35%{transform:translate(2.5px,-1.5px) rotate(.25deg)}
+  55%{transform:translate(-1.8px,-1px) rotate(-.15deg)}
+  78%{transform:translate(1.5px,1px) rotate(.1deg)}
+}
+.board.shake-fx{animation:boardShake .34s ease-out}
 
 .combo{position:absolute;left:0;top:0;transform:translate(-50%,-50%) scale(.6);opacity:0;
   pointer-events:none;z-index:9;text-align:center;white-space:nowrap}
@@ -431,8 +456,8 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   box-shadow:0 1px 0 rgba(180,140,205,.45);
 }
 .legend i{font-style:normal;font-family:Jua,Pretendard,sans-serif;font-size:12px;line-height:1;flex:0 0 auto}
-.legend .g i{color:#3E9A1C}
-.legend .p i{color:#D82E7C}
+.legend .g i{color:#1B72DB}
+.legend .p i{color:#1B72DB}
 .legend .m i{color:#D24E14}
 .legend.hide-for-block{visibility:hidden}
 
@@ -448,6 +473,7 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 }
 .item:active{transform:translateY(2px);box-shadow:0 1px 0 #D6C5EA,inset 0 1px 0 #FFF}
 .item .iemo{flex:0 0 auto;font-size:23px;line-height:1;filter:drop-shadow(0 2px 2px rgba(74,27,94,.22))}
+.item .iemo.im{width:32px;height:32px;font-size:0;display:block;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
 .item .itxt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .item .itxt b{font-size:14px;font-weight:800;line-height:1.15;letter-spacing:-.2px}
 .item .itxt small{font-size:9.5px;font-weight:800;color:#6B4E85;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -566,18 +592,18 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .sheet ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
 .sheet li{position:relative;padding-left:19px;font-size:12.5px;line-height:1.45;color:#5E3A72}
 .sheet li::before{content:"";position:absolute;left:4px;top:7px;width:7px;height:7px;border-radius:3px;
-  background:linear-gradient(135deg,#5CF2D4,#0FBE9F)}
+  background:linear-gradient(135deg,#7CC8FF,#1E7FE8)}
 .sheet li:nth-child(2)::before{background:linear-gradient(135deg,#FF9BC0,#F02F6E)}
 .sheet li:nth-child(3)::before{background:linear-gradient(135deg,#B6FF3D,#6FD01A)}
 .sheet li:nth-child(4)::before{background:linear-gradient(135deg,#FFD34E,#FFA51F)}
 .sheet b{color:#3E1352}
 .btn{
   width:100%;height:48px;margin-top:13px;border:0;border-radius:16px;cursor:pointer;
-  font-family:inherit;font-size:15px;font-weight:800;color:#06302A;
-  background:linear-gradient(180deg,#63F7D8,#0CC0A0);
-  box-shadow:0 4px 0 #089A80,0 10px 20px -10px rgba(12,192,160,.95);
+  font-family:inherit;font-size:15px;font-weight:800;color:#FFFFFF;
+  background:linear-gradient(180deg,#6BC4FF,#1E7FE8);
+  box-shadow:0 4px 0 #1660B8,0 10px 20px -10px rgba(30,127,232,.95);
 }
-.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #089A80}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #1660B8}
 .btn.ghost{background:linear-gradient(180deg,#FFFFFF,#F0E4FA);color:#6B3A86;
   box-shadow:0 3px 0 #DCCDEA;margin-top:8px}
 .res-title{font-family:Jua,Pretendard,sans-serif;font-size:32px;line-height:1;text-align:center;
@@ -588,7 +614,7 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .res-title.draw{color:#8A6BA0}
 .res-score{display:flex;align-items:baseline;justify-content:center;gap:11px}
 .res-score i{font-style:normal;font-family:Barlow Condensed,Pretendard,sans-serif;font-size:38px;font-weight:700;line-height:1}
-.res-score i.me{color:#0C9C82}
+.res-score i.me{color:#1B72DB}
 .res-score i.ai{color:#E02355}
 .res-score span{font-size:18px;color:#B39BC4}
 .res-sub{text-align:center;font-size:11.5px;color:#7A5C92;margin:2px 0 11px}
@@ -624,7 +650,8 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   box-shadow:0 3px 0 #2A0B42,0 8px 16px -8px rgba(60,10,100,.7),inset 0 1px 0 rgba(255,255,255,.28);
   animation:bossGlow 2.2s ease-in-out infinite}
 @keyframes bossGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
-.bosscard .bemoji{flex:0 0 auto;font-size:23px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.bosscard .bemoji{flex:0 0 auto;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:23px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.bosscard .bemojiImg{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
 .bosscard .btxt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .bosscard .btxt b{font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:14px;line-height:1.1;color:#FFE066;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bosscard .btxt small{font-size:10px;font-weight:800;color:#F3DCFF;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -642,24 +669,15 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .cell.wall.alt{background:linear-gradient(180deg,#C2B2D4,#9E86B8)}
 
 /* ── v5: boss jelly on board ─────────── */
-.bossjelly{position:absolute;z-index:7;pointer-events:none;transform:translate(-50%,-50%);
-  display:flex;align-items:center;justify-content:center;
-  transition:left .38s cubic-bezier(.25,.8,.3,1),top .38s cubic-bezier(.25,.8,.3,1)}
-.bossjelly .bface{position:absolute;inset:6%;border-radius:50% 50% 45% 45%/46% 46% 54% 54%;
-  display:flex;align-items:center;justify-content:center;
-  background:
-    radial-gradient(70% 55% at 32% 18%, rgba(255,255,255,.8), rgba(255,255,255,0) 60%),
-    radial-gradient(125% 105% at 30% 10%, #FFE88A 0%, #FFB52E 30%, #D8427E 72%, #7B1FA2 100%);
-  box-shadow:0 3px 0 #5E1585,0 7px 12px rgba(80,10,120,.45),inset 0 -5px 9px rgba(60,0,90,.35),inset 0 3px 5px rgba(255,255,255,.55),
-    0 0 0 2px #FFE066,0 0 14px rgba(255,200,60,.85);
-  animation:bossBob 1.1s ease-in-out infinite}
+.bossjelly{position:absolute;z-index:7;pointer-events:none;transform:translate(-50%,-50%);display:block;
+  transition:left .38s cubic-bezier(.25,.8,.3,1),top .38s cubic-bezier(.25,.8,.3,1);
+  filter:drop-shadow(0 2px 2px rgba(60,20,90,.4))}
+.bossjelly .bimg{width:100%;height:100%;display:block;object-fit:contain;transform-origin:50% 84%;
+  pointer-events:none;-webkit-user-drag:none;animation:bossBob 1.1s ease-in-out infinite}
 @keyframes bossBob{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-.bossjelly .bface svg{width:62%;height:62%;opacity:.95}
-.bossjelly .crown{position:absolute;left:50%;top:-34%;transform:translateX(-50%);width:66%;height:48%;z-index:2;
-  filter:drop-shadow(0 2px 2px rgba(80,40,0,.45))}
-.bossjelly.chomp .bface{animation:bossChomp .42s cubic-bezier(.3,1.5,.4,1)}
+.bossjelly.chomp .bimg{animation:bossChomp .42s cubic-bezier(.3,1.5,.4,1)}
 @keyframes bossChomp{0%{transform:scale(1)}35%{transform:scale(1.3,.78) rotate(-6deg)}70%{transform:scale(.9,1.12) rotate(4deg)}100%{transform:scale(1)}}
-.bossjelly.skillcast .bface{animation:bossCast .55s ease-in-out}
+.bossjelly.skillcast .bimg{animation:bossCast .55s ease-in-out}
 @keyframes bossCast{0%,100%{filter:brightness(1)}40%{filter:brightness(1.55) drop-shadow(0 0 12px #FFE066);transform:scale(1.14)}}
 
 /* ── v5: boss skill lightning strike / bomb ── */
@@ -691,8 +709,8 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .stile .ss{font-size:8.5px;line-height:1;letter-spacing:-.5px;color:#FFB020;text-shadow:0 1px 0 #FFF3C4}
 .stile .ss .off{color:#D9CCE6;text-shadow:none}
 .stile .bico{position:absolute;top:-5px;right:-3px;font-size:13px;line-height:1;filter:drop-shadow(0 1px 1px rgba(80,30,0,.35))}
-.stile.cleared{background:linear-gradient(180deg,#E9FFF8,#C8F7EA);box-shadow:0 2px 0 #8FDCCB,inset 0 0 0 1.5px #5FE0C4}
-.stile.cleared .sn{color:#07695A}
+.stile.cleared{background:linear-gradient(180deg,#EAF4FF,#C8E5FF);box-shadow:0 2px 0 #8FBEEC,inset 0 0 0 1.5px #5FA8F0}
+.stile.cleared .sn{color:#0C4F9E}
 .stile.boss{background:linear-gradient(180deg,#3B1259,#6D22C0);color:#FFE066;box-shadow:0 2px 0 #2A0B42,inset 0 0 0 1.5px #FFD34E}
 .stile.boss .sn{color:#FFE066}
 .stile.boss.cleared{background:linear-gradient(180deg,#6D22C0,#B4460A);box-shadow:0 2px 0 #2A0B42,inset 0 0 0 1.5px #FFE066}
@@ -714,6 +732,12 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .res-stars span:nth-child(2){animation-delay:.12s}
 .res-stars span:nth-child(3){animation-delay:.24s}
 @keyframes starPop{0%{transform:scale(0) rotate(-40deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+@media (prefers-reduced-motion: reduce){
+  .rush.shark .rushW,.rush.missile .rushW,.bossjelly .bimg{animation:none}
+  .jelly.fresh,.jelly.flip{animation-duration:.22s}
+  .bitering,.shock,.minipop,.spray,.drop,.flamep,.spark,.combo.show{animation-duration:.2s}
+  .board.shake-fx{animation:none}
+}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -757,7 +781,7 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   </div>
 
   <div class="bosscard" id="bossCard" hidden>
-    <span class="bemoji" id="bossEmoji" aria-hidden="true">👑</span>
+    <span class="bemoji" id="bossEmoji" aria-hidden="true"><img class="bemojiImg" src="assets/sprites/boss-king.webp" width="128" height="128" alt="" decoding="async" draggable="false"></span>
     <div class="btxt"><b id="bossName">먹보 젤리킹</b><small id="bossTaunt"></small></div>
     <span class="bskill" id="bossSkill"></span>
   </div>
@@ -782,13 +806,13 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 
   <div class="items" id="items" role="group" aria-label="아이템">
     <button class="item" id="itemShark" data-item="shark" type="button" aria-pressed="false">
-      <span class="iemo" aria-hidden="true">🦈</span>
+      <img class="iemo im" src="assets/sprites/item-shark.webp" width="128" height="128" alt="" decoding="async" draggable="false">
       <span class="itxt"><b>상어</b><small id="subShark">3턴마다 · 다음 2턴</small></span>
       <span class="icnt" id="cntShark">×0</span>
     </button>
     <button class="item" id="itemMissile" data-item="missile" type="button" aria-pressed="false">
       <span class="ibubble" id="bubbleMissile" aria-hidden="true">🚀 막혔어요! 미사일 사용</span>
-      <span class="iemo" aria-hidden="true">🚀</span>
+      <img class="iemo im" src="assets/sprites/item-missile.webp" width="128" height="128" alt="" decoding="async" draggable="false">
       <span class="itxt"><b>미사일</b><small id="subMissile">5턴마다 · 다음 4턴</small></span>
       <span class="icnt" id="cntMissile">×0</span>
     </button>
@@ -833,6 +857,32 @@ var ITEMS = {
 };
 var ITEM_IDS = ['shark', 'missile'];
 
+/* 3D 스프라이트 (128x128 WebP). 미니앱 빌드는 이 경로들을 data URI로 치환한다. */
+var SPRITES = {
+  blue:    'assets/sprites/jelly-blue.webp',
+  red:     'assets/sprites/jelly-red.webp',
+  shark:   'assets/sprites/item-shark.webp',
+  missile: 'assets/sprites/item-missile.webp'
+};
+var BOSS_SPRITES = {
+  king:      'assets/sprites/boss-king.webp',
+  bolt:      'assets/sprites/boss-lightning.webp',
+  sharkking: 'assets/sprites/boss-shark.webp',
+  bomber:    'assets/sprites/boss-bomber.webp',
+  final:     'assets/sprites/boss-final-king.webp'
+};
+var RUSH_BASE = { shark: 180, missile: -64 };   /* 스프라이트 이미지가 가리키는 방향(도, 화면 좌표 기준) */
+function spriteOfJelly(p){ return p === ME ? SPRITES.blue : SPRITES.red; }
+function jellyImgHTML(p){
+  return '<img class="jimg" src="' + spriteOfJelly(p) + '" width="128" height="128" alt="" decoding="async" draggable="false">';
+}
+function setJellySprite(j, p){
+  j.dataset.p = p;
+  var im = j.querySelector('.jimg');
+  if(im){ im.src = spriteOfJelly(p); }
+  else { j.innerHTML = jellyImgHTML(p); }
+}
+
 var ATK = [
   {id:'up',    dr:-1, dc: 0, arrow:'↑', name:'위'},
   {id:'down',  dr: 1, dc: 0, arrow:'↓', name:'아래'},
@@ -854,6 +904,8 @@ var scMe = 0, scAi = 0, moves = 0;
 var MAX_MOVES = 48;
 var difficulty = 'normal';
 var soundOn = true;
+var REDUCE_MOTION = false;
+try{ REDUCE_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
 
 /* v5: stage mode state */
 var mode = 'stage';
@@ -1567,46 +1619,30 @@ var sfx = {
   lose  : function(){ var f=[440,392,330,262]; for(var i=0;i<4;i++) tone(f[i],.26,'sine',i*.13,.13); }
 };
 
-/* ─────────────────────────── faces ─────────────────────────── */
-function faceSVG(p){
-  if(p === ME){
-    return '<svg viewBox="0 0 40 40" aria-hidden="true">'
-      + '<ellipse cx="14.5" cy="17.5" rx="3.1" ry="3.6" fill="#05433A"/>'
-      + '<ellipse cx="25.5" cy="17.5" rx="3.1" ry="3.6" fill="#05433A"/>'
-      + '<path d="M14.4 24.6c1.9 2.7 5.3 2.7 7.2 0" stroke="#05433A" stroke-width="2.5" fill="none" stroke-linecap="round"/>'
-      + '</svg>';
-  }
-  return '<svg viewBox="0 0 40 40" aria-hidden="true">'
-    + '<path d="M10.6 11.2l6.1 2.7M29.4 11.2l-6.1 2.7" stroke="#4A0016" stroke-width="2.5" stroke-linecap="round"/>'
-    + '<circle cx="15" cy="19.6" r="2.9" fill="#4A0016"/>'
-    + '<circle cx="25" cy="19.6" r="2.9" fill="#4A0016"/>'
-    + '<path d="M15.6 28.2c2.6-1.7 6.2-1.7 8.8 0" stroke="#4A0016" stroke-width="2.5" fill="none" stroke-linecap="round"/>'
-    + '</svg>';
-}
-
 /* ─────────────────────────── render ─────────────────────────── */
-function render(animKeys){
+function render(animKeys, animDelay){
   for(var r=0;r<N;r++)for(var c=0;c<N;c++){
     var cell = cells[r][c], v = bd[r][c];
     var jells = cell.querySelectorAll('.jelly');
     var j = jells[0] || null;
+    var key = r*N + c;
+    var dly = (animDelay && animDelay[key]) || 0;
     for(var x=1;x<jells.length;x++) jells[x].remove();   /* never keep duplicate jellies in one cell */
     if(v === 0 || v === WALL || v === BOSS){ if(j) j.remove(); continue; }
     if(!j){
       j = document.createElement('div');
       j.className = 'jelly';
+      j.innerHTML = jellyImgHTML(v);
       j.dataset.p = v;
-      j.innerHTML = faceSVG(v);
       j.style.opacity = '';
       cell.appendChild(j);
-      restartAnim(j,'fresh');
+      restartAnim(j,'fresh', dly);
     }else{
       j.style.opacity = '';
       j.classList.remove('willflip');
       if(+j.dataset.p !== v){
-        j.dataset.p = v;
-        j.innerHTML = faceSVG(v);
-        if(animKeys && animKeys[r*N+c]) restartAnim(j,'flip');
+        setJellySprite(j, v);
+        if(animKeys && animKeys[key]) restartAnim(j,'flip', dly);
       }
     }
   }
@@ -1615,11 +1651,13 @@ function render(animKeys){
   if(mode === 'stage') renderBoss();
 }
 
-function restartAnim(el, cls){
+function restartAnim(el, cls, delayMs){
   el.classList.remove(cls);
   void el.offsetWidth;
+  if(delayMs > 0) el.style.animationDelay = delayMs + 'ms'; else el.style.animationDelay = '';
   el.classList.add(cls);
-  setTimeout(function(){ el.classList.remove(cls); }, 680);
+  if(el._animT) clearTimeout(el._animT);
+  el._animT = setTimeout(function(){ el.classList.remove(cls); el.style.animationDelay = ''; el._animT = null; }, 700 + (delayMs > 0 ? delayMs : 0));
 }
 
 /* ─────────────────────────── item slots ─────────────────────────── */
@@ -2005,7 +2043,7 @@ function updateClasses(){
     /* ghost jelly on the shark chosen cell */
     var pg = cell.querySelector('.pjelly');
     if(isSh){
-      if(!pg){ pg = document.createElement('div'); pg.className = 'pjelly'; pg.innerHTML = faceSVG(ME); cell.appendChild(pg); }
+      if(!pg){ pg = document.createElement('div'); pg.className = 'pjelly'; pg.innerHTML = jellyImgHTML(ME); cell.appendChild(pg); }
       pg.classList.remove('fill');
     }else if(pg) pg.remove();
 
@@ -2132,7 +2170,7 @@ function fit(){
 }
 
 /* ─────────────────────────── effects ─────────────────────────── */
-var SPARK_COLORS = ['#FFD34E','#FFFFFF','#FF6FA5','#7BE0FF','#9CFF6B'];
+var SPARK_COLORS = ['#FFD34E','#FFFFFF','#7CC8FF','#3AA0FF','#FF7FA2'];
 function burst(r,c,big){
   var bR = board.getBoundingClientRect();
   var cR = cells[r][c].getBoundingClientRect();
@@ -2199,68 +2237,24 @@ function cellCenter(r, c){
   var cell = cells[r][c];
   return {x: cell.offsetLeft + cell.offsetWidth/2, y: cell.offsetTop + cell.offsetHeight/2, w: cell.offsetWidth, h: cell.offsetHeight};
 }
-/* cute candy shark facing right (nose at +x) */
-function sharkSVG(){
-  return '<svg viewBox="0 0 72 48" aria-hidden="true">'
-    + '<g class="tail">'
-      + '<path d="M14 25 C8 17 4 10 2 5 C9 9 14 14 17 20 Z" fill="#2F8FE6"/>'
-      + '<path d="M14 25 C8 32 4 39 3 44 C9 40 14 35 17 30 Z" fill="#2F8FE6"/>'
-    + '</g>'
-    + '<path d="M28 12 L35 2 L43 11 Z" fill="#3AA0F2"/>'
-    + '<path d="M11 24 C15 10 40 5 58 13 C67 17 71 23 69 29 C66 39 44 44 22 38 C15 36 11 31 11 24 Z" fill="#57B8FF"/>'
-    + '<path d="M18 31 C27 39 49 41 65 31 C60 41 40 46 22 40 C18 38 15 35 14 32 Z" fill="#FFFFFF" opacity=".92"/>'
-    + '<path d="M34 30 L26 42 L41 36 Z" fill="#2F8FE6"/>'
-    + '<path d="M42 18 C43 20 43 22 42 24 M46 18 C47 20 47 22 46 24" stroke="#2F8FE6" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/>'
-    + '<circle cx="55" cy="20" r="5" fill="#FFFFFF"/>'
-    + '<circle cx="56.6" cy="20.8" r="2.6" fill="#15324F"/>'
-    + '<circle cx="55.4" cy="19.4" r=".9" fill="#FFFFFF"/>'
-    + '<ellipse cx="50" cy="27" rx="3.2" ry="1.7" fill="#FF8FB5" opacity=".6"/>'
-    + '<g class="jaw">'
-      + '<path d="M63 26 C68 29 68 34 61 36 C55 37 49 35 46 31 C51 31 58 29 63 26 Z" fill="#7A0F35"/>'
-      + '<path d="M58 28.6 L60.5 32.2 L62.5 27.8 Z" fill="#FFFFFF"/>'
-      + '<path d="M52.5 30.2 L54.4 33.4 L56.4 29.6 Z" fill="#FFFFFF"/>'
-    + '</g>'
-  + '</svg>';
-}
-/* cute candy rocket facing right (nose at +x) */
-function missileSVG(){
-  return '<svg viewBox="0 0 80 52" aria-hidden="true">'
-    + '<g class="flame">'
-      + '<path d="M17 26 C8 16 3 21 1 26 C3 31 8 36 17 26 Z" fill="#FF9E2E"/>'
-      + '<path d="M16 26 C10 21 6 24 4 26 C6 28 10 31 16 26 Z" fill="#FFE066"/>'
-    + '</g>'
-    + '<rect x="13" y="20" width="10" height="12" rx="2.5" fill="#B83A14"/>'
-    + '<path d="M32 17 L24 6 L44 15 Z" fill="#E0561C"/>'
-    + '<path d="M32 35 L24 46 L44 37 Z" fill="#E0561C"/>'
-    + '<path d="M20 26 C22 14 42 9 58 14 C66 17 72 21 76 26 C72 31 66 35 58 38 C42 43 22 38 20 26 Z" fill="#FF7A45"/>'
-    + '<path d="M24 28 C34 36 50 38 64 32 C56 40 36 42 24 32 Z" fill="#FFD9C2" opacity=".85"/>'
-    + '<path d="M56 13.5 C65 16 72 21 76 26 C72 31 65 36 56 38.5 C60 30 60 22 56 13.5 Z" fill="#FFD34E"/>'
-    + '<circle cx="44" cy="25" r="6.5" fill="#FFFFFF"/>'
-    + '<circle cx="44" cy="25" r="4.6" fill="#8FE6FF"/>'
-    + '<circle cx="42.6" cy="23.6" r="1.4" fill="#FFFFFF"/>'
-    + '<circle cx="52" cy="22" r="1.8" fill="#4A1030"/>'
-    + '<ellipse cx="51" cy="29" rx="2.6" ry="1.4" fill="#FF9BB5" opacity=".65"/>'
-  + '</svg>';
-}
+/* 3D jelly sprites live in .jelly > img.jimg (128x128 WebP) */
 function placeCellVisual(who, r, c){
   var cell = cells[r][c];
   var j = cell.querySelector('.jelly');
-  if(!j){ j = document.createElement('div'); j.className = 'jelly'; cell.appendChild(j); }
+  if(!j){ j = document.createElement('div'); j.className = 'jelly'; j.innerHTML = jellyImgHTML(who); j.dataset.p = who; cell.appendChild(j); }
   j.classList.remove('willflip');
-  j.dataset.p = who;
-  j.innerHTML = faceSVG(who);
+  setJellySprite(j, who);
   j.style.opacity = '';
   restartAnim(j, 'fresh');
 }
-function flipCellVisual(r, c, who){
+function flipCellVisual(r, c, who, delayMs){
   var cell = cells[r][c];
   var j = cell.querySelector('.jelly');
   if(!j){ j = document.createElement('div'); j.className = 'jelly'; cell.appendChild(j); }
   j.classList.remove('willflip');
   j.style.opacity = '';
-  j.dataset.p = who;
-  j.innerHTML = faceSVG(who);
-  restartAnim(j, 'flip');
+  setJellySprite(j, who);
+  restartAnim(j, 'flip', delayMs || 0);
 }
 function biteRing(r, c, cls){
   var p = cellCenter(r, c);
@@ -2302,13 +2296,130 @@ function flamePuff(x, y){
   setTimeout(function(){ d.remove(); }, 440);
 }
 
+/* ── infection & item FX helpers ── */
+var SPLASH_ME = ['#FFFFFF','#BFE4FF','#7CC8FF','#3AA0FF','#D8F2FF'];
+var SPLASH_AI = ['#FFFFFF','#FFD1DC','#FF8FB0','#FF5C7A','#FFE3EA'];
+function sprayPuff(x, y){
+  var d = document.createElement('div');
+  d.className = 'spray';
+  var sz = 4 + Math.random()*5;
+  d.style.width = sz+'px'; d.style.height = sz+'px';
+  d.style.left = (x - sz/2)+'px'; d.style.top = (y - sz/2)+'px';
+  d.style.setProperty('--dx', ((Math.random()-.5)*24)+'px');
+  d.style.setProperty('--dy', ((-6 - Math.random()*16))+'px');
+  board.appendChild(d);
+  setTimeout(function(){ d.remove(); }, 520);
+}
+function shockRing(r, c){
+  var p = cellCenter(r, c);
+  var s = document.createElement('div');
+  s.className = 'shock';
+  var sz = Math.round(p.w * 3.4);
+  s.style.width = sz + 'px'; s.style.height = sz + 'px';
+  s.style.left = p.x + 'px'; s.style.top = p.y + 'px';
+  board.appendChild(s);
+  setTimeout(function(){ s.remove(); }, 580);
+}
+function miniPop(r, c, n, who){
+  if(!n) return;
+  var p = cellCenter(r, c);
+  miniPopXY(p.x, p.y + p.h*0.42, n, who);
+}
+function miniPopXY(x, y, n, who){
+  if(!n) return;
+  var el = document.createElement('div');
+  el.className = 'minipop' + (who === AI ? ' ai' : '');
+  el.textContent = '+' + n + ' 전염!';
+  el.style.left = x + 'px';
+  el.style.top = y + 'px';
+  board.appendChild(el);
+  setTimeout(function(){ el.remove(); }, 960);
+}
+function boardShake(){
+  if(!board) return;
+  board.classList.remove('shake-fx');
+  void board.offsetWidth;
+  board.classList.add('shake-fx');
+  if(board._shakeT) clearTimeout(board._shakeT);
+  board._shakeT = setTimeout(function(){ board.classList.remove('shake-fx'); }, 370);
+}
+
+/* delays for the flip wave: sorted by distance from the centre, then around the ring */
+function animDelaysFor(res){
+  var delays = {}, cx = res.r, cy = res.c;
+  if(res.kind === 'missile'){ cx = res.fr; cy = res.fc; }
+  var keys = [];
+  for(var i=0;i<(res.flipped||[]).length;i++) keys.push(res.flipped[i]);
+  for(var j=0;j<(res.filled||[]).length;j++) keys.push(res.filled[j]);
+  keys.sort(function(a, b){
+    var ar=(a/N)|0, ac=a%N, br=(b/N)|0, bc=b%N;
+    var da=Math.max(Math.abs(ar-cx),Math.abs(ac-cy)), db=Math.max(Math.abs(br-cx),Math.abs(bc-cy));
+    if(da !== db) return da - db;
+    return Math.atan2(ar-cy, ac-cx) - Math.atan2(br-cy, bc-cx);
+  });
+  for(var k=0;k<keys.length;k++){
+    var rr=(keys[k]/N)|0, cc=keys[k]%N;
+    var d=Math.max(Math.abs(rr-cx), Math.abs(cc-cy));
+    delays[keys[k]] = Math.max(0, d-1)*200 + k*46;
+  }
+  return delays;
+}
+
+/* the flipped cell farthest from the placed/source cell — anchors the "+N 전염!" popup away from the combo */
+function infectAnchor(res){
+  var cx = res.r, cy = res.c;
+  if(res.kind === 'missile'){ cx = res.fr; cy = res.fc; }
+  var best = null, bd = -1;
+  for(var i=0;i<(res.flipped||[]).length;i++){
+    var k = res.flipped[i], r=(k/N)|0, c=k%N;
+    var d = Math.max(Math.abs(r-cx), Math.abs(c-cy));
+    if(d > bd){ bd = d; best = {r:r, c:c}; }
+  }
+  return best || {r:res.r, c:res.c};
+}
+
+/* per-cell splash / wave ring / sparkle timed to the flip stagger + "+N 전염!" mini popup */
+function playInfectFx(res, who, delays){
+  var token = gameToken;
+  var pal = (who === ME) ? SPLASH_ME : SPLASH_AI;
+  var ringCls = who === ME ? 'me' : 'ai';
+  var keys = (res.flipped || []).concat(res.filled || []);
+  var tMax = 0;
+  for(var i=0;i<keys.length;i++){
+    (function(k){
+      var r=(k/N)|0, c=k%N;
+      var t = (delays && delays[k]) || 0;
+      if(t > tMax) tMax = t;
+      setTimeout(function(){
+        if(token !== gameToken) return;
+        biteRing(r, c, ringCls);
+        splash(r, c, true, pal);
+        burst(r, c, false);
+      }, t + 30);
+    })(keys[i]);
+  }
+  var n = (res.flipped || []).length;
+  if(n > 0){
+    /* popup floats beside the farthest flipped jelly so it clears the combo popup over the centre */
+    var a = infectAnchor(res);
+    var p0 = cellCenter(a.r, a.c);
+    var px = p0.x + (a.c - res.c) * p0.w * 0.30;
+    var py = p0.y + (a.r - res.r) * p0.h * 0.30 - p0.h * 0.05;
+    setTimeout(function(){
+      if(token !== gameToken) return;
+      miniPopXY(px, py, n, who);
+    }, Math.min(300, tMax) + 80);
+  }
+}
+
 /*
-  Fire a shark rush or a missile launch with its animation:
-   - shark  : places on the + cell, the 8 cells around it turn at once, then the
-              shark darts over the next 3 cells straight ahead, chomping the
-              opponent jellies on that line and turning them as it passes
-   - missile: the chosen jelly stays and the rocket flies from it to the board
-              edge with a flame tail; opponent jellies flip and empty cells fill
+  Fire a shark rush or a missile launch with its 3D sprite animation:
+   - shark  : places on the + cell, the 8 cells around it ripple-turn, then the
+              shark sprite darts over the next 3 cells straight ahead leaving a
+              water spray wake, chomping the opponent jellies on that line
+   - missile: the rocket sprite flies from the chosen jelly to the board edge
+              with a flame tail; opponents flip, empties fill, and the impact
+              pops a shockwave ring + sparks with a micro board-shake
   done() runs when the rush finishes (commitMove handles score/board/turn).
 */
 function rushAttack(a, res, who, done){
@@ -2324,19 +2435,24 @@ function rushAttack(a, res, who, done){
   var startP = cellCenter(sr, sc);
   var endP = cellCenter(path[path.length-1].r, path[path.length-1].c);
   var cs = startP.w;
+  var pal = (who === ME) ? SPLASH_ME : SPLASH_AI;
+  var ringCls = who === ME ? 'me' : 'ai';
 
+  /* 3D sprite facing the travel direction (sprite base angle corrected on .rushW) */
+  var dirDeg = d.id === 'right' ? 0 : (d.id === 'left' ? 180 : (d.id === 'up' ? -90 : 90));
+  var spriteDeg = dirDeg - (RUSH_BASE[isMissile ? 'missile' : 'shark'] || 0);
   var el = document.createElement('div');
   el.className = 'rush ' + (isMissile ? 'missile' : 'shark');
   el.dataset.weapon = isMissile ? 'missile' : 'shark';
   el.dataset.dir = d.id;
-  el.innerHTML = isMissile ? missileSVG() : sharkSVG();
-  el.style.width = (cs * 1.5) + 'px';
-  el.style.height = (cs * 1.0) + 'px';
+  el.innerHTML = '<div class="rushW" style="--rDeg:' + spriteDeg + 'deg">'
+    + '<img class="rushImg" src="' + (isMissile ? SPRITES.missile : SPRITES.shark) + '" width="128" height="128" alt="" decoding="async" draggable="false"></div>';
+  var szPx = Math.round(cs * (isMissile ? 1.5 : 1.62));
+  el.style.width = szPx + 'px';
+  el.style.height = szPx + 'px';
   el.style.left = startP.x + 'px';
   el.style.top = startP.y + 'px';
-  var deg = d.id === 'right' ? 0 : (d.id === 'left' ? 180 : (d.id === 'up' ? -90 : 90));
-  /* translate(dx,dy) comes before rotate so the travel is in screen coordinates, not the rotated local axes */
-  var base = 'translate(-50%,-50%) translate(0px,0px) rotate(' + deg + 'deg)';
+  var base = 'translate(-50%,-50%) translate(0px,0px)';
   el.style.transform = base;
   board.appendChild(el);
 
@@ -2344,26 +2460,34 @@ function rushAttack(a, res, who, done){
   if(isMissile){
     burst(sr, sc, false);
   }else{
-    /* shark: placement pops, then the 8 cells around the + cell turn right away */
+    /* shark: placement pops, then the 8 cells around the + cell ripple-turn */
     placeCellVisual(who, sr, sc);
     bd[sr][sc] = who;
     burst(sr, sc, true);
     var aura = res.aura || [];
     for(var au=0;au<aura.length;au++){
-      var ar = (aura[au]/N)|0, ac = aura[au]%N;
-      biteRing(ar, ac, who === AI ? 'ai' : '');
-      flipCellVisual(ar, ac, who);
-      bd[ar][ac] = who;
-      burst(ar, ac, false);
       flippedDone[aura[au]] = 1;
+      (function(k, idx){
+        setTimeout(function(){
+          if(myToken !== gameToken) return;
+          var ar = (k/N)|0, ac = k%N;
+          biteRing(ar, ac, ringCls);
+          splash(ar, ac, true, pal);
+          flipCellVisual(ar, ac, who);
+          bd[ar][ac] = who;
+          burst(ar, ac, false);
+          sfx.flip(1);
+        }, 50 + idx * 55);
+      })(aura[au], au);
     }
   }
   sfx.copy();
+  if(!REDUCE_MOTION) boardShake();
 
-  var DUR = isMissile ? 560 : 420;
+  var DUR = isMissile ? 520 : 430;
   var dx = endP.x - startP.x, dy = endP.y - startP.y;
-  var from = base + ' scale(.9)';
-  var to   = 'translate(-50%,-50%) translate(' + dx + 'px,' + dy + 'px) rotate(' + deg + 'deg) scale(' + (isMissile ? 1.08 : 1.04) + ')';
+  var from = base + ' scale(.86)';
+  var to   = base + ' translate(' + dx + 'px,' + dy + 'px) scale(' + (isMissile ? 1.08 : 1.04) + ')';
   if(el.animate){
     try{ el.animate([{transform:from},{transform:to}], {duration:DUR, easing:'cubic-bezier(.22,.72,.28,1)', fill:'forwards'}); }
     catch(err){ el.style.transform = to; }
@@ -2372,18 +2496,15 @@ function rushAttack(a, res, who, done){
     requestAnimationFrame(function(){ el.style.transform = to; });
   }
 
-  /* missile flame tail puffs behind the rocket */
-  var flameTimer = null;
-  if(isMissile){
-    var t0 = Date.now();
-    flameTimer = setInterval(function(){
-      if(myToken !== gameToken){ clearInterval(flameTimer); return; }
-      var f = Math.min(1, (Date.now() - t0) / DUR);
-      var fx = startP.x + dx * f - d.dc * cs * 0.42 + (Math.random()-.5) * cs * 0.24;
-      var fy = startP.y + dy * f - d.dr * cs * 0.42 + (Math.random()-.5) * cs * 0.24;
-      flamePuff(fx, fy);
-    }, 34);
-  }
+  /* wake: shark water spray / missile flame puffs behind the sprite */
+  var trailTimer = null, t0 = Date.now();
+  if(!REDUCE_MOTION) trailTimer = setInterval(function(){
+    if(myToken !== gameToken){ clearInterval(trailTimer); return; }
+    var f = Math.min(1, (Date.now() - t0) / DUR);
+    var bx = startP.x + dx * f - d.dc * cs * 0.48 + (Math.random()-.5) * cs * 0.32;
+    var by = startP.y + dy * f - d.dr * cs * 0.48 + (Math.random()-.5) * cs * 0.32;
+    if(isMissile) flamePuff(bx, by); else sprayPuff(bx, by);
+  }, isMissile ? 34 : 38);
 
   /* per-cell events as the nose sweeps each cell */
   var flipSet = {}, fillSet = {};
@@ -2407,8 +2528,8 @@ function rushAttack(a, res, who, done){
             splash(rr, cc, true, FLAME_COLORS);
           }else{
             restartAnim(el, 'bite');
-            biteRing(rr, cc, who === AI ? 'ai' : '');
-            splash(rr, cc, true);
+            biteRing(rr, cc, ringCls);
+            splash(rr, cc, true, pal);
           }
           burst(rr, cc, false);
           flipCellVisual(rr, cc, who);
@@ -2423,7 +2544,7 @@ function rushAttack(a, res, who, done){
         }else if(flippedDone[key]){
           burst(rr, cc, false);
         }else if(was === 0){
-          splash(rr, cc, false);
+          splash(rr, cc, false, isMissile ? FLAME_COLORS : pal);
         }else{
           /* own jelly: just a light sparkle as the rush glides over */
           burst(rr, cc, false);
@@ -2433,13 +2554,21 @@ function rushAttack(a, res, who, done){
   }
 
   setTimeout(function(){
-    if(flameTimer) clearInterval(flameTimer);
+    if(trailTimer) clearInterval(trailTimer);
     if(myToken !== gameToken){ if(el.parentNode) el.remove(); return; }
     if(isMissile){
       var last = path[path.length-1];
+      shockRing(last.r, last.c);
       biteRing(last.r, last.c, 'boom');
       splash(last.r, last.c, true, FLAME_COLORS);
       burst(last.r, last.c, true);
+      if(!REDUCE_MOTION) boardShake();
+      tone(110, .16, 'sine', 0, .16);
+      if(res.flipped && res.flipped.length) miniPop(last.r, last.c, res.flipped.length, who);
+    }else if(res.flipped && res.flipped.length){
+      var sa = infectAnchor(res);
+      var sp = cellCenter(sa.r, sa.c);
+      miniPopXY(sp.x + (sa.c - res.c) * sp.w * 0.30, sp.y + (sa.r - res.r) * sp.h * 0.30 - sp.h * 0.05, res.flipped.length, who);
     }
     if(el.parentNode) el.remove();
     done();
@@ -2454,7 +2583,7 @@ function toast(txt, gold){
   toastEl.classList.add('show');
 }
 
-/* the placed cell, turned/filled cells, and line cells flash in the infection mint */
+/* the placed cell, turned/filled cells, and line cells flash in the infection blue */
 function flashHits(res, tr, tc){
   var keys = [];
   if(res.flipped) keys = keys.concat(res.flipped);
@@ -2485,8 +2614,9 @@ function reviveNote(cell, mover, delayed){
 
 /* ─────────────────────────── game flow ─────────────────────────── */
 function clearBoardVisuals(){
-  var junk = board.querySelectorAll('.rush,.spark,.drop,.bitering,.flamep,.combo');
+  var junk = board.querySelectorAll('.rush,.spark,.drop,.bitering,.flamep,.combo,.spray,.shock,.minipop');
   for(var q=0;q<junk.length;q++) junk[q].remove();
+  board.classList.remove('shake-fx');
   if(chipsEl){ chipsEl.hidden = true; chipsEl.innerHTML = ''; }
   if(aimSvg) aimSvg.innerHTML = '';
   if(aimTag) aimTag.style.display = 'none';
@@ -2689,9 +2819,19 @@ function commitMove(a, res, who){
   var sv = wipeGoal ? {revived:null, bonus:0} : settleAfter(bd, who);
   if(sv.bonus){ if(who === ME) scMe += sv.bonus; else scAi += sv.bonus; }
   if(mode === 'stage' && stageRule && !ruleRevealed && a.kind === 'place') revealRule();
-  render(animKeysOf(res));
-  flashHits(res, res.r, res.c);
-  showCombo(res, res.r, res.c);
+  if(res.kind === 'place'){
+    /* infection wave: jellies flip one after another + splash/ring trail + "+N 전염!" popup */
+    var delays = animDelaysFor(res);
+    render(animKeysOf(res), delays);
+    flashHits(res, res.r, res.c);
+    showCombo(res, res.r, res.c);
+    playInfectFx(res, who, delays);
+  }else{
+    /* shark / missile: flips were already animated cell by cell during rushAttack */
+    render(animKeysOf(res));
+    flashHits(res, res.r, res.c);
+    showCombo(res, res.r, res.c);
+  }
   setLast(attackLine(who === ME ? '나' : 'AI', res));
   if(sv.revived) reviveNote(sv.revived, who, false);
 
@@ -3003,41 +3143,28 @@ function pickBossSkillCells(b, n){
   for(var i=list.length-1;i>0;i--){ var j=(Math.random()*(i+1))|0; var t=list[i]; list[i]=list[j]; list[j]=t; }
   return list.slice(0, k);
 }
-function crownSVG(){
-  return '<svg class="crown" viewBox="0 0 48 32" aria-hidden="true">'
-    + '<path d="M5 27 L2 9 L13 17 L24 3 L35 17 L46 9 L43 27 Z" fill="#FFD34E" stroke="#B86B00" stroke-width="2.4" stroke-linejoin="round"/>'
-    + '<circle cx="24" cy="3.5" r="3.4" fill="#FF5C93" stroke="#B86B00" stroke-width="1.6"/>'
-    + '<circle cx="2.5" cy="9" r="3" fill="#5CE6FF" stroke="#B86B00" stroke-width="1.6"/>'
-    + '<circle cx="45.5" cy="9" r="3" fill="#5CE6FF" stroke="#B86B00" stroke-width="1.6"/>'
-    + '<rect x="8" y="21" width="32" height="6" rx="2" fill="#FFF0A8" opacity=".85"/>'
-    + '<circle cx="16" cy="24" r="2" fill="#FF5C93"/><circle cx="24" cy="24" r="2" fill="#7A4DFF"/><circle cx="32" cy="24" r="2" fill="#12B79A"/>'
-    + '</svg>';
-}
-function bossFaceSVG(){
-  return '<svg viewBox="0 0 40 40" aria-hidden="true">'
-    + '<path d="M9.5 12l7 3.2M30.5 12l-7 3.2" stroke="#3A0020" stroke-width="2.8" stroke-linecap="round"/>'
-    + '<circle cx="14.6" cy="20.4" r="3.2" fill="#3A0020"/><circle cx="25.4" cy="20.4" r="3.2" fill="#3A0020"/>'
-    + '<circle cx="15.6" cy="19.4" r="1" fill="#FFFFFF"/><circle cx="26.4" cy="19.4" r="1" fill="#FFFFFF"/>'
-    + '<path d="M13.6 28.6c3.8 3.2 8.8 3.2 12.6 0" stroke="#3A0020" stroke-width="2.8" fill="none" stroke-linecap="round"/>'
-    + '</svg>';
-}
 function renderBoss(){
   if(!(mode === 'stage' && stageCfg && stageCfg.boss && bossPos)){
     if(bossEl && bossEl.parentNode) bossEl.parentNode.removeChild(bossEl);
     bossEl = null;
     return;
   }
+  var bs = BOSSES[stageCfg.boss];
   if(!bossEl){
     bossEl = document.createElement('div');
     bossEl.className = 'bossjelly';
-    bossEl.innerHTML = crownSVG() + '<div class="bface">' + bossFaceSVG() + '</div>';
+    bossEl.dataset.boss = bs.id;
+    bossEl.innerHTML = '<img class="bimg" src="' + (BOSS_SPRITES[bs.id] || '') + '" width="128" height="128" alt="" decoding="async" draggable="false">';
     bossEl.style.transition = 'none';
     board.appendChild(bossEl);
     (function(el){ setTimeout(function(){ if(el === bossEl) el.style.transition = ''; }, 80); })(bossEl);
+  }else if(bossEl.dataset.boss !== bs.id){
+    bossEl.dataset.boss = bs.id;
+    bossEl.innerHTML = '<img class="bimg" src="' + (BOSS_SPRITES[bs.id] || '') + '" width="128" height="128" alt="" decoding="async" draggable="false">';
   }
   var cell = cells[bossPos.r][bossPos.c];
   var p = cellCenter(bossPos.r, bossPos.c);
-  var sz = (cell.offsetWidth || 36) * 1.08;
+  var sz = (cell.offsetWidth || 36) * 1.24;
   bossEl.style.width = sz + 'px';
   bossEl.style.height = sz + 'px';
   bossEl.style.left = p.x + 'px';
@@ -3221,7 +3348,10 @@ function updateBossCard(){
   }
   var bs = BOSSES[stageCfg.boss];
   bossCard.hidden = false;
-  bossEmojiEl.textContent = bs.emoji;
+  if(bossEmojiEl && bossEmojiEl.dataset.boss !== bs.id){
+    bossEmojiEl.dataset.boss = bs.id;
+    bossEmojiEl.innerHTML = '<img class="bemojiImg" src="' + (BOSS_SPRITES[bs.id] || '') + '" width="128" height="128" alt="" decoding="async" draggable="false">';
+  }
   bossNameEl.textContent = bs.name;
   bossTauntEl.textContent = '"' + bs.taunt + '"';
   if(bs.skillEvery){
@@ -3414,7 +3544,7 @@ function openRules(){
   openSheet(
     '<h2>규칙</h2>'
     + '<ul>'
-    + '<li><b>기본 착수</b>: 내 젤리와 <b>8방향으로 한 칸 붙은 빈 칸(초록 +)</b>을 한 번 탭하면 <b>바로 착수</b>! 그 칸에 내 젤리가 놓이고 <b>주위 8칸 안의 상대 젤리가 모두 내 젤리로 전염</b>돼요</li>'
+    + '<li><b>기본 착수</b>: 내 젤리와 <b>8방향으로 한 칸 붙은 빈 칸(파랑 +)</b>을 한 번 탭하면 <b>바로 착수</b>! 그 칸에 내 젤리가 놓이고 <b>주위 8칸 안의 상대 젤리가 모두 내 젤리로 전염</b>돼요</li>'
     + '<li><b>🦈 상어</b> (내 차례 3번마다 1개 충전, 최대 2개): 하단 <b>상어 버튼</b>을 눌러 켜고, 빈 + 칸을 탭하면 그 칸 주변에 <b>↑ ↓ ← →</b> 화살표가 퍼져요. <b>화살표를 한 번 탭하면 그 방향 미리보기</b> — 변할 상대 젤리가 민트색으로 표시되고 <b>+N칸 변함</b>이 떠요. <b>같은 화살표를 한 번 더 탭하면 발사</b>! 착수 + 주위 8칸 전염 + 그 방향 3칸 직선 전염! (직선 위의 빈 칸·내 젤리는 그대로 지나가고, 화살표를 다른 걸 탭하면 그쪽 미리보기로 바뀌어요)</li>'
     + '<li><b>🚀 미사일</b> (내 차례 5번마다 1개 충전, 최대 2개): 하단 <b>미사일 버튼</b>을 켜고 <b>이미 놓인 내 젤리</b>를 탭 → 주변에 뜬 <b>화살표</b>를 한 번 탭하면 그 방향 <b>보드 끝까지</b> 가는 경로가 주황색으로 보여요. 전염될 상대 젤리(실선)와 채워질 빈 칸(점선)을 확인하고 <b>다시 탭하면 발사</b>! 지나간 길의 <b>상대 젤리는 전염</b>되고 <b>빈 칸은 내 젤리로 채워져요</b>. 바로 옆 상대 젤리를 탭해도 그 방향 미리보기가 돼요</li>'
     + '<li><b>아이템 켜고 끄기</b>: 켜 둔 아이템 버튼을 다시 누르면 취소되고 일반 착수로 돌아가요. 아이템은 실제로 쏠 때만 1개 소모돼요. AI도 같은 규칙으로 충전해서 써요</li>'
