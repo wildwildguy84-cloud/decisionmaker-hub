@@ -586,6 +586,124 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .rr-row{display:flex;align-items:baseline;gap:6px;font-size:13px;font-weight:800;color:#4A1B5E}
 .rr-row .tag{font-size:9.5px;letter-spacing:.06em;color:#8A6BA0;min-width:26px}
 .rr-desc{font-size:11px;line-height:1.4;color:#6B4E85;margin:0}
+
+/* ── v5: mode tabs ───────────────────── */
+.modetabs{flex:0 0 auto;display:flex;gap:4px;padding:3px;border-radius:14px;
+  background:rgba(255,255,255,.72);box-shadow:0 2px 0 rgba(180,140,205,.45),inset 0 1px 0 #FFF}
+.modetabs button{flex:1;height:32px;border:0;border-radius:11px;background:transparent;color:#7A5C92;
+  font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;letter-spacing:-.2px}
+.modetabs button.on{background:linear-gradient(180deg,#A45BF5,#6D22C0);color:#fff;
+  box-shadow:0 2px 0 #521399,0 5px 10px -6px rgba(109,34,192,.9)}
+.modetabs button[data-mode="stage"].on{background:linear-gradient(180deg,#FFB238,#F07B1D);box-shadow:0 2px 0 #B9560C,0 5px 10px -6px rgba(240,123,29,.9)}
+
+/* ── v5: stage bar ───────────────────── */
+.stagebar{flex:0 0 auto;display:flex;align-items:center;gap:6px;min-width:0}
+.stagebar .sbtn{flex:0 0 auto;height:34px;padding:0 10px;border:0;border-radius:12px;cursor:pointer;
+  background:linear-gradient(180deg,#FFFFFF,#F3E9FA);color:#6B3A86;font-family:inherit;font-size:12px;font-weight:800;
+  box-shadow:0 3px 0 #DCCDEA,inset 0 1px 0 #FFF}
+.stagebar .sbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #DCCDEA}
+.stagebar .sinfo{flex:1;min-width:0;font-size:12px;font-weight:800;color:#4A1B5E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.8);box-shadow:0 2px 0 rgba(180,140,205,.4)}
+.stagebar .sturn{flex:0 0 auto;font-size:11.5px;font-weight:800;color:#8E3404;white-space:nowrap;
+  padding:6px 9px;border-radius:12px;background:#FFE9D2;box-shadow:inset 0 0 0 1.5px #FFC38E}
+
+/* ── v5: boss card ───────────────────── */
+.bosscard{flex:0 0 auto;display:flex;align-items:center;gap:8px;min-width:0;padding:6px 10px;border-radius:14px;
+  background:linear-gradient(100deg,#3B1259 0%,#6D22C0 55%,#B4460A 100%);
+  box-shadow:0 3px 0 #2A0B42,0 8px 16px -8px rgba(60,10,100,.7),inset 0 1px 0 rgba(255,255,255,.28);
+  animation:bossGlow 2.2s ease-in-out infinite}
+@keyframes bossGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
+.bosscard .bemoji{flex:0 0 auto;font-size:23px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.bosscard .btxt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.bosscard .btxt b{font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:14px;line-height:1.1;color:#FFE066;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bosscard .btxt small{font-size:10px;font-weight:800;color:#F3DCFF;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bosscard .bskill{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#4A1200;white-space:nowrap;
+  padding:5px 8px;border-radius:99px;background:linear-gradient(180deg,#FFE066,#FFB020);box-shadow:0 0 0 1.5px #FFF,0 2px 5px rgba(0,0,0,.35)}
+.bosscard.skill-soon .bskill{animation:skillPulse .6s ease-in-out infinite}
+@keyframes skillPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09);box-shadow:0 0 0 2px #FFF,0 0 14px rgba(255,224,102,.95)}}
+
+/* ── v5: wall cells ──────────────────── */
+.cell.wall{background:linear-gradient(180deg,#C9BBD9,#A892C0);cursor:default;
+  box-shadow:inset 0 2px 4px rgba(40,15,60,.35),inset 0 -2px 0 rgba(255,255,255,.35)}
+.cell.wall::after{content:"";position:absolute;inset:18%;border-radius:22%;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.28) 0 3px,rgba(255,255,255,0) 3px 8px);
+  box-shadow:inset 0 0 0 1.5px rgba(74,27,94,.25);pointer-events:none}
+.cell.wall.alt{background:linear-gradient(180deg,#C2B2D4,#9E86B8)}
+
+/* ── v5: boss jelly on board ─────────── */
+.bossjelly{position:absolute;z-index:7;pointer-events:none;transform:translate(-50%,-50%);
+  display:flex;align-items:center;justify-content:center;
+  transition:left .38s cubic-bezier(.25,.8,.3,1),top .38s cubic-bezier(.25,.8,.3,1)}
+.bossjelly .bface{position:absolute;inset:6%;border-radius:50% 50% 45% 45%/46% 46% 54% 54%;
+  display:flex;align-items:center;justify-content:center;
+  background:
+    radial-gradient(70% 55% at 32% 18%, rgba(255,255,255,.8), rgba(255,255,255,0) 60%),
+    radial-gradient(125% 105% at 30% 10%, #FFE88A 0%, #FFB52E 30%, #D8427E 72%, #7B1FA2 100%);
+  box-shadow:0 3px 0 #5E1585,0 7px 12px rgba(80,10,120,.45),inset 0 -5px 9px rgba(60,0,90,.35),inset 0 3px 5px rgba(255,255,255,.55),
+    0 0 0 2px #FFE066,0 0 14px rgba(255,200,60,.85);
+  animation:bossBob 1.1s ease-in-out infinite}
+@keyframes bossBob{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.bossjelly .bface svg{width:62%;height:62%;opacity:.95}
+.bossjelly .crown{position:absolute;left:50%;top:-34%;transform:translateX(-50%);width:66%;height:48%;z-index:2;
+  filter:drop-shadow(0 2px 2px rgba(80,40,0,.45))}
+.bossjelly.chomp .bface{animation:bossChomp .42s cubic-bezier(.3,1.5,.4,1)}
+@keyframes bossChomp{0%{transform:scale(1)}35%{transform:scale(1.3,.78) rotate(-6deg)}70%{transform:scale(.9,1.12) rotate(4deg)}100%{transform:scale(1)}}
+.bossjelly.skillcast .bface{animation:bossCast .55s ease-in-out}
+@keyframes bossCast{0%,100%{filter:brightness(1)}40%{filter:brightness(1.55) drop-shadow(0 0 12px #FFE066);transform:scale(1.14)}}
+
+/* ── v5: boss skill lightning strike / bomb ── */
+.cell.struck{z-index:3}
+.cell.struck::after{content:"⚡";position:absolute;inset:0;display:grid;place-items:center;z-index:12;
+  font-size:calc(var(--cs)*.68);line-height:1;pointer-events:none;
+  filter:drop-shadow(0 0 8px #FFF3B0);animation:struckFlash .6s ease-out}
+.cell.struck.boom::after{content:"💥"}
+@keyframes struckFlash{
+  0%{opacity:0;transform:scale(2.2) rotate(-18deg)}
+  22%{opacity:1;transform:scale(1.05) rotate(0)}
+  55%{opacity:1}
+  100%{opacity:0;transform:scale(1.3)}
+}
+.cell.struck > .jelly{animation:struckBurn .55s ease-out forwards}
+@keyframes struckBurn{0%{transform:scale(1)}40%{transform:scale(1.18) rotate(8deg);filter:brightness(1.7)}100%{transform:scale(.15) rotate(-20deg);opacity:0}}
+
+/* ── v5: stage select sheet ──────────── */
+.sheet.wide{max-width:352px;padding:16px 12px 12px}
+.shead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 4px 8px}
+.shead h2{margin:0;font-size:20px}
+.shead .sprog{font-size:11px;font-weight:800;color:#8E3404;white-space:nowrap}
+.sgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.stile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  min-height:46px;padding:3px 1px 2px;border:0;border-radius:11px;cursor:pointer;font-family:inherit;
+  background:linear-gradient(180deg,#FFFFFF,#F4ECFF);color:#4A1B5E;
+  box-shadow:0 2px 0 #D6C5EA,inset 0 0 0 1px #E7DAF6}
+.stile .sn{font-family:Barlow Condensed,Pretendard,sans-serif;font-size:17px;font-weight:800;line-height:1}
+.stile .ss{font-size:8.5px;line-height:1;letter-spacing:-.5px;color:#FFB020;text-shadow:0 1px 0 #FFF3C4}
+.stile .ss .off{color:#D9CCE6;text-shadow:none}
+.stile .bico{position:absolute;top:-5px;right:-3px;font-size:13px;line-height:1;filter:drop-shadow(0 1px 1px rgba(80,30,0,.35))}
+.stile.cleared{background:linear-gradient(180deg,#E9FFF8,#C8F7EA);box-shadow:0 2px 0 #8FDCCB,inset 0 0 0 1.5px #5FE0C4}
+.stile.cleared .sn{color:#07695A}
+.stile.boss{background:linear-gradient(180deg,#3B1259,#6D22C0);color:#FFE066;box-shadow:0 2px 0 #2A0B42,inset 0 0 0 1.5px #FFD34E}
+.stile.boss .sn{color:#FFE066}
+.stile.boss.cleared{background:linear-gradient(180deg,#6D22C0,#B4460A);box-shadow:0 2px 0 #2A0B42,inset 0 0 0 1.5px #FFE066}
+.stile.cleared.boss .sn{color:#FFF6D8}
+.stile.current{outline:3px solid #FF8A2B;outline-offset:1px}
+.stile.locked{background:linear-gradient(180deg,#F1EAF8,#E4DAF0);color:#A99BBB;box-shadow:0 2px 0 #D6C5EA,inset 0 0 0 1px #E7DAF6;cursor:default}
+.stile.locked .sn{opacity:.65}
+.stile.locked::after{content:"🔒";position:absolute;bottom:2px;right:3px;font-size:9px;line-height:1;opacity:.8}
+.stile.boss.locked{background:linear-gradient(180deg,#55307A,#3B1E5C);color:#D9B97A;box-shadow:0 2px 0 #2A0B42,inset 0 0 0 1px #6B4A8F}
+.stile.boss.locked .sn{color:#E8C77E;opacity:1}
+.stile.boss.locked .ss .off{color:#7A5F9E}
+.stile.ruled::before{content:"❓";position:absolute;top:1px;left:2px;font-size:9px;line-height:1}
+.stile:active:not(.locked){transform:translateY(2px)}
+.stile.shake{animation:itemShake .45s ease-in-out}
+.smsg{min-height:16px;margin:8px 2px 0;text-align:center;font-size:11px;font-weight:800;color:#C41E4B}
+.res-stars{text-align:center;font-size:30px;line-height:1;letter-spacing:4px;margin:4px 0 2px;color:#FFB020;text-shadow:0 2px 0 #FFF3C4}
+.res-stars span{display:inline-block;animation:starPop .5s cubic-bezier(.2,1.6,.4,1) both}
+.res-stars span.off{color:#D9CCE6;text-shadow:none}
+.res-stars span:nth-child(2){animation-delay:.12s}
+.res-stars span:nth-child(3){animation-delay:.24s}
+@keyframes starPop{0%{transform:scale(0) rotate(-40deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -593,7 +711,7 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   <header>
     <div class="brand">
       <h1>젤리대전</h1>
-      <p>빈 칸 한 번 탭 → 바로 착수 · 8칸 전염 × 상어·미사일</p>
+      <p id="subTitle">스테이지 모드 · 100스테이지 × 20마다 보스전</p>
     </div>
     <div class="tools">
       <button class="ico" id="btnRules" aria-label="규칙">?</button>
@@ -615,6 +733,23 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
       </button>
     </div>
   </header>
+
+  <div class="modetabs" id="modeTabs" role="tablist" aria-label="모드 선택">
+    <button type="button" data-mode="stage" role="tab" aria-selected="true">🎯 스테이지</button>
+    <button type="button" data-mode="vs" role="tab" aria-selected="false">⚔️ 1:1 대전</button>
+  </div>
+
+  <div class="stagebar" id="stageBar" hidden>
+    <button type="button" class="sbtn" id="btnStages">☰ 스테이지</button>
+    <span class="sinfo" id="stageInfo">스테이지 1</span>
+    <span class="sturn" id="stageTurn"></span>
+  </div>
+
+  <div class="bosscard" id="bossCard" hidden>
+    <span class="bemoji" id="bossEmoji" aria-hidden="true">👑</span>
+    <div class="btxt"><b id="bossName">먹보 젤리킹</b><small id="bossTaunt"></small></div>
+    <span class="bskill" id="bossSkill"></span>
+  </div>
 
   <div class="score">
     <div class="side"><b class="mine" id="scoreMe">0</b><small id="boardMe">보드 1</small></div>
@@ -664,6 +799,8 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 /* ─────────────────────────── constants ─────────────────────────── */
 /*#ENGINE-CONST-BEGIN*/
 var N = 8, ME = 1, AI = 2;
+var WALL = 9;   /* stage obstacle: never flippable, blocks beams/rays */
+var BOSS = 3;   /* boss stage: roaming un-flippable boss jelly (not counted as AI jelly) */
 var DIRS  = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
 var COLS  = 'abcdefgh';
 
@@ -707,6 +844,14 @@ var MAX_MOVES = 48;
 var difficulty = 'normal';
 var soundOn = true;
 
+/* v5: stage mode state */
+var mode = 'stage';
+var stageNo = 1, stageCfg = null, stageRule = null, ruleRevealed = true;
+var bossPos = null, bossEl = null, moveLimit = 0, skillCd = 0;
+var itemsEnabled = {shark:true, missile:true};
+var unlocked = 1, stageStars = {};
+var stageLastResult = null;
+
 try{ if(sessionStorage.getItem('jd.diff')) difficulty = sessionStorage.getItem('jd.diff'); }catch(e){}
 try{ if(sessionStorage.getItem('jd.sound') === '0') soundOn = false; }catch(e){}
 
@@ -733,6 +878,16 @@ var legendEl = document.querySelector('.legend');
 var itemBtn = { shark: document.getElementById('itemShark'), missile: document.getElementById('itemMissile') };
 var itemCntEl = { shark: document.getElementById('cntShark'), missile: document.getElementById('cntMissile') };
 var itemSubEl = { shark: document.getElementById('subShark'), missile: document.getElementById('subMissile') };
+var subTitle = document.getElementById('subTitle');
+var modeTabs = document.getElementById('modeTabs');
+var stageBar = document.getElementById('stageBar');
+var stageInfo = document.getElementById('stageInfo');
+var stageTurn = document.getElementById('stageTurn');
+var bossCard = document.getElementById('bossCard');
+var bossEmojiEl = document.getElementById('bossEmoji');
+var bossNameEl = document.getElementById('bossName');
+var bossTauntEl = document.getElementById('bossTaunt');
+var bossSkillEl = document.getElementById('bossSkill');
 
 var chipsEl = null;
 var aimSvg = null, aimTag = null;
@@ -744,7 +899,16 @@ function inB(r,c){ return r>=0 && r<N && c>=0 && c<N; }
 function emptyBoard(){ var b=[]; for(var r=0;r<N;r++){ var row=[]; for(var c=0;c<N;c++) row.push(0); b.push(row); } return b; }
 function cloneBoard(b){ var o=[]; for(var r=0;r<N;r++) o.push(b[r].slice()); return o; }
 function count(b,p){ var n=0; for(var r=0;r<N;r++)for(var c=0;c<N;c++) if(b[r][c]===p) n++; return n; }
-function isFull(b){ return count(b,ME)+count(b,AI) === N*N; }
+function isFull(b){
+  var filled=0, playable=0;
+  for(var r=0;r<N;r++)for(var c=0;c<N;c++){
+    var v=b[r][c];
+    if(v===WALL) continue;
+    playable++;
+    if(v===ME || v===AI || v===BOSS) filled++;
+  }
+  return playable>0 && filled===playable;
+}
 function other(p){ return p===ME ? AI : ME; }
 
 /* per-side item inventory and own-turn counter (index 1 = ME, 2 = AI) */
@@ -763,6 +927,7 @@ function chargeStart(p){
   var n = turnNo[p];
   for(var i=0;i<ITEM_IDS.length;i++){
     var it = ITEMS[ITEM_IDS[i]];
+    if(!itemsEnabled[it.id]) continue;
     if(n % it.every === 0 && itemCount[p][it.id] < it.cap) itemCount[p][it.id]++;
   }
   return turnNo[p];
@@ -802,19 +967,19 @@ function auraCells(b, p, r, c){
   }
   return out;
 }
-/* the cells of the shark line: next 1..len cells straight ahead in dir */
-function sharkBeam(p, r, c, dir){
+/* the cells of the shark line: next 1..len cells straight ahead in dir (walls / boss stop it) */
+function sharkBeam(b, p, r, c, dir){
   var d = ATK_BY_ID[dir], out = [];
   if(!d) return out;
   for(var i=1;i<=SHARK_LINE;i++){
     var rr = r + d.dr*i, cc = c + d.dc*i;
-    if(!inB(rr,cc)) break;
+    if(!inB(rr,cc) || b[rr][cc]===WALL || b[rr][cc]===BOSS) break;
     out.push(rr*N+cc);
   }
   return out;
 }
 function sharkLineFlips(b, p, r, c, dir){
-  var beam = sharkBeam(p, r, c, dir), opp = other(p), out = [];
+  var beam = sharkBeam(b, p, r, c, dir), opp = other(p), out = [];
   for(var i=0;i<beam.length;i++) if(b[(beam[i]/N)|0][beam[i]%N] === opp) out.push(beam[i]);
   return out;
 }
@@ -825,21 +990,75 @@ function sharkOutcome(b, p, r, c, dir){
   var all = aura.slice(), seen = {};
   for(var i=0;i<aura.length;i++) seen[aura[i]] = 1;
   for(var j=0;j<line.length;j++) if(!seen[line[j]]){ seen[line[j]] = 1; all.push(line[j]); }
-  return {aura:aura, line:line, flips:all, beam:sharkBeam(p, r, c, dir), fills:[]};
+  return {aura:aura, line:line, flips:all, beam:sharkBeam(b, p, r, c, dir), fills:[]};
 }
-/* plain placement at + cell (r,c): the 8 cells around it */
+/* plain-placement flips: 8-around, or the stage's hidden rule when one is active */
+var RULES = {
+  ortho: {icon:'✚', name:'직교 전염', short:'상하좌우 4칸', desc:'주위 8칸이 아니라 상하좌우 4칸만 전염돼요!'},
+  diag:  {icon:'✕', name:'대각선 전염', short:'대각선 4칸', desc:'대각선 4칸만 전염돼요!'},
+  chain: {icon:'🔗', name:'연쇄 전염', short:'연쇄 1칸 더', desc:'전염된 젤리 옆 8칸까지 한 번 더 번져요!'},
+  line:  {icon:'➗', name:'십자 줄 전염', short:'십자 줄까지', desc:'주위 8칸 + 가로·세로 줄 끝까지 전염돼요!'}
+};
+function placeFlips(b, p, r, c){
+  var opp = other(p);
+  if(!stageRule) return auraCells(b, p, r, c);
+  var out = [], seen = {};
+  function add(rr, cc){
+    var k = rr*N + cc;
+    if(b[rr][cc] === opp && !seen[k]){ seen[k] = 1; out.push(k); }
+  }
+  if(stageRule === 'ortho'){
+    if(r>0) add(r-1,c); if(r<N-1) add(r+1,c); if(c>0) add(r,c-1); if(c<N-1) add(r,c+1);
+    return out;
+  }
+  if(stageRule === 'diag'){
+    /* diagonals only: (-1,-1),(-1,1),(1,-1),(1,1) */
+    if(r>0 && c>0) add(r-1,c-1);
+    if(r>0 && c<N-1) add(r-1,c+1);
+    if(r<N-1 && c>0) add(r+1,c-1);
+    if(r<N-1 && c<N-1) add(r+1,c+1);
+    return out;
+  }
+  /* aura first for chain / line */
+  var aura = auraCells(b, p, r, c);
+  for(var i=0;i<aura.length;i++){ seen[aura[i]] = 1; out.push(aura[i]); }
+  if(stageRule === 'chain'){
+    var base = aura.slice();
+    for(var a=0;a<base.length;a++){
+      var br = (base[a]/N)|0, bc = base[a]%N;
+      for(var k2=0;k2<DIRS.length;k2++){
+        var rr2 = br + DIRS[k2][0], cc2 = bc + DIRS[k2][1];
+        if(inB(rr2,cc2)) add(rr2, cc2);
+      }
+    }
+    return out;
+  }
+  if(stageRule === 'line'){
+    for(var d1=0; d1<ATK.length; d1++){
+      var dv = ATK[d1];
+      for(var st=1; st<N; st++){
+        var lr = r + dv.dr*st, lc = c + dv.dc*st;
+        if(!inB(lr,lc) || b[lr][lc]===WALL || b[lr][lc]===BOSS) break;
+        add(lr, lc);
+      }
+    }
+    return out;
+  }
+  return aura;
+}
+/* plain placement at + cell (r,c): the 8 cells around it (or hidden-rule flips) */
 function placeOutcome(b, p, r, c){
-  var flips = auraCells(b, p, r, c);
+  var flips = placeFlips(b, p, r, c);
   return {aura:flips.slice(), flips:flips, beam:[], fills:[]};
 }
-/* missile from (r,c) toward dir: cells to the board edge; opponent → flips, empty → fills */
+/* missile from (r,c) toward dir: cells to the board edge; opponent → flips, empty → fills (wall / boss stop it) */
 function rayOutcome(b, p, r, c, dir){
   var d = ATK_BY_ID[dir], out = {beam:[], flips:[], fills:[]};
   if(!d) return out;
   var opp = other(p);
   for(var i=1;i<=N-1;i++){
     var rr = r + d.dr*i, cc = c + d.dc*i;
-    if(!inB(rr,cc)) break;
+    if(!inB(rr,cc) || b[rr][cc]===WALL || b[rr][cc]===BOSS) break;
     var k = rr*N + cc;
     out.beam.push(k);
     if(b[rr][cc] === opp) out.flips.push(k);
@@ -909,6 +1128,7 @@ function pendingChargeIds(p){
   var n = turnNo[p] + 1, out = [];
   for(var i=0;i<ITEM_IDS.length;i++){
     var it = ITEMS[ITEM_IDS[i]];
+    if(!itemsEnabled[it.id]) continue;
     if(n % it.every === 0 && itemCount[p][it.id] < it.cap) out.push(it.id);
   }
   return out;
@@ -941,7 +1161,7 @@ function applyPlace(b, a){
   if(!inB(a.r, a.c) || b[a.r][a.c] !== 0 || !plusSource(b, p, a.r, a.c)) return null;
   var nb = cloneBoard(b);
   nb[a.r][a.c] = p;
-  var flips = auraCells(b, p, a.r, a.c);
+  var flips = placeFlips(b, p, a.r, a.c);
   for(var i=0;i<flips.length;i++) nb[(flips[i]/N)|0][flips[i]%N] = p;
   return {
     board:nb, flipped:flips, aura:flips.slice(), line:[], beam:[], filled:[],
@@ -1107,6 +1327,7 @@ var ITEM_HOLD = 25;   /* small saving premium: AI uses an item only when it beat
    hard   : top-5 candidates + one-ply search; takes the search-best HARD_BEST_P of the time, else
             one of the top HARD_PICK search results (keeps it beatable instead of near-perfect) */
 var EASY_NOISE = 380;
+var BABY_NOISE = 900;   /* stage 1~15: very gentle AI */
 var HARD_BEST_P = .75;
 var HARD_PICK = 3;
 
@@ -1122,7 +1343,7 @@ function scoreAction(b, p, a){
 function search(b, p, depth, diff, alpha, beta){
   var opp = other(p);
   var cm = count(b,p), co = count(b,opp);
-  if(cm + co === N*N) return diff*1000;
+  if(isFull(b)) return diff*1000;
   if(depth <= 0) return diff*1000 + boardDiff(b,p);
 
   var acts = legalActions(b,p);
@@ -1153,6 +1374,19 @@ function pickAIAction(b, p, diff){
     if(sc) scored.push(sc);
   }
   if(!scored.length) return null;
+
+  /* baby (stage 1~15): huge random handicap — the AI still picks a legal move but often
+     passes over the best combo, so anyone can clear the first stages comfortably */
+  if(diff === 'baby'){
+    /* a toddler boss: often just taps any legal move, otherwise a very noisy pick */
+    if(Math.random() < .4) return acts[(Math.random()*acts.length)|0];
+    var pickB = scored[0].a, pickVB = -1e18;
+    for(var eb=0; eb<scored.length; eb++){
+      var vb = scored[eb].s + Math.random()*BABY_NOISE;
+      if(vb > pickVB){ pickVB = vb; pickB = scored[eb].a; }
+    }
+    return pickB;
+  }
 
   /* easy: same one-ply look as normal, with a random handicap on every score — the AI still
      goes for good moves but often settles for a lesser one, so easy is no longer a pushover
@@ -1198,6 +1432,95 @@ function pickAIAction(b, p, diff){
   return cand[(Math.random()*Math.min(HARD_PICK, cand.length))|0].a;
 }
 /*#AI-END*/
+
+/* ─────────────────────────── v5: stage data (1~100) ─────────────────────────── */
+var MAP_ROWS = {
+  full:      '........|........|........|........|........|........|........|........',
+  mini4:     '########|########|##....##|##....##|##....##|##....##|########|########',
+  mini5:     '########|########|##.....#|##.....#|##.....#|##.....#|##.....#|########',
+  mini6:     '########|#......#|#......#|#......#|#......#|#......#|#......#|########',
+  heart:     '#..##..#|........|........|........|#......#|##....##|###..###|########',
+  diamond:   '###..###|##....##|#......#|........|........|#......#|##....##|###..###',
+  cross:     '##....##|##....##|........|........|........|........|##....##|##....##',
+  crossT:    '###..###|###..###|........|........|........|........|###..###|###..###',
+  star:      '###..###|###..###|........|#......#|##....##|#......#|#..##..#|########',
+  donut:     '##....##|........|..####..|..####..|..####..|..####..|........|##....##',
+  stepping:  '..#..#..|..#..#..|........|###..###|###..###|........|..#..#..|..#..#..',
+  hourglass: '........|#......#|##....##|###..###|###..###|##....##|#......#|........',
+  fortress:  '#.#..#.#|........|........|..####..|..#..#..|..#..#..|........|........',
+  maze:      '........|.###.##.|...#..#.|.#.#..#.|.#.#.##.|.#....#.|.####...|........'
+};
+var MAP_NAMES = {
+  full:'기본판', mini4:'미니 4×4', mini5:'미니 5×5', mini6:'미니 6×6', heart:'하트', diamond:'다이아몬드',
+  cross:'십자', crossT:'가는 십자', star:'별', donut:'도넛', stepping:'징검다리', hourglass:'모래시계',
+  fortress:'성채', maze:'미로'
+};
+var MAPS = {};
+(function(){
+  for(var k in MAP_ROWS) MAPS[k] = MAP_ROWS[k].split('|');
+})();
+
+var BOSSES = {
+  king:      {id:'king',      emoji:'👑', name:'먹보 젤리킹', taunt:'냠냠, 다 내 거야!',      roam:true,  steps:2, skillEvery:0, desc:'보드를 돌아다니며 내 젤리를 1개씩 먹어치워요. 아이템 없이 정공법으로!'},
+  bolt:      {id:'bolt',      emoji:'⚡', name:'번개 젤리',   taunt:'번쩍! 사라져라!',        roam:false, steps:0, skillEvery:2, skillRemove:1, skillIcon:'⚡', skillName:'번개 소환', desc:'2턴마다 번개를 떨어뜨려 내 젤리 1개를 갑자기 없애버려요!'},
+  sharkking: {id:'sharkking', emoji:'🦈', name:'상어 대장',   taunt:'내 바다에 온 걸 환영해!', roam:true,  steps:2, skillEvery:0, desc:'돌아다니며 내 젤리를 먹어치우고, 둘 다 🦈 상어를 충전해 싸워요!'},
+  bomber:    {id:'bomber',    emoji:'💥', name:'폭격 마왕',   taunt:'폭격을 피할 순 없어!',    roam:false, steps:0, skillEvery:3, skillRemove:2, skillIcon:'💥', skillName:'융단 폭격', desc:'3턴마다 융단 폭격으로 내 젤리 2개를 날려버려요! 🚀 미사일로 맞서세요!'},
+  final:     {id:'final',     emoji:'👑', name:'킹 오브 젤리', taunt:'내가 젤리 세계의 왕이다!', roam:true,  steps:2, skillEvery:3, skillRemove:1, skillIcon:'⚡', skillName:'왕의 심판', desc:'돌아다니며 먹어치우고 3턴마다 내 젤리 1개를 없애는 최종 보스!'}
+};
+
+var STAGES = [
+{n:1,map:'heart',goal:{type:'score',turns:10},ai:'baby'},{n:2,map:'heart',goal:{type:'score',turns:10},ai:'baby'},
+{n:3,map:'mini4',goal:{type:'score',turns:8},ai:'baby'},{n:4,map:'mini4',goal:{type:'score',turns:8},ai:'baby'},
+{n:5,map:'diamond',goal:{type:'score',turns:9},ai:'baby'},{n:6,map:'heart',goal:{type:'score',turns:9},ai:'baby'},
+{n:7,map:'mini5',goal:{type:'score',turns:9},ai:'baby'},{n:8,map:'diamond',goal:{type:'score',turns:9},ai:'baby'},
+{n:9,map:'mini5',goal:{type:'score',turns:10},ai:'baby'},{n:10,map:'mini6',goal:{type:'score',turns:10},ai:'baby'},
+{n:11,map:'heart',goal:{type:'score',turns:10},ai:'baby'},{n:12,map:'diamond',goal:{type:'score',turns:10},ai:'baby'},
+{n:13,map:'mini5',goal:{type:'score',turns:10},ai:'baby'},{n:14,map:'mini6',goal:{type:'score',turns:10},ai:'baby'},
+{n:15,map:'heart',goal:{type:'score',turns:10},ai:'baby'},{n:16,map:'star',goal:{type:'score',turns:12},ai:'easy'},
+{n:17,map:'cross',goal:{type:'score',turns:11},ai:'easy'},{n:18,map:'donut',goal:{type:'score',turns:10},ai:'easy'},
+{n:19,map:'stepping',goal:{type:'score',turns:10},ai:'easy'},{n:20,map:'donut',goal:{type:'score',turns:14},ai:'normal',boss:'king'},
+{n:21,map:'hourglass',goal:{type:'score',turns:10},ai:'easy'},{n:22,map:'star',goal:{type:'cells',turns:12,cells:14},ai:'easy'},
+{n:23,map:'crossT',goal:{type:'score',turns:10},ai:'easy'},{n:24,map:'fortress',goal:{type:'score',turns:11},ai:'normal'},
+{n:25,map:'cross',goal:{type:'cells',turns:12,cells:15},ai:'normal'},{n:26,map:'donut',goal:{type:'score',turns:11},ai:'normal'},
+{n:27,map:'stepping',goal:{type:'cells',turns:12,cells:14},ai:'normal'},{n:28,map:'hourglass',goal:{type:'score',turns:11},ai:'easy'},
+{n:29,map:'star',goal:{type:'wipe',turns:14},ai:'easy'},{n:30,map:'full',goal:{type:'cells',turns:12,cells:14},ai:'normal'},
+{n:31,map:'fortress',goal:{type:'score',turns:11},ai:'normal'},{n:32,map:'cross',goal:{type:'wipe',turns:14},ai:'normal'},
+{n:33,map:'stepping',goal:{type:'score',turns:11},ai:'normal'},{n:34,map:'donut',goal:{type:'cells',turns:12,cells:14},ai:'normal'},
+{n:35,map:'hourglass',goal:{type:'cells',turns:10,cells:13},ai:'normal'},{n:36,map:'star',goal:{type:'score',turns:12},ai:'easy'},
+{n:37,map:'fortress',goal:{type:'wipe',turns:14},ai:'normal'},{n:38,map:'crossT',goal:{type:'cells',turns:12,cells:14},ai:'normal'},
+{n:39,map:'stepping',goal:{type:'score',turns:12},ai:'easy'},{n:40,map:'cross',goal:{type:'score',turns:12},ai:'baby',boss:'bolt'},
+{n:41,map:'full',goal:{type:'score',turns:10},ai:'easy',items:['shark']},{n:42,map:'diamond',goal:{type:'score',turns:10},ai:'easy',items:['shark']},
+{n:43,map:'cross',goal:{type:'score',turns:10},ai:'easy',items:['shark']},{n:44,map:'heart',goal:{type:'score',turns:11},ai:'normal',items:['shark']},
+{n:45,map:'star',goal:{type:'cells',turns:11,cells:13},ai:'normal',items:['shark']},{n:46,map:'donut',goal:{type:'wipe',turns:14},ai:'easy',items:['shark']},
+{n:47,map:'stepping',goal:{type:'score',turns:11},ai:'easy',items:['shark']},{n:48,map:'hourglass',goal:{type:'score',turns:11},ai:'normal',items:['shark']},
+{n:49,map:'fortress',goal:{type:'score',turns:12},ai:'normal',items:['shark']},{n:50,map:'mini6',goal:{type:'score',turns:10},ai:'easy',items:['shark']},
+{n:51,map:'cross',goal:{type:'cells',turns:12,cells:17},ai:'normal',items:['shark']},{n:52,map:'diamond',goal:{type:'score',turns:11},ai:'easy',items:['shark']},
+{n:53,map:'full',goal:{type:'score',turns:12},ai:'easy',items:['shark','missile']},{n:54,map:'star',goal:{type:'score',turns:12},ai:'normal',items:['shark','missile']},
+{n:55,map:'donut',goal:{type:'score',turns:12},ai:'easy',items:['shark','missile']},{n:56,map:'crossT',goal:{type:'cells',turns:12,cells:15},ai:'normal',items:['shark','missile']},
+{n:57,map:'hourglass',goal:{type:'score',turns:12},ai:'easy',items:['shark','missile']},{n:58,map:'stepping',goal:{type:'score',turns:12},ai:'normal',items:['shark','missile']},
+{n:59,map:'fortress',goal:{type:'score',turns:13},ai:'easy',items:['shark','missile']},{n:60,map:'hourglass',goal:{type:'score',turns:14},ai:'normal',items:['shark'],boss:'sharkking'},
+{n:61,map:'full',goal:{type:'score',turns:12},ai:'easy',items:['shark','missile'],start:{shark:1}},{n:62,map:'star',goal:{type:'score',turns:12},ai:'normal',items:['shark','missile'],start:{missile:1}},
+{n:63,map:'donut',goal:{type:'score',turns:12},ai:'normal',items:['shark','missile'],start:{shark:1,missile:1}},{n:64,map:'fortress',goal:{type:'cells',turns:12,cells:17},ai:'normal',items:['shark','missile'],start:{shark:1}},
+{n:65,map:'cross',goal:{type:'wipe',turns:14},ai:'normal',items:['shark','missile'],start:{missile:1}},{n:66,map:'diamond',goal:{type:'score',turns:12},ai:'normal',items:['shark','missile'],start:{shark:1,missile:1}},
+{n:67,map:'stepping',goal:{type:'score',turns:13},ai:'normal',items:['shark','missile']},{n:68,map:'hourglass',goal:{type:'score',turns:13},ai:'normal',items:['shark','missile'],start:{missile:1}},
+{n:69,map:'full',goal:{type:'score',turns:14},ai:'normal',items:['shark','missile'],start:{shark:1,missile:1}},{n:70,map:'maze',goal:{type:'score',turns:14},ai:'normal',items:['shark','missile']},
+{n:71,map:'heart',goal:{type:'score',turns:11},ai:'hard',rule:'ortho'},{n:72,map:'diamond',goal:{type:'score',turns:11},ai:'hard',rule:'diag'},
+{n:73,map:'star',goal:{type:'score',turns:11},ai:'hard',rule:'chain'},{n:74,map:'donut',goal:{type:'score',turns:12},ai:'hard',rule:'line'},
+{n:75,map:'star',goal:{type:'score',turns:12},ai:'hard',rule:'ortho'},{n:76,map:'cross',goal:{type:'score',turns:12},ai:'hard',rule:'diag'},
+{n:77,map:'cross',goal:{type:'score',turns:12},ai:'hard',rule:'chain'},{n:78,map:'fortress',goal:{type:'score',turns:12},ai:'hard',rule:'line'},
+{n:79,map:'stepping',goal:{type:'score',turns:12},ai:'hard',rule:'ortho'},{n:80,map:'fortress',goal:{type:'score',turns:14},ai:'baby',items:['missile'],rule:'line',boss:'bomber'},
+{n:81,map:'crossT',goal:{type:'score',turns:12},ai:'hard',rule:'diag'},{n:82,map:'star',goal:{type:'score',turns:12},ai:'hard',rule:'line'},
+{n:83,map:'heart',goal:{type:'score',turns:12},ai:'hard',rule:'chain'},{n:84,map:'heart',goal:{type:'score',turns:12},ai:'hard',items:['shark','missile'],rule:'ortho'},
+{n:85,map:'cross',goal:{type:'score',turns:13},ai:'hard',rule:'diag'},{n:86,map:'stepping',goal:{type:'score',turns:13},ai:'hard',rule:'line'},
+{n:87,map:'fortress',goal:{type:'score',turns:13},ai:'hard',rule:'line'},{n:88,map:'maze',goal:{type:'score',turns:13},ai:'hard',rule:'diag'},
+{n:89,map:'star',goal:{type:'score',turns:13},ai:'hard',items:['shark','missile'],rule:'ortho'},{n:90,map:'donut',goal:{type:'score',turns:14},ai:'hard',rule:'chain'},
+{n:91,map:'diamond',goal:{type:'score',turns:14},ai:'hard',rule:'line'},{n:92,map:'star',goal:{type:'score',turns:13},ai:'hard',rule:'ortho'},
+{n:93,map:'cross',goal:{type:'score',turns:13},ai:'hard',rule:'diag'},{n:94,map:'diamond',goal:{type:'score',turns:14},ai:'hard',items:['shark','missile'],rule:'chain'},
+{n:95,map:'maze',goal:{type:'score',turns:14},ai:'hard',rule:'ortho'},{n:96,map:'crossT',goal:{type:'score',turns:14},ai:'hard',rule:'line'},
+{n:97,map:'cross',goal:{type:'score',turns:14},ai:'hard',rule:'diag'},{n:98,map:'fortress',goal:{type:'score',turns:14},ai:'hard',items:['shark','missile'],rule:'chain'},
+{n:99,map:'full',goal:{type:'score',turns:15},ai:'hard',rule:'line'},{n:100,map:'full',goal:{type:'score',turns:16},ai:'hard',items:['shark','missile'],start:{shark:1,missile:1},boss:'final'}
+];
+
 
 /* ─────────────────────────── sound ─────────────────────────── */
 var actx = null;
@@ -1257,7 +1580,7 @@ function render(animKeys){
     var jells = cell.querySelectorAll('.jelly');
     var j = jells[0] || null;
     for(var x=1;x<jells.length;x++) jells[x].remove();   /* never keep duplicate jellies in one cell */
-    if(v === 0){ if(j) j.remove(); continue; }
+    if(v === 0 || v === WALL || v === BOSS){ if(j) j.remove(); continue; }
     if(!j){
       j = document.createElement('div');
       j.className = 'jelly';
@@ -1278,6 +1601,7 @@ function render(animKeys){
   }
   updateClasses();
   updateScore();
+  if(mode === 'stage') renderBoss();
 }
 
 function restartAnim(el, cls){
@@ -1339,6 +1663,11 @@ function updateItemUI(){
   for(var i=0;i<ITEM_IDS.length;i++){
     var id = ITEM_IDS[i], btn = itemBtn[id], it = ITEMS[id];
     if(!btn) continue;
+    if(!itemsEnabled[id]){
+      btn.classList.remove('on','ready','usable','stalled','blocked','empty');
+      btn.setAttribute('aria-pressed','false');
+      continue;
+    }
     var n = itemCountOf(ME, id);
     var isOn = activeItem === id;
     var canNow = id === 'shark' ? canShark : canMissile;
@@ -1381,11 +1710,22 @@ function updateItemUI(){
     appEl.dataset.blocked = blockedHint ? '1' : '0';
     appEl.dataset.usableShark = (idle && canShark) ? '1' : '0';
     appEl.dataset.usableMissile = (idle && canMissile) ? '1' : '0';
+    appEl.dataset.mode = mode;
+    appEl.dataset.stage = (mode === 'stage') ? String(stageNo) : '';
+    appEl.dataset.moves = String(moves);
+    appEl.dataset.rule = stageRule || '';
+    appEl.dataset.ruleRevealed = ruleRevealed ? '1' : '0';
+    appEl.dataset.bossR = bossPos ? String(bossPos.r) : '';
+    appEl.dataset.bossC = bossPos ? String(bossPos.c) : '';
+    appEl.dataset.skillCd = String(skillCd);
+    appEl.dataset.enabledShark = itemsEnabled.shark ? '1' : '0';
+    appEl.dataset.enabledMissile = itemsEnabled.missile ? '1' : '0';
   }
 }
 
 function toggleItem(id){
   if(over || busy || turn !== ME || !bd) return;
+  if(!itemsEnabled[id]) return;
   if(activeItem === id){
     activeItem = null; sharkCell = null; selected = null; previewDir = null;
     sfx.sel(); updateClasses(); guideForTurn(); return;
@@ -1572,7 +1912,12 @@ function updateLegend(){
     legBEl.className = 'm'; legBEl.innerHTML = previewDir ? '<i>✓</i>같은 화살표 한 번 더 탭 → 발사!' : '<i>1</i>화살표 탭=미리보기 → 2 다시 탭=발사';
   }else{
     legAEl.className = 'g'; legAEl.innerHTML = '<i>+</i>빈 칸 한 번 탭 → 바로 착수';
-    legBEl.className = 'p'; legBEl.innerHTML = '<i>8칸</i>주변 상대 젤리 전염';
+    if(mode === 'stage' && stageRule && ruleRevealed){
+      var rr = RULES[stageRule];
+      legBEl.className = 'p'; legBEl.innerHTML = '<i>' + rr.icon + '</i>' + rr.name + ' · ' + rr.short;
+    }else{
+      legBEl.className = 'p'; legBEl.innerHTML = '<i>8칸</i>주변 상대 젤리 전염';
+    }
   }
 }
 
@@ -1613,6 +1958,13 @@ function updateClasses(){
     var cell = cells[r][c], key = r*N + c, v = bd[r][c];
     cell.classList.remove('ai-src', 'ai-dst');
     var oldArrow = cell.querySelector('.barrow'); if(oldArrow) oldArrow.remove();
+    var isWall = (v === WALL);
+    cell.classList.toggle('wall', isWall);
+    if(isWall){
+      cell.classList.remove('tapcopy','sp-center','pvc','shot-center','shootable','last','aim-sh','aim-mi','aim-fill','aim-path-sh','aim-path-mi');
+      var wj = cell.querySelector('.jelly'); if(wj) wj.classList.remove('willflip');
+      continue;
+    }
 
     var isSh = !!shCenter && shCenter.r === r && shCenter.c === c;
     var isMi = !!miCenter && miCenter.r === r && miCenter.c === c;
@@ -1666,6 +2018,7 @@ function updateScore(){
   boardAi.textContent = '보드 ' + count(bd,AI);
   var total = scMe + scAi;
   gaugeMe.style.width = (total ? scMe/total*100 : 50) + '%';
+  if(mode === 'stage') updateStageBar();
 }
 
 function setStatus(txt, aiTurn, pv){
@@ -1764,6 +2117,7 @@ function fit(){
   board.style.setProperty('--lb',  lb+'px');
   board.style.setProperty('--cs',  cs+'px');
   if(activeItem && (sharkCell || selected)) updateClasses();
+  if(mode === 'stage' && bossPos) renderBoss();
 }
 
 /* ─────────────────────────── effects ─────────────────────────── */
@@ -2119,18 +2473,7 @@ function reviveNote(cell, mover, delayed){
 }
 
 /* ─────────────────────────── game flow ─────────────────────────── */
-function newGame(){
-  gameToken++;
-  resetItems();
-  bd = placeStart();                  /* 2 mine + 3 theirs, spread inside d~f / 4~6 */
-
-  scMe = 0; scAi = 0; moves = 0;
-  turn = ME; over = false; busy = false; lastMove = null;
-  sharkCell = null; selected = null; previewDir = null; activeItem = null;
-  blockedShown = false;
-  statusEl.classList.remove('blocked');
-  if(itemBtn.missile) itemBtn.missile.classList.remove('hintshake');
-  closeSheet();
+function clearBoardVisuals(){
   var junk = board.querySelectorAll('.rush,.spark,.drop,.bitering,.flamep,.combo');
   for(var q=0;q<junk.length;q++) junk[q].remove();
   if(chipsEl){ chipsEl.hidden = true; chipsEl.innerHTML = ''; }
@@ -2142,9 +2485,31 @@ function newGame(){
     var pg = cell.querySelector('.pjelly'); if(pg) pg.remove();
     var bg = cell.querySelector('.pvbadge'); if(bg) bg.remove();
     var ar = cell.querySelector('.barrow'); if(ar) ar.remove();
-    cell.classList.remove('ai-src','ai-dst','sp-center','pvc','sp-mark','sp-missile','shot-center','shootable','last','tapcopy','willflip','aim-sh','aim-mi','aim-fill','aim-path-sh','aim-path-mi');
+    cell.classList.remove('ai-src','ai-dst','sp-center','pvc','sp-mark','sp-missile','shot-center','shootable','last','tapcopy','willflip','aim-sh','aim-mi','aim-fill','aim-path-sh','aim-path-mi','wall','struck','boom');
   }
+  if(bossEl && bossEl.parentNode) bossEl.parentNode.removeChild(bossEl);
+  bossEl = null;
+}
+
+function newGame(){
+  mode = 'vs';
+  stageCfg = null; stageNo = 0; stageRule = null; ruleRevealed = true;
+  bossPos = null; skillCd = 0; moveLimit = 0; stageLastResult = null;
+  itemsEnabled = {shark:true, missile:true};
+  gameToken++;
+  resetItems();
+  bd = placeStart();                  /* 2 mine + 3 theirs, spread inside d~f / 4~6 */
+
+  scMe = 0; scAi = 0; moves = 0;
+  turn = ME; over = false; busy = false; lastMove = null;
+  sharkCell = null; selected = null; previewDir = null; activeItem = null;
+  blockedShown = false;
+  statusEl.classList.remove('blocked');
+  if(itemBtn.missile) itemBtn.missile.classList.remove('hintshake');
+  closeSheet();
+  clearBoardVisuals();
   chargeStart(ME);                    /* my 1st turn (turnNo 1) */
+  syncModeUI();
   setLast('＋ 빈 칸을 한 번 탭하면 바로 착수 · 주위 8칸 상대 젤리가 전염돼요');
   render();
   guideForTurn();
@@ -2155,6 +2520,13 @@ function newGame(){
 function onCellTap(r,c){
   if(over || busy || turn !== ME || !bd) return;
   var v = bd[r][c];
+  if(v === WALL){ sfx.nope(); toast('🧱 벽 칸에는 놓을 수 없어요!'); return; }
+  if(v === BOSS){
+    sfx.nope();
+    var bsX = (stageCfg && stageCfg.boss) ? BOSSES[stageCfg.boss] : null;
+    toast((bsX ? bsX.emoji + ' ' + bsX.name : '보스') + '은(는) 직접 잡을 수 없어요! 점수로 이기세요');
+    return;
+  }
 
   /* 🦈 shark item ON: tap a + cell → 4 direction arrows appear around it */
   if(activeItem === 'shark'){
@@ -2302,8 +2674,10 @@ function commitMove(a, res, who){
   lastMove = {r: res.r, c: res.c};
   if(res.item) spendItem(who, res.item);
   if(who === ME) scMe += res.gain; else scAi += res.gain;
-  var sv = settleAfter(bd, who);
+  var wipeGoal = (mode === 'stage' && stageCfg && stageCfg.goal.type === 'wipe');
+  var sv = wipeGoal ? {revived:null, bonus:0} : settleAfter(bd, who);
   if(sv.bonus){ if(who === ME) scMe += sv.bonus; else scAi += sv.bonus; }
+  if(mode === 'stage' && stageRule && !ruleRevealed && a.kind === 'place') revealRule();
   render(animKeysOf(res));
   flashHits(res, res.r, res.c);
   showCombo(res, res.r, res.c);
@@ -2312,6 +2686,17 @@ function commitMove(a, res, who){
 
   moves++;
   busy = false;
+  if(mode === 'stage'){
+    if(stageEndCheck()){ finishStage(); return; }
+    if(who === ME && stageCfg.boss && BOSSES[stageCfg.boss].skillEvery){
+      skillCd--;
+      updateBossCard();
+      if(skillCd <= 0){ runBossSkill(); return; }
+    }
+    if(who === AI && stageCfg.boss && BOSSES[stageCfg.boss].roam){ runBossRoam(); return; }
+    advanceTurn();
+    return;
+  }
   if(endReason(bd, moves)){ finish(); return; }
   advanceTurn();
 }
@@ -2322,7 +2707,10 @@ function advanceTurn(){
   /* count the item charge next receives at the start of its turn: blocked with 0 + cells is fine
      as long as a missile (already held or charged now) can break through — never pass/end it */
   if(actionsAfterCharge(bd, next).length === 0){
-    if(actionsAfterCharge(bd, other(next)).length === 0){ finish(); return; }
+    if(actionsAfterCharge(bd, other(next)).length === 0){
+      if(mode === 'stage'){ finishStage(); } else { finish(); }
+      return;
+    }
     toast(next === AI ? 'AI가 둘 곳이 없어 패스!' : '내가 둘 곳이 없어 패스');
     sfx.pass();
     next = other(next);
@@ -2334,6 +2722,7 @@ function advanceTurn(){
   var gotM = itemCountOf(turn, 'missile') > beforeM;
   updateClasses();
   if(turn === ME){
+    if(mode === 'stage'){ updateStageBar(); updateBossCard(); }
     if(gotS || gotM){
       var msgs = [];
       if(gotS){ msgs.push('🦈 상어'); restartAnim(itemBtn.shark, 'gain'); }
@@ -2383,6 +2772,542 @@ function showResult(){
     + '<button class="btn" data-act="again">한 판 더</button>'
     + '<button class="btn ghost" data-act="close">보드 보기</button>'
   );
+}
+
+
+/* ─────────────────────────── v5: stage mode ─────────────────────────── */
+var PROG_PREFIX = 'jd.stage.';
+var UNLOCK_KEY = 'jd.unlocked';
+
+function loadProgress(){
+  var un = 1;
+  try{ un = parseInt(localStorage.getItem(UNLOCK_KEY), 10) || 1; }catch(e){}
+  unlocked = Math.max(1, Math.min(100, un));
+  stageStars = {};
+  for(var i=1;i<=100;i++){
+    try{
+      var v = parseInt(localStorage.getItem(PROG_PREFIX + i), 10);
+      if(v > 0) stageStars[i] = Math.min(3, v);
+    }catch(e){}
+  }
+}
+function saveStageClear(n, stars){
+  var prev = stageStars[n] || 0;
+  if(stars > prev){
+    stageStars[n] = stars;
+    try{ localStorage.setItem(PROG_PREFIX + n, String(stars)); }catch(e){}
+  }
+  if(n < 100 && n + 1 > unlocked){
+    unlocked = n + 1;
+    try{ localStorage.setItem(UNLOCK_KEY, String(unlocked)); }catch(e){}
+  }
+}
+function resumeStage(){
+  loadProgress();
+  for(var i=1;i<=unlocked;i++){ if(!stageStars[i]) return i; }
+  return unlocked;
+}
+function goalText(cfg){
+  var g = cfg.goal;
+  if(g.type === 'cells') return g.turns + '턴 안에 내 젤리 ' + g.cells + '칸을 모으면 승리!';
+  if(g.type === 'wipe') return g.turns + '턴 안에 상대 젤리를 모두 없애면 승리!';
+  return g.turns + '턴 안에 상대보다 점수가 높으면 승리!';
+}
+function goalShort(cfg){
+  var g = cfg.goal;
+  if(g.type === 'cells') return '젤리 ' + g.cells + '칸';
+  if(g.type === 'wipe') return '전멸 승부';
+  return g.turns + '턴 점수';
+}
+
+function stageOpenCells(mapId){
+  var m = MAPS[mapId], out = [];
+  for(var r=0;r<N;r++) for(var c=0;c<N;c++) if(m[r].charAt(c) === '.') out.push([r,c]);
+  return out;
+}
+var stageStartCache = {};
+function pickStageStart(cfg){
+  if(stageStartCache[cfg.n]) return stageStartCache[cfg.n];
+  var open = stageOpenCells(cfg.map);
+  var cr = 0, cc = 0;
+  for(var i=0;i<open.length;i++){ cr += open[i][0]; cc += open[i][1]; }
+  cr /= open.length; cc /= open.length;
+  var pool = open.slice().sort(function(a,b){
+    var da = (a[0]-cr)*(a[0]-cr) + (a[1]-cc)*(a[1]-cc);
+    var db = (b[0]-cr)*(b[0]-cr) + (b[1]-cc)*(b[1]-cc);
+    return da - db || a[0] - b[0] || a[1] - b[1];
+  }).slice(0, Math.min(open.length, 13));
+  var map = MAPS[cfg.map];
+  function baseBoard(){
+    var b = emptyBoard();
+    for(var r=0;r<N;r++) for(var c=0;c<N;c++) if(map[r].charAt(c) === '#') b[r][c] = WALL;
+    return b;
+  }
+  function spreadOk(arr, minSp){
+    for(var a=0;a<arr.length;a++) for(var b=a+1;b<arr.length;b++)
+      if(cheb(arr[a][0],arr[a][1],arr[b][0],arr[b][1]) < minSp) return false;
+    return true;
+  }
+  var K = pool.length, best = null;
+  for(var minSp = 2; minSp >= 1 && !best; minSp--){
+    for(var a=0; a<K-4 && !best; a++)
+    for(var b2=a+1; b2<K-3 && !best; b2++)
+    for(var c2=b2+1; c2<K-2 && !best; c2++)
+    for(var d=c2+1; d<K-1 && !best; d++)
+    for(var e=d+1; e<K && !best; e++){
+      var five = [pool[a], pool[b2], pool[c2], pool[d], pool[e]];
+      for(var m1=0; m1<5 && !best; m1++) for(var m2=m1+1; m2<5 && !best; m2++){
+        var me = [five[m1], five[m2]], ai = [];
+        for(var q=0;q<5;q++) if(q!==m1 && q!==m2) ai.push(five[q]);
+        if(!spreadOk(me, minSp) || !spreadOk(ai, minSp)) continue;
+        var bb = baseBoard();
+        bb[me[0][0]][me[0][1]] = ME; bb[me[1][0]][me[1][1]] = ME;
+        for(var q2=0;q2<3;q2++) bb[ai[q2][0]][ai[q2][1]] = AI;
+        if(!legalPlacements(bb, ME).length || !legalPlacements(bb, AI).length) continue;
+        if(oneMoveWipe(bb, ME) || oneMoveWipe(bb, AI)) continue;
+        best = {me:me, ai:ai};
+      }
+    }
+  }
+  if(!best){
+    var meF = [pool[0], pool[2] || pool[1]], aiF = [pool[1], pool[3] || pool[0], pool[4] || pool[2]];
+    best = {me:meF, ai:aiF};
+  }
+  var bossCell = null;
+  if(cfg.boss){
+    var used = {};
+    best.me.concat(best.ai).forEach(function(p){ used[p[0]*N+p[1]] = 1; });
+    var cands = open.filter(function(p){ return !used[p[0]*N+p[1]]; });
+    cands.sort(function(p1,p2){
+      var d1 = Math.min(cheb(p1[0],p1[1],best.me[0][0],best.me[0][1]), cheb(p1[0],p1[1],best.me[1][0],best.me[1][1]));
+      var d2 = Math.min(cheb(p2[0],p2[1],best.me[0][0],best.me[0][1]), cheb(p2[0],p2[1],best.me[1][0],best.me[1][1]));
+      return d2 - d1 || p1[0]-p2[0] || p1[1]-p2[1];
+    });
+    for(var ci=0; ci<cands.length; ci++){
+      var p = cands[ci], hasNbr = false;
+      for(var dr=-1; dr<=1 && !hasNbr; dr++) for(var dc=-1; dc<=1; dc++){
+        if(!dr && !dc) continue;
+        var rr = p[0]+dr, cc2 = p[1]+dc;
+        if(inB(rr,cc2) && map[rr].charAt(cc2) === '.'){ hasNbr = true; break; }
+      }
+      if(hasNbr){ bossCell = p; break; }
+    }
+    if(!bossCell) bossCell = cands[0] || pool[0];
+  }
+  var out = {me:best.me, ai:best.ai, boss:bossCell, openCount: open.length};
+  stageStartCache[cfg.n] = out;
+  return out;
+}
+
+function stageCheck(b, mv, sMe, sAi, cfg){
+  var g = cfg.goal, lim = g.turns * 2;
+  if(g.type === 'wipe'){
+    if(count(b, AI) === 0) return {win:true, why:'wipe'};
+    if(count(b, ME) === 0) return {win:false, why:'wiped'};
+  }else if(g.type === 'cells'){
+    if(count(b, ME) >= g.cells) return {win:true, why:'cells'};
+    if(mv >= lim) return {win:false, why:'limit'};
+  }else{
+    if(mv >= lim) return {win: sMe > sAi, why:'limit'};
+  }
+  if(isFull(b)) return {win: g.type === 'cells' ? false : (sMe > sAi), why:'full'};
+  if(!actionsAfterCharge(b, ME).length && !actionsAfterCharge(b, AI).length)
+    return {win: g.type === 'cells' ? (count(b,ME) >= g.cells) : (sMe > sAi), why:'stuck'};
+  return null;
+}
+function stageEndCheck(){
+  if(mode !== 'stage' || !stageCfg) return null;
+  return stageCheck(bd, moves, scMe, scAi, stageCfg);
+}
+function calcStars(cfg, r){
+  if(!r.win) return 0;
+  if(cfg.goal.type === 'score'){
+    var margin = scMe - scAi;
+    var boss = !!cfg.boss;
+    return margin >= (boss ? 6 : 4) ? 3 : (margin >= (boss ? 3 : 2) ? 2 : 1);
+  }
+  if(cfg.goal.type === 'cells'){
+    var left = cfg.goal.turns - Math.ceil(moves / 2);
+    return left >= 3 ? 3 : (left >= 1 ? 2 : 1);
+  }
+  var lim = cfg.goal.turns * 2;
+  return moves <= Math.ceil(lim * .35) ? 3 : (moves <= Math.ceil(lim * .6) ? 2 : 1);
+}
+function revealRule(){
+  if(ruleRevealed || !stageRule) return;
+  ruleRevealed = true;
+  var r = RULES[stageRule];
+  toast('❓ 히든 규칙 공개: ' + r.icon + ' ' + r.name + ' — ' + r.desc, true);
+  setLast('❓ 히든 규칙: ' + r.icon + ' <b>' + r.name + '</b> — ' + r.desc);
+  updateStageBar();
+  updateLegend();
+  sfx.combo();
+}
+
+/* boss roaming: BFS over empty cells to the nearest my jelly, step up to maxSteps, eat 1 adjacent */
+function bossEatStep(b, from, maxSteps){
+  var sr = from.r, sc = from.c;
+  var q = [[sr,sc]], prev = {}, seen = {}, head = 0;
+  seen[sr*N+sc] = 1;
+  var target = null, targetFrom = null;
+  while(head < q.length && !target){
+    var cur = q[head++], cr = cur[0], cc = cur[1];
+    for(var d=0; d<DIRS.length; d++){
+      var nr = cr + DIRS[d][0], nc = cc + DIRS[d][1];
+      if(!inB(nr,nc)) continue;
+      var v = b[nr][nc];
+      if(v === ME){ target = [nr,nc]; targetFrom = [cr,cc]; break; }
+      if(v === 0 && !seen[nr*N+nc]){ seen[nr*N+nc] = 1; prev[nr*N+nc] = cr*N+cc; q.push([nr,nc]); }
+    }
+  }
+  var moveTo = [sr, sc], eaten = null;
+  if(target){
+    var chain = [targetFrom];
+    var key = targetFrom[0]*N + targetFrom[1];
+    while(prev[key] !== undefined){
+      var pk = prev[key];
+      chain.push([(pk/N)|0, pk%N]);
+      key = pk;
+    }
+    chain.reverse();                     /* start ... targetFrom */
+    var steps = Math.min(maxSteps || 2, chain.length - 1);
+    if(steps > 0) moveTo = chain[steps];
+    var adj = [];
+    for(var d2=0; d2<DIRS.length; d2++){
+      var er = moveTo[0] + DIRS[d2][0], ec = moveTo[1] + DIRS[d2][1];
+      if(inB(er,ec) && b[er][ec] === ME) adj.push([er,ec]);
+    }
+    if(adj.length && count(b, ME) > 1){
+      for(var i=0;i<adj.length;i++) if(adj[i][0]===target[0] && adj[i][1]===target[1]) eaten = adj[i];
+      if(!eaten) eaten = adj[0];
+    }
+  }
+  return {to: moveTo, eaten: eaten};
+}
+function pickBossSkillCells(b, n){
+  var list = [];
+  for(var r=0;r<N;r++) for(var c=0;c<N;c++) if(b[r][c] === ME) list.push([r,c]);
+  var k = Math.min(n, Math.max(0, list.length - 1));
+  for(var i=list.length-1;i>0;i--){ var j=(Math.random()*(i+1))|0; var t=list[i]; list[i]=list[j]; list[j]=t; }
+  return list.slice(0, k);
+}
+function crownSVG(){
+  return '<svg class="crown" viewBox="0 0 48 32" aria-hidden="true">'
+    + '<path d="M5 27 L2 9 L13 17 L24 3 L35 17 L46 9 L43 27 Z" fill="#FFD34E" stroke="#B86B00" stroke-width="2.4" stroke-linejoin="round"/>'
+    + '<circle cx="24" cy="3.5" r="3.4" fill="#FF5C93" stroke="#B86B00" stroke-width="1.6"/>'
+    + '<circle cx="2.5" cy="9" r="3" fill="#5CE6FF" stroke="#B86B00" stroke-width="1.6"/>'
+    + '<circle cx="45.5" cy="9" r="3" fill="#5CE6FF" stroke="#B86B00" stroke-width="1.6"/>'
+    + '<rect x="8" y="21" width="32" height="6" rx="2" fill="#FFF0A8" opacity=".85"/>'
+    + '<circle cx="16" cy="24" r="2" fill="#FF5C93"/><circle cx="24" cy="24" r="2" fill="#7A4DFF"/><circle cx="32" cy="24" r="2" fill="#12B79A"/>'
+    + '</svg>';
+}
+function bossFaceSVG(){
+  return '<svg viewBox="0 0 40 40" aria-hidden="true">'
+    + '<path d="M9.5 12l7 3.2M30.5 12l-7 3.2" stroke="#3A0020" stroke-width="2.8" stroke-linecap="round"/>'
+    + '<circle cx="14.6" cy="20.4" r="3.2" fill="#3A0020"/><circle cx="25.4" cy="20.4" r="3.2" fill="#3A0020"/>'
+    + '<circle cx="15.6" cy="19.4" r="1" fill="#FFFFFF"/><circle cx="26.4" cy="19.4" r="1" fill="#FFFFFF"/>'
+    + '<path d="M13.6 28.6c3.8 3.2 8.8 3.2 12.6 0" stroke="#3A0020" stroke-width="2.8" fill="none" stroke-linecap="round"/>'
+    + '</svg>';
+}
+function renderBoss(){
+  if(!(mode === 'stage' && stageCfg && stageCfg.boss && bossPos)){
+    if(bossEl && bossEl.parentNode) bossEl.parentNode.removeChild(bossEl);
+    bossEl = null;
+    return;
+  }
+  if(!bossEl){
+    bossEl = document.createElement('div');
+    bossEl.className = 'bossjelly';
+    bossEl.innerHTML = crownSVG() + '<div class="bface">' + bossFaceSVG() + '</div>';
+    bossEl.style.transition = 'none';
+    board.appendChild(bossEl);
+    (function(el){ setTimeout(function(){ if(el === bossEl) el.style.transition = ''; }, 80); })(bossEl);
+  }
+  var cell = cells[bossPos.r][bossPos.c];
+  var p = cellCenter(bossPos.r, bossPos.c);
+  var sz = (cell.offsetWidth || 36) * 1.08;
+  bossEl.style.width = sz + 'px';
+  bossEl.style.height = sz + 'px';
+  bossEl.style.left = p.x + 'px';
+  bossEl.style.top = p.y + 'px';
+  bossEl.dataset.r = bossPos.r;
+  bossEl.dataset.c = bossPos.c;
+}
+function runBossRoam(){
+  var cfg = stageCfg, bs = BOSSES[cfg.boss], token = gameToken;
+  var from = {r: bossPos.r, c: bossPos.c};
+  var step = bossEatStep(bd, from, bs.steps || 2);
+  var to = {r: step.to[0], c: step.to[1]};
+  busy = true;
+  updateClasses();
+  setStatus(bs.emoji + ' ' + bs.name + ' 이동 중…', true, false);
+  if(to.r !== from.r || to.c !== from.c){
+    bd[from.r][from.c] = 0;
+    bd[to.r][to.c] = BOSS;
+    bossPos = to;
+    render();
+    tone(300, .08, 'triangle', 0, .08);
+  }
+  setTimeout(function(){
+    if(token !== gameToken) return;
+    if(step.eaten){
+      var er = step.eaten[0], ec = step.eaten[1];
+      bd[er][ec] = 0;
+      render();
+      biteRing(er, ec, 'boss');
+      splash(er, ec, true, ['#FFD34E','#FFE066','#FFF3B0','#FF9E6B']);
+      if(bossEl) restartAnim(bossEl, 'chomp');
+      toast(bs.emoji + ' ' + bs.name + '이 내 젤리 1개를 먹어치웠어요! 냠냠', true);
+      setLast('방금: ' + bs.emoji + ' ' + bs.name + ' 🍬 내 젤리 1개 먹방!', true);
+      sfx.copy();
+      setTimeout(function(){
+        if(token !== gameToken) return;
+        busy = false;
+        if(stageEndCheck()){ finishStage(); return; }
+        advanceTurn();
+      }, 520);
+    }else{
+      busy = false;
+      toast(bs.emoji + ' ' + bs.name + '이 다가오고 있어요…');
+      if(stageEndCheck()){ finishStage(); return; }
+      advanceTurn();
+    }
+  }, 430);
+}
+function runBossSkill(){
+  var cfg = stageCfg, bs = BOSSES[cfg.boss], token = gameToken;
+  var hits = pickBossSkillCells(bd, bs.skillRemove || 1);
+  skillCd = bs.skillEvery;
+  updateBossCard();
+  if(!hits.length){ advanceTurn(); return; }
+  busy = true;
+  updateClasses();
+  if(bossEl) restartAnim(bossEl, 'skillcast');
+  var boomCls = (bs.id === 'bomber');
+  setStatus(bs.emoji + ' ' + bs.name + ' 스킬 발동! ' + bs.skillName + '!', true, true);
+  for(var i=0;i<hits.length;i++){
+    var cell = cells[hits[i][0]][hits[i][1]];
+    cell.classList.remove('struck','boom');
+    void cell.offsetWidth;
+    cell.classList.toggle('boom', boomCls);
+    cell.classList.add('struck');
+    burst(hits[i][0], hits[i][1], true);
+  }
+  toast(bs.emoji + ' ' + bs.name + '의 ' + bs.skillName + '! 내 젤리 ' + hits.length + '개가 사라졌어요!', true);
+  setLast('방금: ' + bs.emoji + ' ' + bs.name + ' ' + bs.skillIcon + ' ' + bs.skillName + ' · 내 젤리 ' + hits.length + '개 제거!', true);
+  sfx.combo();
+  setTimeout(function(){
+    if(token !== gameToken) return;
+    for(var j=0;j<hits.length;j++){
+      var rr = hits[j][0], cc = hits[j][1];
+      bd[rr][cc] = 0;
+      cells[rr][cc].classList.remove('struck','boom');
+      splash(rr, cc, true, FLAME_COLORS);
+      burst(rr, cc, false);
+    }
+    render();
+    setTimeout(function(){
+      if(token !== gameToken) return;
+      busy = false;
+      if(stageEndCheck()){ finishStage(); return; }
+      advanceTurn();
+    }, 380);
+  }, 620);
+}
+
+function startStage(n){
+  n = Math.max(1, Math.min(100, n | 0));
+  if(!STAGES[n-1]) n = 1;
+  mode = 'stage';
+  stageNo = n;
+  stageCfg = STAGES[n-1];
+  var cfg = stageCfg;
+  gameToken++;
+  itemsEnabled = {
+    shark: !!(cfg.items && cfg.items.indexOf('shark') >= 0),
+    missile: !!(cfg.items && cfg.items.indexOf('missile') >= 0)
+  };
+  stageRule = cfg.rule || null;
+  ruleRevealed = !stageRule;
+  resetItems();
+  if(cfg.start){
+    if(cfg.start.shark && itemsEnabled.shark) itemCount[ME].shark = cfg.start.shark;
+    if(cfg.start.missile && itemsEnabled.missile) itemCount[ME].missile = cfg.start.missile;
+  }
+  scMe = 0; scAi = 0; moves = 0;
+  turn = ME; over = false; busy = false; lastMove = null;
+  sharkCell = null; selected = null; previewDir = null; activeItem = null;
+  blockedShown = false;
+  stageLastResult = null;
+  moveLimit = cfg.goal.turns * 2;
+  var bs0 = cfg.boss ? BOSSES[cfg.boss] : null;
+  skillCd = (bs0 && bs0.skillEvery) ? bs0.skillEvery : 0;
+  var map = MAPS[cfg.map];
+  bd = emptyBoard();
+  for(var r=0;r<N;r++) for(var c=0;c<N;c++) if(map[r].charAt(c) === '#') bd[r][c] = WALL;
+  var ps = pickStageStart(cfg);
+  bd[ps.me[0][0]][ps.me[0][1]] = ME; bd[ps.me[1][0]][ps.me[1][1]] = ME;
+  for(var q=0;q<3;q++) bd[ps.ai[q][0]][ps.ai[q][1]] = AI;
+  bossPos = null;
+  if(bs0 && ps.boss){ bossPos = {r: ps.boss[0], c: ps.boss[1]}; bd[bossPos.r][bossPos.c] = BOSS; }
+  statusEl.classList.remove('blocked','missile');
+  if(itemBtn.missile) itemBtn.missile.classList.remove('hintshake');
+  clearBoardVisuals();
+  closeSheet();
+  chargeStart(ME);
+  syncModeUI();
+  render();
+  var gline = '🎯 ' + goalText(cfg) + (stageRule ? ' · ❓ 히든 규칙이 있어요!' : '');
+  if(bs0) gline = bs0.emoji + ' ' + bs0.name + ' 등장! · ' + goalText(cfg);
+  setLast(gline);
+  guideForTurn();
+  updateStageBar();
+  updateBossCard();
+  fit();
+  sfx.start();
+}
+
+function syncModeUI(){
+  var isStage = (mode === 'stage');
+  if(modeTabs){
+    Array.prototype.forEach.call(modeTabs.children, function(x){
+      var on = x.dataset.mode === mode;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  if(stageBar) stageBar.hidden = !isStage;
+  if(diffEl) diffEl.hidden = isStage;
+  var showShark = isStage ? !!(stageCfg && stageCfg.items && stageCfg.items.indexOf('shark') >= 0) : true;
+  var showMissile = isStage ? !!(stageCfg && stageCfg.items && stageCfg.items.indexOf('missile') >= 0) : true;
+  if(itemBtn.shark) itemBtn.shark.hidden = !showShark;
+  if(itemBtn.missile) itemBtn.missile.hidden = !showMissile;
+  if(itemsEl) itemsEl.hidden = !(showShark || showMissile);
+  if(subTitle) subTitle.textContent = isStage
+    ? '스테이지 모드 · 100스테이지 × 20마다 보스전'
+    : '빈 칸 한 번 탭 → 바로 착수 · 8칸 전염 × 상어·미사일';
+  updateBossCard();
+}
+
+function updateStageBar(){
+  if(mode !== 'stage' || !stageCfg || !stageInfo || !stageTurn) return;
+  var g = stageCfg.goal;
+  var used = Math.ceil(moves / 2);
+  var left = Math.max(0, g.turns - used);
+  stageInfo.textContent = '스테이지 ' + stageNo + ' · ' + MAP_NAMES[stageCfg.map] + ' · ' + goalShort(stageCfg) + ((stageCfg.rule && !ruleRevealed) ? ' · ❓' : '');
+  if(g.type === 'cells') stageTurn.textContent = '칸 ' + count(bd, ME) + '/' + g.cells + ' · ' + left + '턴';
+  else if(g.type === 'wipe') stageTurn.textContent = '상대 ' + count(bd, AI) + '개 · ' + left + '턴';
+  else stageTurn.textContent = '남은 턴 ' + left;
+}
+
+function updateBossCard(){
+  if(!bossCard) return;
+  if(!(mode === 'stage' && stageCfg && stageCfg.boss)){
+    bossCard.hidden = true;
+    bossCard.classList.remove('skill-soon');
+    return;
+  }
+  var bs = BOSSES[stageCfg.boss];
+  bossCard.hidden = false;
+  bossEmojiEl.textContent = bs.emoji;
+  bossNameEl.textContent = bs.name;
+  bossTauntEl.textContent = '"' + bs.taunt + '"';
+  if(bs.skillEvery){
+    bossSkillEl.textContent = bs.skillIcon + ' ' + bs.skillName + ' · ' + Math.max(0, skillCd) + '턴 후';
+    bossCard.classList.toggle('skill-soon', skillCd <= 1);
+  }else{
+    bossSkillEl.textContent = '🍬 이동 먹기';
+    bossCard.classList.remove('skill-soon');
+  }
+  if(appEl){
+    appEl.dataset.bossName = bs.name;
+    appEl.dataset.bossId = bs.id;
+  }
+}
+
+function finishStage(){
+  if(over) return;
+  var r = stageEndCheck();
+  if(!r){
+    var g = stageCfg.goal;
+    r = {win: g.type === 'cells' ? count(bd, ME) >= g.cells : (scMe > scAi), why:'limit'};
+  }
+  over = true; busy = true;
+  sharkCell = null; selected = null; previewDir = null; activeItem = null;
+  var stars = 0;
+  if(r.win){ stars = calcStars(stageCfg, r); saveStageClear(stageNo, stars); }
+  r.stars = stars;
+  stageLastResult = r;
+  updateClasses();
+  statusEl.classList.remove('pv');
+  setTimeout(showStageResult, 620);
+}
+
+function showStageResult(){
+  var r = stageLastResult || {win:false, why:'limit', stars:0};
+  var cfg = stageCfg;
+  var cls = r.win ? 'win' : 'lose';
+  var title = r.win ? (stageNo === 100 ? '👑 최종 클리어!' : '스테이지 ' + stageNo + ' 클리어!')
+                    : ((scMe === scAi && cfg.goal.type === 'score') ? '무승부!' : '아쉬워요!');
+  var whyMap = {limit:'턴이 끝났어요', full:'보드가 가득 찼어요', stuck:'더 둘 곳이 없어요', wipe:'상대 전멸!', cells:'목표 칸수 달성!', wiped:'내 젤리가 모두 사라졌어요'};
+  var sub = (whyMap[r.why] || '') + ' · 점수 ' + scMe + ':' + scAi + ' · ' + Math.ceil(moves / 2) + '/' + cfg.goal.turns + '턴';
+  var starsHtml = '';
+  if(r.win){
+    for(var i=1;i<=3;i++) starsHtml += '<span' + (i <= r.stars ? '' : ' class="off"') + '>★</span>';
+  }
+  if(r.win && r.stars) sfx.win(); else if(!r.win) sfx.lose(); else sfx.pass();
+  var btns = '';
+  if(r.win && stageNo < 100) btns += '<button class="btn" data-act="next">다음 스테이지 ' + (stageNo + 1) + ' →</button>';
+  btns += '<button class="btn' + (r.win && stageNo < 100 ? ' ghost' : '') + '" data-act="retry">다시 도전</button>';
+  btns += '<button class="btn ghost" data-act="stages">스테이지 목록</button>';
+  var extra = '';
+  if(cfg.boss){
+    var bs = BOSSES[cfg.boss];
+    extra += '<div class="rr"><div class="rr-row"><span class="tag">보스</span>' + bs.emoji + ' ' + bs.name + '</div><div class="rr-desc">' + bs.desc + '</div></div>';
+  }
+  if(cfg.rule){
+    var ru = RULES[cfg.rule];
+    extra += '<div class="rr" style="margin-top:7px"><div class="rr-row"><span class="tag">규칙</span>' + ru.icon + ' ' + ru.name + '</div><div class="rr-desc">' + ru.desc + '</div></div>';
+  }
+  openSheet(
+    '<div class="res-title ' + cls + '">' + title + '</div>'
+    + (r.win ? '<div class="res-stars">' + starsHtml + '</div>' : '')
+    + '<div class="res-score"><i class="me">' + scMe + '</i><span>:</span><i class="ai">' + scAi + '</i></div>'
+    + '<div class="res-sub">' + sub + '</div>'
+    + extra
+    + btns
+  );
+}
+
+function openStageSelect(){
+  loadProgress();
+  var cur = (mode === 'stage') ? stageNo : resumeStage();
+  var totalStars = 0, cleared = 0;
+  for(var k in stageStars){ if(stageStars[k] > 0){ cleared++; totalStars += stageStars[k]; } }
+  var html = '<div class="shead"><h2>🎯 스테이지 선택</h2><span class="sprog">' + cleared + '/100 · ★ ' + totalStars + '</span></div>'
+    + '<div class="sgrid">';
+  for(var n=1; n<=100; n++){
+    var cfg = STAGES[n-1];
+    var st = stageStars[n] || 0;
+    var locked = n > unlocked;
+    var cls = 'stile' + (cfg.boss ? ' boss' : '') + (st > 0 ? ' cleared' : '') + (locked ? ' locked' : '') + ((n === cur && !locked) ? ' current' : '') + ((cfg.rule && !cfg.boss) ? ' ruled' : '');
+    var stars = '';
+    if(!locked){
+      if(cfg.boss){
+        stars = '<span class="ss">' + (st ? '★'.repeat(st) + '<span class="off">' + '★'.repeat(3-st) + '</span>' : 'BOSS') + '</span>';
+      }else{
+        stars = '<span class="ss">' + (st ? '★'.repeat(st) : '') + '<span class="off">' + '★'.repeat(Math.max(0, 3-st)) + '</span></span>';
+      }
+    }else{
+      stars = '<span class="ss"><span class="off">★★★</span></span>';
+    }
+    var bico = cfg.boss ? '<span class="bico">' + BOSSES[cfg.boss].emoji + '</span>' : '';
+    html += '<button type="button" class="' + cls + '" data-stage="' + n + '" data-locked="' + (locked ? '1' : '0') + '" aria-label="스테이지 ' + n + (cfg.boss ? ' 보스 ' + BOSSES[cfg.boss].name : '') + (locked ? ' 잠김' : '') + '">'
+      + bico + '<span class="sn">' + n + '</span>' + stars + '</button>';
+  }
+  html += '</div><div class="smsg" id="stageSelMsg"></div>'
+    + '<button class="btn ghost" data-act="close">닫기</button>';
+  openSheet(html, true);
 }
 
 /* ─────────────────────────── AI play-out ─────────────────────────── */
@@ -2436,8 +3361,9 @@ function clearAiAim(){
   }
 }
 
+function currentAIDiff(){ return (mode === 'stage' && stageCfg) ? stageCfg.ai : difficulty; }
 function aiTurn(){
-  var a = pickAIAction(bd, AI, difficulty);
+  var a = pickAIAction(bd, AI, currentAIDiff());
   if(!a){ busy = false; advanceTurn(); return; }
   var token = gameToken;
   setTimeout(function(){
@@ -2469,7 +3395,7 @@ function execAI(a){
 }
 
 /* ─────────────────────────── sheets ─────────────────────────── */
-function openSheet(html){ sheet.innerHTML = html; overlay.hidden = false; }
+function openSheet(html, wide){ sheet.className = 'sheet' + (wide ? ' wide' : ''); sheet.innerHTML = html; overlay.hidden = false; }
 function closeSheet(){ overlay.hidden = true; sheet.innerHTML = ''; }
 
 function openRules(){
@@ -2483,16 +3409,21 @@ function openRules(){
     + '<li><b>시작</b>: 중앙(d~f, 4~6)에 내 젤리 2개, 상대 젤리 3개가 서로 떨어져 놓이고 내가 먼저 둬요</li>'
     + '<li><b>전멸</b>: 한쪽 젤리가 다 없어지면 끝이 아니라 빈 칸에 1개가 부활해요. 그 대신 전멸시킨 쪽이 <b>+1</b>을 받아요</li>'
     + '<li><b>승리</b>: 상대 젤리를 <b>가장 많이 바꾼 쪽</b>이 승리! 보드가 가득 차거나, 양쪽 다 둘 곳이 없거나, ' + MAX_MOVES + '수에 닿으면 거기서 끝나요. 난이도(쉬움·보통·어려움)는 AI 실력이에요 — 쉬움은 가끔 큰 수를 놓치고, 어려움은 한 수 앞을 내다봐요</li>'
+    + '<li><b>🎯 스테이지 모드</b>: 100개 스테이지를 차례로 클리어! 20·40·60·80·100은 👑 보스전이에요. 상단 탭에서 <b>⚔️ 1:1 대전</b>과 자유롭게 오갈 수 있어요. 클리어하면 ★1~3 별과 다음 스테이지가 열려요</li>'
+    + '<li><b>👑 보스전</b>: 보스 젤리는 직접 전염시킬 수 없어요. 👑 먹보 젤리킹·🦈 상어 대장은 보드를 돌아다니며 내 젤리를 1개씩 먹어치우고, ⚡ 번개 젤리·💥 폭격 마왕은 몇 턴마다 갑자기 내 젤리를 없애버려요. 표시된 턴 수 안에 점수에서 이기면 승리!</li>'
+    + '<li><b>🧱 벽 칸</b>: 맵마다 벽(장애물)이 있어요. 벽 너머로는 전염·상어·미사일이 지나가지 못해요</li>'
+    + '<li><b>❓ 히든 규칙</b>: 71~99 스테이지는 기본 착수 규칙이 숨겨져 있어요! 첫 착수 때 공개돼요</li>'
     + '</ul>'
     + '<button class="btn" data-act="close">알겠어요</button>'
   );
 }
 
 function openRestart(){
+  var isStage = (mode === 'stage');
   openSheet(
-    '<h2>새 게임?</h2>'
-    + '<ul><li>지금 판을 접고 새 판으로 다시 시작해요</li></ul>'
-    + '<button class="btn" data-act="again">새로 시작</button>'
+    '<h2>' + (isStage ? '스테이지 다시 시작?' : '새 게임?') + '</h2>'
+    + '<ul><li>' + (isStage ? '지금 판을 접고 스테이지 ' + stageNo + '를 처음부터 다시 시작해요' : '지금 판을 접고 새 판으로 다시 시작해요') + '</li></ul>'
+    + '<button class="btn" data-act="again">' + (isStage ? '다시 시작' : '새로 시작') + '</button>'
     + '<button class="btn ghost" data-act="close">계속하기</button>'
   );
 }
@@ -2540,7 +3471,9 @@ document.getElementById('btnRules').addEventListener('click', function(){ sfx.se
 document.getElementById('btnNew').addEventListener('click', function(){
   sfx.sel();
   var played = (scMe + scAi) > 0 || moves > 0;
-  if(played && !over) openRestart(); else newGame();
+  if(played && !over) openRestart();
+  else if(mode === 'stage') startStage(stageNo);
+  else newGame();
 });
 btnSound.addEventListener('click', function(){
   soundOn = !soundOn;
@@ -2559,11 +3492,38 @@ diffEl.addEventListener('click', function(e){
 overlay.addEventListener('click', function(e){
   var t = e.target.closest('[data-act]');
   if(t){
-    if(t.dataset.act === 'close') closeSheet();
-    else if(t.dataset.act === 'again') newGame();
+    var act = t.dataset.act;
+    if(act === 'close') closeSheet();
+    else if(act === 'again'){ if(mode === 'stage') startStage(stageNo); else newGame(); }
+    else if(act === 'retry') startStage(stageNo);
+    else if(act === 'next') startStage(Math.min(100, stageNo + 1));
+    else if(act === 'stages') openStageSelect();
     return;
   }
   if(e.target === overlay) closeSheet();
+});
+
+modeTabs.addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('button[data-mode]') : null;
+  if(!b || b.dataset.mode === mode) return;
+  sfx.sel();
+  if(b.dataset.mode === 'stage') startStage(resumeStage());
+  else newGame();
+});
+document.getElementById('btnStages').addEventListener('click', function(){ sfx.sel(); openStageSelect(); });
+sheet.addEventListener('click', function(e){
+  var tile = e.target.closest ? e.target.closest('.stile') : null;
+  if(!tile) return;
+  var n = +tile.dataset.stage;
+  if(n > unlocked){
+    sfx.nope();
+    var msg = document.getElementById('stageSelMsg');
+    if(msg) msg.textContent = '🔒 스테이지 ' + n + '는 잠겨 있어요 · 먼저 스테이지 ' + unlocked + '을(를) 클리어하세요';
+    tile.classList.remove('shake'); void tile.offsetWidth; tile.classList.add('shake');
+    return;
+  }
+  sfx.sel();
+  startStage(n);
 });
 
 window.addEventListener('resize', fit);
@@ -2575,7 +3535,14 @@ Array.prototype.forEach.call(diffEl.children, function(x){
 });
 btnSound.classList.toggle('muted', !soundOn);
 fit();
-newGame();
+loadProgress();
+var urlStage = null;
+try{
+  var qs = new URLSearchParams(location.search);
+  var sv2 = qs.get('stage');
+  if(sv2 && /^\d+$/.test(sv2)){ var nv = parseInt(sv2, 10); if(nv >= 1 && nv <= 100) urlStage = nv; }
+}catch(e){}
+if(urlStage) startStage(urlStage); else startStage(resumeStage());
 })();
 </script>
 </body>
