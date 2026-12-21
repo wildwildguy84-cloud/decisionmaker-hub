@@ -208,6 +208,25 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .cell.tapcopy::before{
   content:"";position:absolute;left:50%;bottom:9%;width:4px;height:4px;margin-left:-2px;border-radius:50%;pointer-events:none;
   background:rgba(30,139,230,.65)}
+/* a golden jelly cell next to my jelly: tap it directly → place on top and absorb the gold */
+.cell.tapcopy.tapgold{animation:tapGoldPulse 1.7s ease-in-out infinite}
+@keyframes tapGoldPulse{
+  0%,100%{box-shadow:inset 0 0 0 2px rgba(47,143,232,.60),0 0 9px -1px rgba(255,205,60,.55)}
+  50%{box-shadow:inset 0 0 0 2.5px rgba(30,139,230,.95),0 0 14px 1px rgba(255,205,60,.95)}
+}
+.cell.tapcopy.tapgold::before{
+  content:"";position:absolute;left:3%;right:3%;top:3%;bottom:3%;width:auto;height:auto;margin:0;border-radius:inherit;pointer-events:none;
+  background:none;border:calc(var(--cs)*.05) dashed rgba(30,139,230,.90);
+  animation:tapGoldRing 2.2s ease-in-out infinite}
+@keyframes tapGoldRing{0%,100%{border-color:rgba(30,139,230,.90)}50%{border-color:rgba(150,214,255,.95)}}
+.cell.tapcopy.tapgold::after{
+  inset:auto;right:2%;top:2%;width:calc(var(--cs)*.38);height:calc(var(--cs)*.38);
+  display:grid;place-items:center;content:"+";font-size:calc(var(--cs)*.30);line-height:1;padding-bottom:calc(var(--cs)*.02);
+  color:#FFFFFF;text-shadow:none;border-radius:50%;
+  background:linear-gradient(180deg,#63B8FF 0%,#1E7FE8 100%);
+  border:1.5px solid #FFFFFF;box-shadow:0 0 0 1px rgba(30,127,232,.5),0 2px 5px rgba(16,74,150,.45);
+  animation:tapGoldBadge 1.7s ease-in-out infinite}
+@keyframes tapGoldBadge{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 .cell.last::before{
   content:"";position:absolute;top:4px;right:4px;width:5px;height:5px;border-radius:50%;
   background:#FFD34E;box-shadow:0 0 6px #FFB020;z-index:6;
@@ -1023,7 +1042,7 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   .rb-confetti{display:none}
 }
 @media (prefers-reduced-motion: reduce){
-  .rush.shark .rushW,.rush.missile .rushW,.bossjelly .bimg,.bombdrop,.bombflash,.jelly.gold,.goldcube .gc-spark,.flipgauge .fg-bar i::after{animation:none}
+  .rush.shark .rushW,.rush.missile .rushW,.bossjelly .bimg,.bombdrop,.bombflash,.jelly.gold,.goldcube .gc-spark,.flipgauge .fg-bar i::after,.cell.tapcopy.tapgold,.cell.tapcopy.tapgold::before,.cell.tapcopy.tapgold::after{animation:none}
   .jelly.fresh,.jelly.flip{animation-duration:.22s}
   .bitering,.shock,.minipop,.spray,.drop,.flamep,.spark,.combo.show,.cell.bombhit{animation-duration:.2s}
   .board.shake-fx{animation:none}
@@ -1374,7 +1393,7 @@ function isFull(b){
     var v=b[r][c];
     if(v===WALL) continue;
     playable++;
-    if(v===ME || v===AI || v===BOSS || v===NEUT) filled++;
+    if(v===ME || v===AI || v===BOSS) filled++;   /* neutral gold cells are playable now (place on top) */
   }
   return playable>0 && filled===playable;
 }
@@ -1422,8 +1441,9 @@ function plusSource(b, p, r, c){
       if(b[jr][jc] === p) return [jr,jc];
   return null;
 }
+/* + cell: an empty cell, or a neutral golden cell (place on top to absorb it), 8-adjacent to one of p's jellies */
 function isPlusCell(b, p, r, c){
-  return inB(r,c) && b[r][c] === 0 && plusSource(b, p, r, c) !== null;
+  return inB(r,c) && (b[r][c] === 0 || b[r][c] === NEUT) && plusSource(b, p, r, c) !== null;
 }
 function placeHints(b, p){
   var out = {};
@@ -1472,6 +1492,7 @@ function sharkOutcome(b, p, r, c, dir){
     var v = b[(all[k]/COLS)|0][all[k]%COLS];
     if(v === NEUT) captured.push(all[k]); else if(v === opp) flips.push(all[k]);
   }
+  if(b[r][c] === NEUT) captured.push(r*COLS + c);   /* placed right on a golden jelly → absorbed too */
   return {aura:aura, line:line, all:all, flips:flips, captured:captured, beam:sharkBeam(b, p, r, c, dir), fills:[]};
 }
 /* plain-placement flips: 8-around, or the stage's hidden rule when one is active */
@@ -1554,12 +1575,12 @@ function rayOutcome(b, p, r, c, dir){
 
 /* ── action constructors (validate) ── */
 function placeAction(b, p, r, c){
-  if(!inB(r,c) || b[r][c] !== 0 || !plusSource(b, p, r, c)) return null;
+  if(!inB(r,c) || (b[r][c] !== 0 && b[r][c] !== NEUT) || !plusSource(b, p, r, c)) return null;
   return {kind:'place', p:p, r:r, c:c};
 }
 function sharkActionAt(b, p, r, c, dir){
   if(itemCountOf(p, 'shark') <= 0) return null;
-  if(!ATK_BY_ID[dir] || !inB(r,c) || b[r][c] !== 0 || !plusSource(b, p, r, c)) return null;
+  if(!ATK_BY_ID[dir] || !inB(r,c) || (b[r][c] !== 0 && b[r][c] !== NEUT) || !plusSource(b, p, r, c)) return null;
   var so = sharkOutcome(b, p, r, c, dir);
   if(!(so.flips.length + so.captured.length)) return null;   /* never burn a shark for nothing */
   return {kind:'shark', p:p, r:r, c:c, dir:dir};
@@ -1617,7 +1638,7 @@ function legalSharks(b, p){
   var out = [];
   if(itemCountOf(p, 'shark') <= 0) return out;
   for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++){
-    if(b[r][c] !== 0 || !plusSource(b, p, r, c)) continue;
+    if((b[r][c] !== 0 && b[r][c] !== NEUT) || !plusSource(b, p, r, c)) continue;
     for(var d=0;d<ATK.length;d++){
       var a = sharkActionAt(b, p, r, c, ATK[d].id);
       if(a) out.push(a);
@@ -1687,14 +1708,16 @@ function applyAction(b, a){
 function applyPlace(b, a){
   var p = a.p;
   if(p !== ME && p !== AI) return null;
-  if(!inB(a.r, a.c) || b[a.r][a.c] !== 0 || !plusSource(b, p, a.r, a.c)) return null;
+  if(!inB(a.r, a.c) || (b[a.r][a.c] !== 0 && b[a.r][a.c] !== NEUT) || !plusSource(b, p, a.r, a.c)) return null;
   var nb = cloneBoard(b);
+  var onGold = (b[a.r][a.c] === NEUT);       /* placing right on a golden jelly absorbs that one too */
   nb[a.r][a.c] = p;
   var all = placeFlips(b, p, a.r, a.c), flips = [], captured = [], opp = other(p);
   for(var i=0;i<all.length;i++){
     var v = b[(all[i]/COLS)|0][all[i]%COLS];
     if(v === NEUT) captured.push(all[i]); else if(v === opp) flips.push(all[i]);
   }
+  if(onGold) captured.push(a.r*COLS + a.c);
   for(var f1=0;f1<flips.length;f1++) nb[(flips[f1]/COLS)|0][flips[f1]%COLS] = p;
   for(var f2=0;f2<captured.length;f2++) nb[(captured[f2]/COLS)|0][captured[f2]%COLS] = p;
   return {
@@ -1708,7 +1731,7 @@ function applyShark(b, a){
   var p = a.p;
   if(p !== ME && p !== AI) return null;
   if(itemCountOf(p, 'shark') <= 0) return null;
-  if(!inB(a.r, a.c) || b[a.r][a.c] !== 0 || !plusSource(b, p, a.r, a.c)) return null;
+  if(!inB(a.r, a.c) || (b[a.r][a.c] !== 0 && b[a.r][a.c] !== NEUT) || !plusSource(b, p, a.r, a.c)) return null;
   if(!ATK_BY_ID[a.dir]) return null;
   var o = sharkOutcome(b, p, a.r, a.c, a.dir);
   if(!(o.flips.length + o.captured.length)) return null;
@@ -2610,7 +2633,7 @@ function updateClasses(){
     var isWall = (v === WALL);
     cell.classList.toggle('wall', isWall);
     if(isWall){
-      cell.classList.remove('tapcopy','sp-center','pvc','shot-center','shootable','last','aim-sh','aim-mi','aim-bomb','aim-fill','aim-path-sh','aim-path-mi');
+      cell.classList.remove('tapcopy','tapgold','sp-center','pvc','shot-center','shootable','last','aim-sh','aim-mi','aim-bomb','aim-fill','aim-path-sh','aim-path-mi');
       var wj = cell.querySelector('.jelly'); if(wj){ wj.classList.remove('willflip'); wj.classList.remove('aimbomb'); }
       continue;
     }
@@ -2621,6 +2644,7 @@ function updateClasses(){
     var isBomb = !!bombCenter && r >= bombCenter.r && r <= bombCenter.r + 1 && c >= bombCenter.c && c <= bombCenter.c + 1 && v !== BOSS;
 
     cell.classList.toggle('tapcopy', !!hints[key] && !isCenter);
+    cell.classList.toggle('tapgold', !!hints[key] && !isCenter && v === NEUT);
     cell.classList.toggle('sp-center', isSh);
     cell.classList.toggle('pvc', isSh);
     cell.classList.toggle('shot-center', isMi);
@@ -2991,6 +3015,7 @@ function animDelaysFor(res){
   var keys = [];
   for(var i=0;i<(res.flipped||[]).length;i++) keys.push(res.flipped[i]);
   for(var j=0;j<(res.filled||[]).length;j++) keys.push(res.filled[j]);
+  for(var c2=0;c2<(res.captured||[]).length;c2++) keys.push(res.captured[c2]);
   keys.sort(function(a, b){
     var ar=(a/COLS)|0, ac=a%COLS, br=(b/COLS)|0, bc=b%COLS;
     var da=Math.max(Math.abs(ar-cx),Math.abs(ac-cy)), db=Math.max(Math.abs(br-cx),Math.abs(bc-cy));
@@ -3102,8 +3127,10 @@ function rushAttack(a, res, who, done){
   }else{
     /* shark: placement pops, then the 8 cells around the + cell ripple-turn */
     placeCellVisual(who, sr, sc);
+    var goldHere = (bd[sr][sc] === NEUT);
     bd[sr][sc] = who;
     burst(sr, sc, true);
+    if(goldHere) sfx.capture();
     var aura = res.aura || [];
     for(var au=0;au<aura.length;au++){
       flippedDone[aura[au]] = 1;
@@ -3556,7 +3583,7 @@ function clearBoardVisuals(){
     var pg = cell.querySelector('.pjelly'); if(pg) pg.remove();
     var bg = cell.querySelector('.pvbadge'); if(bg) bg.remove();
     var ar = cell.querySelector('.barrow'); if(ar) ar.remove();
-    cell.classList.remove('ai-src','ai-dst','sp-center','pvc','sp-mark','sp-missile','shot-center','shootable','last','tapcopy','willflip','aim-sh','aim-mi','aim-bomb','aim-fill','aim-path-sh','aim-path-mi','wall','struck','boom','bombhit');
+    cell.classList.remove('ai-src','ai-dst','sp-center','pvc','sp-mark','sp-missile','shot-center','shootable','last','tapcopy','tapgold','willflip','aim-sh','aim-mi','aim-bomb','aim-fill','aim-path-sh','aim-path-mi','wall','struck','boom','bombhit');
   }
   if(bossEl && bossEl.parentNode) bossEl.parentNode.removeChild(bossEl);
   bossEl = null;
@@ -3619,14 +3646,14 @@ function onCellTap(r,c){
 
   /* 🦈 shark item ON: tap a + cell → 4 direction arrows appear around it */
   if(activeItem === 'shark'){
-    if(v === 0 && isPlusCell(bd, ME, r, c)){
+    if((v === 0 || v === NEUT) && isPlusCell(bd, ME, r, c)){
       if(!(sharkCell && sharkCell.r === r && sharkCell.c === c)){ sharkCell = {r:r, c:c}; previewDir = null; sfx.sel(); }
       else if(previewDir){ previewDir = null; sfx.sel(); }   /* tap the centre again → back to the 4-way view */
       updateClasses(); guideForTurn();
       return;
     }
     sfx.nope();
-    if(v === 0) toast('🦈 빈 ＋ 칸 탭');
+    if(v === 0 || v === NEUT) toast('🦈 ＋ 칸 탭');
     else toast('🦈 ＋칸 → 화살표');
     return;
   }
@@ -3686,14 +3713,15 @@ function onCellTap(r,c){
     return;
   }
 
-  /* plain placement: one tap on a + cell places right away (8-around flip), no preview step */
-  if(v === 0){
+  /* plain placement: one tap on a + cell places right away (8-around flip), no preview step.
+     a golden cell next to my jelly is a + cell too: placing on it absorbs that gold. */
+  if(v === 0 || v === NEUT){
     if(isPlusCell(bd, ME, r, c)){
       var a = placeAction(bd, ME, r, c);
       if(a){ play(a); return; }
     }
     sfx.nope();
-    toast('＋ 칸에만 착수!');
+    toast(v === NEUT ? '⭐ 내 젤리 옆에서만 착수!' : '＋ 칸에만 착수!');
     return;
   }
   sfx.nope();
@@ -4571,7 +4599,7 @@ function markAiAim(a){
     if(s2) src = {r:s2[0], c:s2[1]};
     dst = {r:a.r, c:a.c};
     var po = placeOutcome(bd, AI, a.r, a.c);
-    flipRing(po.flips);
+    flipRing(bd[a.r][a.c] === NEUT ? po.flips.concat([a.r*COLS + a.c]) : po.flips);
   }
   if(src) cells[src.r][src.c].classList.add('ai-src');
   if(dst) cells[dst.r][dst.c].classList.add('ai-dst');
@@ -4630,7 +4658,7 @@ function openRules(){
     ['🚀', '미사일', '5턴 충전 · 끝까지'],
     ['💣', '폭탄', '2×2 다 내 꺼'],
     ['⚡', '게이지', '꽉 차면 랜덤 아이템'],
-    ['⭐', '황금 젤리', '많이 잡기'],
+    ['⭐', '황금 젤리', '옆에 놓거나 그 칸에 착수해 흡수'],
     ['👑', '보스', '못 바꿈 · 점수로'],
     ['🧱', '벽', '전염·공격 막힘'],
     ['💧', '전멸', '부활 1개 · +1점'],
