@@ -15,9 +15,15 @@
 <meta property="og:title" content="젤리대전 — 8×8 젤리 전염 퍼즐">
 <meta property="og:description" content="빈 칸을 한 번 탭하면 주위 8칸의 상대 젤리가 내 젤리로 바뀝니다. 상어·미사일 아이템과 난이도 3단으로 즐기는 8×8 젤리 전염 퍼즐 게임.">
 <meta property="og:url" content="https://decisionmaker.kr/jelly/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://decisionmaker.kr/jelly/assets/jelly-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="파랑과 빨강 젤리가 8×8 보드에서 맞붙는 젤리대전 키 비주얼">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="젤리대전 — 8×8 젤리 전염 퍼즐">
 <meta name="twitter:description" content="빈 칸을 한 번 탭하면 주위 8칸의 상대 젤리가 내 젤리로 바뀝니다. 상어·미사일 아이템과 난이도 3단으로 즐기는 8×8 젤리 전염 퍼즐 게임.">
+<meta name="twitter:image" content="https://decisionmaker.kr/jelly/assets/jelly-og.jpg">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/jelly-icon-192.png">
 <!-- GA4 · Clarity (?notrack · dm_track_off 이면 전송하지 않음) -->
 <script>
   (function () {
@@ -81,9 +87,14 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .brand{min-width:0}
 .brand h1{
   margin:0;font-family:Jua,Pretendard,sans-serif;font-size:27px;line-height:1;letter-spacing:-.6px;
+  display:flex;align-items:center;gap:6px;
+}
+.brand h1 .t{
   background:linear-gradient(96deg,#12B79A,#1FD3B4 28%,#FF5C93 68%,#D2246B);
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
+.heroThumb{flex:0 0 auto;width:30px;height:30px;border-radius:9px;object-fit:cover;display:block;
+  box-shadow:0 0 0 1.5px #FFF,0 2px 0 rgba(180,140,205,.55),0 4px 9px -4px rgba(74,27,94,.5),0 0 12px rgba(255,150,200,.35)}
 .brand p{margin:3px 0 0;font-size:10px;font-weight:800;color:#6F5188;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tools{display:flex;gap:6px;flex:0 0 auto}
 .ico{
@@ -710,7 +721,7 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 <div id="app">
   <header>
     <div class="brand">
-      <h1>젤리대전</h1>
+      <h1><img class="heroThumb" src="assets/jelly-hero.webp" width="60" height="60" alt="" decoding="async" fetchpriority="high"><span class="t">젤리대전</span></h1>
       <p id="subTitle">스테이지 모드 · 100스테이지 × 20마다 보스전</p>
     </div>
     <div class="tools">
