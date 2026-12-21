@@ -1,0 +1,2370 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#BEE9FF">
+<title>젤리대전 — 8×8 젤리 전염 퍼즐 | DecisionMaker</title>
+<meta name="description" content="빈 칸을 한 번 탭하면 주위 8칸의 상대 젤리가 내 젤리로 바뀝니다. 상어·미사일 아이템과 난이도 3단으로 즐기는 8×8 젤리 전염 퍼즐 게임.">
+<meta name="author" content="엉뚱한 개발자">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://decisionmaker.kr/jelly/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DecisionMaker">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="젤리대전 — 8×8 젤리 전염 퍼즐">
+<meta property="og:description" content="빈 칸을 한 번 탭하면 주위 8칸의 상대 젤리가 내 젤리로 바뀝니다. 상어·미사일 아이템과 난이도 3단으로 즐기는 8×8 젤리 전염 퍼즐 게임.">
+<meta property="og:url" content="https://decisionmaker.kr/jelly/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="젤리대전 — 8×8 젤리 전염 퍼즐">
+<meta name="twitter:description" content="빈 칸을 한 번 탭하면 주위 8칸의 상대 젤리가 내 젤리로 바뀝니다. 상어·미사일 아이템과 난이도 3단으로 즐기는 8×8 젤리 전염 퍼즐 게임.">
+<!-- GA4 · Clarity (?notrack · dm_track_off 이면 전송하지 않음) -->
+<script>
+  (function () {
+    var off = false;
+    try { if (location.search.indexOf('notrack') >= 0) off = true; } catch (e) {}
+    try { if (localStorage.getItem('dm_track_off') === '1') off = true; } catch (e) {}
+    if (off) return;
+    try {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      gtag('js', new Date());
+      gtag('config', 'G-PKJFSR5489', { send_page_view: true, allow_google_signals: false, allow_ad_personalization_signals: false });
+      var s = document.createElement('script'); s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-PKJFSR5489';
+      document.head.appendChild(s);
+    } catch (e) {}
+    try {
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+        t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+      })(window, document, 'clarity', 'script', 'zrb990sii6');
+    } catch (e) {}
+  })();
+</script>
+<style>
+/*
+  What this page could be, off the phone:
+   - a petri dish on a lab bench (frosted agar, condensation, magenta stain)
+   - a candy shop tray behind glass, jelly cubes catching window light
+   - a dark arcade cabinet screen, neon letters burning through the bezel
+  What fits "젤리대전": the candy shop tray — a white enamel tray of syrup
+  tiles on a mint-to-cream sky, two candy colors (mint drop vs ruby drop) with
+  wet highlights and a squish, sugar sparkles when jellies turn, and words
+  like "Sweet!" over the board. Bright, not dark: a candy counter is lit.
+  Layout is one thumb-high screen: score, status, tray, legend, item slots
+  (charged shark / missile), level. Tap only — no swipes.
+*/
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#CBEFFF}
+body{
+  font-family:Pretendard,-apple-system,system-ui,"Apple SD Gothic Neo",sans-serif;
+  color:#4A1B5E;color-scheme:light;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+#app{
+  position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);
+  width:min(100%,470px);
+  display:flex;flex-direction:column;gap:5px;
+  padding:calc(env(safe-area-inset-top) + 7px) 9px calc(env(safe-area-inset-bottom) + 7px);
+  background:
+    radial-gradient(80% 40% at 50% -8%, #FFFFFF 0%, rgba(255,255,255,0) 62%),
+    radial-gradient(70% 45% at 108% 108%, #FFE3F1 0%, rgba(255,227,241,0) 60%),
+    linear-gradient(180deg,#C6EEFF 0%,#E4F8FF 42%,#FFF6E9 100%);
+}
+
+/* ── header ─────────────────────────────── */
+header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.brand{min-width:0}
+.brand h1{
+  margin:0;font-family:Jua,Pretendard,sans-serif;font-size:27px;line-height:1;letter-spacing:-.6px;
+  background:linear-gradient(96deg,#12B79A,#1FD3B4 28%,#FF5C93 68%,#D2246B);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.brand p{margin:3px 0 0;font-size:10px;font-weight:800;color:#6F5188;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{display:flex;gap:6px;flex:0 0 auto}
+.ico{
+  width:42px;height:42px;border-radius:14px;border:0;padding:0;cursor:pointer;
+  background:linear-gradient(180deg,#FFFFFF,#F3E9FA);color:#6B3A86;
+  display:grid;place-items:center;font-family:Jua,Pretendard,sans-serif;font-size:17px;
+  box-shadow:0 3px 0 #DCCDEA,0 6px 12px -6px rgba(74,27,94,.4),inset 0 1px 0 #FFF;
+}
+.ico:active{transform:translateY(2px);box-shadow:0 1px 0 #DCCDEA,inset 0 1px 0 #FFF}
+.ico svg{width:19px;height:19px;display:block}
+.ico .off-icon{display:none}
+.ico.muted .on-icon{display:none}
+.ico.muted .off-icon{display:block}
+
+/* ── score ──────────────────────────────── */
+.score{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:0 1px}
+.side{display:flex;flex-direction:column;align-items:center;min-width:42px}
+.side b{font-size:23px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums;
+  font-family:Barlow Condensed,Pretendard,sans-serif}
+.side b.mine{color:#0C9C82;text-shadow:0 1px 0 #FFF}
+.side b.ai{color:#E02355;text-shadow:0 1px 0 #FFF}
+.side small{font-size:9px;font-weight:800;color:#7A5C92;margin-top:1px}
+.gauge{
+  flex:1;height:12px;border-radius:99px;overflow:hidden;display:flex;
+  background:#E7DCF3;box-shadow:inset 0 2px 3px rgba(74,27,94,.18);
+}
+.gauge i{display:block;height:100%}
+.gauge .me{background:linear-gradient(180deg,#5CF2D4,#0FBE9F);transition:width .34s cubic-bezier(.2,.9,.3,1)}
+.gauge .ai{background:linear-gradient(180deg,#FF7FA2,#DE2A5B);flex:1;transition:width .34s cubic-bezier(.2,.9,.3,1)}
+
+/* ── banner (status line + last move line) ── */
+.banner{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;
+  padding:6px 11px 6px;border-radius:14px;
+  background:linear-gradient(180deg,#FFFFFF,#F1F8FF);
+  box-shadow:0 3px 0 #D5E4F0,inset 0 1px 0 #FFF}
+.banner .brow{display:flex;align-items:center;gap:6px;min-width:0}
+.banner .dot{flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:#0FBE9F;box-shadow:0 0 0 2px rgba(15,190,159,.22)}
+.banner.ai-t .dot{background:#DE2A5B;box-shadow:0 0 0 2px rgba(222,42,91,.22)}
+.banner.pv{background:linear-gradient(180deg,#FFFFFF,#E9FBF5);box-shadow:0 3px 0 #A9E4D6,0 6px 14px -10px rgba(12,156,130,.6),inset 0 1px 0 #FFF}
+.banner.pv .dot{background:#FFB020;box-shadow:0 0 0 2px rgba(255,176,32,.28)}
+#statusText{flex:1;min-width:0;font-size:12px;font-weight:800;color:#6B4E85;line-height:1.25;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.banner.ai-t #statusText{color:#C41E4B}
+.banner.pv #statusText{color:#0C7E6A}
+.banner.pv.missile #statusText{color:#B4460A}
+.banner:not(.ai-t).missile #statusText{color:#B4460A}
+#lastText{font-size:10.5px;font-weight:800;color:#7A5C92;line-height:1.25;padding-left:12px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lastText b{color:#5E3A72}
+#lastText.warn{color:#C41E4B}
+
+/* ── board ──────────────────────────────── */
+#bwrap{flex:1 1 auto;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;margin:1px 0}
+.board{
+  --cs:38px;--pad:7px;--gap:4px;--lb:14px;
+  position:relative;display:grid;
+  grid-template-columns:var(--lb) repeat(8,1fr);
+  grid-template-rows:var(--lb) repeat(8,1fr);
+  gap:var(--gap);padding:var(--pad);
+  border-radius:calc(var(--cs)*.5);
+  background:linear-gradient(180deg,#FFFFFF 0%,#FFF6FC 60%,#FDEBFF 100%);
+  box-shadow:
+    0 0 0 3px #FFFFFF,
+    0 6px 0 -1px rgba(180,140,205,.35),
+    0 16px 26px -12px rgba(74,27,94,.45),
+    inset 0 2px 0 rgba(255,255,255,.9);
+}
+.lbl{
+  display:grid;place-items:center;font-family:Barlow Condensed,Pretendard,sans-serif;
+  font-size:calc(var(--cs)*.32);font-weight:800;color:#A78FBC;line-height:1;
+}
+.cell{
+  position:relative;border-radius:calc(var(--cs)*.3);
+  background:linear-gradient(180deg,#F4EBFF,#EADFFA);
+  box-shadow:inset 0 2px 4px rgba(74,27,94,.13),inset 0 -1px 0 rgba(255,255,255,.9);
+  cursor:pointer;transition:box-shadow .12s;
+}
+.cell.alt{background:linear-gradient(180deg,#EAF4FF,#DCEAFF)}
+/* empty floor cells 8-adjacent to one of my jellies: tap once to place right away */
+.cell.tapcopy{animation:tapCopyPulse 2.8s ease-in-out infinite}
+@keyframes tapCopyPulse{
+  0%,100%{box-shadow:inset 0 2px 4px rgba(74,27,94,.13),inset 0 0 0 1.5px rgba(79,191,34,.28)}
+  50%{box-shadow:inset 0 2px 4px rgba(74,27,94,.13),inset 0 0 0 2px rgba(79,191,34,.72)}
+}
+.cell.tapcopy::after{
+  position:absolute;inset:0;display:grid;place-items:center;line-height:1;pointer-events:none;
+  font-family:Jua,Pretendard,sans-serif;font-weight:400;
+  text-shadow:0 1px 0 rgba(255,255,255,.75);
+  content:"+";font-size:calc(var(--cs)*.46);color:rgba(79,191,34,.5)}
+.cell.tapcopy::before{
+  content:"";position:absolute;left:50%;bottom:9%;width:4px;height:4px;margin-left:-2px;border-radius:50%;pointer-events:none;
+  background:rgba(79,191,34,.6)}
+.cell.last::before{
+  content:"";position:absolute;top:4px;right:4px;width:5px;height:5px;border-radius:50%;
+  background:#FFD34E;box-shadow:0 0 6px #FFB020;z-index:6;
+}
+.cell.ai-src{box-shadow:inset 0 0 0 3px #FFFFFF,0 0 0 3px #8B5CF6,0 0 16px -2px rgba(139,92,246,.9)}
+.cell.ai-dst{box-shadow:inset 0 0 0 3px #FF3355,0 0 16px -2px rgba(255,51,85,.9)}
+/* shark centre cell and flip-target tint */
+.cell.sp-center{box-shadow:inset 0 0 0 2.5px #0C9C82,inset 0 0 0 5px rgba(255,255,255,.85),0 0 14px -2px rgba(12,156,130,.8)}
+.cell.sp-mark{box-shadow:inset 0 0 0 2px rgba(12,156,130,.55),inset 0 0 0 100px rgba(46,216,182,.16)}
+.cell.sp-missile{box-shadow:inset 0 0 0 2px rgba(224,86,28,.6),inset 0 0 0 100px rgba(255,150,80,.2)}
+.cell .barrow{position:absolute;inset:0;display:grid;place-items:center;z-index:4;pointer-events:none;
+  font-family:Jua,Pretendard,sans-serif;font-size:calc(var(--cs)*.5);line-height:1;color:#0C9C82;
+  text-shadow:0 1px 0 #FFFFFF,0 0 6px rgba(255,255,255,.9);opacity:.95}
+.cell .barrow.ai{color:#E02355}
+.cell.sp-missile .barrow{color:#E0561C}
+.cell.sp-missile .barrow.ai{color:#E02355}
+/* missile item ON: my jellies that can fire (pick one) */
+.cell.shootable{animation:pickPulse 1.5s ease-in-out infinite}
+@keyframes pickPulse{
+  0%,100%{box-shadow:inset 0 0 0 2px rgba(255,138,43,.45),0 0 8px -3px rgba(255,138,43,.6)}
+  50%{box-shadow:inset 0 0 0 3px rgba(255,138,43,.95),0 0 14px -2px rgba(255,138,43,.9)}
+}
+/* missile item ON: the chosen my jelly */
+.cell.shot-center{box-shadow:inset 0 0 0 2.5px #E0561C,inset 0 0 0 5px rgba(255,255,255,.85),0 0 14px -2px rgba(224,86,28,.85)}
+.pjelly.fill{opacity:.4;animation:none;box-shadow:0 0 0 2px #FFFFFF,0 0 0 4px #0C9C82,inset 0 -5px 9px rgba(0,120,100,.26)}
+.cell.pvc::after,.cell.pvc::before{display:none}
+/* 4-way arrow chips around the chosen cell (shark: mint, missile: orange) */
+.dirchips{position:absolute;inset:0;z-index:12;pointer-events:none}
+.dirchips[hidden]{display:none}
+.dirchip{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;cursor:pointer;
+  width:calc(var(--cs)*1.12);height:calc(var(--cs)*1.12);min-width:44px;min-height:44px;padding:0;border:0;
+  border-radius:14px;background:linear-gradient(180deg,#FFFFFF,#EFFBF7);color:#0C9C82;
+  font-family:Jua,Pretendard,sans-serif;line-height:1;
+  box-shadow:0 0 0 2px #0C9C82,0 3px 0 #8FDCCB,0 6px 12px -4px rgba(12,156,130,.55)}
+.dirchip .arr{font-size:calc(var(--cs)*.4);line-height:1}
+.dirchip .cnt{font-family:Barlow Condensed,Pretendard,sans-serif;font-size:calc(var(--cs)*.27);font-weight:800;color:#5E3A72;line-height:1.05}
+.dirchip.missile{background:linear-gradient(180deg,#FFFFFF,#FFF0E2);color:#B4460A;
+  box-shadow:0 0 0 2px #E0561C,0 3px 0 #F2B185,0 6px 12px -4px rgba(224,86,28,.55)}
+.dirchip.missile:active{box-shadow:0 0 0 2px #E0561C,0 1px 0 #D08A55}
+.dirchip:active{transform:translate(-50%,-50%) translateY(2px);box-shadow:0 0 0 2px #0C9C82,0 1px 0 #089A80}
+.dirchip.zero{opacity:.48;filter:grayscale(.55)}
+.dirchip.zero .arr{color:#8B7899}
+.dirchip .cnt.zero{color:#9A86AA}
+/* direction chip picked once: that direction is previewed; tap the same chip again to fire */
+.dirchip.sel{background:linear-gradient(180deg,#63F7D8,#0CC0A0);color:#043B33;
+  box-shadow:0 0 0 2.5px #FFFFFF,0 0 0 4.5px #0C9C82,0 6px 14px -4px rgba(12,156,130,.85);
+  animation:chipSelPulse .8s ease-in-out infinite}
+.dirchip.missile.sel{background:linear-gradient(180deg,#FFD29C,#FF8A2B);color:#481600;
+  box-shadow:0 0 0 2.5px #FFFFFF,0 0 0 4.5px #E0561C,0 6px 14px -4px rgba(224,86,28,.85)}
+.dirchip.sel .arr{color:inherit}
+.dirchip.sel .cnt{color:#06302A}
+.dirchip.missile.sel .cnt{color:#481600}
+.dirchip.zero.sel{filter:none;opacity:.9;background:linear-gradient(180deg,#FFFFFF,#EFE9F6);color:#7A5C92;
+  box-shadow:0 0 0 2px #9A8AA8,0 3px 0 #CFC2DC,0 5px 10px -4px rgba(74,27,94,.4);animation:none}
+.dirchip.zero.sel .cnt{color:#7A5C92}
+@keyframes chipSelPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.1)}}
+
+/* board aim layer: arrows + target highlights for the shark / missile preview */
+.aimsvg{position:absolute;left:0;top:0;z-index:10;pointer-events:none;overflow:visible}
+.aimsvg .aimline{fill:none;stroke-linecap:round}
+.aimsvg .aimline.flow{stroke-dasharray:8 6;animation:aimFlow .55s linear infinite}
+@keyframes aimFlow{to{stroke-dashoffset:-14}}
+.aimsvg g.any{opacity:.46}
+.aimsvg g.zero{opacity:.3}
+.aimsvg g.sel{opacity:1}
+.aimsvg g.sel.zero{opacity:.62}
+.aimtag{position:absolute;z-index:11;transform:translate(-50%,-50%);pointer-events:none;
+  padding:3px 8px 2px;border-radius:99px;white-space:nowrap;
+  font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:11.5px;line-height:1.15;color:#FFFFFF;
+  background:linear-gradient(180deg,#2ED8B6,#0C9C82);
+  box-shadow:0 0 0 2px #FFFFFF,0 4px 10px -3px rgba(12,156,130,.85);
+  animation:aimTagPop .18s cubic-bezier(.2,1.4,.4,1)}
+.aimtag.missile{background:linear-gradient(180deg,#FF9E4D,#E0561C);box-shadow:0 0 0 2px #FFFFFF,0 4px 10px -3px rgba(224,86,28,.85)}
+.aimtag.zero{background:linear-gradient(180deg,#FFFFFF,#EDE5F6);color:#7A5C92;box-shadow:0 0 0 2px #C9B8DC,0 3px 8px -3px rgba(74,27,94,.4)}
+@keyframes aimTagPop{0%{transform:translate(-50%,-50%) scale(.6);opacity:0}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+
+/* cells the active item will change (mint = shark, orange = missile; dashed = empty cell that gets filled) */
+.board{--aimA:1}
+.cell.aim-sh{box-shadow:inset 0 0 0 2px rgba(12,156,130,var(--aimA)),inset 0 0 0 100px rgba(46,216,182,calc(var(--aimA)*.22))}
+.cell.aim-mi{box-shadow:inset 0 0 0 2px rgba(224,86,28,var(--aimA)),inset 0 0 0 100px rgba(255,140,70,calc(var(--aimA)*.24))}
+.cell.aim-fill{box-shadow:inset 0 0 0 2px rgba(224,86,28,var(--aimA)),inset 0 0 0 100px rgba(255,150,80,calc(var(--aimA)*.14))}
+.cell.aim-fill::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
+  border:2px dashed rgba(224,86,28,calc(var(--aimA)*.9))}
+.cell.aim-path-sh{box-shadow:inset 0 0 0 1.5px rgba(12,156,130,calc(var(--aimA)*.45))}
+.cell.aim-path-mi{box-shadow:inset 0 0 0 1.5px rgba(224,86,28,calc(var(--aimA)*.45))}
+.pjelly{position:absolute;inset:6%;border-radius:50% 50% 45% 45%/46% 46% 54% 54%;
+  display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:5;opacity:.58;
+  background:
+    radial-gradient(70% 55% at 32% 18%, rgba(255,255,255,.85), rgba(255,255,255,0) 60%),
+    radial-gradient(125% 105% at 30% 10%, #B6FFF2 0%, #4FF3D5 26%, #17CDAC 58%, #06A88B 100%);
+  box-shadow:0 0 0 2px #FFFFFF,0 0 0 4px #0C9C82,0 0 12px rgba(12,156,130,.7),inset 0 -5px 9px rgba(0,120,100,.26);
+  animation:pvPulse 1s ease-in-out infinite;
+}
+.pjelly svg{width:64%;height:64%;display:block;opacity:.85;position:relative}
+@keyframes pvPulse{0%,100%{transform:scale(.97)}50%{transform:scale(1.04)}}
+.pvbadge{position:absolute;left:50%;top:-8px;transform:translateX(-50%);z-index:7;pointer-events:none;
+  font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:10px;line-height:1;white-space:nowrap;
+  padding:3px 6px 2px;border-radius:99px;background:linear-gradient(180deg,#FFE066,#FFC02E);color:#5C2600;
+  box-shadow:0 0 0 2px #FFFFFF,0 2px 4px rgba(74,27,94,.35)}
+.pvbadge.zero{background:linear-gradient(180deg,#FFFFFF,#E9E1F4);color:#7A5C92}
+.cell.shapehit{animation:shapeHit .72s ease-out}
+@keyframes shapeHit{
+  0%{box-shadow:inset 0 0 0 3px #2ED8B6,0 0 18px 2px rgba(46,216,182,.95)}
+  100%{box-shadow:inset 0 0 0 0 rgba(46,216,182,0),0 0 0 0 rgba(46,216,182,0)}
+}
+.jelly.willflip::after{
+  content:"";position:absolute;inset:-13%;border-radius:50%;pointer-events:none;
+  border:2.5px solid #FFD34E;box-shadow:0 0 10px rgba(255,200,60,.95),inset 0 0 8px rgba(255,200,60,.6);
+  animation:willPulse .85s ease-in-out infinite;
+}
+@keyframes willPulse{0%,100%{transform:scale(.96);opacity:.82}50%{transform:scale(1.1);opacity:1}}
+.jelly.willflip.aimsh::after{border-color:#2ED8B6;box-shadow:0 0 10px rgba(46,216,182,.95),inset 0 0 8px rgba(46,216,182,.6)}
+.jelly.willflip.aimmi::after{border-color:#FF8A3C;box-shadow:0 0 10px rgba(255,138,60,.95),inset 0 0 8px rgba(255,138,60,.6)}
+.cell.shake{animation:shake .32s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+
+.jelly{
+  position:absolute;inset:6%;border-radius:50% 50% 45% 45%/46% 46% 54% 54%;
+  display:flex;align-items:center;justify-content:center;
+  transform-origin:50% 80%;pointer-events:none;
+}
+.jelly::before{
+  content:"";position:absolute;left:15%;top:8%;width:36%;height:23%;border-radius:50%;
+  background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,255,255,0));
+  transform:rotate(-18deg);filter:blur(.4px);pointer-events:none;
+}
+.jelly[data-p="1"]{
+  background:
+    radial-gradient(70% 55% at 32% 18%, rgba(255,255,255,.85), rgba(255,255,255,0) 60%),
+    radial-gradient(125% 105% at 30% 10%, #B6FFF2 0%, #4FF3D5 26%, #17CDAC 58%, #06A88B 100%);
+  box-shadow:
+    0 3px 0 #068E77,
+    0 7px 11px rgba(6,150,125,.34),
+    inset 0 -5px 9px rgba(0,120,100,.26),
+    inset 0 3px 5px rgba(255,255,255,.6);
+}
+.jelly[data-p="2"]{
+  background:
+    radial-gradient(70% 55% at 32% 18%, rgba(255,255,255,.85), rgba(255,255,255,0) 60%),
+    radial-gradient(125% 105% at 30% 10%, #FFC2D3 0%, #FF6E92 26%, #F5265C 58%, #C00B3B 100%);
+  box-shadow:
+    0 3px 0 #A80B33,
+    0 7px 11px rgba(200,20,60,.34),
+    inset 0 -5px 9px rgba(120,0,30,.28),
+    inset 0 3px 5px rgba(255,255,255,.55);
+}
+.jelly svg{width:64%;height:64%;display:block;opacity:.85;position:relative}
+.jelly.fresh{animation:jPop .38s cubic-bezier(.2,1.5,.4,1)}
+@keyframes jPop{
+  0%{transform:scale(.2,.2);opacity:0}
+  55%{transform:scale(1.2,.84);opacity:1}
+  75%{transform:scale(.93,1.09)}
+  100%{transform:scale(1,1)}
+}
+.jelly.flip{animation:jFlip .5s cubic-bezier(.3,1.5,.4,1)}
+@keyframes jFlip{
+  0%{transform:scale(1,1)}20%{transform:scale(1.35,.64)}
+  45%{transform:scale(.76,1.26)}68%{transform:scale(1.12,.9)}100%{transform:scale(1,1)}
+}
+
+.spark{position:absolute;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:8;
+  box-shadow:0 0 6px rgba(255,255,255,.9);animation:sparkFly .62s cubic-bezier(.2,.8,.4,1) forwards}
+@keyframes sparkFly{
+  0%{opacity:1;transform:translate(0,0) scale(1.1)}
+  100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.15)}
+}
+
+/* ── shark rush / missile launch attack ─────────────────────────── */
+.rush{position:absolute;left:0;top:0;z-index:10;pointer-events:none;will-change:transform;
+  transform-origin:50% 50%}
+.rush svg{width:100%;height:100%;display:block;overflow:visible}
+.shark{filter:drop-shadow(0 4px 6px rgba(20,60,120,.35))}
+.shark .tail{transform-box:view-box;transform-origin:14px 25px;animation:sharkTail .16s ease-in-out infinite alternate}
+@keyframes sharkTail{0%{transform:rotate(-10deg)}100%{transform:rotate(10deg)}}
+.shark .jaw{transform-box:view-box;transform-origin:60px 30px}
+.shark.bite .jaw{animation:sharkChomp .17s ease-out}
+@keyframes sharkChomp{0%{transform:scaleY(1)}42%{transform:scaleY(1.75)}100%{transform:scaleY(1)}}
+.missile{filter:drop-shadow(0 4px 7px rgba(140,50,10,.4))}
+.missile .flame{transform-box:view-box;transform-origin:22px 24px;animation:flameFlick .11s ease-in-out infinite alternate}
+@keyframes flameFlick{0%{transform:scaleX(1.05) scaleY(1)}100%{transform:scaleX(.72) scaleY(.86)}}
+.bitering{position:absolute;z-index:9;pointer-events:none;border-radius:50%;
+  transform:translate(-50%,-50%) scale(.45);opacity:1;border:3px solid #FFE066;
+  box-shadow:0 0 14px rgba(255,224,102,.9),inset 0 0 10px rgba(255,224,102,.55);
+  animation:biteRing .46s cubic-bezier(.2,.8,.3,1) forwards}
+.bitering.ai{border-color:#FF7FA2;box-shadow:0 0 14px rgba(255,127,162,.9),inset 0 0 10px rgba(255,127,162,.5)}
+.bitering.boom{border-color:#FF9E2E;box-shadow:0 0 20px rgba(255,158,46,.95),inset 0 0 12px rgba(255,158,46,.6)}
+@keyframes biteRing{0%{transform:translate(-50%,-50%) scale(.45);opacity:1}70%{opacity:.85}100%{transform:translate(-50%,-50%) scale(1.4);opacity:0}}
+.drop{position:absolute;z-index:9;pointer-events:none;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
+  box-shadow:0 0 5px rgba(180,240,255,.85);animation:dropFly .5s cubic-bezier(.2,.8,.4,1) forwards}
+@keyframes dropFly{
+  0%{opacity:1;transform:translate(0,0) scale(1.05)}
+  100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}
+}
+.flamep{position:absolute;z-index:9;pointer-events:none;border-radius:50%;animation:flamepFade .42s ease-out forwards}
+@keyframes flamepFade{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
+
+.combo{position:absolute;left:0;top:0;transform:translate(-50%,-50%) scale(.6);opacity:0;
+  pointer-events:none;z-index:9;text-align:center;white-space:nowrap}
+.combo.show{animation:comboPop 1.15s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes comboPop{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-6deg)}
+  16%{opacity:1;transform:translate(-50%,-58%) scale(1.18) rotate(-3deg)}
+  30%{transform:translate(-50%,-60%) scale(1) rotate(-3deg)}
+  100%{opacity:0;transform:translate(-50%,-122%) scale(1) rotate(-3deg)}
+}
+.combo b{
+  display:block;font-family:Jua,Pretendard,sans-serif;font-weight:400;
+  font-size:calc(var(--cs)*.78);line-height:1;color:#FFFFFF;
+  -webkit-text-stroke:calc(var(--cs)*.075) #F02F6E;paint-order:stroke fill;
+  filter:drop-shadow(0 3px 0 rgba(120,20,60,.28));
+}
+.combo span{display:block;margin-top:2px;font-size:calc(var(--cs)*.3);font-weight:800;color:#4A1B5E;
+  background:rgba(255,255,255,.92);border-radius:99px;padding:2px 8px;display:inline-block;
+  box-shadow:0 2px 6px rgba(74,27,94,.22)}
+
+.toast{
+  position:absolute;left:50%;top:2px;transform:translate(-50%,-12px);opacity:0;z-index:20;
+  padding:7px 15px;border-radius:99px;white-space:nowrap;pointer-events:none;
+  background:rgba(60,22,80,.94);box-shadow:0 6px 16px -6px rgba(40,10,60,.7);
+  font-size:12px;font-weight:800;color:#FFF0FA;max-width:94%;overflow:hidden;text-overflow:ellipsis;
+}
+.toast.gold{background:linear-gradient(93deg,#FFD34E,#FFA51F);color:#5C2600;
+  box-shadow:0 6px 18px -6px rgba(255,160,20,.9)}
+.toast.show{animation:toastIn 2.1s ease forwards}
+@keyframes toastIn{
+  0%{opacity:0;transform:translate(-50%,-12px)}
+  10%,78%{opacity:1;transform:translate(-50%,0)}
+  100%{opacity:0;transform:translate(-50%,-8px)}
+}
+
+/* ── legend ─────────────────────────────── */
+.legend{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;padding:0 2px;min-width:0}
+.legend span{
+  display:flex;align-items:center;gap:3px;font-size:10px;font-weight:800;color:#6B4E85;
+  background:rgba(255,255,255,.78);border-radius:99px;padding:4px 9px;min-width:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  box-shadow:0 1px 0 rgba(180,140,205,.45);
+}
+.legend i{font-style:normal;font-family:Jua,Pretendard,sans-serif;font-size:12px;line-height:1;flex:0 0 auto}
+.legend .g i{color:#3E9A1C}
+.legend .p i{color:#D82E7C}
+.legend .m i{color:#D24E14}
+
+/* ── items: charged bottom slots ────────── */
+.items{flex:0 0 auto;display:flex;gap:6px;min-width:0}
+.items.locked .item{filter:saturate(.45);opacity:.72}
+.item{
+  flex:1;min-width:0;display:flex;align-items:center;gap:7px;height:54px;padding:0 8px 0 10px;
+  border:0;border-radius:16px;cursor:pointer;font-family:inherit;text-align:left;color:#4A1B5E;
+  background:linear-gradient(180deg,#FFFFFF,#F4ECFF);
+  box-shadow:0 3px 0 #D6C5EA,0 8px 14px -10px rgba(74,27,94,.5),inset 0 1px 0 #FFF;
+  transition:transform .08s, box-shadow .12s, background .15s, opacity .15s;
+}
+.item:active{transform:translateY(2px);box-shadow:0 1px 0 #D6C5EA,inset 0 1px 0 #FFF}
+.item .iemo{flex:0 0 auto;font-size:23px;line-height:1;filter:drop-shadow(0 2px 2px rgba(74,27,94,.22))}
+.item .itxt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.item .itxt b{font-size:14px;font-weight:800;line-height:1.15;letter-spacing:-.2px}
+.item .itxt small{font-size:9.5px;font-weight:800;color:#6B4E85;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .icnt{
+  flex:0 0 auto;min-width:40px;padding:4px 2px 3px;border-radius:11px;text-align:center;
+  font-family:Barlow Condensed,Pretendard,sans-serif;font-size:21px;font-weight:800;line-height:1;
+  color:#7A5C92;background:#EFE4FB;font-variant-numeric:tabular-nums;
+}
+.item.ready .icnt{color:#07695A;background:#CFF5EA;box-shadow:inset 0 0 0 1.5px #8FE1CF}
+.item[data-item="missile"].ready .icnt{color:#8E3404;background:#FFE2C8;box-shadow:inset 0 0 0 1.5px #FFB37A}
+.item.empty .iemo{filter:grayscale(.8);opacity:.6}
+.item.empty .itxt b{color:#6B4E85}
+.item.on{box-shadow:0 3px 0 #089A80,0 0 0 2.5px #FFFFFF,0 8px 18px -4px rgba(12,192,160,.75)}
+.item.on[data-item="shark"]{background:linear-gradient(180deg,#63F7D8,#0CC0A0);color:#06302A}
+.item.on[data-item="shark"] .itxt small{color:#075344}
+.item.on[data-item="shark"] .icnt{background:rgba(255,255,255,.88);color:#06302A;box-shadow:none}
+.item.on[data-item="missile"]{background:linear-gradient(180deg,#FFD29C,#FF8A2B);color:#481600;
+  box-shadow:0 3px 0 #C4630E,0 0 0 2.5px #FFFFFF,0 8px 18px -4px rgba(255,138,43,.8)}
+.item.on[data-item="missile"] .itxt small{color:#6E2C00}
+.item.on[data-item="missile"] .icnt{background:rgba(255,255,255,.88);color:#481600;box-shadow:none}
+.item.on .iemo{filter:none;opacity:1}
+.item.gain{animation:itemGain .8s cubic-bezier(.2,1.3,.4,1)}
+@keyframes itemGain{0%{transform:scale(1)}35%{transform:scale(1.07)}60%{transform:scale(.98)}100%{transform:scale(1)}}
+
+/* ── difficulty ─────────────────────────── */
+.diff{flex:0 0 auto;display:flex;gap:5px;padding:4px;border-radius:16px;
+  background:rgba(255,255,255,.72);box-shadow:0 2px 0 rgba(180,140,205,.45),inset 0 1px 0 #FFF}
+.diff button{
+  flex:1;height:36px;border:0;border-radius:12px;background:transparent;color:#7A5C92;
+  font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;
+}
+.diff button.on{
+  background:linear-gradient(180deg,#A45BF5,#6D22C0);color:#fff;
+  box-shadow:0 3px 0 #521399,0 7px 14px -6px rgba(109,34,192,.9);
+}
+
+/* ── sheet ──────────────────────────────── */
+.overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
+  padding:20px;background:rgba(52,16,72,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.overlay[hidden]{display:none}
+.sheet{width:100%;max-width:340px;padding:19px 18px 15px;border-radius:26px;
+  max-height:100%;overflow-y:auto;overscroll-behavior:contain;
+  background:linear-gradient(180deg,#FFFFFF,#FBF0FF);
+  box-shadow:0 0 0 3px rgba(255,255,255,.8),0 26px 56px -14px rgba(50,10,70,.6);
+  animation:sheetIn .22s cubic-bezier(.2,1.4,.4,1)}
+@keyframes sheetIn{0%{opacity:0;transform:scale(.92) translateY(8px)}100%{opacity:1;transform:none}}
+.sheet h2{margin:0 0 11px;font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:21px;color:#4A1B5E}
+.sheet ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.sheet li{position:relative;padding-left:19px;font-size:12.5px;line-height:1.45;color:#5E3A72}
+.sheet li::before{content:"";position:absolute;left:4px;top:7px;width:7px;height:7px;border-radius:3px;
+  background:linear-gradient(135deg,#5CF2D4,#0FBE9F)}
+.sheet li:nth-child(2)::before{background:linear-gradient(135deg,#FF9BC0,#F02F6E)}
+.sheet li:nth-child(3)::before{background:linear-gradient(135deg,#B6FF3D,#6FD01A)}
+.sheet li:nth-child(4)::before{background:linear-gradient(135deg,#FFD34E,#FFA51F)}
+.sheet b{color:#3E1352}
+.btn{
+  width:100%;height:48px;margin-top:13px;border:0;border-radius:16px;cursor:pointer;
+  font-family:inherit;font-size:15px;font-weight:800;color:#06302A;
+  background:linear-gradient(180deg,#63F7D8,#0CC0A0);
+  box-shadow:0 4px 0 #089A80,0 10px 20px -10px rgba(12,192,160,.95);
+}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #089A80}
+.btn.ghost{background:linear-gradient(180deg,#FFFFFF,#F0E4FA);color:#6B3A86;
+  box-shadow:0 3px 0 #DCCDEA;margin-top:8px}
+.res-title{font-family:Jua,Pretendard,sans-serif;font-size:32px;line-height:1;text-align:center;
+  margin:0 0 9px;letter-spacing:-.5px}
+.res-title.win{background:linear-gradient(180deg,#FFC33D,#FF7A2F 60%,#F02F6E);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.res-title.lose{color:#E02355}
+.res-title.draw{color:#8A6BA0}
+.res-score{display:flex;align-items:baseline;justify-content:center;gap:11px}
+.res-score i{font-style:normal;font-family:Barlow Condensed,Pretendard,sans-serif;font-size:38px;font-weight:700;line-height:1}
+.res-score i.me{color:#0C9C82}
+.res-score i.ai{color:#E02355}
+.res-score span{font-size:18px;color:#B39BC4}
+.res-sub{text-align:center;font-size:11.5px;color:#7A5C92;margin:2px 0 11px}
+.rr{border-radius:16px;padding:10px 12px;background:#F6EDFF;
+  box-shadow:inset 0 0 0 1.5px #E4D3F5;display:flex;flex-direction:column;gap:7px}
+.rr-row{display:flex;align-items:baseline;gap:6px;font-size:13px;font-weight:800;color:#4A1B5E}
+.rr-row .tag{font-size:9.5px;letter-spacing:.06em;color:#8A6BA0;min-width:26px}
+.rr-desc{font-size:11px;line-height:1.4;color:#6B4E85;margin:0}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">
+      <h1>젤리대전</h1>
+      <p>빈 칸 한 번 탭 → 바로 착수 · 8칸 전염 × 상어·미사일</p>
+    </div>
+    <div class="tools">
+      <button class="ico" id="btnRules" aria-label="규칙">?</button>
+      <button class="ico" id="btnSound" aria-label="소리 켜기/끄기">
+        <svg class="on-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="currentColor"/>
+          <path d="M15.6 8.4a5 5 0 010 7.2M18.2 5.8a8.6 8.6 0 010 12.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+        </svg>
+        <svg class="off-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="currentColor"/>
+          <path d="M16 9.6l5 4.8M21 9.6l-5 4.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <button class="ico" id="btnNew" aria-label="새 게임">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M19.4 8.2A7.8 7.8 0 105.1 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M20.4 4.4v4.4h-4.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="score">
+    <div class="side"><b class="mine" id="scoreMe">0</b><small id="boardMe">보드 1</small></div>
+    <div class="gauge"><i class="me" id="gaugeMe" style="width:50%"></i><i class="ai"></i></div>
+    <div class="side"><b class="ai" id="scoreAi">0</b><small id="boardAi">보드 2</small></div>
+  </div>
+
+  <div class="banner" id="status">
+    <div class="brow"><span class="dot"></span><span id="statusText">내 차례</span></div>
+    <div id="lastText"></div>
+  </div>
+
+  <div id="bwrap">
+    <div class="board" id="board"></div>
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <div class="legend"><span class="g" id="legA"></span><span class="p" id="legB"></span></div>
+
+  <div class="items" id="items" role="group" aria-label="아이템">
+    <button class="item" id="itemShark" data-item="shark" type="button" aria-pressed="false">
+      <span class="iemo" aria-hidden="true">🦈</span>
+      <span class="itxt"><b>상어</b><small id="subShark">3턴마다 · 다음 2턴</small></span>
+      <span class="icnt" id="cntShark">×0</span>
+    </button>
+    <button class="item" id="itemMissile" data-item="missile" type="button" aria-pressed="false">
+      <span class="iemo" aria-hidden="true">🚀</span>
+      <span class="itxt"><b>미사일</b><small id="subMissile">5턴마다 · 다음 4턴</small></span>
+      <span class="icnt" id="cntMissile">×0</span>
+    </button>
+  </div>
+
+  <div class="diff" id="diff">
+    <button data-d="easy">쉬움</button>
+    <button data-d="normal" class="on">보통</button>
+    <button data-d="hard">어려움</button>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" hidden><div class="sheet" id="sheet"></div></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ─────────────────────────── constants ─────────────────────────── */
+/*#ENGINE-CONST-BEGIN*/
+var N = 8, ME = 1, AI = 2;
+var DIRS  = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+var COLS  = 'abcdefgh';
+
+/*
+  Tap-only rules:
+   - place : tap an empty + cell (8-adjacent to one of my jellies) → my jelly
+             goes there and every opponent jelly in the 8 cells around it turns
+   - items : two charged items in the bottom slots. Each side starts with 0 and
+             gains +1 every `every` of its own turns (max `cap`).
+       shark   : place on a + cell, then pick a direction → the 8 cells around
+                 PLUS up to 3 cells straight that way turn (opponents only;
+                 empty cells and my own jellies in the line are passed over)
+       missile : from an already-placed jelly, pick a direction → straight to the
+                 board edge; opponent jellies turn and empty cells fill with mine
+*/
+var ITEMS = {
+  shark:   {id:'shark',   icon:'🦈', name:'상어',   every:3, cap:2},
+  missile: {id:'missile', icon:'🚀', name:'미사일', every:5, cap:2}
+};
+var ITEM_IDS = ['shark', 'missile'];
+
+var ATK = [
+  {id:'up',    dr:-1, dc: 0, arrow:'↑', name:'위'},
+  {id:'down',  dr: 1, dc: 0, arrow:'↓', name:'아래'},
+  {id:'left',  dr: 0, dc:-1, arrow:'←', name:'왼쪽'},
+  {id:'right', dr: 0, dc: 1, arrow:'→', name:'오른쪽'}
+];
+var ATK_BY_ID = {up:ATK[0], down:ATK[1], left:ATK[2], right:ATK[3]};
+var SHARK_LINE = 3;
+/*#ENGINE-CONST-END*/
+
+/* ─────────────────────────── state ─────────────────────────── */
+var bd, turn, over, busy, lastMove;
+var sharkCell = null;    /* shark item ON: {r,c} chosen + cell showing the 4 direction arrows */
+var selected = null;     /* missile item ON: {r,c} chosen my jelly showing the 4 direction arrows */
+var previewDir = null;   /* direction chip picked once: null | 'up' | 'down' | 'left' | 'right'; a second tap fires */
+var activeItem = null;   /* null | 'shark' | 'missile' — item switched ON for this turn */
+var gameToken = 0;
+var scMe = 0, scAi = 0, moves = 0;
+var MAX_MOVES = 48;
+var difficulty = 'normal';
+var soundOn = true;
+
+try{ if(sessionStorage.getItem('jd.diff')) difficulty = sessionStorage.getItem('jd.diff'); }catch(e){}
+try{ if(sessionStorage.getItem('jd.sound') === '0') soundOn = false; }catch(e){}
+
+var appEl   = document.getElementById('app');
+var board   = document.getElementById('board');
+var bwrap   = document.getElementById('bwrap');
+var statusEl= document.getElementById('status');
+var statusTx= document.getElementById('statusText');
+var scoreMe = document.getElementById('scoreMe');
+var scoreAi = document.getElementById('scoreAi');
+var boardMe = document.getElementById('boardMe');
+var boardAi = document.getElementById('boardAi');
+var gaugeMe = document.getElementById('gaugeMe');
+var toastEl = document.getElementById('toast');
+var overlay = document.getElementById('overlay');
+var sheet   = document.getElementById('sheet');
+var btnSound= document.getElementById('btnSound');
+var diffEl  = document.getElementById('diff');
+var lastText= document.getElementById('lastText');
+var legAEl  = document.getElementById('legA');
+var legBEl  = document.getElementById('legB');
+var itemsEl = document.getElementById('items');
+var itemBtn = { shark: document.getElementById('itemShark'), missile: document.getElementById('itemMissile') };
+var itemCntEl = { shark: document.getElementById('cntShark'), missile: document.getElementById('cntMissile') };
+var itemSubEl = { shark: document.getElementById('subShark'), missile: document.getElementById('subMissile') };
+
+var chipsEl = null;
+var aimSvg = null, aimTag = null;
+var cells = [];
+
+/* ─────────────────────────── engine ─────────────────────────── */
+/*#ENGINE-CORE-BEGIN*/
+function inB(r,c){ return r>=0 && r<N && c>=0 && c<N; }
+function emptyBoard(){ var b=[]; for(var r=0;r<N;r++){ var row=[]; for(var c=0;c<N;c++) row.push(0); b.push(row); } return b; }
+function cloneBoard(b){ var o=[]; for(var r=0;r<N;r++) o.push(b[r].slice()); return o; }
+function count(b,p){ var n=0; for(var r=0;r<N;r++)for(var c=0;c<N;c++) if(b[r][c]===p) n++; return n; }
+function isFull(b){ return count(b,ME)+count(b,AI) === N*N; }
+function other(p){ return p===ME ? AI : ME; }
+
+/* per-side item inventory and own-turn counter (index 1 = ME, 2 = AI) */
+var itemCount = [null, {shark:0, missile:0}, {shark:0, missile:0}];
+var turnNo = [0, 0, 0];
+
+function resetItems(){
+  itemCount[ME] = {shark:0, missile:0};
+  itemCount[AI] = {shark:0, missile:0};
+  turnNo[ME] = 0; turnNo[AI] = 0;
+}
+function itemCountOf(p, id){ return itemCount[p] ? itemCount[p][id] : 0; }
+/* called once at the start of p's own turn: counts the turn and adds due charges */
+function chargeStart(p){
+  turnNo[p]++;
+  var n = turnNo[p];
+  for(var i=0;i<ITEM_IDS.length;i++){
+    var it = ITEMS[ITEM_IDS[i]];
+    if(n % it.every === 0 && itemCount[p][it.id] < it.cap) itemCount[p][it.id]++;
+  }
+  return turnNo[p];
+}
+/* how many of p's own turns until this item's next charge (0 when already full) */
+function turnsToCharge(p, id){
+  var it = ITEMS[id];
+  if(itemCount[p][id] >= it.cap) return 0;
+  return it.every - (turnNo[p] % it.every);
+}
+function spendItem(p, id){
+  if(itemCount[p] && itemCount[p][id] > 0) itemCount[p][id]--;
+}
+
+/* a + cell is an empty cell 8-way (Chebyshev 1) adjacent to one of p's jellies */
+function plusSource(b, p, r, c){
+  for(var jr=Math.max(0,r-1); jr<=Math.min(N-1,r+1); jr++)
+    for(var jc=Math.max(0,c-1); jc<=Math.min(N-1,c+1); jc++)
+      if(b[jr][jc] === p) return [jr,jc];
+  return null;
+}
+function isPlusCell(b, p, r, c){
+  return inB(r,c) && b[r][c] === 0 && plusSource(b, p, r, c) !== null;
+}
+function placeHints(b, p){
+  var out = {};
+  for(var r=0;r<N;r++)for(var c=0;c<N;c++) if(isPlusCell(b, p, r, c)) out[r*N+c] = 'copy';
+  return out;
+}
+
+/* opponent jellies of p among the 8 cells around (r,c) */
+function auraCells(b, p, r, c){
+  var opp = other(p), out = [];
+  for(var i=0;i<DIRS.length;i++){
+    var rr = r + DIRS[i][0], cc = c + DIRS[i][1];
+    if(inB(rr,cc) && b[rr][cc] === opp) out.push(rr*N+cc);
+  }
+  return out;
+}
+/* the cells of the shark line: next 1..len cells straight ahead in dir */
+function sharkBeam(p, r, c, dir){
+  var d = ATK_BY_ID[dir], out = [];
+  if(!d) return out;
+  for(var i=1;i<=SHARK_LINE;i++){
+    var rr = r + d.dr*i, cc = c + d.dc*i;
+    if(!inB(rr,cc)) break;
+    out.push(rr*N+cc);
+  }
+  return out;
+}
+function sharkLineFlips(b, p, r, c, dir){
+  var beam = sharkBeam(p, r, c, dir), opp = other(p), out = [];
+  for(var i=0;i<beam.length;i++) if(b[(beam[i]/N)|0][beam[i]%N] === opp) out.push(beam[i]);
+  return out;
+}
+/* shark item at + cell (r,c) toward dir: 8-around PLUS the 3-cell line, unique */
+function sharkOutcome(b, p, r, c, dir){
+  var aura = auraCells(b, p, r, c);
+  var line = sharkLineFlips(b, p, r, c, dir);
+  var all = aura.slice(), seen = {};
+  for(var i=0;i<aura.length;i++) seen[aura[i]] = 1;
+  for(var j=0;j<line.length;j++) if(!seen[line[j]]){ seen[line[j]] = 1; all.push(line[j]); }
+  return {aura:aura, line:line, flips:all, beam:sharkBeam(p, r, c, dir), fills:[]};
+}
+/* plain placement at + cell (r,c): the 8 cells around it */
+function placeOutcome(b, p, r, c){
+  var flips = auraCells(b, p, r, c);
+  return {aura:flips.slice(), flips:flips, beam:[], fills:[]};
+}
+/* missile from (r,c) toward dir: cells to the board edge; opponent → flips, empty → fills */
+function rayOutcome(b, p, r, c, dir){
+  var d = ATK_BY_ID[dir], out = {beam:[], flips:[], fills:[]};
+  if(!d) return out;
+  var opp = other(p);
+  for(var i=1;i<=N-1;i++){
+    var rr = r + d.dr*i, cc = c + d.dc*i;
+    if(!inB(rr,cc)) break;
+    var k = rr*N + cc;
+    out.beam.push(k);
+    if(b[rr][cc] === opp) out.flips.push(k);
+    else if(b[rr][cc] === 0) out.fills.push(k);
+  }
+  return out;
+}
+
+/* ── action constructors (validate) ── */
+function placeAction(b, p, r, c){
+  if(!inB(r,c) || b[r][c] !== 0 || !plusSource(b, p, r, c)) return null;
+  return {kind:'place', p:p, r:r, c:c};
+}
+function sharkActionAt(b, p, r, c, dir){
+  if(itemCountOf(p, 'shark') <= 0) return null;
+  if(!ATK_BY_ID[dir] || !inB(r,c) || b[r][c] !== 0 || !plusSource(b, p, r, c)) return null;
+  if(!sharkOutcome(b, p, r, c, dir).flips.length) return null;   /* never burn a shark for nothing */
+  return {kind:'shark', p:p, r:r, c:c, dir:dir};
+}
+function missileActionAt(b, p, fr, fc, dir){
+  if(itemCountOf(p, 'missile') <= 0) return null;
+  if(!ATK_BY_ID[dir] || !inB(fr,fc) || b[fr][fc] !== p) return null;
+  var o = rayOutcome(b, p, fr, fc, dir);
+  if(!(o.flips.length + o.fills.length)) return null;             /* nothing in the line to hit */
+  return {kind:'missile', p:p, fr:fr, fc:fc, dir:dir};
+}
+
+/* ─────────────────────────── legal actions ─────────────────────────── */
+function legalPlacements(b, p){
+  var out = [];
+  for(var r=0;r<N;r++)for(var c=0;c<N;c++){
+    var a = placeAction(b, p, r, c);
+    if(a) out.push(a);
+  }
+  return out;
+}
+function legalSharks(b, p){
+  var out = [];
+  if(itemCountOf(p, 'shark') <= 0) return out;
+  for(var r=0;r<N;r++)for(var c=0;c<N;c++){
+    if(b[r][c] !== 0 || !plusSource(b, p, r, c)) continue;
+    for(var d=0;d<ATK.length;d++){
+      var a = sharkActionAt(b, p, r, c, ATK[d].id);
+      if(a) out.push(a);
+    }
+  }
+  return out;
+}
+function legalMissiles(b, p){
+  var out = [];
+  if(itemCountOf(p, 'missile') <= 0) return out;
+  for(var r=0;r<N;r++)for(var c=0;c<N;c++){
+    if(b[r][c] !== p) continue;
+    for(var d=0;d<ATK.length;d++){
+      var a = missileActionAt(b, p, r, c, ATK[d].id);
+      if(a) out.push(a);
+    }
+  }
+  return out;
+}
+function legalActions(b, p){
+  return legalPlacements(b, p).concat(legalSharks(b, p), legalMissiles(b, p));
+}
+
+/* ─────────────────────────── action resolution ─────────────────────────── */
+function applyAction(b, a){
+  if(!a) return null;
+  if(a.kind === 'place') return applyPlace(b, a);
+  if(a.kind === 'shark') return applyShark(b, a);
+  if(a.kind === 'missile') return applyMissile(b, a);
+  return null;
+}
+
+/* place on the + cell → the cell + every opponent jelly in the 8 cells around it turns */
+function applyPlace(b, a){
+  var p = a.p;
+  if(p !== ME && p !== AI) return null;
+  if(!inB(a.r, a.c) || b[a.r][a.c] !== 0 || !plusSource(b, p, a.r, a.c)) return null;
+  var nb = cloneBoard(b);
+  nb[a.r][a.c] = p;
+  var flips = auraCells(b, p, a.r, a.c);
+  for(var i=0;i<flips.length;i++) nb[(flips[i]/N)|0][flips[i]%N] = p;
+  return {
+    board:nb, flipped:flips, aura:flips.slice(), line:[], beam:[], filled:[],
+    gain:flips.length, kind:'place', item:null, dir:null, r:a.r, c:a.c
+  };
+}
+
+/* shark item: place on the + cell, 8-around turns, plus opponents in the 3 cells ahead */
+function applyShark(b, a){
+  var p = a.p;
+  if(p !== ME && p !== AI) return null;
+  if(itemCountOf(p, 'shark') <= 0) return null;
+  if(!inB(a.r, a.c) || b[a.r][a.c] !== 0 || !plusSource(b, p, a.r, a.c)) return null;
+  if(!ATK_BY_ID[a.dir]) return null;
+  var o = sharkOutcome(b, p, a.r, a.c, a.dir);
+  if(!o.flips.length) return null;
+  var nb = cloneBoard(b);
+  nb[a.r][a.c] = p;
+  for(var i=0;i<o.flips.length;i++) nb[(o.flips[i]/N)|0][o.flips[i]%N] = p;
+  return {
+    board:nb, flipped:o.flips, aura:o.aura, line:o.line, beam:o.beam, filled:[],
+    gain:o.flips.length, kind:'shark', item:'shark', dir:a.dir, r:a.r, c:a.c
+  };
+}
+
+/* missile item: from an already-placed jelly straight to the edge; flips opponents, fills empties */
+function applyMissile(b, a){
+  var p = a.p;
+  if(p !== ME && p !== AI) return null;
+  if(itemCountOf(p, 'missile') <= 0) return null;
+  if(!inB(a.fr, a.fc) || b[a.fr][a.fc] !== p) return null;
+  if(!ATK_BY_ID[a.dir]) return null;
+  var o = rayOutcome(b, p, a.fr, a.fc, a.dir);
+  if(!(o.flips.length + o.fills.length)) return null;
+  var nb = cloneBoard(b);
+  for(var i=0;i<o.flips.length;i++) nb[(o.flips[i]/N)|0][o.flips[i]%N] = p;
+  for(var j=0;j<o.fills.length;j++) nb[(o.fills[j]/N)|0][o.fills[j]%N] = p;
+  return {
+    board:nb, flipped:o.flips, aura:[], line:[], beam:o.beam, filled:o.fills,
+    gain:o.flips.length, kind:'missile', item:'missile', dir:a.dir, r:a.fr, c:a.fc, fr:a.fr, fc:a.fc
+  };
+}
+
+/* ─────────────────────────── opening 2 vs 3 ─────────────────────────── */
+function shuffle(a){
+  for(var i=a.length-1;i>0;i--){ var j=(Math.random()*(i+1))|0; var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function cheb(r1,c1,r2,c2){ return Math.max(Math.abs(r1-r2), Math.abs(c1-c2)); }
+
+/* would one plain placement by p wipe the other side off the board? */
+function oneMoveWipe(b, p){
+  var opp = other(p), acts = legalPlacements(b, p);
+  for(var i=0;i<acts.length;i++){
+    var r = applyPlace(b, acts[i]);
+    if(r && count(r.board, opp) === 0) return true;
+  }
+  return false;
+}
+
+/*
+  Start: me 2 + opponent 3, inside d~f / 4~6 (rows 3-5, cols 3-5), spread out so
+  each side's jellies do not sit in one another's reach, and never a layout where
+  one first plain placement clears the whole board.
+*/
+function placeStart(){
+  var area = [], r, c, i, j, k, t;
+  for(r=3;r<=5;r++) for(c=3;c<=5;c++) area.push([r,c]);
+  var combos = [];
+  for(i=0;i<9;i++)for(j=i+1;j<9;j++)for(k=j+1;k<9;k++)
+  for(var l=k+1;l<9;l++)for(var m=l+1;m<9;m++)
+    combos.push([area[i],area[j],area[k],area[l],area[m]]);
+  shuffle(combos);
+
+  /* every way to split five cells into my 2 + their 3, widest spread first */
+  var wide = [], loose = [];
+  for(t=0;t<combos.length;t++){
+    var five = combos[t];
+    for(i=0;i<5;i++)for(j=i+1;j<5;j++){
+      var rest = [];
+      for(k=0;k<5;k++) if(k!==i && k!==j) rest.push(five[k]);
+      var spread = Math.min(
+        cheb(five[i][0],five[i][1],five[j][0],five[j][1]),
+        cheb(rest[0][0],rest[0][1],rest[1][0],rest[1][1]),
+        cheb(rest[0][0],rest[0][1],rest[2][0],rest[2][1]),
+        cheb(rest[1][0],rest[1][1],rest[2][0],rest[2][1])
+      );
+      var rec = {me:[five[i],five[j]], ai:rest};
+      if(spread >= 2) wide.push(rec); else loose.push(rec);
+    }
+  }
+
+  function build(rec){
+    var b = emptyBoard();
+    b[rec.me[0][0]][rec.me[0][1]] = ME;
+    b[rec.me[1][0]][rec.me[1][1]] = ME;
+    for(var q=0;q<3;q++) b[rec.ai[q][0]][rec.ai[q][1]] = AI;
+    return b;
+  }
+
+  var pool = shuffle(wide).concat(shuffle(loose).slice(0, 120));
+  var good = [];
+  for(t=0;t<pool.length && t<160;t++){
+    var b = build(pool[t]);
+    if(oneMoveWipe(b, ME) || oneMoveWipe(b, AI)) continue;
+    good.push(b);
+    if(good.length >= 8) break;
+  }
+  if(good.length) return good[(Math.random()*good.length)|0];
+
+  /* never reached in practice — loose layout, still spread as far as the area allows */
+  var fb = emptyBoard();
+  fb[3][3] = ME; fb[5][5] = ME; fb[3][5] = AI; fb[5][3] = AI; fb[4][4] = AI;
+  return fb;
+}
+
+/* ─────────────────────────── revive / end ─────────────────────────── */
+/* place one jelly of p in the empty cell furthest from the other side */
+function farthestEmpty(b, p){
+  var opp = other(p), best = [], bestD = -1;
+  for(var r=0;r<N;r++)for(var c=0;c<N;c++){
+    if(b[r][c] !== 0) continue;
+    var d = 99;
+    for(var rr=0;rr<N;rr++)for(var cc=0;cc<N;cc++){
+      if(b[rr][cc] !== opp) continue;
+      var dd = cheb(r,c,rr,cc);
+      if(dd < d) d = dd;
+    }
+    if(d > bestD){ bestD = d; best = [[r,c]]; }
+    else if(d === bestD) best.push([r,c]);
+  }
+  if(!best.length) return null;
+  return best[(Math.random()*best.length)|0];
+}
+
+/* a side that lost its last jelly revives with one; the side that wiped it out gets +1 */
+function settleAfter(b, mover){
+  var victim = other(mover), out = {revived:null, bonus:0};
+  if(count(b, victim) === 0){
+    var cell = farthestEmpty(b, victim);
+    if(cell){ b[cell[0]][cell[1]] = victim; out.revived = cell; out.bonus = 1; }
+  }
+  return out;
+}
+
+function endReason(b, moveCount){
+  if(isFull(b)) return 'full';
+  if(!legalActions(b, ME).length && !legalActions(b, AI).length) return 'stuck';
+  if(moveCount >= MAX_MOVES) return 'limit';
+  return null;
+}
+/*#ENGINE-CORE-END*/
+
+/* ─────────────────────────── AI ─────────────────────────── */
+/*#AI-BEGIN*/
+function boardDiff(b,p){ return count(b,p) - count(b, other(p)); }
+var ITEM_HOLD = 25;   /* small saving premium: AI uses an item only when it beats the best plain placement */
+/* difficulty knobs, tuned by simulation so that easy → normal → hard is a smooth stair:
+   easy   : one-ply scores get a random handicap of up to EASY_NOISE (one flip = 100), so it still
+            plays sensible moves but often passes over the best combo instead of playing at random
+   normal : best move 70% of the time, else one of the next two
+   hard   : top-5 candidates + one-ply search; takes the search-best HARD_BEST_P of the time, else
+            one of the top HARD_PICK search results (keeps it beatable instead of near-perfect) */
+var EASY_NOISE = 380;
+var HARD_BEST_P = .75;
+var HARD_PICK = 3;
+
+function scoreAction(b, p, a){
+  var r = applyAction(b, a);
+  if(!r) return null;
+  var opp = other(p);
+  var gain = r.gain + (count(r.board, opp) === 0 ? 1 : 0);
+  var s = gain*100 + boardDiff(r.board, p) - (a.kind === 'place' ? 0 : ITEM_HOLD);
+  return {a:a, s:s, res:r};
+}
+
+function search(b, p, depth, diff, alpha, beta){
+  var opp = other(p);
+  var cm = count(b,p), co = count(b,opp);
+  if(cm + co === N*N) return diff*1000;
+  if(depth <= 0) return diff*1000 + boardDiff(b,p);
+
+  var acts = legalActions(b,p);
+  if(!acts.length){
+    if(!legalActions(b,opp).length) return diff*1000;
+    return -search(b, opp, depth-1, -diff, -beta, -alpha);
+  }
+  var best = -1e9;
+  for(var i=0;i<acts.length;i++){
+    var r = applyAction(b, acts[i]);
+    if(!r) continue;
+    var s = -search(r.board, opp, depth-1, -(diff + r.gain), -beta, -alpha);
+    if(s > best) best = s;
+    if(s > alpha) alpha = s;
+    if(alpha >= beta) break;
+  }
+  return best;
+}
+
+function pickAIAction(b, p, diff){
+  var acts = legalActions(b, p);
+  if(!acts.length) return null;
+  var opp = other(p);
+
+  var scored = [];
+  for(var i=0;i<acts.length;i++){
+    var sc = scoreAction(b, p, acts[i]);
+    if(sc) scored.push(sc);
+  }
+  if(!scored.length) return null;
+
+  /* easy: same one-ply look as normal, with a random handicap on every score — the AI still
+     goes for good moves but often settles for a lesser one, so easy is no longer a pushover
+     and the step up to normal stays gentle */
+  if(diff === 'easy'){
+    var pick = scored[0].a, pickV = -1e18;
+    for(var e=0;e<scored.length;e++){
+      var v = scored[e].s + Math.random()*EASY_NOISE;
+      if(v > pickV){ pickV = v; pick = scored[e].a; }
+    }
+    return pick;
+  }
+
+  scored.sort(function(x,y){ return y.s - x.s; });
+
+  /* normal: best move 70% of the time, else one of the next two (the 8-around rule
+     hands the second seat a small edge, so 70% keeps a first-player 보통 fight even) */
+  if(diff === 'normal'){
+    if(Math.random() < .7) return scored[0].a;
+    return scored[(Math.random()*Math.min(scored.length,3))|0].a;
+  }
+
+  /* hard: top 5 (best direction per + cell / per action), one-ply search over the reply */
+  var top = [], seenKey = {};
+  for(var q=0;q<scored.length && top.length<5;q++){
+    var sa = scored[q].a;
+    if(sa.kind !== 'missile'){
+      var ck = sa.kind + ':' + sa.r*N + sa.c;
+      if(seenKey[ck]) continue;
+      seenKey[ck] = 1;
+    }
+    top.push(scored[q]);
+  }
+  var cand = [];
+  for(var k2=0;k2<top.length;k2++){
+    var rr = applyAction(b, top[k2].a);
+    if(!rr) continue;
+    cand.push({a: top[k2].a, s: -search(rr.board, opp, 1, -(rr.gain), -1e18, 1e18)});
+  }
+  if(!cand.length) return top[0].a;
+  cand.sort(function(x,y){ return y.s - x.s; });
+  if(Math.random() < HARD_BEST_P) return cand[0].a;
+  return cand[(Math.random()*Math.min(HARD_PICK, cand.length))|0].a;
+}
+/*#AI-END*/
+
+/* ─────────────────────────── sound ─────────────────────────── */
+var actx = null;
+function audio(){
+  if(!soundOn) return null;
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if(!AC) return null;
+  if(!actx){ try{ actx = new AC(); }catch(e){ return null; } }
+  if(actx.state === 'suspended'){ try{ actx.resume(); }catch(e){} }
+  return actx;
+}
+function tone(freq, dur, type, when, vol){
+  var a = audio(); if(!a) return;
+  dur = dur||.08; type = type||'sine'; when = when||0; vol = (vol==null? .15 : vol);
+  var t = a.currentTime + when;
+  var o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(vol, t + .012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(a.destination);
+  o.start(t); o.stop(t + dur + .03);
+}
+var sfx = {
+  start : function(){ tone(523,.09,'triangle',0,.13); tone(784,.13,'triangle',.08,.13); },
+  sel   : function(){ tone(760,.05,'square',0,.08); },
+  copy  : function(){ tone(880,.07,'triangle',0,.12); tone(1320,.09,'triangle',.055,.10); },
+  flip  : function(n){ n=Math.min(n,7); for(var i=0;i<n;i++) tone(680+i*75,.06,'sine',i*.035,.11); },
+  combo : function(){ var f=[784,988,1175,1568]; for(var i=0;i<4;i++) tone(f[i],.11,'triangle',i*.055,.13); },
+  nope  : function(){ tone(210,.10,'square',0,.07); },
+  pass  : function(){ tone(340,.10,'sine',0,.08); tone(262,.13,'sine',.09,.08); },
+  win   : function(){ var f=[523,659,784,1047]; for(var i=0;i<4;i++) tone(f[i],.24,'triangle',i*.11,.15); },
+  lose  : function(){ var f=[440,392,330,262]; for(var i=0;i<4;i++) tone(f[i],.26,'sine',i*.13,.13); }
+};
+
+/* ─────────────────────────── faces ─────────────────────────── */
+function faceSVG(p){
+  if(p === ME){
+    return '<svg viewBox="0 0 40 40" aria-hidden="true">'
+      + '<ellipse cx="14.5" cy="17.5" rx="3.1" ry="3.6" fill="#05433A"/>'
+      + '<ellipse cx="25.5" cy="17.5" rx="3.1" ry="3.6" fill="#05433A"/>'
+      + '<path d="M14.4 24.6c1.9 2.7 5.3 2.7 7.2 0" stroke="#05433A" stroke-width="2.5" fill="none" stroke-linecap="round"/>'
+      + '</svg>';
+  }
+  return '<svg viewBox="0 0 40 40" aria-hidden="true">'
+    + '<path d="M10.6 11.2l6.1 2.7M29.4 11.2l-6.1 2.7" stroke="#4A0016" stroke-width="2.5" stroke-linecap="round"/>'
+    + '<circle cx="15" cy="19.6" r="2.9" fill="#4A0016"/>'
+    + '<circle cx="25" cy="19.6" r="2.9" fill="#4A0016"/>'
+    + '<path d="M15.6 28.2c2.6-1.7 6.2-1.7 8.8 0" stroke="#4A0016" stroke-width="2.5" fill="none" stroke-linecap="round"/>'
+    + '</svg>';
+}
+
+/* ─────────────────────────── render ─────────────────────────── */
+function render(animKeys){
+  for(var r=0;r<N;r++)for(var c=0;c<N;c++){
+    var cell = cells[r][c], v = bd[r][c];
+    var jells = cell.querySelectorAll('.jelly');
+    var j = jells[0] || null;
+    for(var x=1;x<jells.length;x++) jells[x].remove();   /* never keep duplicate jellies in one cell */
+    if(v === 0){ if(j) j.remove(); continue; }
+    if(!j){
+      j = document.createElement('div');
+      j.className = 'jelly';
+      j.dataset.p = v;
+      j.innerHTML = faceSVG(v);
+      j.style.opacity = '';
+      cell.appendChild(j);
+      restartAnim(j,'fresh');
+    }else{
+      j.style.opacity = '';
+      j.classList.remove('willflip');
+      if(+j.dataset.p !== v){
+        j.dataset.p = v;
+        j.innerHTML = faceSVG(v);
+        if(animKeys && animKeys[r*N+c]) restartAnim(j,'flip');
+      }
+    }
+  }
+  updateClasses();
+  updateScore();
+}
+
+function restartAnim(el, cls){
+  el.classList.remove(cls);
+  void el.offsetWidth;
+  el.classList.add(cls);
+  setTimeout(function(){ el.classList.remove(cls); }, 680);
+}
+
+/* ─────────────────────────── item slots ─────────────────────────── */
+function updateItemUI(){
+  for(var i=0;i<ITEM_IDS.length;i++){
+    var id = ITEM_IDS[i], btn = itemBtn[id], it = ITEMS[id];
+    if(!btn) continue;
+    var n = itemCountOf(ME, id);
+    btn.classList.toggle('on', activeItem === id);
+    btn.classList.toggle('ready', n > 0 && activeItem !== id);
+    btn.classList.toggle('empty', n <= 0);
+    btn.setAttribute('aria-pressed', activeItem === id ? 'true' : 'false');
+    if(itemCntEl[id]) itemCntEl[id].textContent = '×' + n;
+    if(itemSubEl[id]){
+      if(n >= it.cap) itemSubEl[id].textContent = it.every + '턴마다 · 가득 참';
+      else itemSubEl[id].textContent = it.every + '턴마다 · 다음 ' + turnsToCharge(ME, id) + '턴';
+    }
+  }
+  if(itemsEl) itemsEl.classList.toggle('locked', !(turn === ME && !busy && !over));
+  if(appEl){
+    appEl.dataset.turn = (turn === ME) ? 'me' : 'ai';
+    appEl.dataset.busy = busy ? '1' : '0';
+    appEl.dataset.item = activeItem || '';
+    appEl.dataset.turnMe = String(turnNo[ME]);
+    appEl.dataset.turnAi = String(turnNo[AI]);
+    appEl.dataset.shark = String(itemCountOf(ME, 'shark'));
+    appEl.dataset.missile = String(itemCountOf(ME, 'missile'));
+  }
+}
+
+function toggleItem(id){
+  if(over || busy || turn !== ME || !bd) return;
+  if(activeItem === id){
+    activeItem = null; sharkCell = null; selected = null; previewDir = null;
+    sfx.sel(); updateClasses(); guideForTurn(); return;
+  }
+  if(itemCountOf(ME, id) <= 0){
+    sfx.nope();
+    toast(ITEMS[id].icon + ' ' + ITEMS[id].name + ' 충전 중! ' + turnsToCharge(ME, id) + '턴 뒤에 +1');
+    return;
+  }
+  activeItem = id;
+  sharkCell = null; selected = null; previewDir = null;
+  sfx.sel();
+  updateClasses(); guideForTurn();
+}
+
+/* ─────────────────────────── board UI ─────────────────────────── */
+/* what the active item does at center in one direction:
+   beam  = cells the ray / shark line travels through (up to 3 for shark, to the edge for missile)
+   flips = opponent jellies that turn into mine (shark also counts the 8 cells around)
+   fills = empty cells a missile fills with mine
+   n     = how many cells change in all */
+function dirEffect(mode, center, dir){
+  if(mode === 'missile'){
+    var o = rayOutcome(bd, ME, center.r, center.c, dir);
+    return {beam:o.beam, flips:o.flips, fills:o.fills, n:o.flips.length + o.fills.length, ok:(o.flips.length + o.fills.length) > 0};
+  }
+  var so = sharkOutcome(bd, ME, center.r, center.c, dir);
+  return {beam:so.beam, line:so.line, flips:so.flips, fills:[], n:so.flips.length, ok:so.flips.length > 0};
+}
+
+/* 4-way arrow chips around the chosen cell: shark → per-dir 8-around + 3-line count,
+   missile → per-dir flips + fills. First tap previews that direction, a second tap fires. */
+function updateChips(center){
+  var show = !!(center && turn === ME && !over && !busy && bd);
+  if(!show){
+    if(chipsEl){ chipsEl.hidden = true; chipsEl.innerHTML = ''; }
+    return;
+  }
+  if(!chipsEl){
+    chipsEl = document.createElement('div');
+    chipsEl.className = 'dirchips';
+    board.appendChild(chipsEl);
+  }
+  chipsEl.hidden = false;
+  chipsEl.innerHTML = '';
+  var cell = cells[center.r][center.c];
+  var cs = cell.offsetWidth;
+  var cx = cell.offsetLeft + cs/2, cy = cell.offsetTop + cs/2;
+  var bw = board.clientWidth, bh = board.clientHeight;
+  var edge = Math.max(cs*.58, 22);
+  var missileMode = center.mode === 'missile';
+  for(var i=0;i<ATK.length;i++){
+    var d = ATK[i];
+    var ef = dirEffect(center.mode, center, d.id);
+    var n = ef.flips.length, f = ef.fills.length, ok = ef.ok;
+    var x = cx + d.dc*cs*1.06, y = cy + d.dr*cs*1.06;
+    x = Math.max(edge, Math.min(bw - edge, x));
+    y = Math.max(edge, Math.min(bh - edge, y));
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'dirchip' + (missileMode ? ' missile' : '') + (ok ? '' : ' zero') + (previewDir === d.id ? ' sel' : '');
+    b.dataset.dir = d.id;
+    b.style.left = x + 'px';
+    b.style.top  = y + 'px';
+    var label = missileMode
+      ? (d.name + ' 방향 미리보기, ' + ef.n + '칸 변함' + (n ? ', 상대 ' + n + '개 전염' : '') + (f ? ', 빈칸 ' + f + '칸 채움' : '') + '. 한 번 더 탭하면 발사')
+      : (d.name + ' 방향 미리보기, ' + ef.n + '칸 변함 (주변 8칸 + 3칸). 한 번 더 탭하면 발사');
+    b.setAttribute('aria-label', label);
+    b.innerHTML = '<span class="arr">' + d.arrow + '</span><span class="cnt' + (ok ? '' : ' zero') + '">' + ef.n + '</span>';
+    chipsEl.appendChild(b);
+  }
+}
+
+/* arrows on the board: four faint rays while picking a direction, one strong ray once a
+   direction chip has been tapped, plus a "+N칸 변함" tag on the chosen direction */
+function updateAimLayer(center, mode, selDir){
+  if(!center){
+    if(aimSvg) aimSvg.innerHTML = '';
+    if(aimTag) aimTag.style.display = 'none';
+    return;
+  }
+  if(!aimSvg){
+    aimSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    aimSvg.setAttribute('class', 'aimsvg');
+    aimSvg.setAttribute('aria-hidden', 'true');
+    board.appendChild(aimSvg);
+  }
+  var bw = board.clientWidth, bh = board.clientHeight;
+  aimSvg.setAttribute('viewBox', '0 0 ' + bw + ' ' + bh);
+  aimSvg.setAttribute('width', bw);
+  aimSvg.setAttribute('height', bh);
+  aimSvg.innerHTML = '';
+
+  var cs = cells[center.r][center.c].offsetWidth;
+  var c0 = cellCenter(center.r, center.c);
+  var out = '';
+  for(var i=0;i<ATK.length;i++){
+    var d = ATK[i];
+    if(selDir && d.id !== selDir) continue;
+    var ef = dirEffect(mode, center, d.id);
+    var col = ef.ok ? (mode === 'missile' ? '#E0561C' : '#0C9C82') : '#9A8AA8';
+    var sx = c0.x + d.dc*cs*.55, sy = c0.y + d.dr*cs*.55;
+    var tipX, tipY;
+    if(ef.beam.length){
+      var lastKey = ef.beam[ef.beam.length-1];
+      var lp = cellCenter((lastKey/N)|0, lastKey%N);
+      tipX = lp.x + d.dc*cs*.36; tipY = lp.y + d.dr*cs*.36;
+    }else{
+      /* board edge right ahead: a short stub arrow pointing at the wall */
+      tipX = c0.x + d.dc*cs*.94; tipY = c0.y + d.dr*cs*.94;
+    }
+    var adx = tipX - sx, ady = tipY - sy, adist = Math.sqrt(adx*adx + ady*ady);
+    var hl = Math.min(cs*.42, adist*.6), hw = Math.max(cs*.15, hl*.72);
+    var bx = tipX - d.dc*hl, by = tipY - d.dr*hl;
+    var px = -d.dr, py = d.dc;
+    var cls = 'aimg' + (selDir ? ' sel' : ' any') + (ef.ok ? '' : ' zero');
+    var lw = (selDir ? cs*.15 : cs*.11).toFixed(1);
+    var dash = ef.ok ? '' : ' stroke-dasharray="' + (cs*.16).toFixed(1) + ' ' + (cs*.13).toFixed(1) + '"';
+    var f1 = (bx + px*hw).toFixed(1) + ',' + (by + py*hw).toFixed(1);
+    var f2 = (bx - px*hw).toFixed(1) + ',' + (by - py*hw).toFixed(1);
+    out += '<g class="' + cls + '">'
+         + '<line class="aimline' + (selDir && ef.ok ? ' flow' : '') + '" x1="' + sx.toFixed(1) + '" y1="' + sy.toFixed(1) + '" x2="' + bx.toFixed(1) + '" y2="' + by.toFixed(1) + '" stroke="' + col + '" stroke-width="' + lw + '"' + dash + '/>'
+         + '<polygon points="' + tipX.toFixed(1) + ',' + tipY.toFixed(1) + ' ' + f1 + ' ' + f2 + '" fill="' + col + '"/>'
+         + '</g>';
+  }
+  aimSvg.innerHTML = out;
+
+  if(!aimTag){
+    aimTag = document.createElement('div');
+    aimTag.className = 'aimtag';
+    board.appendChild(aimTag);
+  }
+  if(selDir && dirEffect(mode, center, selDir).beam.length){
+    var d2 = ATK_BY_ID[selDir];
+    var ef2 = dirEffect(mode, center, selDir);
+    var midIdx = Math.floor((ef2.beam.length - 1) / 2);
+    var midKey = ef2.beam[midIdx];
+    var mp = cellCenter((midKey/N)|0, midKey%N);
+    /* sit beside the ray, not on it: try the two sides and keep the one inside the board */
+    var off = cs*1.25, ppx = -d2.dr, ppy = d2.dc;
+    var ax = mp.x + ppx*off, ay = mp.y + ppy*off;
+    var bx2 = mp.x - ppx*off, by2 = mp.y - ppy*off;
+    var mgx = 34, mgy = 14;
+    var inA = ax >= mgx && ax <= bw - mgx && ay >= mgy && ay <= bh - mgy;
+    var inB = bx2 >= mgx && bx2 <= bw - mgx && by2 >= mgy && by2 <= bh - mgy;
+    if(inA || !inB){ mp.x = ax; mp.y = ay; } else { mp.x = bx2; mp.y = by2; }
+    mp.x = Math.max(mgx, Math.min(bw - mgx, mp.x));
+    mp.y = Math.max(mgy, Math.min(bh - mgy, mp.y));
+    aimTag.style.display = '';
+    aimTag.className = 'aimtag' + (mode === 'missile' ? ' missile' : '') + (ef2.ok ? '' : ' zero');
+    aimTag.textContent = '+' + ef2.n + '칸 변함';
+    aimTag.style.left = mp.x + 'px';
+    aimTag.style.top  = mp.y + 'px';
+  }else{
+    aimTag.style.display = 'none';
+  }
+}
+
+function updateLegend(){
+  if(!legAEl || !legBEl) return;
+  if(activeItem === 'shark'){
+    legAEl.className = 'g'; legAEl.innerHTML = '<i>🦈</i>빈 ＋ 칸 → 방향 화살표';
+    legBEl.className = 'g'; legBEl.innerHTML = previewDir ? '<i>✓</i>같은 화살표 한 번 더 탭 → 발사!' : '<i>1</i>화살표 탭=미리보기 → 2 다시 탭=발사';
+  }else if(activeItem === 'missile'){
+    legAEl.className = 'm'; legAEl.innerHTML = '<i>🚀</i>내 젤리 → 방향 화살표';
+    legBEl.className = 'm'; legBEl.innerHTML = previewDir ? '<i>✓</i>같은 화살표 한 번 더 탭 → 발사!' : '<i>1</i>화살표 탭=미리보기 → 2 다시 탭=발사';
+  }else{
+    legAEl.className = 'g'; legAEl.innerHTML = '<i>+</i>빈 칸 한 번 탭 → 바로 착수';
+    legBEl.className = 'p'; legBEl.innerHTML = '<i>8칸</i>주변 상대 젤리 전염';
+  }
+}
+
+function updateClasses(){
+  var myTurn = !over && !busy && turn === ME && !!bd;
+  var mode = myTurn ? (activeItem || 'place') : null;
+
+  var hints = {};
+  if(myTurn && (mode === 'place' || mode === 'shark')) hints = placeHints(bd, ME);
+
+  /* shark item: chosen + cell; missile item: chosen my jelly */
+  var shCenter = (mode === 'shark' && sharkCell && isPlusCell(bd, ME, sharkCell.r, sharkCell.c)) ? sharkCell : null;
+  var miCenter = (mode === 'missile' && selected && bd[selected.r][selected.c] === ME) ? selected : null;
+  var center = shCenter || miCenter;
+  var amMode = shCenter ? 'shark' : (miCenter ? 'missile' : null);
+  var selDir = (center && previewDir) ? previewDir : null;
+
+  /* cells the active item would change: with no direction picked yet the four directions
+     are pooled as a faint hint; with one direction picked only that direction is marked */
+  var aimFlip = {}, aimFill = {}, aimPath = {};
+  if(center){
+    var dirs = selDir ? [ATK_BY_ID[selDir]] : ATK;
+    for(var di=0;di<dirs.length;di++){
+      var ef = dirEffect(amMode, center, dirs[di].id);
+      for(var q1=0;q1<ef.beam.length;q1++) aimPath[ef.beam[q1]] = 1;
+      for(var q2=0;q2<ef.flips.length;q2++) aimFlip[ef.flips[q2]] = 1;
+      for(var q3=0;q3<ef.fills.length;q3++) aimFill[ef.fills[q3]] = 1;
+    }
+    if(selDir && amMode === 'shark'){
+      /* the 8 cells around the shark turn whatever direction is chosen */
+      var au = auraCells(bd, ME, center.r, center.c);
+      for(var a=0;a<au.length;a++) aimFlip[au[a]] = 1;
+    }
+  }
+  board.style.setProperty('--aimA', selDir ? '1' : '.5');
+
+  for(var r=0;r<N;r++)for(var c=0;c<N;c++){
+    var cell = cells[r][c], key = r*N + c, v = bd[r][c];
+    cell.classList.remove('ai-src', 'ai-dst');
+    var oldArrow = cell.querySelector('.barrow'); if(oldArrow) oldArrow.remove();
+
+    var isSh = !!shCenter && shCenter.r === r && shCenter.c === c;
+    var isMi = !!miCenter && miCenter.r === r && miCenter.c === c;
+    var isCenter = isSh || isMi;
+
+    cell.classList.toggle('tapcopy', !!hints[key] && !isCenter);
+    cell.classList.toggle('sp-center', isSh);
+    cell.classList.toggle('pvc', isSh);
+    cell.classList.toggle('shot-center', isMi);
+    cell.classList.toggle('shootable', mode === 'missile' && v === ME && !isMi);
+    cell.classList.toggle('last', !!lastMove && lastMove.r === r && lastMove.c === c && v !== 0);
+
+    var fl = !isCenter && !!aimFlip[key], fi = !isCenter && !!aimFill[key], pa = !isCenter && !!aimPath[key];
+    cell.classList.toggle('aim-sh', fl && amMode === 'shark');
+    cell.classList.toggle('aim-mi', fl && amMode === 'missile');
+    cell.classList.toggle('aim-fill', fi && amMode === 'missile');
+    cell.classList.toggle('aim-path-sh', pa && !fl && !fi && amMode === 'shark');
+    cell.classList.toggle('aim-path-mi', pa && !fl && !fi && amMode === 'missile');
+
+    var j = cell.querySelector('.jelly');
+    if(j){
+      j.classList.toggle('willflip', fl);
+      j.classList.toggle('aimsh', fl && amMode === 'shark');
+      j.classList.toggle('aimmi', fl && amMode === 'missile');
+    }
+
+    /* ghost jelly on the shark chosen cell */
+    var pg = cell.querySelector('.pjelly');
+    if(isSh){
+      if(!pg){ pg = document.createElement('div'); pg.className = 'pjelly'; pg.innerHTML = faceSVG(ME); cell.appendChild(pg); }
+      pg.classList.remove('fill');
+    }else if(pg) pg.remove();
+
+    var badge = cell.querySelector('.pvbadge');
+    if(badge) badge.remove();
+  }
+
+  var chipCenter = null;
+  if(shCenter) chipCenter = {mode:'shark', r:shCenter.r, c:shCenter.c};
+  else if(miCenter) chipCenter = {mode:'missile', r:miCenter.r, c:miCenter.c};
+  updateChips(chipCenter);
+  updateAimLayer(center ? {r:center.r, c:center.c} : null, amMode, selDir);
+  updateLegend();
+  updateItemUI();
+}
+
+function updateScore(){
+  scoreMe.textContent = scMe;
+  scoreAi.textContent = scAi;
+  boardMe.textContent = '보드 ' + count(bd,ME);
+  boardAi.textContent = '보드 ' + count(bd,AI);
+  var total = scMe + scAi;
+  gaugeMe.style.width = (total ? scMe/total*100 : 50) + '%';
+}
+
+function setStatus(txt, aiTurn, pv){
+  statusTx.textContent = txt;
+  statusEl.classList.toggle('ai-t', !!aiTurn);
+  statusEl.classList.toggle('pv', !!pv);
+}
+function setLast(html, warn){
+  lastText.innerHTML = html || '';
+  lastText.classList.toggle('warn', !!warn);
+}
+function attackLine(who, res){
+  var d = res.dir ? ATK_BY_ID[res.dir] : null;
+  if(res.kind === 'place'){
+    return '방금: ' + who + ' ＋ 착수 · 주변 ' + res.gain + '개 전염';
+  }
+  if(res.kind === 'shark'){
+    return '방금: ' + who + ' 🦈 상어 ' + d.arrow + ' · 주변 8칸 + 3칸 (' + res.gain + '개 전염)';
+  }
+  var fills = (res.filled && res.filled.length) ? ' · +빈칸 ' + res.filled.length : '';
+  return '방금: ' + who + ' 🚀 미사일 ' + d.arrow + ' 끝까지 (' + res.gain + '개 전염' + fills + ')';
+}
+
+var GUIDE_PLACE = '＋ 빈 칸 한 번 탭 → 바로 착수! · 주변 8칸 전염';
+var GUIDE_SHARK_IDLE = '🦈 상어: 빈 ＋ 칸을 탭하세요';
+var GUIDE_MISSILE_IDLE = '🚀 미사일: 내 젤리를 탭하세요';
+var GUIDE_SHARK_PICK = '🦈 화살표 탭 = 미리보기 · 다시 탭 = 발사';
+var GUIDE_MISSILE_PICK = '🚀 화살표 탭 = 미리보기 · 다시 탭 = 발사';
+function guideForTurn(){
+  if(over || turn !== ME) return;
+  statusEl.classList.remove('missile');
+  if(activeItem === 'shark'){
+    if(sharkCell && isPlusCell(bd, ME, sharkCell.r, sharkCell.c)){
+      if(previewDir){
+        var efS = dirEffect('shark', sharkCell, previewDir);
+        var dS = ATK_BY_ID[previewDir];
+        if(efS.ok) setStatus('🦈 ' + dS.arrow + ' ' + efS.n + '칸 변함 · 다시 탭하면 발사!', false, true);
+        else setStatus('🦈 ' + dS.arrow + ' 0칸 변함 · 이 방향은 변할 칸이 없어요', false, true);
+      }else{
+        setStatus(GUIDE_SHARK_PICK, false, true);
+      }
+    }else{
+      setStatus(GUIDE_SHARK_IDLE, false, false);
+    }
+    return;
+  }
+  if(activeItem === 'missile'){
+    statusEl.classList.add('missile');
+    if(selected && bd[selected.r][selected.c] === ME){
+      if(previewDir){
+        var efM = dirEffect('missile', selected, previewDir);
+        var dM = ATK_BY_ID[previewDir];
+        if(efM.ok){
+          var brk = [];
+          if(efM.flips.length) brk.push('전염' + efM.flips.length);
+          if(efM.fills.length) brk.push('빈칸' + efM.fills.length);
+          setStatus('🚀 ' + dM.arrow + ' ' + efM.n + '칸 변함(' + brk.join('·') + ') · 다시 탭!', false, true);
+        }else setStatus('🚀 ' + dM.arrow + ' 0칸 변함 · 이 방향엔 쏠 대상이 없어요', false, true);
+      }else{
+        var any = false;
+        for(var i=0;i<ATK.length;i++){
+          var efA = dirEffect('missile', selected, ATK[i].id);
+          if(efA.ok){ any = true; break; }
+        }
+        setStatus(any ? GUIDE_MISSILE_PICK : '🚀 이 젤리엔 쏠 방향이 없어요 · 다른 젤리 탭', false, true);
+      }
+    }else{
+      setStatus(GUIDE_MISSILE_IDLE, false, false);
+    }
+    return;
+  }
+  setStatus(GUIDE_PLACE, false, false);
+}
+
+/* ─────────────────────────── visual fit ─────────────────────────── */
+function fit(){
+  var w = bwrap.clientWidth, h = bwrap.clientHeight;
+  var s = Math.max(240, Math.min(w, h) - 2);
+  var pad = Math.max(4, Math.round(s*.019));
+  var gap = Math.max(2, Math.round(s*.011));
+  var lb  = Math.max(11, Math.round(s*.038));
+  var cs  = (s - pad*2 - gap*8 - lb) / 8;
+  board.style.width = s + 'px';
+  board.style.height = s + 'px';
+  board.style.setProperty('--pad', pad+'px');
+  board.style.setProperty('--gap', gap+'px');
+  board.style.setProperty('--lb',  lb+'px');
+  board.style.setProperty('--cs',  cs+'px');
+  if(activeItem && (sharkCell || selected)) updateClasses();
+}
+
+/* ─────────────────────────── effects ─────────────────────────── */
+var SPARK_COLORS = ['#FFD34E','#FFFFFF','#FF6FA5','#7BE0FF','#9CFF6B'];
+function burst(r,c,big){
+  var bR = board.getBoundingClientRect();
+  var cR = cells[r][c].getBoundingClientRect();
+  var n = big ? 8 : 5;
+  for(var i=0;i<n;i++){
+    var s = document.createElement('div');
+    s.className = 'spark';
+    var ang = Math.random()*Math.PI*2, dist = 16 + Math.random()*30;
+    var sz = 5 + Math.random()*5;
+    s.style.width = sz+'px'; s.style.height = sz+'px';
+    s.style.left = (cR.left-bR.left+cR.width/2-sz/2)+'px';
+    s.style.top  = (cR.top -bR.top +cR.height/2-sz/2)+'px';
+    s.style.background = SPARK_COLORS[(Math.random()*SPARK_COLORS.length)|0];
+    s.style.setProperty('--dx', (Math.cos(ang)*dist)+'px');
+    s.style.setProperty('--dy', (Math.sin(ang)*dist)+'px');
+    board.appendChild(s);
+    (function(el){ setTimeout(function(){ el.remove(); }, 640); })(s);
+  }
+}
+
+var PRAISE = ['Sweet!','Delicious!','Tasty!','Yummy!','Divine!','Sugar Crush!'];
+function showCombo(res, tr, tc){
+  var total = res.flipped.length;
+  var filled = (res.filled && res.filled.length) || 0;
+  if(!total && !filled) return;
+
+  burst(tr,tc,true);
+  for(var j=0;j<res.flipped.length;j++) burst((res.flipped[j]/N)|0, res.flipped[j]%N, false);
+  for(var j2=0;j2<filled;j2++) burst((res.filled[j2]/N)|0, res.filled[j2]%N, false);
+
+  var el = document.createElement('div');
+  el.className = 'combo';
+  var big, bits = [];
+  if(res.kind === 'place'){
+    big = total >= 4 ? PRAISE[Math.min(PRAISE.length-1, total-3)] : (total >= 2 ? '전염 x' + total + '!' : 'Pop!');
+    bits.push('＋ 착수');
+    bits.push('전염 ' + total);
+  }else{
+    var d = ATK_BY_ID[res.dir];
+    var wp = ITEMS[res.item] || ITEMS.shark;
+    if(total >= 4) big = PRAISE[Math.min(PRAISE.length-1, total-3)];
+    else if(res.kind === 'missile' && (total + filled) >= 2) big = 'Boom!';
+    else if(total >= 2) big = '전염 x' + total + '!';
+    else big = 'Pop!';
+    if(d) bits.push(d.arrow + ' ' + wp.icon + ' ' + wp.name);
+    if(filled) bits.push('+빈칸 ' + filled);
+    bits.push('전염 ' + total);
+  }
+  el.innerHTML = '<b>' + big + '</b>' + (bits.length ? '<span>' + bits.join(' · ') + '</span>' : '');
+
+  var bR = board.getBoundingClientRect();
+  var cR = cells[tr][tc].getBoundingClientRect();
+  el.style.left = (cR.left-bR.left+cR.width/2)+'px';
+  el.style.top  = (cR.top -bR.top +cR.height/2)+'px';
+  board.appendChild(el);
+  requestAnimationFrame(function(){ el.classList.add('show'); });
+  setTimeout(function(){ el.remove(); }, 1250);
+
+  if(total >= 3) sfx.combo();
+}
+
+/* ── shark rush / missile launch animations ── */
+function cellCenter(r, c){
+  var cell = cells[r][c];
+  return {x: cell.offsetLeft + cell.offsetWidth/2, y: cell.offsetTop + cell.offsetHeight/2, w: cell.offsetWidth, h: cell.offsetHeight};
+}
+/* cute candy shark facing right (nose at +x) */
+function sharkSVG(){
+  return '<svg viewBox="0 0 72 48" aria-hidden="true">'
+    + '<g class="tail">'
+      + '<path d="M14 25 C8 17 4 10 2 5 C9 9 14 14 17 20 Z" fill="#2F8FE6"/>'
+      + '<path d="M14 25 C8 32 4 39 3 44 C9 40 14 35 17 30 Z" fill="#2F8FE6"/>'
+    + '</g>'
+    + '<path d="M28 12 L35 2 L43 11 Z" fill="#3AA0F2"/>'
+    + '<path d="M11 24 C15 10 40 5 58 13 C67 17 71 23 69 29 C66 39 44 44 22 38 C15 36 11 31 11 24 Z" fill="#57B8FF"/>'
+    + '<path d="M18 31 C27 39 49 41 65 31 C60 41 40 46 22 40 C18 38 15 35 14 32 Z" fill="#FFFFFF" opacity=".92"/>'
+    + '<path d="M34 30 L26 42 L41 36 Z" fill="#2F8FE6"/>'
+    + '<path d="M42 18 C43 20 43 22 42 24 M46 18 C47 20 47 22 46 24" stroke="#2F8FE6" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/>'
+    + '<circle cx="55" cy="20" r="5" fill="#FFFFFF"/>'
+    + '<circle cx="56.6" cy="20.8" r="2.6" fill="#15324F"/>'
+    + '<circle cx="55.4" cy="19.4" r=".9" fill="#FFFFFF"/>'
+    + '<ellipse cx="50" cy="27" rx="3.2" ry="1.7" fill="#FF8FB5" opacity=".6"/>'
+    + '<g class="jaw">'
+      + '<path d="M63 26 C68 29 68 34 61 36 C55 37 49 35 46 31 C51 31 58 29 63 26 Z" fill="#7A0F35"/>'
+      + '<path d="M58 28.6 L60.5 32.2 L62.5 27.8 Z" fill="#FFFFFF"/>'
+      + '<path d="M52.5 30.2 L54.4 33.4 L56.4 29.6 Z" fill="#FFFFFF"/>'
+    + '</g>'
+  + '</svg>';
+}
+/* cute candy rocket facing right (nose at +x) */
+function missileSVG(){
+  return '<svg viewBox="0 0 80 52" aria-hidden="true">'
+    + '<g class="flame">'
+      + '<path d="M17 26 C8 16 3 21 1 26 C3 31 8 36 17 26 Z" fill="#FF9E2E"/>'
+      + '<path d="M16 26 C10 21 6 24 4 26 C6 28 10 31 16 26 Z" fill="#FFE066"/>'
+    + '</g>'
+    + '<rect x="13" y="20" width="10" height="12" rx="2.5" fill="#B83A14"/>'
+    + '<path d="M32 17 L24 6 L44 15 Z" fill="#E0561C"/>'
+    + '<path d="M32 35 L24 46 L44 37 Z" fill="#E0561C"/>'
+    + '<path d="M20 26 C22 14 42 9 58 14 C66 17 72 21 76 26 C72 31 66 35 58 38 C42 43 22 38 20 26 Z" fill="#FF7A45"/>'
+    + '<path d="M24 28 C34 36 50 38 64 32 C56 40 36 42 24 32 Z" fill="#FFD9C2" opacity=".85"/>'
+    + '<path d="M56 13.5 C65 16 72 21 76 26 C72 31 65 36 56 38.5 C60 30 60 22 56 13.5 Z" fill="#FFD34E"/>'
+    + '<circle cx="44" cy="25" r="6.5" fill="#FFFFFF"/>'
+    + '<circle cx="44" cy="25" r="4.6" fill="#8FE6FF"/>'
+    + '<circle cx="42.6" cy="23.6" r="1.4" fill="#FFFFFF"/>'
+    + '<circle cx="52" cy="22" r="1.8" fill="#4A1030"/>'
+    + '<ellipse cx="51" cy="29" rx="2.6" ry="1.4" fill="#FF9BB5" opacity=".65"/>'
+  + '</svg>';
+}
+function placeCellVisual(who, r, c){
+  var cell = cells[r][c];
+  var j = cell.querySelector('.jelly');
+  if(!j){ j = document.createElement('div'); j.className = 'jelly'; cell.appendChild(j); }
+  j.classList.remove('willflip');
+  j.dataset.p = who;
+  j.innerHTML = faceSVG(who);
+  j.style.opacity = '';
+  restartAnim(j, 'fresh');
+}
+function flipCellVisual(r, c, who){
+  var cell = cells[r][c];
+  var j = cell.querySelector('.jelly');
+  if(!j){ j = document.createElement('div'); j.className = 'jelly'; cell.appendChild(j); }
+  j.classList.remove('willflip');
+  j.style.opacity = '';
+  j.dataset.p = who;
+  j.innerHTML = faceSVG(who);
+  restartAnim(j, 'flip');
+}
+function biteRing(r, c, cls){
+  var p = cellCenter(r, c);
+  var ring = document.createElement('div');
+  ring.className = 'bitering' + (cls ? ' ' + cls : '');
+  ring.style.left = p.x + 'px'; ring.style.top = p.y + 'px';
+  ring.style.width = (p.w*.92) + 'px'; ring.style.height = (p.h*.92) + 'px';
+  board.appendChild(ring);
+  setTimeout(function(){ ring.remove(); }, 480);
+}
+var DROP_COLORS = ['#FFFFFF','#BFF4FF','#7FE9FF','#D8FBFF','#FFE066'];
+var FLAME_COLORS = ['#FFD34E','#FF9E2E','#FF6B3D','#FFF3B0','#FFFFFF'];
+function splash(r, c, big, palette){
+  var p = cellCenter(r, c);
+  var cols = palette || DROP_COLORS;
+  var n = big ? 9 : 5;
+  for(var i=0;i<n;i++){
+    var d = document.createElement('div');
+    d.className = 'drop';
+    var ang = Math.random()*Math.PI*2, dist = 14 + Math.random()*26;
+    var sz = 4 + Math.random()*4;
+    d.style.width = sz+'px'; d.style.height = sz+'px';
+    d.style.left = (p.x - sz/2)+'px'; d.style.top = (p.y - sz/2)+'px';
+    d.style.background = cols[(Math.random()*cols.length)|0];
+    d.style.setProperty('--dx', (Math.cos(ang)*dist)+'px');
+    d.style.setProperty('--dy', (Math.sin(ang)*dist)+'px');
+    board.appendChild(d);
+    (function(el){ setTimeout(function(){ el.remove(); }, 520); })(d);
+  }
+}
+function flamePuff(x, y){
+  var d = document.createElement('div');
+  d.className = 'flamep';
+  var sz = 5 + Math.random()*5;
+  d.style.width = sz+'px'; d.style.height = sz+'px';
+  d.style.left = (x - sz/2)+'px'; d.style.top = (y - sz/2)+'px';
+  d.style.background = FLAME_COLORS[(Math.random()*FLAME_COLORS.length)|0];
+  board.appendChild(d);
+  setTimeout(function(){ d.remove(); }, 440);
+}
+
+/*
+  Fire a shark rush or a missile launch with its animation:
+   - shark  : places on the + cell, the 8 cells around it turn at once, then the
+              shark darts over the next 3 cells straight ahead, chomping the
+              opponent jellies on that line and turning them as it passes
+   - missile: the chosen jelly stays and the rocket flies from it to the board
+              edge with a flame tail; opponent jellies flip and empty cells fill
+  done() runs when the rush finishes (commitMove handles score/board/turn).
+*/
+function rushAttack(a, res, who, done){
+  var d = ATK_BY_ID[res.dir];
+  if(!d){ done(); return; }
+  var myToken = gameToken;
+  var isMissile = (res.kind === 'missile');
+  var orig = cloneBoard(bd);
+  var beam = res.beam || [];
+  var sr = isMissile ? a.fr : a.r, sc = isMissile ? a.fc : a.c;
+  var path = [{r:sr, c:sc}];
+  for(var i=0;i<beam.length;i++) path.push({r:(beam[i]/N)|0, c:beam[i]%N});
+  var startP = cellCenter(sr, sc);
+  var endP = cellCenter(path[path.length-1].r, path[path.length-1].c);
+  var cs = startP.w;
+
+  var el = document.createElement('div');
+  el.className = 'rush ' + (isMissile ? 'missile' : 'shark');
+  el.dataset.weapon = isMissile ? 'missile' : 'shark';
+  el.dataset.dir = d.id;
+  el.innerHTML = isMissile ? missileSVG() : sharkSVG();
+  el.style.width = (cs * 1.5) + 'px';
+  el.style.height = (cs * 1.0) + 'px';
+  el.style.left = startP.x + 'px';
+  el.style.top = startP.y + 'px';
+  var deg = d.id === 'right' ? 0 : (d.id === 'left' ? 180 : (d.id === 'up' ? -90 : 90));
+  /* translate(dx,dy) comes before rotate so the travel is in screen coordinates, not the rotated local axes */
+  var base = 'translate(-50%,-50%) translate(0px,0px) rotate(' + deg + 'deg)';
+  el.style.transform = base;
+  board.appendChild(el);
+
+  var flippedDone = {};
+  if(isMissile){
+    burst(sr, sc, false);
+  }else{
+    /* shark: placement pops, then the 8 cells around the + cell turn right away */
+    placeCellVisual(who, sr, sc);
+    bd[sr][sc] = who;
+    burst(sr, sc, true);
+    var aura = res.aura || [];
+    for(var au=0;au<aura.length;au++){
+      var ar = (aura[au]/N)|0, ac = aura[au]%N;
+      biteRing(ar, ac, who === AI ? 'ai' : '');
+      flipCellVisual(ar, ac, who);
+      bd[ar][ac] = who;
+      burst(ar, ac, false);
+      flippedDone[aura[au]] = 1;
+    }
+  }
+  sfx.copy();
+
+  var DUR = isMissile ? 560 : 420;
+  var dx = endP.x - startP.x, dy = endP.y - startP.y;
+  var from = base + ' scale(.9)';
+  var to   = 'translate(-50%,-50%) translate(' + dx + 'px,' + dy + 'px) rotate(' + deg + 'deg) scale(' + (isMissile ? 1.08 : 1.04) + ')';
+  if(el.animate){
+    try{ el.animate([{transform:from},{transform:to}], {duration:DUR, easing:'cubic-bezier(.22,.72,.28,1)', fill:'forwards'}); }
+    catch(err){ el.style.transform = to; }
+  }else{
+    el.style.transition = 'transform ' + DUR + 'ms cubic-bezier(.22,.72,.28,1)';
+    requestAnimationFrame(function(){ el.style.transform = to; });
+  }
+
+  /* missile flame tail puffs behind the rocket */
+  var flameTimer = null;
+  if(isMissile){
+    var t0 = Date.now();
+    flameTimer = setInterval(function(){
+      if(myToken !== gameToken){ clearInterval(flameTimer); return; }
+      var f = Math.min(1, (Date.now() - t0) / DUR);
+      var fx = startP.x + dx * f - d.dc * cs * 0.42 + (Math.random()-.5) * cs * 0.24;
+      var fy = startP.y + dy * f - d.dr * cs * 0.42 + (Math.random()-.5) * cs * 0.24;
+      flamePuff(fx, fy);
+    }, 34);
+  }
+
+  /* per-cell events as the nose sweeps each cell */
+  var flipSet = {}, fillSet = {};
+  for(var f1=0;f1<res.flipped.length;f1++) flipSet[res.flipped[f1]] = 1;
+  for(var f2=0;f2<(res.filled||[]).length;f2++) fillSet[res.filled[f2]] = 1;
+
+  var span = Math.max(1, path.length - 1);
+  for(var k=1;k<path.length;k++){
+    (function(idx){
+      var rr = path[idx].r, cc = path[idx].c, key = rr*N + cc;
+      var t = Math.max(28, Math.round(DUR * (idx - 0.35) / span));
+      setTimeout(function(){
+        if(myToken !== gameToken) return;
+        var cell = cells[rr][cc];
+        cell.classList.remove('sp-mark','sp-missile');
+        var ar2 = cell.querySelector('.barrow'); if(ar2) ar2.remove();
+        var was = orig[rr][cc];
+        if(flipSet[key] && !flippedDone[key]){
+          if(isMissile){
+            biteRing(rr, cc, 'boom');
+            splash(rr, cc, true, FLAME_COLORS);
+          }else{
+            restartAnim(el, 'bite');
+            biteRing(rr, cc, who === AI ? 'ai' : '');
+            splash(rr, cc, true);
+          }
+          burst(rr, cc, false);
+          flipCellVisual(rr, cc, who);
+          bd[rr][cc] = who;
+          sfx.flip(1);
+        }else if(fillSet[key]){
+          /* missile: empty cell fills with a fresh jelly right under the nose */
+          placeCellVisual(who, rr, cc);
+          bd[rr][cc] = who;
+          splash(rr, cc, false, FLAME_COLORS);
+          biteRing(rr, cc, 'boom');
+        }else if(flippedDone[key]){
+          burst(rr, cc, false);
+        }else if(was === 0){
+          splash(rr, cc, false);
+        }else{
+          /* own jelly: just a light sparkle as the rush glides over */
+          burst(rr, cc, false);
+        }
+      }, t);
+    })(k);
+  }
+
+  setTimeout(function(){
+    if(flameTimer) clearInterval(flameTimer);
+    if(myToken !== gameToken){ if(el.parentNode) el.remove(); return; }
+    if(isMissile){
+      var last = path[path.length-1];
+      biteRing(last.r, last.c, 'boom');
+      splash(last.r, last.c, true, FLAME_COLORS);
+      burst(last.r, last.c, true);
+    }
+    if(el.parentNode) el.remove();
+    done();
+  }, DUR);
+}
+
+function toast(txt, gold){
+  toastEl.textContent = txt;
+  toastEl.classList.toggle('gold', !!gold);
+  toastEl.classList.remove('show');
+  void toastEl.offsetWidth;
+  toastEl.classList.add('show');
+}
+
+/* the placed cell, turned/filled cells, and line cells flash in the infection mint */
+function flashHits(res, tr, tc){
+  var keys = [];
+  if(res.flipped) keys = keys.concat(res.flipped);
+  if(res.filled) keys = keys.concat(res.filled);
+  if(res.beam) keys = keys.concat(res.beam);
+  keys.push(tr*N + tc);
+  var seen = {};
+  for(var i=0;i<keys.length;i++){
+    var k = keys[i];
+    if(seen[k]) continue; seen[k] = 1;
+    var cell = cells[(k/N)|0][k%N];
+    cell.classList.remove('shapehit');
+    void cell.offsetWidth;
+    cell.classList.add('shapehit');
+    (function(c){ setTimeout(function(){ c.classList.remove('shapehit'); }, 760); })(cell);
+  }
+}
+
+/* a side wiped off the board comes back with one jelly; the wipe-out earns the other side +1 */
+function reviveNote(cell, mover, delayed){
+  var show = function(){
+    burst(cell[0], cell[1], true);
+    sfx.copy();
+    toast(mover === ME ? '💧 상대 전멸! 젤리 부활 · 나 +1' : '💧 내 전멸! 젤리 부활 · 상대 +1', true);
+  };
+  setTimeout(show, delayed ? 2450 : 280);
+}
+
+/* ─────────────────────────── game flow ─────────────────────────── */
+function newGame(){
+  gameToken++;
+  resetItems();
+  bd = placeStart();                  /* 2 mine + 3 theirs, spread inside d~f / 4~6 */
+
+  scMe = 0; scAi = 0; moves = 0;
+  turn = ME; over = false; busy = false; lastMove = null;
+  sharkCell = null; selected = null; previewDir = null; activeItem = null;
+  closeSheet();
+  var junk = board.querySelectorAll('.rush,.spark,.drop,.bitering,.flamep,.combo');
+  for(var q=0;q<junk.length;q++) junk[q].remove();
+  if(chipsEl){ chipsEl.hidden = true; chipsEl.innerHTML = ''; }
+  if(aimSvg) aimSvg.innerHTML = '';
+  if(aimTag) aimTag.style.display = 'none';
+  for(var r=0;r<N;r++)for(var c=0;c<N;c++){
+    var cell = cells[r][c];
+    var j = cell.querySelector('.jelly'); if(j) j.remove();
+    var pg = cell.querySelector('.pjelly'); if(pg) pg.remove();
+    var bg = cell.querySelector('.pvbadge'); if(bg) bg.remove();
+    var ar = cell.querySelector('.barrow'); if(ar) ar.remove();
+    cell.classList.remove('ai-src','ai-dst','sp-center','pvc','sp-mark','sp-missile','shot-center','shootable','last','tapcopy','willflip','aim-sh','aim-mi','aim-fill','aim-path-sh','aim-path-mi');
+  }
+  chargeStart(ME);                    /* my 1st turn (turnNo 1) */
+  setLast('＋ 빈 칸을 한 번 탭하면 바로 착수 · 주위 8칸 상대 젤리가 전염돼요');
+  render();
+  guideForTurn();
+  fit();
+  sfx.start();
+}
+
+function onCellTap(r,c){
+  if(over || busy || turn !== ME || !bd) return;
+  var v = bd[r][c];
+
+  /* 🦈 shark item ON: tap a + cell → 4 direction arrows appear around it */
+  if(activeItem === 'shark'){
+    if(v === 0 && isPlusCell(bd, ME, r, c)){
+      if(!(sharkCell && sharkCell.r === r && sharkCell.c === c)){ sharkCell = {r:r, c:c}; previewDir = null; sfx.sel(); }
+      else if(previewDir){ previewDir = null; sfx.sel(); }   /* tap the centre again → back to the 4-way view */
+      updateClasses(); guideForTurn();
+      return;
+    }
+    sfx.nope();
+    if(v === 0) toast('🦈 내 젤리 옆(8방향 1칸) 빈 + 칸을 탭하세요');
+    else toast('🦈 빈 + 칸을 탭한 뒤 방향 화살표를 탭!');
+    return;
+  }
+
+  /* 🚀 missile item ON: tap my jelly → 4 direction arrows appear around it */
+  if(activeItem === 'missile'){
+    if(v === ME){
+      if(!(selected && selected.r === r && selected.c === c)){ selected = {r:r, c:c}; previewDir = null; sfx.sel(); }
+      else if(previewDir){ previewDir = null; sfx.sel(); }
+      var anyDir = false;
+      for(var i2=0;i2<ATK.length;i2++){
+        var o2 = rayOutcome(bd, ME, r, c, ATK[i2].id);
+        if(o2.flips.length + o2.fills.length){ anyDir = true; break; }
+      }
+      if(!anyDir){ sfx.nope(); toast('🚀 이 젤리에서는 쏠 방향이 없어요 · 다른 내 젤리를 탭'); }
+      updateClasses(); guideForTurn();
+      return;
+    }
+    if(v === AI && selected){
+      var dr = r - selected.r, dc = c - selected.c, dir = null;
+      if(dr === -1 && dc === 0) dir = 'up';
+      else if(dr === 1 && dc === 0) dir = 'down';
+      else if(dr === 0 && dc === -1) dir = 'left';
+      else if(dr === 0 && dc === 1) dir = 'right';
+      if(dir){
+        /* same two-step as a chip: first tap previews this direction, tapping again fires */
+        onDirChip(dir);
+        return;
+      }
+      sfx.nope(); toast('🚀 바로 옆(상하좌우) 상대 젤리 또는 화살표를 탭하세요');
+      return;
+    }
+    sfx.nope();
+    toast(v === 0 ? '🚀 미사일은 이미 놓인 내 젤리에서 발사해요' : '🚀 먼저 내 젤리를 탭하세요');
+    return;
+  }
+
+  /* plain placement: one tap on a + cell places right away (8-around flip), no preview step */
+  if(v === 0){
+    if(isPlusCell(bd, ME, r, c)){
+      var a = placeAction(bd, ME, r, c);
+      if(a){ play(a); return; }
+    }
+    sfx.nope();
+    toast('내 젤리 옆(8방향 1칸) 빈 + 칸에만 착수할 수 있어요');
+    return;
+  }
+  sfx.nope();
+  if(v === ME) toast('빈 + 칸을 한 번 탭하면 바로 착수! · 주위 8칸 상대 젤리가 전염돼요');
+  else toast('빈 + 칸을 탭하세요 · 착수 칸 주위 8칸의 상대 젤리가 전염돼요');
+}
+
+/* tap on a direction arrow chip: the first tap previews that direction only
+   (strong arrow + changed cells + "+N칸 변함"), a second tap on the same chip fires;
+   tapping another chip switches the preview to that side */
+function onDirChip(dir){
+  if(over || busy || turn !== ME || !bd) return;
+  var center = null, mode = null;
+  if(activeItem === 'shark' && sharkCell){ center = sharkCell; mode = 'shark'; }
+  else if(activeItem === 'missile' && selected){ center = selected; mode = 'missile'; }
+  if(!center) return;
+  var ef = dirEffect(mode, center, dir);
+  if(previewDir !== dir){
+    previewDir = dir;
+    if(ef.ok){ sfx.sel(); }
+    else {
+      sfx.nope();
+      toast(mode === 'missile' ? '🚀 이 방향엔 쏠 대상(상대 젤리·빈 칸)이 없어요 · 다른 방향을 고르세요' : '🦈 이 방향은 변할 칸이 없어요 · 다른 방향을 고르세요');
+    }
+    updateClasses(); guideForTurn();
+    return;
+  }
+  /* second tap on the same chip = fire */
+  if(mode === 'shark'){
+    var a = sharkActionAt(bd, ME, center.r, center.c, dir);
+    if(a){ play(a); return; }
+    sfx.nope(); toast('이 방향은 전염될 상대 젤리가 없어요 · 다른 방향/칸을 고르세요');
+    return;
+  }
+  var m = missileActionAt(bd, ME, center.r, center.c, dir);
+  if(m){ play(m); return; }
+  sfx.nope(); toast('이 방향엔 쏠 대상(상대 젤리·빈 칸)이 없어요');
+}
+
+function shake(r,c){
+  var cell = cells[r][c];
+  cell.classList.remove('shake');
+  void cell.offsetWidth;
+  cell.classList.add('shake');
+  setTimeout(function(){ cell.classList.remove('shake'); }, 360);
+}
+
+function animKeysOf(res){
+  var anim = {};
+  for(var i=0;i<res.flipped.length;i++) anim[res.flipped[i]] = 1;
+  return anim;
+}
+
+function play(a){
+  var res = applyAction(bd, a);
+  if(!res) return;
+  sharkCell = null; selected = null; previewDir = null;
+  activeItem = null;
+  if(a.kind === 'place'){
+    commitMove(a, res, ME);
+    return;
+  }
+  /* lock input, clear the live preview marks, then launch the shark / missile */
+  busy = true;
+  updateClasses();
+  var d = ATK_BY_ID[a.dir];
+  var head = res.kind === 'missile' ? '🚀 미사일 발사! ' : '🦈 상어 돌진! ';
+  setStatus(head + d.arrow + ' ' + d.name + (res.kind === 'missile' ? ' 끝까지' : ' ' + SHARK_LINE + '칸'), false, true);
+  statusEl.classList.toggle('missile', res.kind === 'missile');
+  rushAttack(a, res, ME, function(){ commitMove(a, res, ME); });
+}
+
+function commitMove(a, res, who){
+  bd = res.board;
+  lastMove = {r: res.r, c: res.c};
+  if(res.item) spendItem(who, res.item);
+  if(who === ME) scMe += res.gain; else scAi += res.gain;
+  var sv = settleAfter(bd, who);
+  if(sv.bonus){ if(who === ME) scMe += sv.bonus; else scAi += sv.bonus; }
+  render(animKeysOf(res));
+  flashHits(res, res.r, res.c);
+  showCombo(res, res.r, res.c);
+  setLast(attackLine(who === ME ? '나' : 'AI', res));
+  if(sv.revived) reviveNote(sv.revived, who, false);
+
+  moves++;
+  busy = false;
+  if(endReason(bd, moves)){ finish(); return; }
+  advanceTurn();
+}
+
+function advanceTurn(){
+  activeItem = null; sharkCell = null; selected = null; previewDir = null;
+  var next  = other(turn);
+  if(legalActions(bd, next).length === 0){
+    if(legalActions(bd, other(next)).length === 0){ finish(); return; }
+    toast(next === AI ? 'AI가 둘 곳이 없어 패스!' : '내가 둘 곳이 없어 패스');
+    sfx.pass();
+    next = other(next);
+  }
+  turn = next;
+  var beforeS = itemCountOf(turn, 'shark'), beforeM = itemCountOf(turn, 'missile');
+  chargeStart(turn);               /* own-turn counter + item charge */
+  var gotS = itemCountOf(turn, 'shark') > beforeS;
+  var gotM = itemCountOf(turn, 'missile') > beforeM;
+  updateClasses();
+  if(turn === ME){
+    if(gotS || gotM){
+      var msgs = [];
+      if(gotS){ msgs.push('🦈 상어'); restartAnim(itemBtn.shark, 'gain'); }
+      if(gotM){ msgs.push('🚀 미사일'); restartAnim(itemBtn.missile, 'gain'); }
+      toast(msgs.join(' · ') + ' +1 충전!', true);
+    }
+    guideForTurn();
+  }else{
+    setStatus('AI 차례…', true);
+    statusEl.classList.toggle('missile', false);
+    busy = true;
+    aiTurn();
+  }
+}
+
+function finish(){
+  if(over) return;
+  over = true; busy = true;
+  sharkCell = null; selected = null; previewDir = null; activeItem = null;
+  updateClasses();
+  statusEl.classList.remove('pv');
+  setTimeout(showResult, 620);
+}
+
+function showResult(){
+  var cls = scMe>scAi ? 'win' : (scMe<scAi ? 'lose' : 'draw');
+  var title = scMe>scAi ? '승리!' : (scMe<scAi ? '패배' : '무승부');
+  var why = endReason(bd, moves);
+  var whyTxt = why === 'full' ? '보드가 가득 찼어요'
+             : (why === 'stuck' ? '양쪽 다 둘 곳이 없어요'
+             : (why === 'limit' ? MAX_MOVES + '수 상한에 닿았어요' : ''));
+  var sub = '상대 젤리를 바꾼 누적 개수로 겨뤘어요 · ' + whyTxt
+          + (why === 'limit' ? '' : ' · ' + moves + '수')
+          + ' · 보드 ' + count(bd,ME) + ':' + count(bd,AI);
+  if(cls === 'win') sfx.win(); else if(cls === 'lose') sfx.lose(); else sfx.pass();
+
+  var rr = '<div class="rr">'
+    + '<div class="rr-row"><span class="tag">규칙</span>＋ 착수(주변 8칸) · 🦈 상어(3턴마다) · 🚀 미사일(5턴마다)</div>'
+    + '<div class="rr-desc">빈 + 칸을 한 번 탭하면 바로 착수하고 주위 8칸 상대 젤리가 전염돼요. 하단 아이템 버튼을 켜면 상어(주변 8칸 + 3칸 직선)와 미사일(끝까지 + 빈 칸 채움)을 쓸 수 있어요.</div>'
+    + '</div>';
+
+  openSheet(
+    '<div class="res-title ' + cls + '">' + title + '</div>'
+    + '<div class="res-score"><i class="me">' + scMe + '</i><span>:</span><i class="ai">' + scAi + '</i></div>'
+    + '<div class="res-sub">' + sub + '</div>'
+    + rr
+    + '<button class="btn" data-act="again">한 판 더</button>'
+    + '<button class="btn ghost" data-act="close">보드 보기</button>'
+  );
+}
+
+/* ─────────────────────────── AI play-out ─────────────────────────── */
+function markAiAim(a){
+  var src = null, dst = null;
+  function flipRing(keys){
+    for(var i=0;i<keys.length;i++){
+      var jj = cells[(keys[i]/N)|0][keys[i]%N].querySelector('.jelly');
+      if(jj) jj.classList.add('willflip');
+    }
+  }
+  function ray(beam, arrow, cls){
+    for(var i=0;i<beam.length;i++){
+      var key = beam[i], rr = (key/N)|0, cc = key%N, cell = cells[rr][cc];
+      cell.classList.add(cls);
+      var ar = document.createElement('span'); ar.className = 'barrow ai'; ar.textContent = arrow; cell.appendChild(ar);
+    }
+  }
+  if(a.kind === 'missile'){
+    var d = ATK_BY_ID[a.dir];
+    src = {r:a.fr, c:a.fc};
+    var nr = a.fr + d.dr, nc = a.fc + d.dc;
+    dst = inB(nr,nc) ? {r:nr, c:nc} : src;
+    var mo = rayOutcome(bd, AI, a.fr, a.fc, a.dir);
+    ray(mo.beam, d.arrow, 'sp-missile');
+    flipRing(mo.flips);
+  }else if(a.kind === 'shark'){
+    var s = plusSource(bd, AI, a.r, a.c);
+    if(s) src = {r:s[0], c:s[1]};
+    dst = {r:a.r, c:a.c};
+    var so = sharkOutcome(bd, AI, a.r, a.c, a.dir);
+    ray(so.beam, ATK_BY_ID[a.dir].arrow, 'sp-mark');
+    flipRing(so.flips);
+  }else{
+    var s2 = plusSource(bd, AI, a.r, a.c);
+    if(s2) src = {r:s2[0], c:s2[1]};
+    dst = {r:a.r, c:a.c};
+    var po = placeOutcome(bd, AI, a.r, a.c);
+    flipRing(po.flips);
+  }
+  if(src) cells[src.r][src.c].classList.add('ai-src');
+  if(dst) cells[dst.r][dst.c].classList.add('ai-dst');
+}
+
+function clearAiAim(){
+  for(var r=0;r<N;r++)for(var c=0;c<N;c++){
+    var cell = cells[r][c];
+    cell.classList.remove('ai-src','ai-dst','sp-mark','sp-missile');
+    var ar = cell.querySelector('.barrow'); if(ar) ar.remove();
+    var j = cell.querySelector('.jelly'); if(j) j.classList.remove('willflip');
+  }
+}
+
+function aiTurn(){
+  var a = pickAIAction(bd, AI, difficulty);
+  if(!a){ busy = false; advanceTurn(); return; }
+  var token = gameToken;
+  setTimeout(function(){
+    if(token !== gameToken || over) return;
+    markAiAim(a);
+    sfx.sel();
+    setTimeout(function(){
+      if(token !== gameToken || over) return;
+      clearAiAim();
+      execAI(a);
+    }, 640);
+  }, 300);
+}
+
+function execAI(a){
+  var res = applyAction(bd, a);
+  if(!res){ busy = false; advanceTurn(); return; }
+  if(a.kind === 'place'){
+    commitMove(a, res, AI);
+    return;
+  }
+  busy = true;
+  updateClasses();
+  var d = ATK_BY_ID[a.dir];
+  var head = res.kind === 'missile' ? 'AI 미사일 발사! ' : 'AI 상어 돌진! ';
+  setStatus(head + d.arrow + ' ' + d.name + (res.kind === 'missile' ? ' 끝까지' : ' ' + SHARK_LINE + '칸'), true, true);
+  statusEl.classList.toggle('missile', res.kind === 'missile');
+  rushAttack(a, res, AI, function(){ commitMove(a, res, AI); });
+}
+
+/* ─────────────────────────── sheets ─────────────────────────── */
+function openSheet(html){ sheet.innerHTML = html; overlay.hidden = false; }
+function closeSheet(){ overlay.hidden = true; sheet.innerHTML = ''; }
+
+function openRules(){
+  openSheet(
+    '<h2>규칙</h2>'
+    + '<ul>'
+    + '<li><b>기본 착수</b>: 내 젤리와 <b>8방향으로 한 칸 붙은 빈 칸(초록 +)</b>을 한 번 탭하면 <b>바로 착수</b>! 그 칸에 내 젤리가 놓이고 <b>주위 8칸 안의 상대 젤리가 모두 내 젤리로 전염</b>돼요</li>'
+    + '<li><b>🦈 상어</b> (내 차례 3번마다 1개 충전, 최대 2개): 하단 <b>상어 버튼</b>을 눌러 켜고, 빈 + 칸을 탭하면 그 칸 주변에 <b>↑ ↓ ← →</b> 화살표가 퍼져요. <b>화살표를 한 번 탭하면 그 방향 미리보기</b> — 변할 상대 젤리가 민트색으로 표시되고 <b>+N칸 변함</b>이 떠요. <b>같은 화살표를 한 번 더 탭하면 발사</b>! 착수 + 주위 8칸 전염 + 그 방향 3칸 직선 전염! (직선 위의 빈 칸·내 젤리는 그대로 지나가고, 화살표를 다른 걸 탭하면 그쪽 미리보기로 바뀌어요)</li>'
+    + '<li><b>🚀 미사일</b> (내 차례 5번마다 1개 충전, 최대 2개): 하단 <b>미사일 버튼</b>을 켜고 <b>이미 놓인 내 젤리</b>를 탭 → 주변에 뜬 <b>화살표</b>를 한 번 탭하면 그 방향 <b>보드 끝까지</b> 가는 경로가 주황색으로 보여요. 전염될 상대 젤리(실선)와 채워질 빈 칸(점선)을 확인하고 <b>다시 탭하면 발사</b>! 지나간 길의 <b>상대 젤리는 전염</b>되고 <b>빈 칸은 내 젤리로 채워져요</b>. 바로 옆 상대 젤리를 탭해도 그 방향 미리보기가 돼요</li>'
+    + '<li><b>아이템 켜고 끄기</b>: 켜 둔 아이템 버튼을 다시 누르면 취소되고 일반 착수로 돌아가요. 아이템은 실제로 쏠 때만 1개 소모돼요. AI도 같은 규칙으로 충전해서 써요</li>'
+    + '<li><b>시작</b>: 중앙(d~f, 4~6)에 내 젤리 2개, 상대 젤리 3개가 서로 떨어져 놓이고 내가 먼저 둬요</li>'
+    + '<li><b>전멸</b>: 한쪽 젤리가 다 없어지면 끝이 아니라 빈 칸에 1개가 부활해요. 그 대신 전멸시킨 쪽이 <b>+1</b>을 받아요</li>'
+    + '<li><b>승리</b>: 상대 젤리를 <b>가장 많이 바꾼 쪽</b>이 승리! 보드가 가득 차거나, 양쪽 다 둘 곳이 없거나, ' + MAX_MOVES + '수에 닿으면 거기서 끝나요. 난이도(쉬움·보통·어려움)는 AI 실력이에요 — 쉬움은 가끔 큰 수를 놓치고, 어려움은 한 수 앞을 내다봐요</li>'
+    + '</ul>'
+    + '<button class="btn" data-act="close">알겠어요</button>'
+  );
+}
+
+function openRestart(){
+  openSheet(
+    '<h2>새 게임?</h2>'
+    + '<ul><li>지금 판을 접고 새 판으로 다시 시작해요</li></ul>'
+    + '<button class="btn" data-act="again">새로 시작</button>'
+    + '<button class="btn ghost" data-act="close">계속하기</button>'
+  );
+}
+
+/* ─────────────────────────── wiring ─────────────────────────── */
+(function buildBoard(){
+  var corner = document.createElement('div');
+  corner.className = 'lbl';
+  board.appendChild(corner);
+  for(var c0=0;c0<N;c0++){
+    var cl = document.createElement('div');
+    cl.className = 'lbl'; cl.textContent = COLS.charAt(c0);
+    board.appendChild(cl);
+  }
+  for(var r=0;r<N;r++){
+    var rl = document.createElement('div');
+    rl.className = 'lbl'; rl.textContent = (r+1);
+    board.appendChild(rl);
+    cells[r] = [];
+    for(var c=0;c<N;c++){
+      var d = document.createElement('div');
+      d.className = 'cell' + (((r+c)%2) ? ' alt' : '');
+      d.dataset.r = r; d.dataset.c = c;
+      board.appendChild(d);
+      cells[r][c] = d;
+    }
+  }
+})();
+
+board.addEventListener('click', function(e){
+  var chip = e.target.closest ? e.target.closest('.dirchip') : null;
+  if(chip){ onDirChip(chip.dataset.dir); return; }
+  var cell = e.target.closest ? e.target.closest('.cell') : null;
+  if(!cell || !board.contains(cell)) return;
+  onCellTap(+cell.dataset.r, +cell.dataset.c);
+});
+
+itemsEl.addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('button[data-item]') : null;
+  if(!b) return;
+  toggleItem(b.dataset.item);
+});
+
+document.getElementById('btnRules').addEventListener('click', function(){ sfx.sel(); openRules(); });
+document.getElementById('btnNew').addEventListener('click', function(){
+  sfx.sel();
+  var played = (scMe + scAi) > 0 || moves > 0;
+  if(played && !over) openRestart(); else newGame();
+});
+btnSound.addEventListener('click', function(){
+  soundOn = !soundOn;
+  btnSound.classList.toggle('muted', !soundOn);
+  try{ sessionStorage.setItem('jd.sound', soundOn ? '1' : '0'); }catch(e){}
+  if(soundOn) sfx.sel();
+});
+diffEl.addEventListener('click', function(e){
+  var b = e.target.closest('button[data-d]');
+  if(!b) return;
+  difficulty = b.dataset.d;
+  try{ sessionStorage.setItem('jd.diff', difficulty); }catch(e){}
+  Array.prototype.forEach.call(diffEl.children, function(x){ x.classList.toggle('on', x === b); });
+  sfx.sel();
+});
+overlay.addEventListener('click', function(e){
+  var t = e.target.closest('[data-act]');
+  if(t){
+    if(t.dataset.act === 'close') closeSheet();
+    else if(t.dataset.act === 'again') newGame();
+    return;
+  }
+  if(e.target === overlay) closeSheet();
+});
+
+window.addEventListener('resize', fit);
+window.addEventListener('orientationchange', function(){ setTimeout(fit, 120); });
+if(window.ResizeObserver){ new ResizeObserver(fit).observe(bwrap); }
+
+Array.prototype.forEach.call(diffEl.children, function(x){
+  x.classList.toggle('on', x.dataset.d === difficulty);
+});
+btnSound.classList.toggle('muted', !soundOn);
+fit();
+newGame();
+})();
+</script>
+</body>
+</html>
