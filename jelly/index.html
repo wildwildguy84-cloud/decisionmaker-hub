@@ -1333,7 +1333,7 @@ function shakeMissileBtn(){
 function updateItemUI(){
   var idle = !over && !busy && turn === ME && !!bd;
   var plusN = bd ? legalPlacements(bd, ME).length : 0;
-  var canShark = idle && plusN > 0 && itemCountOf(ME, 'shark') > 0 && legalSharks(bd, ME).length > 0;
+  var canShark = idle && plusN > 0 && itemCountOf(ME, 'shark') > 0;
   var canMissile = idle && itemCountOf(ME, 'missile') > 0 && legalMissiles(bd, ME).length > 0;
   var blockedHint = idle && !activeItem && plusN === 0 && canMissile;
   for(var i=0;i<ITEM_IDS.length;i++){
@@ -1396,15 +1396,11 @@ function toggleItem(id){
     return;
   }
   var plusN = legalPlacements(bd, ME).length;
-  if(id === 'shark' && legalSharks(bd, ME).length === 0){
+  if(id === 'shark' && plusN === 0){
     sfx.nope();
-    if(plusN === 0){
-      var canBreak = legalMissiles(bd, ME).length > 0;
-      toast(canBreak ? '🦈 빈 + 칸이 없어 상어는 못 써요! 🚀 미사일로 돌파하세요' : '🦈 빈 + 칸이 없어 지금은 상어를 쓸 수 없어요');
-      if(canBreak) shakeMissileBtn();
-    }else{
-      toast('🦈 지금은 상어로 바꿀 상대 젤리가 없어요');
-    }
+    var canBreak = legalMissiles(bd, ME).length > 0;
+    toast(canBreak ? '🦈 빈 + 칸이 없어 상어는 못 써요! 🚀 미사일로 돌파하세요' : '🦈 빈 + 칸이 없어 지금은 상어를 쓸 수 없어요');
+    if(canBreak) shakeMissileBtn();
     return;
   }
   if(id === 'missile' && legalMissiles(bd, ME).length === 0){
