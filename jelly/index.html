@@ -759,6 +759,104 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .res-stars span:nth-child(2){animation-delay:.12s}
 .res-stars span:nth-child(3){animation-delay:.24s}
 @keyframes starPop{0%{transform:scale(0) rotate(-40deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+
+/* ── title main screen ─────────────────── */
+.brand{cursor:pointer}
+.title-screen{
+  position:fixed;inset:0;z-index:48;display:flex;align-items:center;justify-content:center;
+  padding:calc(env(safe-area-inset-top) + 16px) 22px calc(env(safe-area-inset-bottom) + 18px);
+  background:
+    radial-gradient(72% 46% at 50% 27%, #FFFFFF 0%, rgba(255,255,255,0) 62%),
+    radial-gradient(70% 40% at 102% 102%, #F8E8DF 0%, rgba(248,232,223,0) 62%),
+    radial-gradient(64% 38% at -2% 100%, #E2EDF6 0%, rgba(226,237,246,0) 62%),
+    linear-gradient(180deg,#E8EFF4 0%,#F3F1EA 50%,#F8EEE3 100%);
+  overflow:hidden;animation:titleFade .32s ease both;
+}
+.title-screen[hidden]{display:none!important}
+@keyframes titleFade{0%{opacity:0}100%{opacity:1}}
+.ts-wrap{width:100%;max-width:362px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transform:translateY(-1.8vh)}
+.ts-art{position:relative;width:min(66vw,260px);aspect-ratio:1/1;padding:10px;border-radius:38px;
+  background:linear-gradient(160deg,#FFFFFF 0%,#FFF7EA 100%);
+  box-shadow:0 0 0 2px rgba(255,255,255,.92),0 9px 0 #E8DAC6,0 28px 44px -20px rgba(115,82,46,.42),0 0 46px rgba(255,255,255,.72);
+  transform:rotate(-1.5deg);animation:tsFloat 4.6s ease-in-out infinite}
+.ts-art img{width:100%;height:100%;object-fit:cover;border-radius:29px;display:block;pointer-events:none;-webkit-user-drag:none}
+@keyframes tsFloat{0%,100%{transform:rotate(-1.5deg) translateY(0)}50%{transform:rotate(1deg) translateY(-6px)}}
+.ts-title{margin:22px 0 0;text-align:center;font-family:Jua,Pretendard,sans-serif;font-weight:400;
+  font-size:clamp(42px,12vw,52px);line-height:1;letter-spacing:-1.4px;
+  background:linear-gradient(96deg,#1E7FE8,#4DB5FF 28%,#FF5C93 68%,#D2246B);
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #FFF)}
+.ts-sub{margin:9px 0 0;text-align:center;font-size:12px;font-weight:800;color:#7A6B58;letter-spacing:-.2px}
+.ts-actions{width:100%;margin-top:clamp(22px,4.4vh,38px);display:flex;flex-direction:column;gap:12px}
+.ts-btn{width:100%;min-height:66px;border:0;border-radius:22px;padding:9px 18px 11px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1;
+  font-family:Jua,Pretendard,sans-serif;font-weight:400;transition:transform .08s ease,box-shadow .08s ease}
+.ts-btn .ts-main{font-size:24px;letter-spacing:-.3px}
+.ts-btn small{font-family:Pretendard,sans-serif;font-size:10.5px;font-weight:800;letter-spacing:-.1px;opacity:.9}
+.ts-btn.stage{background:linear-gradient(180deg,#FFC34D,#F58B24);color:#FFF;text-shadow:0 1px 0 rgba(130,55,0,.25);
+  box-shadow:0 6px 0 #C66B12,0 16px 24px -14px rgba(200,100,20,.75),inset 0 1px 0 rgba(255,255,255,.55)}
+.ts-btn.vs{background:linear-gradient(180deg,#A45BF5,#6D22C0);color:#FFF;text-shadow:0 1px 0 rgba(35,5,80,.35);
+  box-shadow:0 6px 0 #4F1595,0 16px 24px -14px rgba(90,30,170,.75),inset 0 1px 0 rgba(255,255,255,.35)}
+.ts-btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(60,30,10,.35)}
+.ts-btn:focus-visible{outline:3px solid #4A1B5E;outline-offset:3px}
+@media (max-height:700px){
+  .ts-wrap{transform:none}
+  .ts-art{width:min(52vw,205px);padding:8px;border-radius:30px}
+  .ts-art img{border-radius:23px}
+  .ts-title{margin-top:14px;font-size:40px}
+  .ts-actions{margin-top:18px;gap:9px}
+  .ts-btn{min-height:58px}
+  .ts-btn .ts-main{font-size:21px}
+}
+
+/* ── board result banner (shown before summary sheet) ── */
+.result-banner{position:absolute;inset:0;z-index:42;display:flex;align-items:center;justify-content:center;
+  pointer-events:none;overflow:hidden}
+.result-banner .rb-card{position:relative;max-width:calc(100% - 18px);padding:19px 20px 17px;border-radius:29px;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,250,241,.97));
+  box-shadow:0 0 0 3px rgba(255,255,255,.92),0 7px 0 #E8DAC6,0 24px 42px -16px rgba(80,45,20,.48),0 0 58px rgba(255,221,152,.55);
+  animation:rbCardIn .48s cubic-bezier(.2,1.55,.35,1) both,rbCardOut .17s ease-in .88s both}
+.result-banner.lose .rb-card{box-shadow:0 0 0 3px rgba(255,255,255,.9),0 7px 0 #E6D0D8,0 24px 42px -16px rgba(80,35,50,.42),0 0 46px rgba(255,210,220,.42)}
+.result-banner.draw .rb-card{box-shadow:0 0 0 3px rgba(255,255,255,.9),0 7px 0 #DFD4EA,0 24px 42px -16px rgba(60,40,90,.4),0 0 46px rgba(220,205,255,.42)}
+.result-banner .rb-text{font-family:Jua,Pretendard,sans-serif;font-weight:400;text-align:center;line-height:1.04;
+  font-size:clamp(25px,7.5vw,36px);letter-spacing:-.7px;white-space:nowrap}
+.result-banner.win .rb-text{background:linear-gradient(180deg,#FFC33D,#FF7A2F 58%,#F02F6E);
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #FFF3D0)}
+.result-banner.lose .rb-text{color:#D63963}
+.result-banner.draw .rb-text{color:#7B5A9A}
+.result-banner .rb-sub{font-size:11.5px;font-weight:800;color:#8A6B50;line-height:1.2;letter-spacing:-.1px}
+.result-banner .rb-stars{display:flex;gap:2px;font-size:21px;line-height:1;letter-spacing:2px;color:#FFB020;text-shadow:0 1px 0 #FFF3C4}
+.result-banner .rb-stars span:nth-child(2){animation-delay:.06s}
+.result-banner .rb-stars span:nth-child(3){animation-delay:.12s}
+.result-banner .rb-stars span{display:inline-block;animation:starPop .48s cubic-bezier(.2,1.6,.4,1) both}
+.result-banner .rb-stars span.off{color:#E1D6C6;text-shadow:none}
+.rb-confetti{position:absolute;left:50%;top:48%;width:7px;height:10px;border-radius:2px;opacity:0;
+  animation:rbConfetti .92s cubic-bezier(.16,.72,.3,1) both}
+@keyframes rbConfetti{
+  0%{transform:translate(-50%,-50%) scale(.2) rotate(0);opacity:0}
+  12%{opacity:.95}
+  100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(var(--rot));opacity:0}
+}
+.rb-spark{position:absolute;font-family:Jua,Pretendard,sans-serif;font-size:18px;line-height:1;color:#FFC43D;
+  text-shadow:0 1px 0 #FFF;animation:rbSpark .95s ease-out both;pointer-events:none}
+.rb-spark.s1{left:-13px;top:-11px;font-size:20px;animation-delay:.12s}
+.rb-spark.s2{right:-15px;top:9px;font-size:14px;color:#FF8FAE;animation-delay:.24s}
+.rb-spark.s3{left:-6px;bottom:4px;font-size:13px;color:#7CC8FF;animation-delay:.18s}
+.rb-spark.s4{right:5px;bottom:-13px;font-size:17px;color:#65D6B2;animation-delay:.3s}
+@keyframes rbSpark{0%{transform:scale(0) rotate(-35deg);opacity:0}30%{transform:scale(1.2) rotate(8deg);opacity:1}100%{transform:scale(.65) rotate(25deg);opacity:0}}
+@keyframes rbCardIn{
+  0%{transform:scale(.38) rotate(-8deg);opacity:0}
+  55%{transform:scale(1.1) rotate(2.5deg);opacity:1}
+  78%{transform:scale(.96) rotate(-2deg)}
+  100%{transform:scale(1) rotate(-1.3deg);opacity:1}
+}
+@keyframes rbCardOut{to{transform:scale(.92) translateY(-7px) rotate(-1.3deg);opacity:0}}
+@media (prefers-reduced-motion: reduce){
+  .title-screen,.ts-art,.result-banner .rb-card,.result-banner .rb-stars span,.rb-confetti,.rb-spark{animation:none}
+  .result-banner .rb-card{opacity:1;transform:rotate(-1.3deg)}
+  .rb-confetti{display:none}
+}
 @media (prefers-reduced-motion: reduce){
   .rush.shark .rushW,.rush.missile .rushW,.bossjelly .bimg{animation:none}
   .jelly.fresh,.jelly.flip{animation-duration:.22s}
@@ -771,11 +869,17 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 <body>
 <div id="app">
   <header>
-    <div class="brand">
+    <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="타이틀 화면으로">
       <h1><img class="heroThumb" src="assets/jelly-hero.webp" width="60" height="60" alt="" decoding="async" fetchpriority="high"><span class="t">젤리대전</span></h1>
       <p id="subTitle">100스테이지</p>
     </div>
     <div class="tools">
+      <button class="ico" id="btnHome" aria-label="타이틀 화면">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M3.8 11.4 12 4.4l8.2 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M5.8 10.2v8.8h4.1v-5.2h4.2V19h4.1v-8.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="currentColor" fill-opacity=".12"/>
+        </svg>
+      </button>
       <button class="ico" id="btnRules" aria-label="규칙">?</button>
       <button class="ico" id="btnSound" aria-label="소리 켜기/끄기">
         <svg class="on-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -849,6 +953,27 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
     <button data-d="easy">쉬움</button>
     <button data-d="normal" class="on">보통</button>
     <button data-d="hard">어려움</button>
+  </div>
+</div>
+
+
+<div id="titleScreen" class="title-screen" hidden>
+  <div class="ts-wrap">
+    <div class="ts-art">
+      <img src="assets/jelly-hero.webp" width="512" height="512" alt="젤리대전 키 비주얼" decoding="async" fetchpriority="high" draggable="false">
+    </div>
+    <h1 class="ts-title">젤리대전</h1>
+    <p class="ts-sub">한 판, 가볍게.</p>
+    <div class="ts-actions">
+      <button type="button" class="ts-btn stage" id="titleStageBtn">
+        <span class="ts-main">🎯 스테이지</span>
+        <small id="titleStageMeta">100 스테이지</small>
+      </button>
+      <button type="button" class="ts-btn vs" id="titleVsBtn">
+        <span class="ts-main">⚔️ 1:1 대전</span>
+        <small>친구와 한 판</small>
+      </button>
+    </div>
   </div>
 </div>
 
@@ -940,6 +1065,11 @@ var bossPos = null, bossEl = null, moveLimit = 0, skillCd = 0;
 var itemsEnabled = {shark:true, missile:true};
 var unlocked = 1, stageStars = {};
 var stageLastResult = null;
+var titleVisible = false;
+var autoFinish = null;
+var resultTimer = null;
+var resultBannerEl = null;
+var RESULT_BANNER_MS = 1050;
 
 try{ if(sessionStorage.getItem('jd.diff')) difficulty = sessionStorage.getItem('jd.diff'); }catch(e){}
 try{ if(sessionStorage.getItem('jd.sound') === '0') soundOn = false; }catch(e){}
@@ -978,6 +1108,12 @@ var bossEmojiEl = document.getElementById('bossEmoji');
 var bossNameEl = document.getElementById('bossName');
 var bossTauntEl = document.getElementById('bossTaunt');
 var bossSkillEl = document.getElementById('bossSkill');
+var titleScreen = document.getElementById('titleScreen');
+var titleStageBtn = document.getElementById('titleStageBtn');
+var titleVsBtn = document.getElementById('titleVsBtn');
+var titleStageMeta = document.getElementById('titleStageMeta');
+var btnHome = document.getElementById('btnHome');
+var brandHome = document.getElementById('brandHome');
 
 var chipsEl = null;
 var aimSvg = null, aimTag = null;
@@ -2634,6 +2770,214 @@ function reviveNote(cell, mover, delayed){
 }
 
 /* ─────────────────────────── game flow ─────────────────────────── */
+
+/* ─────────────────────────── result banner / title ─────────────────────────── */
+function clearResultTimer(){
+  if(resultTimer){ clearTimeout(resultTimer); resultTimer = null; }
+}
+function removeResultBanner(){
+  if(resultBannerEl && resultBannerEl.parentNode) resultBannerEl.parentNode.removeChild(resultBannerEl);
+  resultBannerEl = null;
+  if(appEl) appEl.dataset.resultBanner = '';
+}
+function clearResultPresentation(){
+  clearResultTimer();
+  removeResultBanner();
+}
+function playResultSfx(cls){
+  if(cls === 'win') sfx.win(); else if(cls === 'lose') sfx.lose(); else sfx.pass();
+}
+function showResultBanner(text, cls, opts){
+  opts = opts || {};
+  removeResultBanner();
+  if(!bwrap) return;
+  var el = document.createElement('div');
+  el.id = 'resultBanner';
+  el.className = 'result-banner ' + (cls || 'win');
+  el.setAttribute('role', 'status');
+  el.setAttribute('aria-live', 'assertive');
+  var html = '';
+  /* light confetti: gentle pastel pieces, a bit fewer on a loss */
+  var cols = ['#FFC83D','#FF8FAE','#7CC8FF','#65D6B2','#FFE08A'];
+  var confN = cls === 'win' ? 10 : (cls === 'draw' ? 6 : 4);
+  for(var i=0;i<confN;i++){
+    var ang = (Math.PI * 2) * (i / confN) + (Math.random() - .5) * .5;
+    var dist = 66 + Math.random() * 58;
+    var dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist - 8;
+    html += '<i class="rb-confetti" style="--dx:' + dx.toFixed(0) + 'px;--dy:' + dy.toFixed(0) + 'px;--rot:'
+      + ((Math.random() * 360 - 180) | 0) + 'deg;background:' + cols[i % cols.length]
+      + ';animation-delay:' + (Math.random() * .07).toFixed(2) + 's"></i>';
+  }
+  html += '<div class="rb-card">'
+    + '<span class="rb-spark s1">✦</span><span class="rb-spark s2">✦</span>'
+    + '<span class="rb-spark s3">✦</span><span class="rb-spark s4">✦</span>'
+    + '<div class="rb-text">' + text + '</div>';
+  if(opts.stars){
+    var st = '';
+    for(var k=1;k<=3;k++) st += '<span' + (k <= opts.stars ? '' : ' class="off"') + '>★</span>';
+    html += '<div class="rb-stars">' + st + '</div>';
+  }
+  if(opts.sub) html += '<div class="rb-sub">' + opts.sub + '</div>';
+  html += '</div>';
+  el.innerHTML = html;
+  bwrap.appendChild(el);
+  resultBannerEl = el;
+  if(appEl) appEl.dataset.resultBanner = text;
+}
+function scheduleResultModal(fn){
+  clearResultTimer();
+  resultTimer = setTimeout(function(){
+    resultTimer = null;
+    removeResultBanner();
+    fn();
+  }, RESULT_BANNER_MS);
+}
+function updateTitleMeta(){
+  loadProgress();
+  var n = resumeStage();
+  var hasProgress = n > 1;
+  if(!hasProgress){
+    for(var k in stageStars){ if(stageStars[k] > 0){ hasProgress = true; break; } }
+  }
+  if(titleStageMeta) titleStageMeta.textContent = hasProgress ? ('이어하기 · 스테이지 ' + n) : '100 스테이지';
+}
+function showTitleScreen(){
+  cancelAutoFinish();
+  clearResultPresentation();
+  gameToken++;
+  closeSheet();
+  titleVisible = true;
+  if(titleScreen) titleScreen.hidden = false;
+  if(appEl){
+    appEl.setAttribute('aria-hidden', 'true');
+    appEl.dataset.screen = 'title';
+  }
+  updateTitleMeta();
+}
+function hideTitleScreen(){
+  titleVisible = false;
+  if(titleScreen) titleScreen.hidden = true;
+  if(appEl){
+    appEl.removeAttribute('aria-hidden');
+    appEl.dataset.screen = 'game';
+  }
+}
+function returnToTitleScreen(){
+  sfx.sel();
+  showTitleScreen();
+}
+function enterFromTitle(which){
+  sfx.sel();
+  hideTitleScreen();
+  if(which === 'vs') newGame();
+  else startStage(resumeStage());
+}
+
+/* ─────────────────────────── auto finish cascade ─────────────────────────── */
+function cancelAutoFinish(){
+  if(autoFinish){
+    if(autoFinish.timer) clearTimeout(autoFinish.timer);
+    autoFinish = null;
+  }
+  if(appEl) appEl.dataset.autoFinish = '0';
+}
+function bestAutoPlacement(){
+  if(!bd) return null;
+  var acts = legalPlacements(bd, AI);
+  if(!acts.length) return null;
+  var best = null, bestS = -1e18;
+  for(var i=0;i<acts.length;i++){
+    var sc = scoreAction(bd, AI, acts[i]);
+    if(sc && sc.s > bestS){ bestS = sc.s; best = acts[i]; }
+  }
+  return best || acts[0];
+}
+function doAutoPlace(a){
+  var res = applyAction(bd, a);
+  if(!res) return null;
+  bd = res.board;
+  lastMove = {r: res.r, c: res.c};
+  scAi += res.gain;
+  var wipeGoal = (mode === 'stage' && stageCfg && stageCfg.goal.type === 'wipe');
+  var sv = wipeGoal ? {revived:null, bonus:0} : settleAfter(bd, AI);
+  if(sv.bonus) scAi += sv.bonus;
+  if(mode === 'stage' && stageRule && !ruleRevealed) revealRule();
+  render(animKeysOf(res));
+  flashHits(res, res.r, res.c);
+  burst(res.r, res.c, true);
+  tone(740 + (autoFinish ? (autoFinish.steps % 5) * 55 : 0), .05, 'triangle', 0, .075);
+  setLast(attackLine('AI', res));
+  if(sv.revived) reviveNote(sv.revived, AI, false);
+  moves++;
+  return res;
+}
+function autoFinishStep(){
+  if(!autoFinish) return;
+  var token = autoFinish.token;
+  if(token !== gameToken || over){ cancelAutoFinish(); return; }
+  var endNow = (mode === 'stage') ? stageEndCheck() : endReason(bd, moves);
+  if(endNow){
+    cancelAutoFinish();
+    if(mode === 'stage') finishStage(); else finish();
+    return;
+  }
+  /* A wipe-out revive can hand the player a new + cell; then it is a real turn again. */
+  if(actionsAfterCharge(bd, ME).length > 0){
+    cancelAutoFinish();
+    busy = false;
+    turn = AI;
+    advanceTurn();
+    return;
+  }
+  var a = bestAutoPlacement();
+  if(!a){
+    cancelAutoFinish();
+    busy = false;
+    if(mode === 'stage') finishStage(); else finish();
+    return;
+  }
+  autoFinish.steps++;
+  var res = doAutoPlace(a);
+  if(!res){
+    cancelAutoFinish();
+    busy = false;
+    if(mode === 'stage') finishStage(); else finish();
+    return;
+  }
+  if(autoFinish.steps > ROWS * COLS + 8){
+    cancelAutoFinish();
+    busy = true;
+    if(mode === 'stage') finishStage(); else finish();
+    return;
+  }
+  var endAfter = (mode === 'stage') ? stageEndCheck() : endReason(bd, moves);
+  if(endAfter){
+    cancelAutoFinish();
+    if(mode === 'stage') finishStage(); else finish();
+    return;
+  }
+  if(actionsAfterCharge(bd, ME).length > 0){
+    cancelAutoFinish();
+    busy = false;
+    turn = AI;
+    advanceTurn();
+    return;
+  }
+  autoFinish.timer = setTimeout(autoFinishStep, REDUCE_MOTION ? 90 : 55);
+}
+function startAutoFinish(){
+  if(autoFinish || over || !bd) return;
+  if(mode === 'stage' && !stageCfg) return;
+  busy = true;
+  sharkCell = null; selected = null; previewDir = null; activeItem = null;
+  autoFinish = {token: gameToken, timer: null, steps: 0};
+  if(appEl) appEl.dataset.autoFinish = '1';
+  updateClasses();
+  statusEl.classList.remove('pv', 'blocked', 'missile');
+  setStatus('✨ 자동 마무리…', true, false);
+  autoFinish.timer = setTimeout(autoFinishStep, 110);
+}
+
 function clearBoardVisuals(){
   var junk = board.querySelectorAll('.rush,.spark,.drop,.bitering,.flamep,.combo,.spray,.shock,.minipop');
   for(var q=0;q<junk.length;q++) junk[q].remove();
@@ -2654,6 +2998,9 @@ function clearBoardVisuals(){
 }
 
 function newGame(){
+  cancelAutoFinish();
+  clearResultPresentation();
+  hideTitleScreen();
   mode = 'vs';
   stageCfg = null; stageNo = 0; stageRule = null; ruleRevealed = true;
   bossPos = null; skillCd = 0; moveLimit = 0; stageLastResult = null;
@@ -2881,6 +3228,12 @@ function advanceTurn(){
       if(mode === 'stage'){ finishStage(); } else { finish(); }
       return;
     }
+    /* Player has no + cell and no immediate/pending missile, while AI can still place:
+       cascade the remaining AI + placements quickly instead of passing turn after turn. */
+    if(next === ME && legalPlacements(bd, AI).length > 0){
+      startAutoFinish();
+      return;
+    }
     toast(next === AI ? 'AI 패스' : '내 패스');
     sfx.pass();
     next = other(next);
@@ -2910,22 +3263,28 @@ function advanceTurn(){
 
 function finish(){
   if(over) return;
+  cancelAutoFinish();
+  clearResultPresentation();
   over = true; busy = true;
   sharkCell = null; selected = null; previewDir = null; activeItem = null;
   updateClasses();
   statusEl.classList.remove('pv');
-  setTimeout(showResult, 620);
+  if(toastEl) toastEl.classList.remove('show');
+  var cls = scMe > scAi ? 'win' : (scMe < scAi ? 'lose' : 'draw');
+  var title = scMe > scAi ? '승리!' : (scMe < scAi ? '패배' : '무승부!');
+  showResultBanner(title, cls, {});
+  playResultSfx(cls);
+  scheduleResultModal(showResult);
 }
 
 function showResult(){
   var cls = scMe>scAi ? 'win' : (scMe<scAi ? 'lose' : 'draw');
-  var title = scMe>scAi ? '승리!' : (scMe<scAi ? '패배' : '무승부');
+  var title = scMe>scAi ? '승리!' : (scMe<scAi ? '패배' : '무승부!');
   var why = endReason(bd, moves);
   var whyTxt = why === 'full' ? '보드 가득'
              : (why === 'stuck' ? '둘 곳 없음'
              : (why === 'limit' ? MAX_MOVES + '수 종료' : ''));
   var sub = (whyTxt ? whyTxt + ' · ' : '') + moves + '수 · 보드 ' + count(bd,ME) + ':' + count(bd,AI);
-  if(cls === 'win') sfx.win(); else if(cls === 'lose') sfx.lose(); else sfx.pass();
 
   var rr = '<div class="rr"><div class="rr-row">＋ 착수 · 🦈 상어 · 🚀 미사일</div></div>';
 
@@ -3269,6 +3628,9 @@ function runBossSkill(){
 }
 
 function startStage(n){
+  cancelAutoFinish();
+  clearResultPresentation();
+  hideTitleScreen();
   n = Math.max(1, Math.min(100, n | 0));
   if(!STAGES[n-1]) n = 1;
   mode = 'stage';
@@ -3381,6 +3743,8 @@ function updateBossCard(){
 
 function finishStage(){
   if(over) return;
+  cancelAutoFinish();
+  clearResultPresentation();
   var r = stageEndCheck();
   if(!r){
     var g = stageCfg.goal;
@@ -3394,7 +3758,13 @@ function finishStage(){
   stageLastResult = r;
   updateClasses();
   statusEl.classList.remove('pv');
-  setTimeout(showStageResult, 620);
+  if(toastEl) toastEl.classList.remove('show');
+  var bcls = r.win ? 'win' : 'lose';
+  var btitle = r.win ? ('스테이지 ' + stageNo + ' 클리어!') : '아쉬워요!';
+  var bsub = r.win ? (stageCfg.boss ? '보스 클리어' : '') : '클리어 실패';
+  showResultBanner(btitle, bcls, {sub: bsub, stars: r.win ? stars : 0});
+  playResultSfx(bcls);
+  scheduleResultModal(showStageResult);
 }
 
 function showStageResult(){
@@ -3409,7 +3779,6 @@ function showStageResult(){
   if(r.win){
     for(var i=1;i<=3;i++) starsHtml += '<span' + (i <= r.stars ? '' : ' class="off"') + '>★</span>';
   }
-  if(r.win && r.stars) sfx.win(); else if(!r.win) sfx.lose(); else sfx.pass();
   var btns = '';
   if(r.win && stageNo < 100) btns += '<button class="btn" data-act="next">다음 ' + (stageNo + 1) + ' →</button>';
   btns += '<button class="btn' + (r.win && stageNo < 100 ? ' ghost' : '') + '" data-act="retry">다시</button>';
@@ -3608,6 +3977,15 @@ itemsEl.addEventListener('click', function(e){
   toggleItem(b.dataset.item);
 });
 
+if(btnHome) btnHome.addEventListener('click', returnToTitleScreen);
+if(brandHome){
+  brandHome.addEventListener('click', returnToTitleScreen);
+  brandHome.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); returnToTitleScreen(); }
+  });
+}
+if(titleStageBtn) titleStageBtn.addEventListener('click', function(){ enterFromTitle('stage'); });
+if(titleVsBtn) titleVsBtn.addEventListener('click', function(){ enterFromTitle('vs'); });
 document.getElementById('btnRules').addEventListener('click', function(){ sfx.sel(); openRules(); });
 document.getElementById('btnNew').addEventListener('click', function(){
   sfx.sel();
@@ -3677,13 +4055,19 @@ Array.prototype.forEach.call(diffEl.children, function(x){
 btnSound.classList.toggle('muted', !soundOn);
 fit();
 loadProgress();
-var urlStage = null;
+var urlStage = null, urlMode = null;
 try{
   var qs = new URLSearchParams(location.search);
   var sv2 = qs.get('stage');
   if(sv2 && /^\d+$/.test(sv2)){ var nv = parseInt(sv2, 10); if(nv >= 1 && nv <= 100) urlStage = nv; }
+  var m2 = (qs.get('mode') || '').toLowerCase();
+  if(m2 === 'vs' || m2 === '1v1' || m2 === 'battle' || m2 === 'versus') urlMode = 'vs';
+  else if(m2 === 'stage') urlMode = 'stage';
 }catch(e){}
-if(urlStage) startStage(urlStage); else startStage(resumeStage());
+if(urlStage){ hideTitleScreen(); startStage(urlStage); }
+else if(urlMode === 'vs'){ hideTitleScreen(); newGame(); }
+else if(urlMode === 'stage'){ hideTitleScreen(); startStage(resumeStage()); }
+else { showTitleScreen(); }
 })();
 </script>
 </body>
