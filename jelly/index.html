@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#BEE9FF">
+<meta name="theme-color" content="#EEF1F3">
 <title>젤리대전 — 8×8 젤리 전염 퍼즐 | DecisionMaker</title>
 <meta name="description" content="빈 칸을 한 번 탭하면 주위 8칸의 상대 젤리가 내 젤리로 바뀝니다. 상어·미사일 아이템과 난이도 3단으로 즐기는 8×8 젤리 전염 퍼즐 게임.">
 <meta name="author" content="엉뚱한 개발자">
@@ -74,7 +74,7 @@
 */
 
 *{box-sizing:border-box}
-html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#CBEFFF}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#EEF1F3}
 body{
   font-family:Pretendard,-apple-system,system-ui,"Apple SD Gothic Neo",sans-serif;
   color:#4A1B5E;color-scheme:light;
@@ -82,39 +82,40 @@ body{
   touch-action:manipulation;
 }
 #app{
-  position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);
-  width:min(100%,470px);
-  display:flex;flex-direction:column;gap:5px;
-  padding:calc(env(safe-area-inset-top) + 7px) 9px calc(env(safe-area-inset-bottom) + 7px);
+  position:fixed;top:0;left:50%;transform:translateX(-50%);
+  width:min(100%,470px);height:100vh;height:100dvh;
+  display:flex;flex-direction:column;gap:4px;
+  padding:calc(env(safe-area-inset-top) + 5px) 4px calc(env(safe-area-inset-bottom) + 5px);
   background:
-    radial-gradient(80% 40% at 50% -8%, #FFFFFF 0%, rgba(255,255,255,0) 62%),
-    radial-gradient(70% 45% at 108% 108%, #FFE3F1 0%, rgba(255,227,241,0) 60%),
-    linear-gradient(180deg,#C6EEFF 0%,#E4F8FF 42%,#FFF6E9 100%);
+    radial-gradient(95% 40% at 50% -10%, #FFFFFF 0%, rgba(255,255,255,0) 60%),
+    radial-gradient(85% 44% at 104% 106%, #F8E8DF 0%, rgba(248,232,223,0) 58%),
+    radial-gradient(70% 42% at -6% 100%, #E2EDF6 0%, rgba(226,237,246,0) 60%),
+    linear-gradient(180deg,#E8EFF4 0%,#F2F1EC 46%,#F7EFE7 100%);
 }
 
 /* ── header ─────────────────────────────── */
 header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .brand{min-width:0}
 .brand h1{
-  margin:0;font-family:Jua,Pretendard,sans-serif;font-size:27px;line-height:1;letter-spacing:-.6px;
-  display:flex;align-items:center;gap:6px;
+  margin:0;font-family:Jua,Pretendard,sans-serif;font-size:23px;line-height:1;letter-spacing:-.6px;
+  display:flex;align-items:center;gap:5px;
 }
 .brand h1 .t{
   background:linear-gradient(96deg,#1E7FE8,#4DB5FF 28%,#FF5C93 68%,#D2246B);
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.heroThumb{flex:0 0 auto;width:30px;height:30px;border-radius:9px;object-fit:cover;display:block;
+.heroThumb{flex:0 0 auto;width:24px;height:24px;border-radius:8px;object-fit:cover;display:block;
   box-shadow:0 0 0 1.5px #FFF,0 2px 0 rgba(180,140,205,.55),0 4px 9px -4px rgba(74,27,94,.5),0 0 12px rgba(255,150,200,.35)}
-.brand p{margin:3px 0 0;font-size:10px;font-weight:800;color:#6F5188;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tools{display:flex;gap:6px;flex:0 0 auto}
+.brand p{margin:1px 0 0;font-size:9.5px;line-height:1.15;font-weight:800;color:#7A6B58;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{display:flex;gap:5px;flex:0 0 auto}
 .ico{
-  width:42px;height:42px;border-radius:14px;border:0;padding:0;cursor:pointer;
-  background:linear-gradient(180deg,#FFFFFF,#F3E9FA);color:#6B3A86;
-  display:grid;place-items:center;font-family:Jua,Pretendard,sans-serif;font-size:17px;
-  box-shadow:0 3px 0 #DCCDEA,0 6px 12px -6px rgba(74,27,94,.4),inset 0 1px 0 #FFF;
+  width:36px;height:36px;border-radius:12px;border:0;padding:0;cursor:pointer;
+  background:linear-gradient(180deg,#FFFFFF,#FAF4EA);color:#6B3A86;
+  display:grid;place-items:center;font-family:Jua,Pretendard,sans-serif;font-size:15px;
+  box-shadow:0 3px 0 #E3D8C6,0 6px 12px -6px rgba(92,70,45,.35),inset 0 1px 0 #FFF;
 }
-.ico:active{transform:translateY(2px);box-shadow:0 1px 0 #DCCDEA,inset 0 1px 0 #FFF}
-.ico svg{width:19px;height:19px;display:block}
+.ico:active{transform:translateY(2px);box-shadow:0 1px 0 #E3D8C6,inset 0 1px 0 #FFF}
+.ico svg{width:17px;height:17px;display:block}
 .ico .off-icon{display:none}
 .ico.muted .on-icon{display:none}
 .ico.muted .off-icon{display:block}
@@ -122,28 +123,28 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 /* ── score ──────────────────────────────── */
 .score{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:0 1px}
 .side{display:flex;flex-direction:column;align-items:center;min-width:42px}
-.side b{font-size:23px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums;
+.side b{font-size:20px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums;
   font-family:Barlow Condensed,Pretendard,sans-serif}
 .side b.mine{color:#1B72DB;text-shadow:0 1px 0 #FFF}
 .side b.ai{color:#E02355;text-shadow:0 1px 0 #FFF}
-.side small{font-size:9px;font-weight:800;color:#7A5C92;margin-top:1px}
+.side small{font-size:8.5px;line-height:1.1;font-weight:800;color:#8A7A66;margin-top:0}
 .gauge{
-  flex:1;height:12px;border-radius:99px;overflow:hidden;display:flex;
-  background:#E7DCF3;box-shadow:inset 0 2px 3px rgba(74,27,94,.18);
+  flex:1;height:10px;border-radius:99px;overflow:hidden;display:flex;
+  background:#EDE4D6;box-shadow:inset 0 1px 2px rgba(96,72,44,.22);
 }
 .gauge i{display:block;height:100%}
 .gauge .me{background:linear-gradient(180deg,#7CC8FF,#1E7FE8);transition:width .34s cubic-bezier(.2,.9,.3,1)}
 .gauge .ai{background:linear-gradient(180deg,#FF7FA2,#DE2A5B);flex:1;transition:width .34s cubic-bezier(.2,.9,.3,1)}
 
 /* ── banner (status line + last move line) ── */
-.banner{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;
-  padding:6px 11px 6px;border-radius:14px;
-  background:linear-gradient(180deg,#FFFFFF,#F1F8FF);
-  box-shadow:0 3px 0 #D5E4F0,inset 0 1px 0 #FFF}
-.banner .brow{display:flex;align-items:center;gap:6px;min-width:0}
+.banner{flex:0 0 auto;display:flex;flex-direction:row;align-items:center;gap:8px;min-width:0;min-height:30px;
+  padding:4px 10px;border-radius:12px;
+  background:linear-gradient(180deg,#FFFFFF,#FBF7F0);
+  box-shadow:0 2px 0 #E3D8C6,inset 0 1px 0 #FFF}
+.banner .brow{flex:1 1 auto;display:flex;align-items:center;gap:6px;min-width:0}
 .banner .dot{flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:#1E8BE6;box-shadow:0 0 0 2px rgba(30,139,230,.24)}
 .banner.ai-t .dot{background:#DE2A5B;box-shadow:0 0 0 2px rgba(222,42,91,.22)}
-.banner.pv{background:linear-gradient(180deg,#FFFFFF,#EAF4FF);box-shadow:0 3px 0 #A9C6E6,0 6px 14px -10px rgba(30,127,232,.6),inset 0 1px 0 #FFF}
+.banner.pv{background:linear-gradient(180deg,#FFFFFF,#EFF5FF);box-shadow:0 2px 0 #B9CDE4,0 6px 14px -10px rgba(30,127,232,.6),inset 0 1px 0 #FFF}
 .banner.pv .dot{background:#FFB020;box-shadow:0 0 0 2px rgba(255,176,32,.28)}
 #statusText{flex:1;min-width:0;font-size:12px;font-weight:800;color:#6B4E85;line-height:1.25;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -151,47 +152,51 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .banner.pv #statusText{color:#1565C0}
 .banner.pv.missile #statusText{color:#B4460A}
 .banner:not(.ai-t).missile #statusText{color:#B4460A}
-#lastText{font-size:10.5px;font-weight:800;color:#7A5C92;line-height:1.25;padding-left:12px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lastText{flex:0 1 auto;max-width:46%;font-size:10.5px;font-weight:800;color:#7A6B58;line-height:1.25;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
 #lastText b{color:#5E3A72}
 #lastText.warn{color:#C41E4B}
-.banner.blocked{background:linear-gradient(180deg,#FFF9F0,#FFE8D0);
-  box-shadow:0 3px 0 #F0B27A,0 6px 14px -10px rgba(224,86,28,.65),inset 0 1px 0 #FFF}
+.banner.blocked{background:linear-gradient(180deg,#FFF7EC,#FFE3C4);
+  box-shadow:0 2px 0 #F0B27A,0 6px 14px -10px rgba(224,86,28,.65),inset 0 1px 0 #FFF}
 .banner.blocked .dot{background:#FF8A2B;box-shadow:0 0 0 2px rgba(255,138,43,.3)}
 .banner.blocked #statusText{color:#B4460A;white-space:normal;overflow:visible;line-height:1.3}
 
 /* ── board ──────────────────────────────── */
-#bwrap{flex:1 1 auto;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;margin:1px 0}
+#bwrap{flex:1 1 auto;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;margin:0}
 .board{
-  --cs:38px;--pad:7px;--gap:4px;--lb:14px;
+  --cs:59px;--pad:6px;--gap:3px;
   position:relative;display:grid;
-  grid-template-columns:var(--lb) repeat(8,1fr);
-  grid-template-rows:var(--lb) repeat(8,1fr);
+  grid-template-columns:repeat(6,1fr);
+  grid-template-rows:repeat(8,1fr);
   gap:var(--gap);padding:var(--pad);
-  border-radius:calc(var(--cs)*.5);
-  background:linear-gradient(180deg,#FFFFFF 0%,#FFF6FC 60%,#FDEBFF 100%);
+  border-radius:calc(var(--cs)*.42);
+  background:linear-gradient(180deg,#FFFEFB 0%,#FCF7EE 44%,#F3EADB 100%);
   box-shadow:
-    0 0 0 3px #FFFFFF,
-    0 6px 0 -1px rgba(180,140,205,.35),
-    0 16px 26px -12px rgba(74,27,94,.45),
-    inset 0 2px 0 rgba(255,255,255,.9);
+    inset 0 1.5px 0 rgba(255,255,255,.95),
+    inset 0 -5px 8px -4px rgba(170,146,112,.40),
+    inset 0 0 0 1px rgba(232,220,201,.7),
+    0 1px 0 rgba(255,255,255,.85),
+    0 16px 26px -14px rgba(92,68,40,.48),
+    0 34px 46px -26px rgba(92,68,40,.30);
 }
-.lbl{
-  display:grid;place-items:center;font-family:Barlow Condensed,Pretendard,sans-serif;
-  font-size:calc(var(--cs)*.32);font-weight:800;color:#A78FBC;line-height:1;
+.board::before{
+  content:"";position:absolute;inset:calc(var(--pad) - 1px);border-radius:calc(var(--cs)*.32);
+  background:linear-gradient(180deg,#E9DFCE 0%,#F0E7D9 100%);
+  box-shadow:inset 0 3px 5px rgba(103,80,52,.20),inset 0 -1px 0 rgba(255,255,255,.72);
+  pointer-events:none;z-index:0;
 }
 .cell{
-  position:relative;border-radius:calc(var(--cs)*.3);
-  background:linear-gradient(180deg,#F4EBFF,#EADFFA);
-  box-shadow:inset 0 2px 4px rgba(74,27,94,.13),inset 0 -1px 0 rgba(255,255,255,.9);
+  position:relative;z-index:1;border-radius:calc(var(--cs)*.27);
+  background:linear-gradient(180deg,#FBF6EC 0%,#F4ECDD 100%);
+  box-shadow:inset 0 1.5px 2px rgba(115,88,58,.12),inset 0 -1px 0 rgba(255,255,255,.82),0 1px 0 rgba(255,255,255,.55);
   cursor:pointer;transition:box-shadow .12s;
 }
-.cell.alt{background:linear-gradient(180deg,#EAF4FF,#DCEAFF)}
+.cell.alt{background:linear-gradient(180deg,#F0E6D6 0%,#E9DECC 100%)}
 /* empty floor cells 8-adjacent to one of my jellies: tap once to place right away */
 .cell.tapcopy{animation:tapCopyPulse 2.8s ease-in-out infinite}
 @keyframes tapCopyPulse{
-  0%,100%{box-shadow:inset 0 2px 4px rgba(74,27,94,.13),inset 0 0 0 1.5px rgba(30,139,230,.28)}
-  50%{box-shadow:inset 0 2px 4px rgba(74,27,94,.13),inset 0 0 0 2px rgba(30,139,230,.72)}
+  0%,100%{box-shadow:inset 0 1.5px 2px rgba(115,88,58,.12),inset 0 0 0 1.5px rgba(47,143,232,.26)}
+  50%{box-shadow:inset 0 1.5px 2px rgba(115,88,58,.12),inset 0 0 0 2px rgba(47,143,232,.70)}
 }
 .cell.tapcopy::after{
   position:absolute;inset:0;display:grid;place-items:center;line-height:1;pointer-events:none;
@@ -232,7 +237,7 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .dirchips[hidden]{display:none}
 .dirchip{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;cursor:pointer;
-  width:calc(var(--cs)*1.12);height:calc(var(--cs)*1.12);min-width:44px;min-height:44px;padding:0;border:0;
+  width:calc(var(--cs)*.86);height:calc(var(--cs)*.86);min-width:44px;min-height:44px;padding:0;border:0;
   border-radius:14px;background:linear-gradient(180deg,#FFFFFF,#EFFBF7);color:#0C9C82;
   font-family:Jua,Pretendard,sans-serif;line-height:1;
   box-shadow:0 0 0 2px #0C9C82,0 3px 0 #8FDCCB,0 6px 12px -4px rgba(12,156,130,.55)}
@@ -424,7 +429,7 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 }
 .combo b{
   display:block;font-family:Jua,Pretendard,sans-serif;font-weight:400;
-  font-size:calc(var(--cs)*.78);line-height:1;color:#FFFFFF;
+  font-size:calc(var(--cs)*.66);line-height:1;color:#FFFFFF;
   -webkit-text-stroke:calc(var(--cs)*.075) #F02F6E;paint-order:stroke fill;
   filter:drop-shadow(0 3px 0 rgba(120,20,60,.28));
 }
@@ -448,12 +453,12 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 }
 
 /* ── legend ─────────────────────────────── */
-.legend{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;padding:0 2px;min-width:0}
+.legend{display:none!important;flex:0 0 auto;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;padding:0 2px;min-width:0}
 .legend span{
   display:flex;align-items:center;gap:3px;font-size:10px;font-weight:800;color:#6B4E85;
   background:rgba(255,255,255,.78);border-radius:99px;padding:4px 9px;min-width:0;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  box-shadow:0 1px 0 rgba(180,140,205,.45);
+  box-shadow:0 1px 0 rgba(196,180,158,.5);
 }
 .legend i{font-style:normal;font-family:Jua,Pretendard,sans-serif;font-size:12px;line-height:1;flex:0 0 auto}
 .legend .g i{color:#1B72DB}
@@ -465,27 +470,38 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .items{flex:0 0 auto;display:flex;gap:6px;min-width:0}
 .items.locked .item{filter:saturate(.45);opacity:.72}
 .item{
-  position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:7px;height:54px;padding:0 8px 0 10px;
-  border:0;border-radius:16px;cursor:pointer;font-family:inherit;text-align:left;color:#4A1B5E;
-  background:linear-gradient(180deg,#FFFFFF,#F4ECFF);
-  box-shadow:0 3px 0 #D6C5EA,0 8px 14px -10px rgba(74,27,94,.5),inset 0 1px 0 #FFF;
+  position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:6px;height:56px;padding:0 6px 0 8px;
+  border:0;border-radius:15px;cursor:pointer;font-family:inherit;text-align:left;color:#4A1B5E;
+  background:linear-gradient(180deg,#FFFFFF,#FBF5EB);
+  box-shadow:0 3px 0 #E0D3BF,0 8px 14px -10px rgba(92,68,40,.42),inset 0 1px 0 #FFF;
   transition:transform .08s, box-shadow .12s, background .15s, opacity .15s;
 }
-.item:active{transform:translateY(2px);box-shadow:0 1px 0 #D6C5EA,inset 0 1px 0 #FFF}
+.item:active{transform:translateY(2px);box-shadow:0 1px 0 #E0D3BF,inset 0 1px 0 #FFF}
 .item .iemo{flex:0 0 auto;font-size:23px;line-height:1;filter:drop-shadow(0 2px 2px rgba(74,27,94,.22))}
-.item .iemo.im{width:32px;height:32px;font-size:0;display:block;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
-.item .itxt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
-.item .itxt b{font-size:14px;font-weight:800;line-height:1.15;letter-spacing:-.2px}
-.item .itxt small{font-size:9.5px;font-weight:800;color:#6B4E85;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .iemo.im{width:34px;height:34px;font-size:0;display:block;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.item .itxt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.item .itxt b{font-size:14px;font-weight:800;line-height:1.05;letter-spacing:-.2px}
+.item .itxt small{font-size:10px;font-weight:800;color:#8A7560;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.item .isub{display:flex;align-items:center;gap:5px;min-width:0}
+.item .ibar{flex:1;min-width:12px;height:5px;border-radius:99px;background:#EFE6D6;box-shadow:inset 0 1px 1px rgba(110,85,55,.20);overflow:hidden;display:block}
+.item .ibar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#8FDCCB,#2ED8B6);transition:width .25s}
+.item[data-item="missile"] .ibar i{background:linear-gradient(90deg,#FFC28F,#FF8A2B)}
 .item .icnt{
-  flex:0 0 auto;min-width:40px;padding:4px 2px 3px;border-radius:11px;text-align:center;
-  font-family:Barlow Condensed,Pretendard,sans-serif;font-size:21px;font-weight:800;line-height:1;
-  color:#7A5C92;background:#EFE4FB;font-variant-numeric:tabular-nums;
+  flex:0 0 auto;min-width:38px;padding:4px 2px 3px;border-radius:11px;text-align:center;
+  font-family:Barlow Condensed,Pretendard,sans-serif;font-size:20px;font-weight:800;line-height:1;
+  color:#7A6754;background:#F2EADC;font-variant-numeric:tabular-nums;
 }
 .item.ready .icnt{color:#07695A;background:#CFF5EA;box-shadow:inset 0 0 0 1.5px #8FE1CF}
 .item[data-item="missile"].ready .icnt{color:#8E3404;background:#FFE2C8;box-shadow:inset 0 0 0 1.5px #FFB37A}
 .item.empty .iemo{filter:grayscale(.8);opacity:.6}
 .item.empty .itxt b{color:#6B4E85}
+/* locked stage (no item granted): always visible, dimmed, x0 */
+.item.off{filter:saturate(.25);opacity:.5;cursor:default}
+.item.off .iemo{filter:grayscale(.85)}
+.item.on .ibar{background:rgba(255,255,255,.45)}
+.item.on .ibar i{background:#06302A}
+.item.on[data-item="missile"] .ibar i{background:#481600}
+.item.on .itxt small{color:inherit}
 .item.on{box-shadow:0 3px 0 #089A80,0 0 0 2.5px #FFFFFF,0 8px 18px -4px rgba(12,192,160,.75)}
 .item.on[data-item="shark"]{background:linear-gradient(180deg,#63F7D8,#0CC0A0);color:#06302A}
 .item.on[data-item="shark"] .itxt small{color:#075344}
@@ -566,12 +582,22 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   88%{transform:translateX(-2px)}
 }
 
+/* ── rules sheet: compact icon cards ────── */
+.rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:2px 0 2px}
+.rule-card{display:flex;align-items:center;gap:7px;min-width:0;min-height:44px;padding:6px 8px;border-radius:13px;
+  background:linear-gradient(180deg,#FFFFFF,#FAF4EA);box-shadow:0 2px 0 #E5D9C6,inset 0 0 0 1px #F0E7D8}
+.rule-card .ri{flex:0 0 auto;width:28px;height:28px;display:grid;place-items:center;border-radius:9px;
+  background:#F4ECDD;font-family:Jua,Pretendard,sans-serif;font-size:15px;line-height:1;color:#4A1B5E}
+.rule-card .rt{min-width:0;display:flex;flex-direction:column;gap:1px}
+.rule-card .rt b{font-size:12px;font-weight:800;line-height:1.12;color:#4A1B5E;letter-spacing:-.2px}
+.rule-card .rt span{font-size:10px;font-weight:800;line-height:1.2;color:#7A6B58;letter-spacing:-.2px;white-space:nowrap}
+
 /* ── difficulty ─────────────────────────── */
-.diff{flex:0 0 auto;display:flex;gap:5px;padding:4px;border-radius:16px;
-  background:rgba(255,255,255,.72);box-shadow:0 2px 0 rgba(180,140,205,.45),inset 0 1px 0 #FFF}
+.diff{flex:0 0 auto;display:flex;gap:5px;padding:3px;border-radius:13px;
+  background:rgba(255,255,255,.76);box-shadow:0 2px 0 rgba(196,180,158,.5),inset 0 1px 0 #FFF}
 .diff button{
-  flex:1;height:36px;border:0;border-radius:12px;background:transparent;color:#7A5C92;
-  font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;
+  flex:1;height:30px;border:0;border-radius:10px;background:transparent;color:#7A6B58;
+  font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;
 }
 .diff button.on{
   background:linear-gradient(180deg,#A45BF5,#6D22C0);color:#fff;
@@ -584,8 +610,8 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .overlay[hidden]{display:none}
 .sheet{width:100%;max-width:340px;padding:19px 18px 15px;border-radius:26px;
   max-height:100%;overflow-y:auto;overscroll-behavior:contain;
-  background:linear-gradient(180deg,#FFFFFF,#FBF0FF);
-  box-shadow:0 0 0 3px rgba(255,255,255,.8),0 26px 56px -14px rgba(50,10,70,.6);
+  background:linear-gradient(180deg,#FFFFFF,#FCF6EC);
+  box-shadow:0 0 0 3px rgba(255,255,255,.85),0 26px 56px -14px rgba(70,48,22,.55);
   animation:sheetIn .22s cubic-bezier(.2,1.4,.4,1)}
 @keyframes sheetIn{0%{opacity:0;transform:scale(.92) translateY(8px)}100%{opacity:1;transform:none}}
 .sheet h2{margin:0 0 11px;font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:21px;color:#4A1B5E}
@@ -604,8 +630,8 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   box-shadow:0 4px 0 #1660B8,0 10px 20px -10px rgba(30,127,232,.95);
 }
 .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #1660B8}
-.btn.ghost{background:linear-gradient(180deg,#FFFFFF,#F0E4FA);color:#6B3A86;
-  box-shadow:0 3px 0 #DCCDEA;margin-top:8px}
+.btn.ghost{background:linear-gradient(180deg,#FFFFFF,#FAF4EA);color:#6B3A86;
+  box-shadow:0 3px 0 #E3D8C6;margin-top:8px}
 .res-title{font-family:Jua,Pretendard,sans-serif;font-size:32px;line-height:1;text-align:center;
   margin:0 0 9px;letter-spacing:-.5px}
 .res-title.win{background:linear-gradient(180deg,#FFC33D,#FF7A2F 60%,#F02F6E);
@@ -618,55 +644,56 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .res-score i.ai{color:#E02355}
 .res-score span{font-size:18px;color:#B39BC4}
 .res-sub{text-align:center;font-size:11.5px;color:#7A5C92;margin:2px 0 11px}
-.rr{border-radius:16px;padding:10px 12px;background:#F6EDFF;
-  box-shadow:inset 0 0 0 1.5px #E4D3F5;display:flex;flex-direction:column;gap:7px}
+.rr{border-radius:14px;padding:8px 11px;background:#F8F2E8;
+  box-shadow:inset 0 0 0 1.5px #EDE2CF;display:flex;flex-direction:column;gap:4px}
 .rr-row{display:flex;align-items:baseline;gap:6px;font-size:13px;font-weight:800;color:#4A1B5E}
 .rr-row .tag{font-size:9.5px;letter-spacing:.06em;color:#8A6BA0;min-width:26px}
 .rr-desc{font-size:11px;line-height:1.4;color:#6B4E85;margin:0}
 
 /* ── v5: mode tabs ───────────────────── */
-.modetabs{flex:0 0 auto;display:flex;gap:4px;padding:3px;border-radius:14px;
-  background:rgba(255,255,255,.72);box-shadow:0 2px 0 rgba(180,140,205,.45),inset 0 1px 0 #FFF}
-.modetabs button{flex:1;height:32px;border:0;border-radius:11px;background:transparent;color:#7A5C92;
+.modetabs{flex:0 0 auto;display:flex;gap:4px;padding:2px;border-radius:12px;
+  background:rgba(255,255,255,.76);box-shadow:0 2px 0 rgba(196,180,158,.5),inset 0 1px 0 #FFF}
+.modetabs button{flex:1;height:28px;border:0;border-radius:10px;background:transparent;color:#7A6B58;
   font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;letter-spacing:-.2px}
 .modetabs button.on{background:linear-gradient(180deg,#A45BF5,#6D22C0);color:#fff;
   box-shadow:0 2px 0 #521399,0 5px 10px -6px rgba(109,34,192,.9)}
 .modetabs button[data-mode="stage"].on{background:linear-gradient(180deg,#FFB238,#F07B1D);box-shadow:0 2px 0 #B9560C,0 5px 10px -6px rgba(240,123,29,.9)}
 
 /* ── v5: stage bar ───────────────────── */
-.stagebar{flex:0 0 auto;display:flex;align-items:center;gap:6px;min-width:0}
-.stagebar .sbtn{flex:0 0 auto;height:34px;padding:0 10px;border:0;border-radius:12px;cursor:pointer;
-  background:linear-gradient(180deg,#FFFFFF,#F3E9FA);color:#6B3A86;font-family:inherit;font-size:12px;font-weight:800;
-  box-shadow:0 3px 0 #DCCDEA,inset 0 1px 0 #FFF}
-.stagebar .sbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #DCCDEA}
+.stagebar{flex:0 0 auto;display:flex;align-items:center;gap:5px;min-width:0}
+.stagebar .sbtn{flex:0 0 auto;height:30px;padding:0 8px;border:0;border-radius:10px;cursor:pointer;
+  background:linear-gradient(180deg,#FFFFFF,#FAF4EA);color:#6B3A86;font-family:inherit;font-size:11.5px;font-weight:800;
+  box-shadow:0 2px 0 #E3D8C6,inset 0 1px 0 #FFF}
+.stagebar .sbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #E3D8C6}
 .stagebar .sinfo{flex:1;min-width:0;font-size:12px;font-weight:800;color:#4A1B5E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.8);box-shadow:0 2px 0 rgba(180,140,205,.4)}
+  padding:5px 8px;border-radius:10px;background:rgba(255,255,255,.82);box-shadow:0 2px 0 rgba(196,180,158,.45)}
 .stagebar .sturn{flex:0 0 auto;font-size:11.5px;font-weight:800;color:#8E3404;white-space:nowrap;
-  padding:6px 9px;border-radius:12px;background:#FFE9D2;box-shadow:inset 0 0 0 1.5px #FFC38E}
+  padding:5px 8px;border-radius:10px;background:#FFE9D2;box-shadow:inset 0 0 0 1.5px #FFC38E}
 
 /* ── v5: boss card ───────────────────── */
-.bosscard{flex:0 0 auto;display:flex;align-items:center;gap:8px;min-width:0;padding:6px 10px;border-radius:14px;
+.bosscard{flex:0 0 auto;display:flex;align-items:center;gap:7px;min-width:0;padding:4px 9px;border-radius:12px;
   background:linear-gradient(100deg,#3B1259 0%,#6D22C0 55%,#B4460A 100%);
   box-shadow:0 3px 0 #2A0B42,0 8px 16px -8px rgba(60,10,100,.7),inset 0 1px 0 rgba(255,255,255,.28);
   animation:bossGlow 2.2s ease-in-out infinite}
 @keyframes bossGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
-.bosscard .bemoji{flex:0 0 auto;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:23px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.bosscard .bemoji{flex:0 0 auto;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:21px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
 .bosscard .bemojiImg{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
 .bosscard .btxt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .bosscard .btxt b{font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:14px;line-height:1.1;color:#FFE066;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bosscard .btxt small{font-size:10px;font-weight:800;color:#F3DCFF;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bosscard .btxt small:empty{display:none}
 .bosscard .bskill{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#4A1200;white-space:nowrap;
   padding:5px 8px;border-radius:99px;background:linear-gradient(180deg,#FFE066,#FFB020);box-shadow:0 0 0 1.5px #FFF,0 2px 5px rgba(0,0,0,.35)}
 .bosscard.skill-soon .bskill{animation:skillPulse .6s ease-in-out infinite}
 @keyframes skillPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09);box-shadow:0 0 0 2px #FFF,0 0 14px rgba(255,224,102,.95)}}
 
 /* ── v5: wall cells ──────────────────── */
-.cell.wall{background:linear-gradient(180deg,#C9BBD9,#A892C0);cursor:default;
-  box-shadow:inset 0 2px 4px rgba(40,15,60,.35),inset 0 -2px 0 rgba(255,255,255,.35)}
-.cell.wall::after{content:"";position:absolute;inset:18%;border-radius:22%;
-  background:repeating-linear-gradient(135deg,rgba(255,255,255,.28) 0 3px,rgba(255,255,255,0) 3px 8px);
-  box-shadow:inset 0 0 0 1.5px rgba(74,27,94,.25);pointer-events:none}
-.cell.wall.alt{background:linear-gradient(180deg,#C2B2D4,#9E86B8)}
+.cell.wall{background:linear-gradient(180deg,#E7DFD3 0%,#D7CCBC 55%,#C9BCA9 100%);cursor:default;
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.78),inset 0 -2px 3px rgba(105,84,60,.28),0 1px 0 rgba(255,255,255,.4)}
+.cell.wall::after{content:"";position:absolute;inset:16%;border-radius:26%;
+  background:linear-gradient(160deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.10) 46%,rgba(120,96,66,.10) 100%);
+  box-shadow:inset 0 -1.5px 2px rgba(105,84,60,.20),inset 0 1px 1px rgba(255,255,255,.85);pointer-events:none}
+.cell.wall.alt{background:linear-gradient(180deg,#E1D8CA 0%,#D1C6B5 55%,#C3B6A3 100%)}
 
 /* ── v5: boss jelly on board ─────────── */
 .bossjelly{position:absolute;z-index:7;pointer-events:none;transform:translate(-50%,-50%);display:block;
@@ -746,7 +773,7 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   <header>
     <div class="brand">
       <h1><img class="heroThumb" src="assets/jelly-hero.webp" width="60" height="60" alt="" decoding="async" fetchpriority="high"><span class="t">젤리대전</span></h1>
-      <p id="subTitle">스테이지 모드 · 100스테이지 × 20마다 보스전</p>
+      <p id="subTitle">100스테이지</p>
     </div>
     <div class="tools">
       <button class="ico" id="btnRules" aria-label="규칙">?</button>
@@ -807,13 +834,13 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   <div class="items" id="items" role="group" aria-label="아이템">
     <button class="item" id="itemShark" data-item="shark" type="button" aria-pressed="false">
       <img class="iemo im" src="assets/sprites/item-shark.webp" width="128" height="128" alt="" decoding="async" draggable="false">
-      <span class="itxt"><b>상어</b><small id="subShark">3턴마다 · 다음 2턴</small></span>
+      <span class="itxt"><b>상어</b><span class="isub"><span class="ibar"><i id="barShark"></i></span><small id="subShark">2턴</small></span></span>
       <span class="icnt" id="cntShark">×0</span>
     </button>
     <button class="item" id="itemMissile" data-item="missile" type="button" aria-pressed="false">
-      <span class="ibubble" id="bubbleMissile" aria-hidden="true">🚀 막혔어요! 미사일 사용</span>
+      <span class="ibubble" id="bubbleMissile" aria-hidden="true">🚀 미사일!</span>
       <img class="iemo im" src="assets/sprites/item-missile.webp" width="128" height="128" alt="" decoding="async" draggable="false">
-      <span class="itxt"><b>미사일</b><small id="subMissile">5턴마다 · 다음 4턴</small></span>
+      <span class="itxt"><b>미사일</b><span class="isub"><span class="ibar"><i id="barMissile"></i></span><small id="subMissile">4턴</small></span></span>
       <span class="icnt" id="cntMissile">×0</span>
     </button>
   </div>
@@ -833,11 +860,10 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 
 /* ─────────────────────────── constants ─────────────────────────── */
 /*#ENGINE-CONST-BEGIN*/
-var N = 8, ME = 1, AI = 2;
+var ROWS = 8, COLS = 6, ME = 1, AI = 2;
 var WALL = 9;   /* stage obstacle: never flippable, blocks beams/rays */
 var BOSS = 3;   /* boss stage: roaming un-flippable boss jelly (not counted as AI jelly) */
 var DIRS  = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
-var COLS  = 'abcdefgh';
 
 /*
   Tap-only rules:
@@ -941,6 +967,7 @@ var legendEl = document.querySelector('.legend');
 var itemBtn = { shark: document.getElementById('itemShark'), missile: document.getElementById('itemMissile') };
 var itemCntEl = { shark: document.getElementById('cntShark'), missile: document.getElementById('cntMissile') };
 var itemSubEl = { shark: document.getElementById('subShark'), missile: document.getElementById('subMissile') };
+var itemBarEl = { shark: document.getElementById('barShark'), missile: document.getElementById('barMissile') };
 var subTitle = document.getElementById('subTitle');
 var modeTabs = document.getElementById('modeTabs');
 var stageBar = document.getElementById('stageBar');
@@ -958,13 +985,13 @@ var cells = [];
 
 /* ─────────────────────────── engine ─────────────────────────── */
 /*#ENGINE-CORE-BEGIN*/
-function inB(r,c){ return r>=0 && r<N && c>=0 && c<N; }
-function emptyBoard(){ var b=[]; for(var r=0;r<N;r++){ var row=[]; for(var c=0;c<N;c++) row.push(0); b.push(row); } return b; }
-function cloneBoard(b){ var o=[]; for(var r=0;r<N;r++) o.push(b[r].slice()); return o; }
-function count(b,p){ var n=0; for(var r=0;r<N;r++)for(var c=0;c<N;c++) if(b[r][c]===p) n++; return n; }
+function inB(r,c){ return r>=0 && r<ROWS && c>=0 && c<COLS; }
+function emptyBoard(){ var b=[]; for(var r=0;r<ROWS;r++){ var row=[]; for(var c=0;c<COLS;c++) row.push(0); b.push(row); } return b; }
+function cloneBoard(b){ var o=[]; for(var r=0;r<ROWS;r++) o.push(b[r].slice()); return o; }
+function count(b,p){ var n=0; for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++) if(b[r][c]===p) n++; return n; }
 function isFull(b){
   var filled=0, playable=0;
-  for(var r=0;r<N;r++)for(var c=0;c<N;c++){
+  for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++){
     var v=b[r][c];
     if(v===WALL) continue;
     playable++;
@@ -1007,8 +1034,8 @@ function spendItem(p, id){
 
 /* a + cell is an empty cell 8-way (Chebyshev 1) adjacent to one of p's jellies */
 function plusSource(b, p, r, c){
-  for(var jr=Math.max(0,r-1); jr<=Math.min(N-1,r+1); jr++)
-    for(var jc=Math.max(0,c-1); jc<=Math.min(N-1,c+1); jc++)
+  for(var jr=Math.max(0,r-1); jr<=Math.min(ROWS-1,r+1); jr++)
+    for(var jc=Math.max(0,c-1); jc<=Math.min(COLS-1,c+1); jc++)
       if(b[jr][jc] === p) return [jr,jc];
   return null;
 }
@@ -1017,7 +1044,7 @@ function isPlusCell(b, p, r, c){
 }
 function placeHints(b, p){
   var out = {};
-  for(var r=0;r<N;r++)for(var c=0;c<N;c++) if(isPlusCell(b, p, r, c)) out[r*N+c] = 'copy';
+  for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++) if(isPlusCell(b, p, r, c)) out[r*COLS+c] = 'copy';
   return out;
 }
 
@@ -1026,7 +1053,7 @@ function auraCells(b, p, r, c){
   var opp = other(p), out = [];
   for(var i=0;i<DIRS.length;i++){
     var rr = r + DIRS[i][0], cc = c + DIRS[i][1];
-    if(inB(rr,cc) && b[rr][cc] === opp) out.push(rr*N+cc);
+    if(inB(rr,cc) && b[rr][cc] === opp) out.push(rr*COLS+cc);
   }
   return out;
 }
@@ -1037,13 +1064,13 @@ function sharkBeam(b, p, r, c, dir){
   for(var i=1;i<=SHARK_LINE;i++){
     var rr = r + d.dr*i, cc = c + d.dc*i;
     if(!inB(rr,cc) || b[rr][cc]===WALL || b[rr][cc]===BOSS) break;
-    out.push(rr*N+cc);
+    out.push(rr*COLS+cc);
   }
   return out;
 }
 function sharkLineFlips(b, p, r, c, dir){
   var beam = sharkBeam(b, p, r, c, dir), opp = other(p), out = [];
-  for(var i=0;i<beam.length;i++) if(b[(beam[i]/N)|0][beam[i]%N] === opp) out.push(beam[i]);
+  for(var i=0;i<beam.length;i++) if(b[(beam[i]/COLS)|0][beam[i]%COLS] === opp) out.push(beam[i]);
   return out;
 }
 /* shark item at + cell (r,c) toward dir: 8-around PLUS the 3-cell line, unique */
@@ -1067,19 +1094,19 @@ function placeFlips(b, p, r, c){
   if(!stageRule) return auraCells(b, p, r, c);
   var out = [], seen = {};
   function add(rr, cc){
-    var k = rr*N + cc;
+    var k = rr*COLS + cc;
     if(b[rr][cc] === opp && !seen[k]){ seen[k] = 1; out.push(k); }
   }
   if(stageRule === 'ortho'){
-    if(r>0) add(r-1,c); if(r<N-1) add(r+1,c); if(c>0) add(r,c-1); if(c<N-1) add(r,c+1);
+    if(r>0) add(r-1,c); if(r<ROWS-1) add(r+1,c); if(c>0) add(r,c-1); if(c<COLS-1) add(r,c+1);
     return out;
   }
   if(stageRule === 'diag'){
     /* diagonals only: (-1,-1),(-1,1),(1,-1),(1,1) */
     if(r>0 && c>0) add(r-1,c-1);
-    if(r>0 && c<N-1) add(r-1,c+1);
-    if(r<N-1 && c>0) add(r+1,c-1);
-    if(r<N-1 && c<N-1) add(r+1,c+1);
+    if(r>0 && c<COLS-1) add(r-1,c+1);
+    if(r<ROWS-1 && c>0) add(r+1,c-1);
+    if(r<ROWS-1 && c<COLS-1) add(r+1,c+1);
     return out;
   }
   /* aura first for chain / line */
@@ -1088,7 +1115,7 @@ function placeFlips(b, p, r, c){
   if(stageRule === 'chain'){
     var base = aura.slice();
     for(var a=0;a<base.length;a++){
-      var br = (base[a]/N)|0, bc = base[a]%N;
+      var br = (base[a]/COLS)|0, bc = base[a]%COLS;
       for(var k2=0;k2<DIRS.length;k2++){
         var rr2 = br + DIRS[k2][0], cc2 = bc + DIRS[k2][1];
         if(inB(rr2,cc2)) add(rr2, cc2);
@@ -1099,7 +1126,7 @@ function placeFlips(b, p, r, c){
   if(stageRule === 'line'){
     for(var d1=0; d1<ATK.length; d1++){
       var dv = ATK[d1];
-      for(var st=1; st<N; st++){
+      for(var st=1; st<Math.max(ROWS,COLS); st++){
         var lr = r + dv.dr*st, lc = c + dv.dc*st;
         if(!inB(lr,lc) || b[lr][lc]===WALL || b[lr][lc]===BOSS) break;
         add(lr, lc);
@@ -1119,10 +1146,10 @@ function rayOutcome(b, p, r, c, dir){
   var d = ATK_BY_ID[dir], out = {beam:[], flips:[], fills:[]};
   if(!d) return out;
   var opp = other(p);
-  for(var i=1;i<=N-1;i++){
+  for(var i=1;i<=Math.max(ROWS,COLS);i++){
     var rr = r + d.dr*i, cc = c + d.dc*i;
     if(!inB(rr,cc) || b[rr][cc]===WALL || b[rr][cc]===BOSS) break;
-    var k = rr*N + cc;
+    var k = rr*COLS + cc;
     out.beam.push(k);
     if(b[rr][cc] === opp) out.flips.push(k);
     else if(b[rr][cc] === 0) out.fills.push(k);
@@ -1152,7 +1179,7 @@ function missileActionAt(b, p, fr, fc, dir){
 /* ─────────────────────────── legal actions ─────────────────────────── */
 function legalPlacements(b, p){
   var out = [];
-  for(var r=0;r<N;r++)for(var c=0;c<N;c++){
+  for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++){
     var a = placeAction(b, p, r, c);
     if(a) out.push(a);
   }
@@ -1161,7 +1188,7 @@ function legalPlacements(b, p){
 function legalSharks(b, p){
   var out = [];
   if(itemCountOf(p, 'shark') <= 0) return out;
-  for(var r=0;r<N;r++)for(var c=0;c<N;c++){
+  for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++){
     if(b[r][c] !== 0 || !plusSource(b, p, r, c)) continue;
     for(var d=0;d<ATK.length;d++){
       var a = sharkActionAt(b, p, r, c, ATK[d].id);
@@ -1173,7 +1200,7 @@ function legalSharks(b, p){
 function legalMissiles(b, p){
   var out = [];
   if(itemCountOf(p, 'missile') <= 0) return out;
-  for(var r=0;r<N;r++)for(var c=0;c<N;c++){
+  for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++){
     if(b[r][c] !== p) continue;
     for(var d=0;d<ATK.length;d++){
       var a = missileActionAt(b, p, r, c, ATK[d].id);
@@ -1225,7 +1252,7 @@ function applyPlace(b, a){
   var nb = cloneBoard(b);
   nb[a.r][a.c] = p;
   var flips = placeFlips(b, p, a.r, a.c);
-  for(var i=0;i<flips.length;i++) nb[(flips[i]/N)|0][flips[i]%N] = p;
+  for(var i=0;i<flips.length;i++) nb[(flips[i]/COLS)|0][flips[i]%COLS] = p;
   return {
     board:nb, flipped:flips, aura:flips.slice(), line:[], beam:[], filled:[],
     gain:flips.length, kind:'place', item:null, dir:null, r:a.r, c:a.c
@@ -1243,7 +1270,7 @@ function applyShark(b, a){
   if(!o.flips.length) return null;
   var nb = cloneBoard(b);
   nb[a.r][a.c] = p;
-  for(var i=0;i<o.flips.length;i++) nb[(o.flips[i]/N)|0][o.flips[i]%N] = p;
+  for(var i=0;i<o.flips.length;i++) nb[(o.flips[i]/COLS)|0][o.flips[i]%COLS] = p;
   return {
     board:nb, flipped:o.flips, aura:o.aura, line:o.line, beam:o.beam, filled:[],
     gain:o.flips.length, kind:'shark', item:'shark', dir:a.dir, r:a.r, c:a.c
@@ -1260,8 +1287,8 @@ function applyMissile(b, a){
   var o = rayOutcome(b, p, a.fr, a.fc, a.dir);
   if(!(o.flips.length + o.fills.length)) return null;
   var nb = cloneBoard(b);
-  for(var i=0;i<o.flips.length;i++) nb[(o.flips[i]/N)|0][o.flips[i]%N] = p;
-  for(var j=0;j<o.fills.length;j++) nb[(o.fills[j]/N)|0][o.fills[j]%N] = p;
+  for(var i=0;i<o.flips.length;i++) nb[(o.flips[i]/COLS)|0][o.flips[i]%COLS] = p;
+  for(var j=0;j<o.fills.length;j++) nb[(o.fills[j]/COLS)|0][o.fills[j]%COLS] = p;
   return {
     board:nb, flipped:o.flips, aura:[], line:[], beam:o.beam, filled:o.fills,
     gain:o.flips.length, kind:'missile', item:'missile', dir:a.dir, r:a.fr, c:a.fc, fr:a.fr, fc:a.fc
@@ -1292,7 +1319,7 @@ function oneMoveWipe(b, p){
 */
 function placeStart(){
   var area = [], r, c, i, j, k, t;
-  for(r=3;r<=5;r++) for(c=3;c<=5;c++) area.push([r,c]);
+  for(r=3;r<=5;r++) for(c=2;c<=4;c++) area.push([r,c]);
   var combos = [];
   for(i=0;i<9;i++)for(j=i+1;j<9;j++)for(k=j+1;k<9;k++)
   for(var l=k+1;l<9;l++)for(var m=l+1;m<9;m++)
@@ -1337,7 +1364,7 @@ function placeStart(){
 
   /* never reached in practice — loose layout, still spread as far as the area allows */
   var fb = emptyBoard();
-  fb[3][3] = ME; fb[5][5] = ME; fb[3][5] = AI; fb[5][3] = AI; fb[4][4] = AI;
+  fb[3][2] = ME; fb[5][4] = ME; fb[3][4] = AI; fb[5][2] = AI; fb[4][3] = AI;
   return fb;
 }
 
@@ -1345,10 +1372,10 @@ function placeStart(){
 /* place one jelly of p in the empty cell furthest from the other side */
 function farthestEmpty(b, p){
   var opp = other(p), best = [], bestD = -1;
-  for(var r=0;r<N;r++)for(var c=0;c<N;c++){
+  for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++){
     if(b[r][c] !== 0) continue;
     var d = 99;
-    for(var rr=0;rr<N;rr++)for(var cc=0;cc<N;cc++){
+    for(var rr=0;rr<ROWS;rr++)for(var cc=0;cc<COLS;cc++){
       if(b[rr][cc] !== opp) continue;
       var dd = cheb(r,c,rr,cc);
       if(dd < d) d = dd;
@@ -1477,7 +1504,7 @@ function pickAIAction(b, p, diff){
   for(var q=0;q<scored.length && top.length<5;q++){
     var sa = scored[q].a;
     if(sa.kind !== 'missile'){
-      var ck = sa.kind + ':' + sa.r*N + sa.c;
+      var ck = sa.kind + ':' + sa.r*COLS + sa.c;
       if(seenKey[ck]) continue;
       seenKey[ck] = 1;
     }
@@ -1498,20 +1525,20 @@ function pickAIAction(b, p, diff){
 
 /* ─────────────────────────── v5: stage data (1~100) ─────────────────────────── */
 var MAP_ROWS = {
-  full:      '........|........|........|........|........|........|........|........',
-  mini4:     '########|########|##....##|##....##|##....##|##....##|########|########',
-  mini5:     '########|########|##.....#|##.....#|##.....#|##.....#|##.....#|########',
-  mini6:     '########|#......#|#......#|#......#|#......#|#......#|#......#|########',
-  heart:     '#..##..#|........|........|........|#......#|##....##|###..###|########',
-  diamond:   '###..###|##....##|#......#|........|........|#......#|##....##|###..###',
-  cross:     '##....##|##....##|........|........|........|........|##....##|##....##',
-  crossT:    '###..###|###..###|........|........|........|........|###..###|###..###',
-  star:      '###..###|###..###|........|#......#|##....##|#......#|#..##..#|########',
-  donut:     '##....##|........|..####..|..####..|..####..|..####..|........|##....##',
-  stepping:  '..#..#..|..#..#..|........|###..###|###..###|........|..#..#..|..#..#..',
-  hourglass: '........|#......#|##....##|###..###|###..###|##....##|#......#|........',
-  fortress:  '#.#..#.#|........|........|..####..|..#..#..|..#..#..|........|........',
-  maze:      '........|.###.##.|...#..#.|.#.#..#.|.#.#.##.|.#....#.|.####...|........'
+  full:      '......|......|......|......|......|......|......|......',
+  mini4:     '######|######|#....#|#....#|#....#|#....#|######|######',
+  mini5:     '######|#.....|#.....|#.....|#.....|#.....|######|######',
+  mini6:     '######|......|......|......|......|......|......|######',
+  heart:     '..##..|......|......|......|......|#....#|##..##|######',
+  diamond:   '##..##|#....#|......|......|......|......|#....#|##..##',
+  cross:     '#....#|#....#|......|......|......|......|#....#|#....#',
+  crossT:    '##..##|##..##|......|......|......|......|##..##|##..##',
+  star:      '##..##|##..##|......|#....#|##..##|#....#|..##..|..##..',
+  donut:     '#....#|......|..##..|..##..|..##..|..##..|......|#....#',
+  stepping:  '.#..#.|.#..#.|......|##..##|##..##|......|.#..#.|.#..#.',
+  hourglass: '......|#....#|##..##|##..##|##..##|##..##|#....#|......',
+  fortress:  '.#..#.|......|......|..##..|..#..#|..#..#|......|......',
+  maze:      '......|.###.#|...#..|.#.#.#|.#...#|.###..|......|.#.##.'
 };
 var MAP_NAMES = {
   full:'기본판', mini4:'미니 4×4', mini5:'미니 5×5', mini6:'미니 6×6', heart:'하트', diamond:'다이아몬드',
@@ -1538,32 +1565,32 @@ var STAGES = [
 {n:7,map:'mini6',goal:{type:'score',turns:9},ai:'baby'},{n:8,map:'diamond',goal:{type:'score',turns:9},ai:'baby'},
 {n:9,map:'mini5',goal:{type:'score',turns:9},ai:'baby'},{n:10,map:'mini6',goal:{type:'score',turns:10},ai:'baby'},
 {n:11,map:'heart',goal:{type:'score',turns:10},ai:'baby'},{n:12,map:'diamond',goal:{type:'score',turns:10},ai:'baby'},
-{n:13,map:'mini5',goal:{type:'score',turns:10},ai:'baby'},{n:14,map:'mini6',goal:{type:'score',turns:10},ai:'baby'},
+{n:13,map:'mini5',goal:{type:'score',turns:9},ai:'baby'},{n:14,map:'mini6',goal:{type:'score',turns:10},ai:'baby'},
 {n:15,map:'heart',goal:{type:'score',turns:10},ai:'baby'},{n:16,map:'star',goal:{type:'score',turns:12},ai:'easy'},
 {n:17,map:'cross',goal:{type:'score',turns:11},ai:'easy'},{n:18,map:'donut',goal:{type:'score',turns:10},ai:'easy'},
 {n:19,map:'stepping',goal:{type:'score',turns:10},ai:'easy'},{n:20,map:'donut',goal:{type:'score',turns:14},ai:'normal',boss:'king'},
-{n:21,map:'hourglass',goal:{type:'score',turns:10},ai:'easy'},{n:22,map:'star',goal:{type:'cells',turns:12,cells:14},ai:'easy'},
+{n:21,map:'hourglass',goal:{type:'score',turns:10},ai:'easy'},{n:22,map:'star',goal:{type:'cells',turns:12,cells:12},ai:'easy'},
 {n:23,map:'crossT',goal:{type:'score',turns:10},ai:'easy'},{n:24,map:'fortress',goal:{type:'score',turns:11},ai:'normal'},
-{n:25,map:'cross',goal:{type:'cells',turns:12,cells:15},ai:'normal'},{n:26,map:'donut',goal:{type:'score',turns:11},ai:'normal'},
-{n:27,map:'stepping',goal:{type:'cells',turns:12,cells:14},ai:'normal'},{n:28,map:'hourglass',goal:{type:'score',turns:11},ai:'easy'},
-{n:29,map:'star',goal:{type:'wipe',turns:14},ai:'easy'},{n:30,map:'full',goal:{type:'cells',turns:12,cells:14},ai:'normal'},
+{n:25,map:'cross',goal:{type:'cells',turns:12,cells:12},ai:'normal'},{n:26,map:'donut',goal:{type:'score',turns:11},ai:'normal'},
+{n:27,map:'stepping',goal:{type:'cells',turns:12,cells:10},ai:'normal'},{n:28,map:'hourglass',goal:{type:'score',turns:11},ai:'easy'},
+{n:29,map:'star',goal:{type:'wipe',turns:14},ai:'easy'},{n:30,map:'full',goal:{type:'cells',turns:12,cells:10},ai:'normal'},
 {n:31,map:'fortress',goal:{type:'score',turns:11},ai:'normal'},{n:32,map:'cross',goal:{type:'wipe',turns:14},ai:'normal'},
-{n:33,map:'stepping',goal:{type:'score',turns:11},ai:'normal'},{n:34,map:'donut',goal:{type:'cells',turns:12,cells:14},ai:'normal'},
-{n:35,map:'hourglass',goal:{type:'cells',turns:10,cells:13},ai:'normal'},{n:36,map:'star',goal:{type:'score',turns:12},ai:'easy'},
-{n:37,map:'fortress',goal:{type:'wipe',turns:14},ai:'normal'},{n:38,map:'crossT',goal:{type:'cells',turns:12,cells:14},ai:'normal'},
+{n:33,map:'stepping',goal:{type:'score',turns:11},ai:'normal'},{n:34,map:'donut',goal:{type:'cells',turns:12,cells:13},ai:'normal'},
+{n:35,map:'hourglass',goal:{type:'cells',turns:10,cells:9},ai:'normal'},{n:36,map:'star',goal:{type:'score',turns:12},ai:'easy'},
+{n:37,map:'fortress',goal:{type:'wipe',turns:14},ai:'normal'},{n:38,map:'crossT',goal:{type:'cells',turns:12,cells:11},ai:'normal'},
 {n:39,map:'mini4',goal:{type:'score',turns:10},ai:'easy'},{n:40,map:'cross',goal:{type:'score',turns:12},ai:'baby',boss:'bolt'},
 {n:41,map:'full',goal:{type:'score',turns:10},ai:'easy',items:['shark']},{n:42,map:'diamond',goal:{type:'score',turns:10},ai:'easy',items:['shark']},
 {n:43,map:'cross',goal:{type:'score',turns:10},ai:'easy',items:['shark']},{n:44,map:'heart',goal:{type:'score',turns:11},ai:'normal',items:['shark']},
-{n:45,map:'star',goal:{type:'cells',turns:11,cells:13},ai:'normal',items:['shark']},{n:46,map:'donut',goal:{type:'wipe',turns:14},ai:'easy',items:['shark']},
+{n:45,map:'star',goal:{type:'cells',turns:11,cells:11},ai:'normal',items:['shark']},{n:46,map:'donut',goal:{type:'wipe',turns:14},ai:'easy',items:['shark']},
 {n:47,map:'stepping',goal:{type:'score',turns:11},ai:'easy',items:['shark']},{n:48,map:'hourglass',goal:{type:'score',turns:11},ai:'normal',items:['shark']},
 {n:49,map:'fortress',goal:{type:'score',turns:12},ai:'normal',items:['shark']},{n:50,map:'mini6',goal:{type:'score',turns:10},ai:'easy',items:['shark']},
-{n:51,map:'cross',goal:{type:'cells',turns:12,cells:17},ai:'normal',items:['shark']},{n:52,map:'diamond',goal:{type:'score',turns:11},ai:'easy',items:['shark']},
+{n:51,map:'cross',goal:{type:'cells',turns:12,cells:14},ai:'normal',items:['shark']},{n:52,map:'diamond',goal:{type:'score',turns:11},ai:'easy',items:['shark']},
 {n:53,map:'full',goal:{type:'score',turns:12},ai:'easy',items:['shark','missile']},{n:54,map:'star',goal:{type:'score',turns:12},ai:'normal',items:['shark','missile']},
-{n:55,map:'donut',goal:{type:'score',turns:12},ai:'easy',items:['shark','missile']},{n:56,map:'crossT',goal:{type:'cells',turns:12,cells:15},ai:'normal',items:['shark','missile']},
+{n:55,map:'donut',goal:{type:'score',turns:12},ai:'easy',items:['shark','missile']},{n:56,map:'crossT',goal:{type:'cells',turns:12,cells:12},ai:'normal',items:['shark','missile']},
 {n:57,map:'hourglass',goal:{type:'score',turns:12},ai:'easy',items:['shark','missile']},{n:58,map:'stepping',goal:{type:'score',turns:12},ai:'normal',items:['shark','missile']},
 {n:59,map:'fortress',goal:{type:'score',turns:13},ai:'easy',items:['shark','missile']},{n:60,map:'hourglass',goal:{type:'score',turns:14},ai:'normal',items:['shark'],boss:'sharkking'},
 {n:61,map:'full',goal:{type:'score',turns:12},ai:'easy',items:['shark','missile'],start:{shark:1}},{n:62,map:'star',goal:{type:'score',turns:12},ai:'normal',items:['shark','missile'],start:{missile:1}},
-{n:63,map:'donut',goal:{type:'score',turns:12},ai:'normal',items:['shark','missile'],start:{shark:1,missile:1}},{n:64,map:'fortress',goal:{type:'cells',turns:12,cells:17},ai:'normal',items:['shark','missile'],start:{shark:1}},
+{n:63,map:'donut',goal:{type:'score',turns:12},ai:'normal',items:['shark','missile'],start:{shark:1,missile:1}},{n:64,map:'fortress',goal:{type:'cells',turns:12,cells:13},ai:'normal',items:['shark','missile'],start:{shark:1}},
 {n:65,map:'cross',goal:{type:'wipe',turns:14},ai:'normal',items:['shark','missile'],start:{missile:1}},{n:66,map:'diamond',goal:{type:'score',turns:12},ai:'normal',items:['shark','missile'],start:{shark:1,missile:1}},
 {n:67,map:'stepping',goal:{type:'score',turns:13},ai:'normal',items:['shark','missile']},{n:68,map:'hourglass',goal:{type:'score',turns:13},ai:'normal',items:['shark','missile'],start:{missile:1}},
 {n:69,map:'full',goal:{type:'score',turns:14},ai:'normal',items:['shark','missile'],start:{shark:1,missile:1}},{n:70,map:'maze',goal:{type:'score',turns:14},ai:'normal',items:['shark','missile']},
@@ -1621,11 +1648,11 @@ var sfx = {
 
 /* ─────────────────────────── render ─────────────────────────── */
 function render(animKeys, animDelay){
-  for(var r=0;r<N;r++)for(var c=0;c<N;c++){
+  for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++){
     var cell = cells[r][c], v = bd[r][c];
     var jells = cell.querySelectorAll('.jelly');
     var j = jells[0] || null;
-    var key = r*N + c;
+    var key = r*COLS + c;
     var dly = (animDelay && animDelay[key]) || 0;
     for(var x=1;x<jells.length;x++) jells[x].remove();   /* never keep duplicate jellies in one cell */
     if(v === 0 || v === WALL || v === BOSS){ if(j) j.remove(); continue; }
@@ -1674,7 +1701,7 @@ function hasShootDir(r, c){
 function bestMissileSource(){
   if(!bd) return null;
   var best = null, bestScore = 0;
-  for(var r=0;r<N;r++)for(var c=0;c<N;c++){
+  for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++){
     if(bd[r][c] !== ME) continue;
     var score = 0;
     for(var i=0;i<ATK.length;i++){
@@ -1714,9 +1741,14 @@ function updateItemUI(){
     if(!btn) continue;
     if(!itemsEnabled[id]){
       btn.classList.remove('on','ready','usable','stalled','blocked','empty');
+      btn.classList.add('off');
       btn.setAttribute('aria-pressed','false');
+      if(itemCntEl[id]) itemCntEl[id].textContent = '×0';
+      if(itemBarEl[id]) itemBarEl[id].style.width = '0%';
+      if(itemSubEl[id]) itemSubEl[id].textContent = '';
       continue;
     }
+    btn.classList.remove('off');
     var n = itemCountOf(ME, id);
     var isOn = activeItem === id;
     var canNow = id === 'shark' ? canShark : canMissile;
@@ -1731,18 +1763,14 @@ function updateItemUI(){
     btn.classList.toggle('empty', n <= 0);
     btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
     if(itemCntEl[id]) itemCntEl[id].textContent = '×' + n;
+    var full = n >= it.cap;
+    var until = turnsToCharge(ME, id);
+    if(itemBarEl[id]) itemBarEl[id].style.width = (full ? 100 : Math.round((it.every - until) / it.every * 100)) + '%';
     if(itemSubEl[id]){
-      if(isBlocked){
-        itemSubEl[id].textContent = '👇 눌러서 돌파!';
-      }else if(usable){
-        itemSubEl[id].textContent = '✨ 사용 가능!';
-      }else if(stalled){
-        itemSubEl[id].textContent = (id === 'shark' && plusN === 0) ? '사용 불가 · +칸 없음' : '사용 불가 · 대상 없음';
-      }else if(n >= it.cap){
-        itemSubEl[id].textContent = it.every + '턴마다 · 가득 참';
-      }else{
-        itemSubEl[id].textContent = it.every + '턴마다 · 다음 ' + turnsToCharge(ME, id) + '턴';
-      }
+      if(isBlocked) itemSubEl[id].textContent = '돌파!';
+      else if(full) itemSubEl[id].textContent = '가득';
+      else if(stalled) itemSubEl[id].textContent = (id === 'shark' && plusN === 0) ? '＋칸 없음' : '대상 없음';
+      else itemSubEl[id].textContent = until + '턴';
     }
   }
   if(itemsEl) itemsEl.classList.toggle('locked', !idle);
@@ -1781,20 +1809,20 @@ function toggleItem(id){
   }
   if(itemCountOf(ME, id) <= 0){
     sfx.nope();
-    toast(ITEMS[id].icon + ' ' + ITEMS[id].name + ' 충전 중! ' + turnsToCharge(ME, id) + '턴 뒤에 +1');
+    toast(ITEMS[id].icon + ' ' + turnsToCharge(ME, id) + '턴 뒤 충전');
     return;
   }
   var plusN = legalPlacements(bd, ME).length;
   if(id === 'shark' && plusN === 0){
     sfx.nope();
     var canBreak = legalMissiles(bd, ME).length > 0;
-    toast(canBreak ? '🦈 빈 + 칸이 없어 상어는 못 써요! 🚀 미사일로 돌파하세요' : '🦈 빈 + 칸이 없어 지금은 상어를 쓸 수 없어요');
+    toast(canBreak ? '🦈 ＋칸 없음 · 🚀!' : '🦈 ＋칸 없음');
     if(canBreak) shakeMissileBtn();
     return;
   }
   if(id === 'missile' && legalMissiles(bd, ME).length === 0){
     sfx.nope();
-    toast('🚀 지금은 미사일로 쏠 대상이 없어요');
+    toast('🚀 대상 없음');
     return;
   }
   activeItem = id;
@@ -1839,8 +1867,8 @@ function updateChips(center){
   chipsEl.hidden = false;
   chipsEl.innerHTML = '';
   var cell = cells[center.r][center.c];
-  var cs = cell.offsetWidth;
-  var cx = cell.offsetLeft + cs/2, cy = cell.offsetTop + cs/2;
+  var cw = cell.offsetWidth, ch = cell.offsetHeight, cs = Math.min(cw, ch);
+  var cx = cell.offsetLeft + cw/2, cy = cell.offsetTop + ch/2;
   var bw = board.clientWidth, bh = board.clientHeight;
   var edge = Math.max(cs*.58, 22);
   var missileMode = center.mode === 'missile';
@@ -1848,7 +1876,7 @@ function updateChips(center){
     var d = ATK[i];
     var ef = dirEffect(center.mode, center, d.id);
     var n = ef.flips.length, f = ef.fills.length, ok = ef.ok;
-    var x = cx + d.dc*cs*1.06, y = cy + d.dr*cs*1.06;
+    var x = cx + d.dc*cw*1.06, y = cy + d.dr*ch*1.06;
     x = Math.max(edge, Math.min(bw - edge, x));
     y = Math.max(edge, Math.min(bh - edge, y));
     var b = document.createElement('button');
@@ -1886,7 +1914,8 @@ function updateAimLayer(center, mode, selDir){
   aimSvg.setAttribute('height', bh);
   aimSvg.innerHTML = '';
 
-  var cs = cells[center.r][center.c].offsetWidth;
+  var ccell = cells[center.r][center.c];
+  var cw = ccell.offsetWidth, ch = ccell.offsetHeight, cs = Math.min(cw, ch);
   var c0 = cellCenter(center.r, center.c);
   var out = '';
   for(var i=0;i<ATK.length;i++){
@@ -1894,15 +1923,15 @@ function updateAimLayer(center, mode, selDir){
     if(selDir && d.id !== selDir) continue;
     var ef = dirEffect(mode, center, d.id);
     var col = ef.ok ? (mode === 'missile' ? '#E0561C' : '#0C9C82') : '#9A8AA8';
-    var sx = c0.x + d.dc*cs*.55, sy = c0.y + d.dr*cs*.55;
+    var sx = c0.x + d.dc*cw*.55, sy = c0.y + d.dr*ch*.55;
     var tipX, tipY;
     if(ef.beam.length){
       var lastKey = ef.beam[ef.beam.length-1];
-      var lp = cellCenter((lastKey/N)|0, lastKey%N);
-      tipX = lp.x + d.dc*cs*.36; tipY = lp.y + d.dr*cs*.36;
+      var lp = cellCenter((lastKey/COLS)|0, lastKey%COLS);
+      tipX = lp.x + d.dc*cw*.36; tipY = lp.y + d.dr*ch*.36;
     }else{
       /* board edge right ahead: a short stub arrow pointing at the wall */
-      tipX = c0.x + d.dc*cs*.94; tipY = c0.y + d.dr*cs*.94;
+      tipX = c0.x + d.dc*cw*.94; tipY = c0.y + d.dr*ch*.94;
     }
     var adx = tipX - sx, ady = tipY - sy, adist = Math.sqrt(adx*adx + ady*ady);
     var hl = Math.min(cs*.42, adist*.6), hw = Math.max(cs*.15, hl*.72);
@@ -1930,9 +1959,9 @@ function updateAimLayer(center, mode, selDir){
     var ef2 = dirEffect(mode, center, selDir);
     var midIdx = Math.floor((ef2.beam.length - 1) / 2);
     var midKey = ef2.beam[midIdx];
-    var mp = cellCenter((midKey/N)|0, midKey%N);
+    var mp = cellCenter((midKey/COLS)|0, midKey%COLS);
     /* sit beside the ray, not on it: try the two sides and keep the one inside the board */
-    var off = cs*1.25, ppx = -d2.dr, ppy = d2.dc;
+    var off = d2.dc ? ch*1.25 : cw*1.25, ppx = -d2.dr, ppy = d2.dc;
     var ax = mp.x + ppx*off, ay = mp.y + ppy*off;
     var bx2 = mp.x - ppx*off, by2 = mp.y - ppy*off;
     var mgx = 34, mgy = 14;
@@ -1954,18 +1983,18 @@ function updateAimLayer(center, mode, selDir){
 function updateLegend(){
   if(!legAEl || !legBEl) return;
   if(activeItem === 'shark'){
-    legAEl.className = 'g'; legAEl.innerHTML = '<i>🦈</i>빈 ＋ 칸 → 방향 화살표';
-    legBEl.className = 'g'; legBEl.innerHTML = previewDir ? '<i>✓</i>같은 화살표 한 번 더 탭 → 발사!' : '<i>1</i>화살표 탭=미리보기 → 2 다시 탭=발사';
+    legAEl.className = 'g'; legAEl.innerHTML = '<i>🦈</i>＋칸 탭';
+    legBEl.className = 'g'; legBEl.innerHTML = previewDir ? '<i>✓</i>다시 탭 = 발사' : '<i>→</i>방향 탭';
   }else if(activeItem === 'missile'){
-    legAEl.className = 'm'; legAEl.innerHTML = '<i>🚀</i>내 젤리 → 방향 화살표';
-    legBEl.className = 'm'; legBEl.innerHTML = previewDir ? '<i>✓</i>같은 화살표 한 번 더 탭 → 발사!' : '<i>1</i>화살표 탭=미리보기 → 2 다시 탭=발사';
+    legAEl.className = 'm'; legAEl.innerHTML = '<i>🚀</i>내 젤리 탭';
+    legBEl.className = 'm'; legBEl.innerHTML = previewDir ? '<i>✓</i>다시 탭 = 발사' : '<i>→</i>방향 탭';
   }else{
-    legAEl.className = 'g'; legAEl.innerHTML = '<i>+</i>빈 칸 한 번 탭 → 바로 착수';
+    legAEl.className = 'g'; legAEl.innerHTML = '<i>+</i>탭해서 착수';
     if(mode === 'stage' && stageRule && ruleRevealed){
       var rr = RULES[stageRule];
-      legBEl.className = 'p'; legBEl.innerHTML = '<i>' + rr.icon + '</i>' + rr.name + ' · ' + rr.short;
+      legBEl.className = 'p'; legBEl.innerHTML = '<i>' + rr.icon + '</i>' + rr.name;
     }else{
-      legBEl.className = 'p'; legBEl.innerHTML = '<i>8칸</i>주변 상대 젤리 전염';
+      legBEl.className = 'p'; legBEl.innerHTML = '<i>8칸</i>전염';
     }
   }
 }
@@ -2003,8 +2032,8 @@ function updateClasses(){
   }
   board.style.setProperty('--aimA', selDir ? '1' : '.5');
 
-  for(var r=0;r<N;r++)for(var c=0;c<N;c++){
-    var cell = cells[r][c], key = r*N + c, v = bd[r][c];
+  for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++){
+    var cell = cells[r][c], key = r*COLS + c, v = bd[r][c];
     cell.classList.remove('ai-src', 'ai-dst');
     var oldArrow = cell.querySelector('.barrow'); if(oldArrow) oldArrow.remove();
     var isWall = (v === WALL);
@@ -2081,21 +2110,17 @@ function setLast(html, warn){
 }
 function attackLine(who, res){
   var d = res.dir ? ATK_BY_ID[res.dir] : null;
-  if(res.kind === 'place'){
-    return '방금: ' + who + ' ＋ 착수 · 주변 ' + res.gain + '개 전염';
-  }
-  if(res.kind === 'shark'){
-    return '방금: ' + who + ' 🦈 상어 ' + d.arrow + ' · 주변 8칸 + 3칸 (' + res.gain + '개 전염)';
-  }
-  var fills = (res.filled && res.filled.length) ? ' · +빈칸 ' + res.filled.length : '';
-  return '방금: ' + who + ' 🚀 미사일 ' + d.arrow + ' 끝까지 (' + res.gain + '개 전염' + fills + ')';
+  if(res.kind === 'place') return who + ' ＋ ' + res.gain;
+  if(res.kind === 'shark') return who + ' 🦈 ' + d.arrow + ' +' + res.gain;
+  var fills = (res.filled && res.filled.length) ? ' · +' + res.filled.length : '';
+  return who + ' 🚀 ' + d.arrow + ' +' + res.gain + fills;
 }
 
-var GUIDE_PLACE = '＋ 빈 칸 한 번 탭 → 바로 착수! · 주변 8칸 전염';
-var GUIDE_SHARK_IDLE = '🦈 상어: 빈 ＋ 칸을 탭하세요';
-var GUIDE_MISSILE_IDLE = '🚀 미사일: 내 젤리를 탭하세요';
-var GUIDE_SHARK_PICK = '🦈 화살표 탭 = 미리보기 · 다시 탭 = 발사';
-var GUIDE_MISSILE_PICK = '🚀 화살표 탭 = 미리보기 · 다시 탭 = 발사';
+var GUIDE_PLACE = '＋ 탭해서 착수';
+var GUIDE_SHARK_IDLE = '🦈 빈 ＋ 칸 탭';
+var GUIDE_MISSILE_IDLE = '🚀 내 젤리 탭';
+var GUIDE_SHARK_PICK = '🦈 방향 화살표 탭';
+var GUIDE_MISSILE_PICK = '🚀 방향 화살표 탭';
 var blockedShown = false;
 function guideForTurn(){
   if(over || turn !== ME) return;
@@ -2106,8 +2131,8 @@ function guideForTurn(){
       if(previewDir){
         var efS = dirEffect('shark', sharkCell, previewDir);
         var dS = ATK_BY_ID[previewDir];
-        if(efS.ok) setStatus('🦈 ' + dS.arrow + ' ' + efS.n + '칸 변함 · 다시 탭하면 발사!', false, true);
-        else setStatus('🦈 ' + dS.arrow + ' 0칸 변함 · 이 방향은 변할 칸이 없어요', false, true);
+        if(efS.ok) setStatus('🦈 ' + dS.arrow + ' +' + efS.n + ' · 다시 탭!', false, true);
+        else setStatus('🦈 ' + dS.arrow + ' 0칸', false, true);
       }else{
         setStatus(GUIDE_SHARK_PICK, false, true);
       }
@@ -2122,19 +2147,15 @@ function guideForTurn(){
       if(previewDir){
         var efM = dirEffect('missile', selected, previewDir);
         var dM = ATK_BY_ID[previewDir];
-        if(efM.ok){
-          var brk = [];
-          if(efM.flips.length) brk.push('전염' + efM.flips.length);
-          if(efM.fills.length) brk.push('빈칸' + efM.fills.length);
-          setStatus('🚀 ' + dM.arrow + ' ' + efM.n + '칸 변함(' + brk.join('·') + ') · 다시 탭!', false, true);
-        }else setStatus('🚀 ' + dM.arrow + ' 0칸 변함 · 이 방향엔 쏠 대상이 없어요', false, true);
+        if(efM.ok) setStatus('🚀 ' + dM.arrow + ' +' + efM.n + ' · 다시 탭!', false, true);
+        else setStatus('🚀 ' + dM.arrow + ' 0칸', false, true);
       }else{
         var any = false;
         for(var i=0;i<ATK.length;i++){
           var efA = dirEffect('missile', selected, ATK[i].id);
           if(efA.ok){ any = true; break; }
         }
-        setStatus(any ? GUIDE_MISSILE_PICK : '🚀 이 젤리엔 쏠 방향이 없어요 · 다른 젤리 탭', false, true);
+        setStatus(any ? GUIDE_MISSILE_PICK : '🚀 다른 젤리 탭', false, true);
       }
     }else{
       setStatus(GUIDE_MISSILE_IDLE, false, false);
@@ -2142,7 +2163,7 @@ function guideForTurn(){
     return;
   }
   if(isBlockedNow()){
-    setStatus('빈 + 칸이 없어요! 아래 🚀 미사일을 눌러 돌파하세요', false, false);
+    setStatus('🚀 미사일!', false, false);
     statusEl.classList.add('blocked');
     if(!blockedShown){ blockedShown = true; setTimeout(shakeMissileBtn, 80); }
     return;
@@ -2154,17 +2175,17 @@ function guideForTurn(){
 /* ─────────────────────────── visual fit ─────────────────────────── */
 function fit(){
   var w = bwrap.clientWidth, h = bwrap.clientHeight;
-  var s = Math.max(240, Math.min(w, h) - 2);
-  var pad = Math.max(4, Math.round(s*.019));
-  var gap = Math.max(2, Math.round(s*.011));
-  var lb  = Math.max(11, Math.round(s*.038));
-  var cs  = (s - pad*2 - gap*8 - lb) / 8;
-  board.style.width = s + 'px';
-  board.style.height = s + 'px';
+  var bw = Math.max(240, w), bh = Math.max(240, h);
+  var m = Math.min(bw, bh);
+  var pad = Math.max(4, Math.round(m*.013));
+  var gap = Math.max(2, Math.round(m*.007));
+  board.style.width = bw + 'px';
+  board.style.height = bh + 'px';
   board.style.setProperty('--pad', pad+'px');
   board.style.setProperty('--gap', gap+'px');
-  board.style.setProperty('--lb',  lb+'px');
-  board.style.setProperty('--cs',  cs+'px');
+  var cw = (bw - pad*2 - gap*(COLS-1)) / COLS;
+  var ch = (bh - pad*2 - gap*(ROWS-1)) / ROWS;
+  board.style.setProperty('--cs', Math.min(cw, ch) + 'px');
   if(activeItem && (sharkCell || selected)) updateClasses();
   if(mode === 'stage' && bossPos) renderBoss();
 }
@@ -2198,8 +2219,8 @@ function showCombo(res, tr, tc){
   if(!total && !filled) return;
 
   burst(tr,tc,true);
-  for(var j=0;j<res.flipped.length;j++) burst((res.flipped[j]/N)|0, res.flipped[j]%N, false);
-  for(var j2=0;j2<filled;j2++) burst((res.filled[j2]/N)|0, res.filled[j2]%N, false);
+  for(var j=0;j<res.flipped.length;j++) burst((res.flipped[j]/COLS)|0, res.flipped[j]%COLS, false);
+  for(var j2=0;j2<filled;j2++) burst((res.filled[j2]/COLS)|0, res.filled[j2]%COLS, false);
 
   var el = document.createElement('div');
   el.className = 'combo';
@@ -2352,13 +2373,13 @@ function animDelaysFor(res){
   for(var i=0;i<(res.flipped||[]).length;i++) keys.push(res.flipped[i]);
   for(var j=0;j<(res.filled||[]).length;j++) keys.push(res.filled[j]);
   keys.sort(function(a, b){
-    var ar=(a/N)|0, ac=a%N, br=(b/N)|0, bc=b%N;
+    var ar=(a/COLS)|0, ac=a%COLS, br=(b/COLS)|0, bc=b%COLS;
     var da=Math.max(Math.abs(ar-cx),Math.abs(ac-cy)), db=Math.max(Math.abs(br-cx),Math.abs(bc-cy));
     if(da !== db) return da - db;
     return Math.atan2(ar-cy, ac-cx) - Math.atan2(br-cy, bc-cx);
   });
   for(var k=0;k<keys.length;k++){
-    var rr=(keys[k]/N)|0, cc=keys[k]%N;
+    var rr=(keys[k]/COLS)|0, cc=keys[k]%COLS;
     var d=Math.max(Math.abs(rr-cx), Math.abs(cc-cy));
     delays[keys[k]] = Math.max(0, d-1)*200 + k*46;
   }
@@ -2371,7 +2392,7 @@ function infectAnchor(res){
   if(res.kind === 'missile'){ cx = res.fr; cy = res.fc; }
   var best = null, bd = -1;
   for(var i=0;i<(res.flipped||[]).length;i++){
-    var k = res.flipped[i], r=(k/N)|0, c=k%N;
+    var k = res.flipped[i], r=(k/COLS)|0, c=k%COLS;
     var d = Math.max(Math.abs(r-cx), Math.abs(c-cy));
     if(d > bd){ bd = d; best = {r:r, c:c}; }
   }
@@ -2387,7 +2408,7 @@ function playInfectFx(res, who, delays){
   var tMax = 0;
   for(var i=0;i<keys.length;i++){
     (function(k){
-      var r=(k/N)|0, c=k%N;
+      var r=(k/COLS)|0, c=k%COLS;
       var t = (delays && delays[k]) || 0;
       if(t > tMax) tMax = t;
       setTimeout(function(){
@@ -2431,7 +2452,7 @@ function rushAttack(a, res, who, done){
   var beam = res.beam || [];
   var sr = isMissile ? a.fr : a.r, sc = isMissile ? a.fc : a.c;
   var path = [{r:sr, c:sc}];
-  for(var i=0;i<beam.length;i++) path.push({r:(beam[i]/N)|0, c:beam[i]%N});
+  for(var i=0;i<beam.length;i++) path.push({r:(beam[i]/COLS)|0, c:beam[i]%COLS});
   var startP = cellCenter(sr, sc);
   var endP = cellCenter(path[path.length-1].r, path[path.length-1].c);
   var cs = startP.w;
@@ -2470,7 +2491,7 @@ function rushAttack(a, res, who, done){
       (function(k, idx){
         setTimeout(function(){
           if(myToken !== gameToken) return;
-          var ar = (k/N)|0, ac = k%N;
+          var ar = (k/COLS)|0, ac = k%COLS;
           biteRing(ar, ac, ringCls);
           splash(ar, ac, true, pal);
           flipCellVisual(ar, ac, who);
@@ -2514,7 +2535,7 @@ function rushAttack(a, res, who, done){
   var span = Math.max(1, path.length - 1);
   for(var k=1;k<path.length;k++){
     (function(idx){
-      var rr = path[idx].r, cc = path[idx].c, key = rr*N + cc;
+      var rr = path[idx].r, cc = path[idx].c, key = rr*COLS + cc;
       var t = Math.max(28, Math.round(DUR * (idx - 0.35) / span));
       setTimeout(function(){
         if(myToken !== gameToken) return;
@@ -2589,12 +2610,12 @@ function flashHits(res, tr, tc){
   if(res.flipped) keys = keys.concat(res.flipped);
   if(res.filled) keys = keys.concat(res.filled);
   if(res.beam) keys = keys.concat(res.beam);
-  keys.push(tr*N + tc);
+  keys.push(tr*COLS + tc);
   var seen = {};
   for(var i=0;i<keys.length;i++){
     var k = keys[i];
     if(seen[k]) continue; seen[k] = 1;
-    var cell = cells[(k/N)|0][k%N];
+    var cell = cells[(k/COLS)|0][k%COLS];
     cell.classList.remove('shapehit');
     void cell.offsetWidth;
     cell.classList.add('shapehit');
@@ -2607,7 +2628,7 @@ function reviveNote(cell, mover, delayed){
   var show = function(){
     burst(cell[0], cell[1], true);
     sfx.copy();
-    toast(mover === ME ? '💧 상대 전멸! 젤리 부활 · 나 +1' : '💧 내 전멸! 젤리 부활 · 상대 +1', true);
+    toast(mover === ME ? '💧 상대 전멸 +1' : '💧 내 전멸 · AI +1', true);
   };
   setTimeout(show, delayed ? 2450 : 280);
 }
@@ -2620,7 +2641,7 @@ function clearBoardVisuals(){
   if(chipsEl){ chipsEl.hidden = true; chipsEl.innerHTML = ''; }
   if(aimSvg) aimSvg.innerHTML = '';
   if(aimTag) aimTag.style.display = 'none';
-  for(var r=0;r<N;r++)for(var c=0;c<N;c++){
+  for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++){
     var cell = cells[r][c];
     var j = cell.querySelector('.jelly'); if(j) j.remove();
     var pg = cell.querySelector('.pjelly'); if(pg) pg.remove();
@@ -2651,7 +2672,7 @@ function newGame(){
   clearBoardVisuals();
   chargeStart(ME);                    /* my 1st turn (turnNo 1) */
   syncModeUI();
-  setLast('＋ 빈 칸을 한 번 탭하면 바로 착수 · 주위 8칸 상대 젤리가 전염돼요');
+  setLast('＋ 빈 칸 탭 = 착수');
   render();
   guideForTurn();
   fit();
@@ -2661,11 +2682,11 @@ function newGame(){
 function onCellTap(r,c){
   if(over || busy || turn !== ME || !bd) return;
   var v = bd[r][c];
-  if(v === WALL){ sfx.nope(); toast('🧱 벽 칸에는 놓을 수 없어요!'); return; }
+  if(v === WALL){ sfx.nope(); toast('🧱 벽!'); return; }
   if(v === BOSS){
     sfx.nope();
     var bsX = (stageCfg && stageCfg.boss) ? BOSSES[stageCfg.boss] : null;
-    toast((bsX ? bsX.emoji + ' ' + bsX.name : '보스') + '은(는) 직접 잡을 수 없어요! 점수로 이기세요');
+    toast((bsX ? bsX.emoji : '👑') + ' 못 잡음 · 점수로!');
     return;
   }
 
@@ -2678,8 +2699,8 @@ function onCellTap(r,c){
       return;
     }
     sfx.nope();
-    if(v === 0) toast('🦈 내 젤리 옆(8방향 1칸) 빈 + 칸을 탭하세요');
-    else toast('🦈 빈 + 칸을 탭한 뒤 방향 화살표를 탭!');
+    if(v === 0) toast('🦈 빈 ＋ 칸 탭');
+    else toast('🦈 ＋칸 → 화살표');
     return;
   }
 
@@ -2693,7 +2714,7 @@ function onCellTap(r,c){
         var o2 = rayOutcome(bd, ME, r, c, ATK[i2].id);
         if(o2.flips.length + o2.fills.length){ anyDir = true; break; }
       }
-      if(!anyDir){ sfx.nope(); toast('🚀 이 젤리에서는 쏠 방향이 없어요 · 다른 내 젤리를 탭'); }
+      if(!anyDir){ sfx.nope(); toast('🚀 다른 젤리 탭'); }
       updateClasses(); guideForTurn();
       return;
     }
@@ -2708,11 +2729,11 @@ function onCellTap(r,c){
         onDirChip(dir);
         return;
       }
-      sfx.nope(); toast('🚀 바로 옆(상하좌우) 상대 젤리 또는 화살표를 탭하세요');
+      sfx.nope(); toast('🚀 화살표 탭');
       return;
     }
     sfx.nope();
-    toast(v === 0 ? '🚀 미사일은 이미 놓인 내 젤리에서 발사해요' : '🚀 먼저 내 젤리를 탭하세요');
+    toast('🚀 내 젤리 탭');
     return;
   }
 
@@ -2724,8 +2745,8 @@ function onCellTap(r,c){
       return;
     }
     sfx.nope();
-    if(v === ME) toast('🚀 이 젤리에서는 쏠 방향이 없어요 · 다른 내 젤리를 탭하세요');
-    else toast('빈 + 칸이 없어요! 아래 🚀 미사일을 눌러 돌파하세요');
+    if(v === ME) toast('🚀 다른 젤리 탭');
+    else toast('🚀 미사일!');
     shakeMissileBtn();
     return;
   }
@@ -2737,12 +2758,11 @@ function onCellTap(r,c){
       if(a){ play(a); return; }
     }
     sfx.nope();
-    toast('내 젤리 옆(8방향 1칸) 빈 + 칸에만 착수할 수 있어요');
+    toast('＋ 칸에만 착수!');
     return;
   }
   sfx.nope();
-  if(v === ME) toast('빈 + 칸을 한 번 탭하면 바로 착수! · 주위 8칸 상대 젤리가 전염돼요');
-  else toast('빈 + 칸을 탭하세요 · 착수 칸 주위 8칸의 상대 젤리가 전염돼요');
+  toast('＋ 칸 탭!');
 }
 
 /* tap on a direction arrow chip: the first tap previews that direction only
@@ -2760,7 +2780,7 @@ function onDirChip(dir){
     if(ef.ok){ sfx.sel(); }
     else {
       sfx.nope();
-      toast(mode === 'missile' ? '🚀 이 방향엔 쏠 대상(상대 젤리·빈 칸)이 없어요 · 다른 방향을 고르세요' : '🦈 이 방향은 변할 칸이 없어요 · 다른 방향을 고르세요');
+      toast(mode === 'missile' ? '🚀 다른 방향!' : '🦈 다른 방향!');
     }
     updateClasses(); guideForTurn();
     return;
@@ -2769,12 +2789,12 @@ function onDirChip(dir){
   if(mode === 'shark'){
     var a = sharkActionAt(bd, ME, center.r, center.c, dir);
     if(a){ play(a); return; }
-    sfx.nope(); toast('이 방향은 전염될 상대 젤리가 없어요 · 다른 방향/칸을 고르세요');
+    sfx.nope(); toast('🦈 다른 방향!');
     return;
   }
   var m = missileActionAt(bd, ME, center.r, center.c, dir);
   if(m){ play(m); return; }
-  sfx.nope(); toast('이 방향엔 쏠 대상(상대 젤리·빈 칸)이 없어요');
+  sfx.nope(); toast('🚀 다른 방향!');
 }
 
 function shake(r,c){
@@ -2804,8 +2824,7 @@ function play(a){
   busy = true;
   updateClasses();
   var d = ATK_BY_ID[a.dir];
-  var head = res.kind === 'missile' ? '🚀 미사일 발사! ' : '🦈 상어 돌진! ';
-  setStatus(head + d.arrow + ' ' + d.name + (res.kind === 'missile' ? ' 끝까지' : ' ' + SHARK_LINE + '칸'), false, true);
+  setStatus((res.kind === 'missile' ? '🚀 ' : '🦈 ') + d.arrow + (res.kind === 'missile' ? ' 끝' : ' +' + SHARK_LINE), false, true);
   statusEl.classList.toggle('missile', res.kind === 'missile');
   rushAttack(a, res, ME, function(){ commitMove(a, res, ME); });
 }
@@ -2862,7 +2881,7 @@ function advanceTurn(){
       if(mode === 'stage'){ finishStage(); } else { finish(); }
       return;
     }
-    toast(next === AI ? 'AI가 둘 곳이 없어 패스!' : '내가 둘 곳이 없어 패스');
+    toast(next === AI ? 'AI 패스' : '내 패스');
     sfx.pass();
     next = other(next);
   }
@@ -2878,7 +2897,7 @@ function advanceTurn(){
       var msgs = [];
       if(gotS){ msgs.push('🦈 상어'); restartAnim(itemBtn.shark, 'gain'); }
       if(gotM){ msgs.push('🚀 미사일'); restartAnim(itemBtn.missile, 'gain'); }
-      toast(msgs.join(' · ') + ' +1 충전!', true);
+      toast(msgs.join(' · ') + ' +1', true);
     }
     guideForTurn();
   }else{
@@ -2902,18 +2921,13 @@ function showResult(){
   var cls = scMe>scAi ? 'win' : (scMe<scAi ? 'lose' : 'draw');
   var title = scMe>scAi ? '승리!' : (scMe<scAi ? '패배' : '무승부');
   var why = endReason(bd, moves);
-  var whyTxt = why === 'full' ? '보드가 가득 찼어요'
-             : (why === 'stuck' ? '양쪽 다 둘 곳이 없어요'
-             : (why === 'limit' ? MAX_MOVES + '수 상한에 닿았어요' : ''));
-  var sub = '상대 젤리를 바꾼 누적 개수로 겨뤘어요 · ' + whyTxt
-          + (why === 'limit' ? '' : ' · ' + moves + '수')
-          + ' · 보드 ' + count(bd,ME) + ':' + count(bd,AI);
+  var whyTxt = why === 'full' ? '보드 가득'
+             : (why === 'stuck' ? '둘 곳 없음'
+             : (why === 'limit' ? MAX_MOVES + '수 종료' : ''));
+  var sub = (whyTxt ? whyTxt + ' · ' : '') + moves + '수 · 보드 ' + count(bd,ME) + ':' + count(bd,AI);
   if(cls === 'win') sfx.win(); else if(cls === 'lose') sfx.lose(); else sfx.pass();
 
-  var rr = '<div class="rr">'
-    + '<div class="rr-row"><span class="tag">규칙</span>＋ 착수(주변 8칸) · 🦈 상어(3턴마다) · 🚀 미사일(5턴마다)</div>'
-    + '<div class="rr-desc">빈 + 칸을 한 번 탭하면 바로 착수하고 주위 8칸 상대 젤리가 전염돼요. 하단 아이템 버튼을 켜면 상어(주변 8칸 + 3칸 직선)와 미사일(끝까지 + 빈 칸 채움)을 쓸 수 있어요.</div>'
-    + '</div>';
+  var rr = '<div class="rr"><div class="rr-row">＋ 착수 · 🦈 상어 · 🚀 미사일</div></div>';
 
   openSheet(
     '<div class="res-title ' + cls + '">' + title + '</div>'
@@ -2966,14 +2980,14 @@ function goalText(cfg){
 }
 function goalShort(cfg){
   var g = cfg.goal;
-  if(g.type === 'cells') return '젤리 ' + g.cells + '칸';
-  if(g.type === 'wipe') return '전멸 승부';
-  return g.turns + '턴 점수';
+  if(g.type === 'cells') return '🔥 ' + g.cells + '칸';
+  if(g.type === 'wipe') return '💥 전멸';
+  return '🎯 점수';
 }
 
 function stageOpenCells(mapId){
   var m = MAPS[mapId], out = [];
-  for(var r=0;r<N;r++) for(var c=0;c<N;c++) if(m[r].charAt(c) === '.') out.push([r,c]);
+  for(var r=0;r<ROWS;r++) for(var c=0;c<COLS;c++) if(m[r].charAt(c) === '.') out.push([r,c]);
   return out;
 }
 var stageStartCache = {};
@@ -2992,7 +3006,7 @@ function pickStageStart(cfg){
   var map = MAPS[cfg.map];
   function baseBoard(){
     var b = emptyBoard();
-    for(var r=0;r<N;r++) for(var c=0;c<N;c++) if(map[r].charAt(c) === '#') b[r][c] = WALL;
+    for(var r=0;r<ROWS;r++) for(var c=0;c<COLS;c++) if(map[r].charAt(c) === '#') b[r][c] = WALL;
     return b;
   }
   function spreadOk(arr, minSp){
@@ -3028,8 +3042,8 @@ function pickStageStart(cfg){
   var bossCell = null;
   if(cfg.boss){
     var used = {};
-    best.me.concat(best.ai).forEach(function(p){ used[p[0]*N+p[1]] = 1; });
-    var cands = open.filter(function(p){ return !used[p[0]*N+p[1]]; });
+    best.me.concat(best.ai).forEach(function(p){ used[p[0]*COLS+p[1]] = 1; });
+    var cands = open.filter(function(p){ return !used[p[0]*COLS+p[1]]; });
     cands.sort(function(p1,p2){
       var d1 = Math.min(cheb(p1[0],p1[1],best.me[0][0],best.me[0][1]), cheb(p1[0],p1[1],best.me[1][0],best.me[1][1]));
       var d2 = Math.min(cheb(p2[0],p2[1],best.me[0][0],best.me[0][1]), cheb(p2[0],p2[1],best.me[1][0],best.me[1][1]));
@@ -3089,8 +3103,8 @@ function revealRule(){
   if(ruleRevealed || !stageRule) return;
   ruleRevealed = true;
   var r = RULES[stageRule];
-  toast('❓ 히든 규칙 공개: ' + r.icon + ' ' + r.name + ' — ' + r.desc, true);
-  setLast('❓ 히든 규칙: ' + r.icon + ' <b>' + r.name + '</b> — ' + r.desc);
+  toast('❓ ' + r.icon + ' ' + r.name + ' · ' + r.short, true);
+  setLast('❓ ' + r.icon + ' <b>' + r.name + '</b>');
   updateStageBar();
   updateLegend();
   sfx.combo();
@@ -3100,7 +3114,7 @@ function revealRule(){
 function bossEatStep(b, from, maxSteps){
   var sr = from.r, sc = from.c;
   var q = [[sr,sc]], prev = {}, seen = {}, head = 0;
-  seen[sr*N+sc] = 1;
+  seen[sr*COLS+sc] = 1;
   var target = null, targetFrom = null;
   while(head < q.length && !target){
     var cur = q[head++], cr = cur[0], cc = cur[1];
@@ -3109,16 +3123,16 @@ function bossEatStep(b, from, maxSteps){
       if(!inB(nr,nc)) continue;
       var v = b[nr][nc];
       if(v === ME){ target = [nr,nc]; targetFrom = [cr,cc]; break; }
-      if(v === 0 && !seen[nr*N+nc]){ seen[nr*N+nc] = 1; prev[nr*N+nc] = cr*N+cc; q.push([nr,nc]); }
+      if(v === 0 && !seen[nr*COLS+nc]){ seen[nr*COLS+nc] = 1; prev[nr*COLS+nc] = cr*COLS+cc; q.push([nr,nc]); }
     }
   }
   var moveTo = [sr, sc], eaten = null;
   if(target){
     var chain = [targetFrom];
-    var key = targetFrom[0]*N + targetFrom[1];
+    var key = targetFrom[0]*COLS + targetFrom[1];
     while(prev[key] !== undefined){
       var pk = prev[key];
-      chain.push([(pk/N)|0, pk%N]);
+      chain.push([(pk/COLS)|0, pk%COLS]);
       key = pk;
     }
     chain.reverse();                     /* start ... targetFrom */
@@ -3138,7 +3152,7 @@ function bossEatStep(b, from, maxSteps){
 }
 function pickBossSkillCells(b, n){
   var list = [];
-  for(var r=0;r<N;r++) for(var c=0;c<N;c++) if(b[r][c] === ME) list.push([r,c]);
+  for(var r=0;r<ROWS;r++) for(var c=0;c<COLS;c++) if(b[r][c] === ME) list.push([r,c]);
   var k = Math.min(n, Math.max(0, list.length - 1));
   for(var i=list.length-1;i>0;i--){ var j=(Math.random()*(i+1))|0; var t=list[i]; list[i]=list[j]; list[j]=t; }
   return list.slice(0, k);
@@ -3179,7 +3193,7 @@ function runBossRoam(){
   var to = {r: step.to[0], c: step.to[1]};
   busy = true;
   updateClasses();
-  setStatus(bs.emoji + ' ' + bs.name + ' 이동 중…', true, false);
+  setStatus(bs.emoji + ' ' + bs.name, true, false);
   if(to.r !== from.r || to.c !== from.c){
     bd[from.r][from.c] = 0;
     bd[to.r][to.c] = BOSS;
@@ -3196,8 +3210,8 @@ function runBossRoam(){
       biteRing(er, ec, 'boss');
       splash(er, ec, true, ['#FFD34E','#FFE066','#FFF3B0','#FF9E6B']);
       if(bossEl) restartAnim(bossEl, 'chomp');
-      toast(bs.emoji + ' ' + bs.name + '이 내 젤리 1개를 먹어치웠어요! 냠냠', true);
-      setLast('방금: ' + bs.emoji + ' ' + bs.name + ' 🍬 내 젤리 1개 먹방!', true);
+      toast(bs.emoji + ' 냠냠 -1', true);
+      setLast(bs.emoji + ' 냠냠 -1', true);
       sfx.copy();
       setTimeout(function(){
         if(token !== gameToken) return;
@@ -3207,7 +3221,7 @@ function runBossRoam(){
       }, 520);
     }else{
       busy = false;
-      toast(bs.emoji + ' ' + bs.name + '이 다가오고 있어요…');
+      toast(bs.emoji + ' 다가옴…');
       if(stageEndCheck()){ finishStage(); return; }
       advanceTurn();
     }
@@ -3223,7 +3237,7 @@ function runBossSkill(){
   updateClasses();
   if(bossEl) restartAnim(bossEl, 'skillcast');
   var boomCls = (bs.id === 'bomber');
-  setStatus(bs.emoji + ' ' + bs.name + ' 스킬 발동! ' + bs.skillName + '!', true, true);
+  setStatus(bs.skillIcon + ' ' + bs.skillName + '!', true, true);
   for(var i=0;i<hits.length;i++){
     var cell = cells[hits[i][0]][hits[i][1]];
     cell.classList.remove('struck','boom');
@@ -3232,8 +3246,8 @@ function runBossSkill(){
     cell.classList.add('struck');
     burst(hits[i][0], hits[i][1], true);
   }
-  toast(bs.emoji + ' ' + bs.name + '의 ' + bs.skillName + '! 내 젤리 ' + hits.length + '개가 사라졌어요!', true);
-  setLast('방금: ' + bs.emoji + ' ' + bs.name + ' ' + bs.skillIcon + ' ' + bs.skillName + ' · 내 젤리 ' + hits.length + '개 제거!', true);
+  toast(bs.skillIcon + ' ' + bs.skillName + ' -' + hits.length, true);
+  setLast(bs.skillIcon + ' ' + bs.skillName + ' -' + hits.length, true);
   sfx.combo();
   setTimeout(function(){
     if(token !== gameToken) return;
@@ -3283,7 +3297,7 @@ function startStage(n){
   skillCd = (bs0 && bs0.skillEvery) ? bs0.skillEvery : 0;
   var map = MAPS[cfg.map];
   bd = emptyBoard();
-  for(var r=0;r<N;r++) for(var c=0;c<N;c++) if(map[r].charAt(c) === '#') bd[r][c] = WALL;
+  for(var r=0;r<ROWS;r++) for(var c=0;c<COLS;c++) if(map[r].charAt(c) === '#') bd[r][c] = WALL;
   var ps = pickStageStart(cfg);
   bd[ps.me[0][0]][ps.me[0][1]] = ME; bd[ps.me[1][0]][ps.me[1][1]] = ME;
   for(var q=0;q<3;q++) bd[ps.ai[q][0]][ps.ai[q][1]] = AI;
@@ -3296,8 +3310,8 @@ function startStage(n){
   chargeStart(ME);
   syncModeUI();
   render();
-  var gline = '🎯 ' + goalText(cfg) + (stageRule ? ' · ❓ 히든 규칙이 있어요!' : '');
-  if(bs0) gline = bs0.emoji + ' ' + bs0.name + ' 등장! · ' + goalText(cfg);
+  var gline = goalShort(cfg) + (stageRule ? ' · ❓' : '');
+  if(bs0) gline = bs0.emoji + ' ' + bs0.name;
   setLast(gline);
   guideForTurn();
   updateStageBar();
@@ -3317,14 +3331,11 @@ function syncModeUI(){
   }
   if(stageBar) stageBar.hidden = !isStage;
   if(diffEl) diffEl.hidden = isStage;
-  var showShark = isStage ? !!(stageCfg && stageCfg.items && stageCfg.items.indexOf('shark') >= 0) : true;
-  var showMissile = isStage ? !!(stageCfg && stageCfg.items && stageCfg.items.indexOf('missile') >= 0) : true;
-  if(itemBtn.shark) itemBtn.shark.hidden = !showShark;
-  if(itemBtn.missile) itemBtn.missile.hidden = !showMissile;
-  if(itemsEl) itemsEl.hidden = !(showShark || showMissile);
-  if(subTitle) subTitle.textContent = isStage
-    ? '스테이지 모드 · 100스테이지 × 20마다 보스전'
-    : '빈 칸 한 번 탭 → 바로 착수 · 8칸 전염 × 상어·미사일';
+  /* 상어·미사일 버튼은 모든 스테이지·1:1에서 항상 노출. 초반 미해금 스테이지는 ×0 흐림 상태로만 둔다. */
+  if(itemBtn.shark) itemBtn.shark.hidden = false;
+  if(itemBtn.missile) itemBtn.missile.hidden = false;
+  if(itemsEl) itemsEl.hidden = false;
+  if(subTitle) subTitle.textContent = isStage ? '100스테이지' : '1:1 대전';
   updateBossCard();
 }
 
@@ -3333,10 +3344,11 @@ function updateStageBar(){
   var g = stageCfg.goal;
   var used = Math.ceil(moves / 2);
   var left = Math.max(0, g.turns - used);
-  stageInfo.textContent = '스테이지 ' + stageNo + ' · ' + MAP_NAMES[stageCfg.map] + ' · ' + goalShort(stageCfg) + ((stageCfg.rule && !ruleRevealed) ? ' · ❓' : '');
-  if(g.type === 'cells') stageTurn.textContent = '칸 ' + count(bd, ME) + '/' + g.cells + ' · ' + left + '턴';
-  else if(g.type === 'wipe') stageTurn.textContent = '상대 ' + count(bd, AI) + '개 · ' + left + '턴';
-  else stageTurn.textContent = '남은 턴 ' + left;
+  var ruleTag = stageCfg.rule ? (ruleRevealed ? ' · ' + RULES[stageCfg.rule].icon + ' ' + RULES[stageCfg.rule].name : ' · ❓') : '';
+  stageInfo.textContent = '스테이지 ' + stageNo + ' · ' + MAP_NAMES[stageCfg.map] + ruleTag;
+  if(g.type === 'cells') stageTurn.textContent = '🔥 ' + count(bd, ME) + '/' + g.cells + ' · ⏱' + left;
+  else if(g.type === 'wipe') stageTurn.textContent = '💥 ' + count(bd, AI) + ' · ⏱' + left;
+  else stageTurn.textContent = '🎯 점수 · ⏱' + left;
 }
 
 function updateBossCard(){
@@ -3353,12 +3365,12 @@ function updateBossCard(){
     bossEmojiEl.innerHTML = '<img class="bemojiImg" src="' + (BOSS_SPRITES[bs.id] || '') + '" width="128" height="128" alt="" decoding="async" draggable="false">';
   }
   bossNameEl.textContent = bs.name;
-  bossTauntEl.textContent = '"' + bs.taunt + '"';
+  bossTauntEl.textContent = '';
   if(bs.skillEvery){
-    bossSkillEl.textContent = bs.skillIcon + ' ' + bs.skillName + ' · ' + Math.max(0, skillCd) + '턴 후';
+    bossSkillEl.textContent = (bs.roam ? '🍬 -1 · ' : '') + bs.skillIcon + ' ' + (Math.max(0, skillCd) <= 0 ? '지금!' : Math.max(0, skillCd) + '턴');
     bossCard.classList.toggle('skill-soon', skillCd <= 1);
   }else{
-    bossSkillEl.textContent = '🍬 이동 먹기';
+    bossSkillEl.textContent = '🍬 -1';
     bossCard.classList.remove('skill-soon');
   }
   if(appEl){
@@ -3391,25 +3403,23 @@ function showStageResult(){
   var cls = r.win ? 'win' : 'lose';
   var title = r.win ? (stageNo === 100 ? '👑 최종 클리어!' : '스테이지 ' + stageNo + ' 클리어!')
                     : ((scMe === scAi && cfg.goal.type === 'score') ? '무승부!' : '아쉬워요!');
-  var whyMap = {limit:'턴이 끝났어요', full:'보드가 가득 찼어요', stuck:'더 둘 곳이 없어요', wipe:'상대 전멸!', cells:'목표 칸수 달성!', wiped:'내 젤리가 모두 사라졌어요'};
-  var sub = (whyMap[r.why] || '') + ' · 점수 ' + scMe + ':' + scAi + ' · ' + Math.ceil(moves / 2) + '/' + cfg.goal.turns + '턴';
+  var whyMap = {limit:'턴 종료', full:'보드 가득', stuck:'둘 곳 없음', wipe:'전멸!', cells:'목표 달성!', wiped:'내 젤리 소진'};
+  var sub = (whyMap[r.why] || '') + ' · ' + scMe + ':' + scAi + ' · ' + Math.ceil(moves / 2) + '/' + cfg.goal.turns + '턴';
   var starsHtml = '';
   if(r.win){
     for(var i=1;i<=3;i++) starsHtml += '<span' + (i <= r.stars ? '' : ' class="off"') + '>★</span>';
   }
   if(r.win && r.stars) sfx.win(); else if(!r.win) sfx.lose(); else sfx.pass();
   var btns = '';
-  if(r.win && stageNo < 100) btns += '<button class="btn" data-act="next">다음 스테이지 ' + (stageNo + 1) + ' →</button>';
-  btns += '<button class="btn' + (r.win && stageNo < 100 ? ' ghost' : '') + '" data-act="retry">다시 도전</button>';
+  if(r.win && stageNo < 100) btns += '<button class="btn" data-act="next">다음 ' + (stageNo + 1) + ' →</button>';
+  btns += '<button class="btn' + (r.win && stageNo < 100 ? ' ghost' : '') + '" data-act="retry">다시</button>';
   btns += '<button class="btn ghost" data-act="stages">스테이지 목록</button>';
   var extra = '';
-  if(cfg.boss){
-    var bs = BOSSES[cfg.boss];
-    extra += '<div class="rr"><div class="rr-row"><span class="tag">보스</span>' + bs.emoji + ' ' + bs.name + '</div><div class="rr-desc">' + bs.desc + '</div></div>';
-  }
-  if(cfg.rule){
-    var ru = RULES[cfg.rule];
-    extra += '<div class="rr" style="margin-top:7px"><div class="rr-row"><span class="tag">규칙</span>' + ru.icon + ' ' + ru.name + '</div><div class="rr-desc">' + ru.desc + '</div></div>';
+  if(cfg.boss || cfg.rule){
+    var tags = [];
+    if(cfg.boss){ var bsr = BOSSES[cfg.boss]; tags.push(bsr.emoji + ' ' + bsr.name); }
+    if(cfg.rule){ var rur = RULES[cfg.rule]; tags.push(rur.icon + ' ' + rur.name); }
+    extra += '<div class="rr"><div class="rr-row">' + tags.join(' · ') + '</div></div>';
   }
   openSheet(
     '<div class="res-title ' + cls + '">' + title + '</div>'
@@ -3457,13 +3467,13 @@ function markAiAim(a){
   var src = null, dst = null;
   function flipRing(keys){
     for(var i=0;i<keys.length;i++){
-      var jj = cells[(keys[i]/N)|0][keys[i]%N].querySelector('.jelly');
+      var jj = cells[(keys[i]/COLS)|0][keys[i]%COLS].querySelector('.jelly');
       if(jj) jj.classList.add('willflip');
     }
   }
   function ray(beam, arrow, cls){
     for(var i=0;i<beam.length;i++){
-      var key = beam[i], rr = (key/N)|0, cc = key%N, cell = cells[rr][cc];
+      var key = beam[i], rr = (key/COLS)|0, cc = key%COLS, cell = cells[rr][cc];
       cell.classList.add(cls);
       var ar = document.createElement('span'); ar.className = 'barrow ai'; ar.textContent = arrow; cell.appendChild(ar);
     }
@@ -3495,7 +3505,7 @@ function markAiAim(a){
 }
 
 function clearAiAim(){
-  for(var r=0;r<N;r++)for(var c=0;c<N;c++){
+  for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++){
     var cell = cells[r][c];
     cell.classList.remove('ai-src','ai-dst','sp-mark','sp-missile');
     var ar = cell.querySelector('.barrow'); if(ar) ar.remove();
@@ -3530,8 +3540,7 @@ function execAI(a){
   busy = true;
   updateClasses();
   var d = ATK_BY_ID[a.dir];
-  var head = res.kind === 'missile' ? 'AI 미사일 발사! ' : 'AI 상어 돌진! ';
-  setStatus(head + d.arrow + ' ' + d.name + (res.kind === 'missile' ? ' 끝까지' : ' ' + SHARK_LINE + '칸'), true, true);
+  setStatus('AI ' + (res.kind === 'missile' ? '🚀 ' : '🦈 ') + d.arrow + (res.kind === 'missile' ? ' 끝' : ' +' + SHARK_LINE), true, true);
   statusEl.classList.toggle('missile', res.kind === 'missile');
   rushAttack(a, res, AI, function(){ commitMove(a, res, AI); });
 }
@@ -3541,30 +3550,31 @@ function openSheet(html, wide){ sheet.className = 'sheet' + (wide ? ' wide' : ''
 function closeSheet(){ overlay.hidden = true; sheet.innerHTML = ''; }
 
 function openRules(){
-  openSheet(
-    '<h2>규칙</h2>'
-    + '<ul>'
-    + '<li><b>기본 착수</b>: 내 젤리와 <b>8방향으로 한 칸 붙은 빈 칸(파랑 +)</b>을 한 번 탭하면 <b>바로 착수</b>! 그 칸에 내 젤리가 놓이고 <b>주위 8칸 안의 상대 젤리가 모두 내 젤리로 전염</b>돼요</li>'
-    + '<li><b>🦈 상어</b> (내 차례 3번마다 1개 충전, 최대 2개): 하단 <b>상어 버튼</b>을 눌러 켜고, 빈 + 칸을 탭하면 그 칸 주변에 <b>↑ ↓ ← →</b> 화살표가 퍼져요. <b>화살표를 한 번 탭하면 그 방향 미리보기</b> — 변할 상대 젤리가 민트색으로 표시되고 <b>+N칸 변함</b>이 떠요. <b>같은 화살표를 한 번 더 탭하면 발사</b>! 착수 + 주위 8칸 전염 + 그 방향 3칸 직선 전염! (직선 위의 빈 칸·내 젤리는 그대로 지나가고, 화살표를 다른 걸 탭하면 그쪽 미리보기로 바뀌어요)</li>'
-    + '<li><b>🚀 미사일</b> (내 차례 5번마다 1개 충전, 최대 2개): 하단 <b>미사일 버튼</b>을 켜고 <b>이미 놓인 내 젤리</b>를 탭 → 주변에 뜬 <b>화살표</b>를 한 번 탭하면 그 방향 <b>보드 끝까지</b> 가는 경로가 주황색으로 보여요. 전염될 상대 젤리(실선)와 채워질 빈 칸(점선)을 확인하고 <b>다시 탭하면 발사</b>! 지나간 길의 <b>상대 젤리는 전염</b>되고 <b>빈 칸은 내 젤리로 채워져요</b>. 바로 옆 상대 젤리를 탭해도 그 방향 미리보기가 돼요</li>'
-    + '<li><b>아이템 켜고 끄기</b>: 켜 둔 아이템 버튼을 다시 누르면 취소되고 일반 착수로 돌아가요. 아이템은 실제로 쏠 때만 1개 소모돼요. AI도 같은 규칙으로 충전해서 써요</li>'
-    + '<li><b>시작</b>: 중앙(d~f, 4~6)에 내 젤리 2개, 상대 젤리 3개가 서로 떨어져 놓이고 내가 먼저 둬요</li>'
-    + '<li><b>전멸</b>: 한쪽 젤리가 다 없어지면 끝이 아니라 빈 칸에 1개가 부활해요. 그 대신 전멸시킨 쪽이 <b>+1</b>을 받아요</li>'
-    + '<li><b>승리</b>: 상대 젤리를 <b>가장 많이 바꾼 쪽</b>이 승리! 보드가 가득 차거나, 양쪽 다 둘 곳이 없거나, ' + MAX_MOVES + '수에 닿으면 거기서 끝나요. 난이도(쉬움·보통·어려움)는 AI 실력이에요 — 쉬움은 가끔 큰 수를 놓치고, 어려움은 한 수 앞을 내다봐요</li>'
-    + '<li><b>🎯 스테이지 모드</b>: 100개 스테이지를 차례로 클리어! 20·40·60·80·100은 👑 보스전이에요. 상단 탭에서 <b>⚔️ 1:1 대전</b>과 자유롭게 오갈 수 있어요. 클리어하면 ★1~3 별과 다음 스테이지가 열려요</li>'
-    + '<li><b>👑 보스전</b>: 보스 젤리는 직접 전염시킬 수 없어요. 👑 먹보 젤리킹·🦈 상어 대장은 보드를 돌아다니며 내 젤리를 1개씩 먹어치우고, ⚡ 번개 젤리·💥 폭격 마왕은 몇 턴마다 갑자기 내 젤리를 없애버려요. 표시된 턴 수 안에 점수에서 이기면 승리!</li>'
-    + '<li><b>🧱 벽 칸</b>: 맵마다 벽(장애물)이 있어요. 벽 너머로는 전염·상어·미사일이 지나가지 못해요</li>'
-    + '<li><b>❓ 히든 규칙</b>: 71~99 스테이지는 기본 착수 규칙이 숨겨져 있어요! 첫 착수 때 공개돼요</li>'
-    + '</ul>'
-    + '<button class="btn" data-act="close">알겠어요</button>'
-  );
+  var cards = [
+    ['＋', '착수', '＋칸 탭 → 놓기'],
+    ['8칸', '전염', '주위 상대 8칸'],
+    ['🦈', '상어', '3턴 충전 · 2탭 발사'],
+    ['🚀', '미사일', '5턴 충전 · 끝까지'],
+    ['👑', '보스', '못 바꿈 · 점수로'],
+    ['🧱', '벽', '전염·공격 막힘'],
+    ['💧', '전멸', '부활 1개 · +1점'],
+    ['❓', '히든 규칙', '71~99 · 첫 수 공개'],
+    ['🎯', '스테이지', '100개 · 보스 5'],
+    ['⚔️', '1:1 대전', '48수 · 더 많이 승리']
+  ];
+  var html = '<h2>규칙</h2><div class="rules-grid">';
+  for(var i=0;i<cards.length;i++){
+    html += '<div class="rule-card"><span class="ri">' + cards[i][0] + '</span><span class="rt"><b>' + cards[i][1] + '</b><span>' + cards[i][2] + '</span></span></div>';
+  }
+  html += '</div><button class="btn" data-act="close">알겠어요</button>';
+  openSheet(html, true);
 }
 
 function openRestart(){
   var isStage = (mode === 'stage');
   openSheet(
     '<h2>' + (isStage ? '스테이지 다시 시작?' : '새 게임?') + '</h2>'
-    + '<ul><li>' + (isStage ? '지금 판을 접고 스테이지 ' + stageNo + '를 처음부터 다시 시작해요' : '지금 판을 접고 새 판으로 다시 시작해요') + '</li></ul>'
+    + '<ul><li>' + (isStage ? '스테이지 ' + stageNo + ' 다시 시작' : '새 판 시작') + '</li></ul>'
     + '<button class="btn" data-act="again">' + (isStage ? '다시 시작' : '새로 시작') + '</button>'
     + '<button class="btn ghost" data-act="close">계속하기</button>'
   );
@@ -3572,20 +3582,9 @@ function openRestart(){
 
 /* ─────────────────────────── wiring ─────────────────────────── */
 (function buildBoard(){
-  var corner = document.createElement('div');
-  corner.className = 'lbl';
-  board.appendChild(corner);
-  for(var c0=0;c0<N;c0++){
-    var cl = document.createElement('div');
-    cl.className = 'lbl'; cl.textContent = COLS.charAt(c0);
-    board.appendChild(cl);
-  }
-  for(var r=0;r<N;r++){
-    var rl = document.createElement('div');
-    rl.className = 'lbl'; rl.textContent = (r+1);
-    board.appendChild(rl);
+  for(var r=0;r<ROWS;r++){
     cells[r] = [];
-    for(var c=0;c<N;c++){
+    for(var c=0;c<COLS;c++){
       var d = document.createElement('div');
       d.className = 'cell' + (((r+c)%2) ? ' alt' : '');
       d.dataset.r = r; d.dataset.c = c;
