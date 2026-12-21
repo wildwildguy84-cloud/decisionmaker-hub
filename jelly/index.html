@@ -29,6 +29,7 @@
 <link rel="preload" as="image" type="image/webp" href="assets/sprites/jelly-red.webp">
 <link rel="preload" as="image" type="image/webp" href="assets/sprites/item-shark.webp">
 <link rel="preload" as="image" type="image/webp" href="assets/sprites/item-missile.webp">
+<link rel="preload" as="image" type="image/webp" href="assets/item-bomb.webp">
 <link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-king.webp">
 <link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-lightning.webp">
 <link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-shark.webp">
@@ -152,6 +153,7 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .banner.pv #statusText{color:#1565C0}
 .banner.pv.missile #statusText{color:#B4460A}
 .banner:not(.ai-t).missile #statusText{color:#B4460A}
+.banner.bomb #statusText{color:#B4300A}
 #lastText{flex:0 1 auto;max-width:46%;font-size:10.5px;font-weight:800;color:#7A6B58;line-height:1.25;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
 #lastText b{color:#5E3A72}
@@ -280,6 +282,7 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   box-shadow:0 0 0 2px #FFFFFF,0 4px 10px -3px rgba(12,156,130,.85);
   animation:aimTagPop .18s cubic-bezier(.2,1.4,.4,1)}
 .aimtag.missile{background:linear-gradient(180deg,#FF9E4D,#E0561C);box-shadow:0 0 0 2px #FFFFFF,0 4px 10px -3px rgba(224,86,28,.85)}
+.aimtag.bomb{background:linear-gradient(180deg,#FF8A4D,#E23B2A);box-shadow:0 0 0 2px #FFFFFF,0 4px 10px -3px rgba(255,90,40,.85)}
 .aimtag.zero{background:linear-gradient(180deg,#FFFFFF,#EDE5F6);color:#7A5C92;box-shadow:0 0 0 2px #C9B8DC,0 3px 8px -3px rgba(74,27,94,.4)}
 @keyframes aimTagPop{0%{transform:translate(-50%,-50%) scale(.6);opacity:0}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
 
@@ -287,6 +290,26 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .board{--aimA:1}
 .cell.aim-sh{box-shadow:inset 0 0 0 2px rgba(12,156,130,var(--aimA)),inset 0 0 0 100px rgba(46,216,182,calc(var(--aimA)*.22))}
 .cell.aim-mi{box-shadow:inset 0 0 0 2px rgba(224,86,28,var(--aimA)),inset 0 0 0 100px rgba(255,140,70,calc(var(--aimA)*.24))}
+/* bomb item preview: the 2x2 block glows warm orange */
+.cell.aim-bomb{box-shadow:inset 0 0 0 2.5px rgba(255,96,40,.95),inset 0 0 0 100px rgba(255,150,60,.30);z-index:2}
+.cell.aim-bomb::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
+  border:2px dashed rgba(255,255,255,.92);animation:aimBombPulse .7s ease-in-out infinite}
+@keyframes aimBombPulse{0%,100%{opacity:.55}50%{opacity:1}}
+.jelly.willflip.aimbomb::after{border-color:#FF7A2C;box-shadow:0 0 10px rgba(255,122,44,.95),inset 0 0 8px rgba(255,122,44,.6)}
+/* ── bomb item: 2x2 blast FX ── */
+.bombdrop{position:absolute;z-index:12;pointer-events:none;transform:translate(-50%,-50%);
+  filter:drop-shadow(0 4px 6px rgba(80,30,0,.45));animation:bombDrop .36s cubic-bezier(.2,1.5,.4,1) both}
+.bombdrop img{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+@keyframes bombDrop{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-18deg)}60%{opacity:1;transform:translate(-50%,-50%) scale(1.16) rotate(6deg)}100%{opacity:1;transform:translate(-50%,-50%) scale(1.04) rotate(0)}}
+.shock.bomb{background:radial-gradient(closest-side,rgba(255,252,220,.98) 0%,rgba(255,214,84,.88) 32%,rgba(255,124,44,.55) 58%,rgba(255,70,20,0) 76%);
+  border:4px solid rgba(255,240,170,.98);animation:bombShock .6s cubic-bezier(.15,.8,.3,1) forwards}
+@keyframes bombShock{0%{transform:translate(-50%,-50%) scale(.12) rotate(0);opacity:1}55%{opacity:.92}100%{transform:translate(-50%,-50%) scale(1.55) rotate(22deg);opacity:0}}
+.bombflash{position:absolute;z-index:13;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side,rgba(255,255,255,.98) 0%,rgba(255,236,140,.92) 38%,rgba(255,150,50,.5) 65%,rgba(255,90,20,0) 100%);
+  animation:bombFlash .42s ease-out forwards}
+@keyframes bombFlash{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.45)}}
+.cell.bombhit{animation:bombHit .55s ease-out}
+@keyframes bombHit{0%{box-shadow:inset 0 0 0 4px #FFE066,inset 0 0 0 100px rgba(255,170,60,.55),0 0 20px rgba(255,150,50,.9)}100%{box-shadow:inset 0 0 0 0 rgba(255,224,102,0),inset 0 0 0 100px rgba(255,170,60,0),0 0 0 rgba(255,150,50,0)}}
 .cell.aim-fill{box-shadow:inset 0 0 0 2px rgba(224,86,28,var(--aimA)),inset 0 0 0 100px rgba(255,150,80,calc(var(--aimA)*.14))}
 .cell.aim-fill::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
   border:2px dashed rgba(224,86,28,calc(var(--aimA)*.9))}
@@ -395,6 +418,29 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   border:3px solid rgba(255,242,196,.95);
   animation:shockRing .52s cubic-bezier(.15,.8,.3,1) forwards}
 @keyframes shockRing{0%{transform:translate(-50%,-50%) scale(.15);opacity:1}60%{opacity:.8}100%{transform:translate(-50%,-50%) scale(1.35);opacity:0}}
+/* ── neutral golden jelly (stage goal 'neutral'): pure CSS 3D gold cube, no image ── */
+.jelly.gold{animation:goldFloat 1.7s ease-in-out infinite}
+@keyframes goldFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4%) scale(1.04)}}
+.jelly.gold::before{background:radial-gradient(closest-side,rgba(255,190,40,.55),rgba(255,190,40,0))}
+.jelly.gold .goldcube{position:absolute;left:12%;right:12%;top:11%;bottom:9%;display:block;
+  filter:drop-shadow(0 3px 3px rgba(120,70,0,.38))}
+.goldcube i{position:absolute;inset:0;display:block}
+.goldcube .gc-back{inset:auto;left:-14%;right:-14%;top:-10%;bottom:-10%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,236,150,.75),rgba(255,200,60,0))}
+.goldcube .gc-top{clip-path:polygon(50% 2%,98% 27%,50% 52%,2% 27%);
+  background:linear-gradient(135deg,#FFF7C2 0%,#FFE066 48%,#FFC02E 100%)}
+.goldcube .gc-left{clip-path:polygon(2% 27%,50% 52%,50% 98%,2% 73%);
+  background:linear-gradient(160deg,#FFC837 0%,#F29A0C 60%,#D97800 100%)}
+.goldcube .gc-right{clip-path:polygon(98% 27%,98% 73%,50% 98%,50% 52%);
+  background:linear-gradient(200deg,#F2A51A 0%,#C96E00 62%,#A65200 100%)}
+.goldcube .gc-gloss{inset:auto;left:24%;top:16%;width:26%;height:12%;border-radius:50%;transform:rotate(-28deg);
+  background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0))}
+.goldcube .gc-spark{inset:auto;width:22%;height:22%;background:#FFFFFF;
+  clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
+  filter:drop-shadow(0 0 3px #FFF3A0);animation:gcSpark 1.4s ease-in-out infinite}
+.goldcube .gc-spark.s1{right:-8%;top:-6%}
+.goldcube .gc-spark.s2{left:-6%;bottom:2%;width:15%;height:15%;animation-delay:.7s}
+@keyframes gcSpark{0%,100%{opacity:.35;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(20deg)}}
 /* "+N 전염!" mini popup at the infection wave */
 .minipop{position:absolute;z-index:12;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;
   font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:calc(var(--cs)*.52);line-height:1;color:#FFFFFF;
@@ -466,50 +512,78 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .legend .m i{color:#D24E14}
 .legend.hide-for-block{visibility:hidden}
 
-/* ── items: charged bottom slots ────────── */
-.items{flex:0 0 auto;display:flex;gap:6px;min-width:0}
+/* ── flip gauge (fills as I flip opponent jellies → random item) ── */
+.flipgauge{flex:0 0 auto;display:flex;align-items:center;gap:6px;height:24px;padding:0 8px 0 7px;border-radius:99px;min-width:0;
+  background:linear-gradient(180deg,#FFFFFF,#F3F6FF);box-shadow:0 2px 0 #D9E0F0,inset 0 1px 0 #FFF}
+.flipgauge .fg-ico{flex:0 0 auto;font-size:13px;line-height:1;filter:drop-shadow(0 1px 1px rgba(120,70,0,.25))}
+.flipgauge .fg-bar{flex:1;min-width:0;height:9px;border-radius:99px;background:#E7ECF7;box-shadow:inset 0 1px 2px rgba(70,90,140,.28);overflow:hidden;display:block}
+.flipgauge .fg-bar i{display:block;height:100%;width:0;border-radius:inherit;position:relative;transition:width .36s cubic-bezier(.2,.9,.3,1);
+  background:linear-gradient(90deg,#FFE066 0%,#FFB020 52%,#FF5C7A 100%);box-shadow:0 0 8px rgba(255,170,40,.85)}
+.flipgauge .fg-bar i::after{content:"";position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.75) 48%,rgba(255,255,255,0) 66%);
+  background-size:220% 100%;animation:fgShine 2.2s linear infinite}
+@keyframes fgShine{0%{background-position:180% 0}100%{background-position:-80% 0}}
+.flipgauge .fg-num{flex:0 0 auto;min-width:24px;text-align:right;font-family:Barlow Condensed,Pretendard,sans-serif;font-size:14px;font-weight:800;line-height:1;color:#7A5A12;font-variant-numeric:tabular-nums}
+.flipgauge.burst{animation:fgBurst .55s cubic-bezier(.2,1.5,.4,1)}
+@keyframes fgBurst{0%{transform:scale(1)}30%{transform:scale(1.05);box-shadow:0 0 0 2px #FFD34E,0 0 20px 2px rgba(255,190,50,.95),inset 0 1px 0 #FFF}100%{transform:scale(1)}}
+.flipgauge.burst .fg-bar i{filter:brightness(1.18)}
+.pluspop{position:absolute;left:50%;top:-4px;transform:translate(-50%,0);z-index:22;pointer-events:none;white-space:nowrap;
+  font-family:Barlow Condensed,Pretendard,sans-serif;font-size:17px;font-weight:800;line-height:1;color:#C23A10;
+  text-shadow:0 1px 0 #FFF,0 0 6px rgba(255,210,120,.9);animation:plusPop .95s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes plusPop{0%{opacity:0;transform:translate(-50%,8px) scale(.6)}22%{opacity:1;transform:translate(-50%,-8px) scale(1.2)}100%{opacity:0;transform:translate(-50%,-28px) scale(1)}}
+
+/* ── items: 3 equal bottom slots (shark · missile · bomb) ────────── */
+.items{flex:0 0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;min-width:0}
 .items.locked .item{filter:saturate(.45);opacity:.72}
 .item{
-  position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:6px;height:56px;padding:0 6px 0 8px;
-  border:0;border-radius:15px;cursor:pointer;font-family:inherit;text-align:left;color:#4A1B5E;
+  position:relative;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px;
+  height:57px;padding:5px 7px 6px;border:0;border-radius:14px;cursor:pointer;font-family:inherit;text-align:left;color:#4A1B5E;
   background:linear-gradient(180deg,#FFFFFF,#FBF5EB);
   box-shadow:0 3px 0 #E0D3BF,0 8px 14px -10px rgba(92,68,40,.42),inset 0 1px 0 #FFF;
   transition:transform .08s, box-shadow .12s, background .15s, opacity .15s;
 }
 .item:active{transform:translateY(2px);box-shadow:0 1px 0 #E0D3BF,inset 0 1px 0 #FFF}
+.item .itop{display:flex;align-items:center;gap:4px;min-width:0}
 .item .iemo{flex:0 0 auto;font-size:23px;line-height:1;filter:drop-shadow(0 2px 2px rgba(74,27,94,.22))}
-.item .iemo.im{width:34px;height:34px;font-size:0;display:block;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
-.item .itxt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.item .itxt b{font-size:14px;font-weight:800;line-height:1.05;letter-spacing:-.2px}
-.item .itxt small{font-size:10px;font-weight:800;color:#8A7560;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
-.item .isub{display:flex;align-items:center;gap:5px;min-width:0}
-.item .ibar{flex:1;min-width:12px;height:5px;border-radius:99px;background:#EFE6D6;box-shadow:inset 0 1px 1px rgba(110,85,55,.20);overflow:hidden;display:block}
+.item .iemo.im{width:26px;height:26px;font-size:0;display:block;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.item .itop b{flex:1;min-width:0;font-size:12.5px;font-weight:800;line-height:1.05;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .isub{display:flex;align-items:center;gap:4px;min-width:0}
+.item .isub small{font-size:9.5px;font-weight:800;color:#8A7560;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.item .ibar{flex:1;min-width:10px;height:5px;border-radius:99px;background:#EFE6D6;box-shadow:inset 0 1px 1px rgba(110,85,55,.20);overflow:hidden;display:block}
 .item .ibar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#8FDCCB,#2ED8B6);transition:width .25s}
 .item[data-item="missile"] .ibar i{background:linear-gradient(90deg,#FFC28F,#FF8A2B)}
+.item[data-item="bomb"] .ibar i{background:linear-gradient(90deg,#FFB59C,#FF5A36)}
 .item .icnt{
-  flex:0 0 auto;min-width:38px;padding:4px 2px 3px;border-radius:11px;text-align:center;
-  font-family:Barlow Condensed,Pretendard,sans-serif;font-size:20px;font-weight:800;line-height:1;
+  flex:0 0 auto;min-width:26px;padding:3px 3px 2px;border-radius:9px;text-align:center;
+  font-family:Barlow Condensed,Pretendard,sans-serif;font-size:16px;font-weight:800;line-height:1;
   color:#7A6754;background:#F2EADC;font-variant-numeric:tabular-nums;
 }
 .item.ready .icnt{color:#07695A;background:#CFF5EA;box-shadow:inset 0 0 0 1.5px #8FE1CF}
 .item[data-item="missile"].ready .icnt{color:#8E3404;background:#FFE2C8;box-shadow:inset 0 0 0 1.5px #FFB37A}
+.item[data-item="bomb"].ready .icnt{color:#9B1C12;background:#FFDAD0;box-shadow:inset 0 0 0 1.5px #FF9E8A}
 .item.empty .iemo{filter:grayscale(.8);opacity:.6}
-.item.empty .itxt b{color:#6B4E85}
+.item.empty .itop b{color:#6B4E85}
 /* locked stage (no item granted): always visible, dimmed, x0 */
 .item.off{filter:saturate(.25);opacity:.5;cursor:default}
 .item.off .iemo{filter:grayscale(.85)}
 .item.on .ibar{background:rgba(255,255,255,.45)}
 .item.on .ibar i{background:#06302A}
 .item.on[data-item="missile"] .ibar i{background:#481600}
-.item.on .itxt small{color:inherit}
+.item.on[data-item="bomb"] .ibar{background:rgba(255,255,255,.45)}
+.item.on[data-item="bomb"] .ibar i{background:#4A0E00}
+.item.on .isub small{color:inherit}
 .item.on{box-shadow:0 3px 0 #089A80,0 0 0 2.5px #FFFFFF,0 8px 18px -4px rgba(12,192,160,.75)}
 .item.on[data-item="shark"]{background:linear-gradient(180deg,#63F7D8,#0CC0A0);color:#06302A}
-.item.on[data-item="shark"] .itxt small{color:#075344}
+.item.on[data-item="shark"] .isub small{color:#075344}
 .item.on[data-item="shark"] .icnt{background:rgba(255,255,255,.88);color:#06302A;box-shadow:none}
 .item.on[data-item="missile"]{background:linear-gradient(180deg,#FFD29C,#FF8A2B);color:#481600;
   box-shadow:0 3px 0 #C4630E,0 0 0 2.5px #FFFFFF,0 8px 18px -4px rgba(255,138,43,.8)}
-.item.on[data-item="missile"] .itxt small{color:#6E2C00}
+.item.on[data-item="missile"] .isub small{color:#6E2C00}
 .item.on[data-item="missile"] .icnt{background:rgba(255,255,255,.88);color:#481600;box-shadow:none}
+.item.on[data-item="bomb"]{background:linear-gradient(180deg,#FFCAB4,#FF5A36);color:#4A0E00;
+  box-shadow:0 3px 0 #B93A12,0 0 0 2.5px #FFFFFF,0 8px 18px -4px rgba(255,90,54,.8)}
+.item.on[data-item="bomb"] .isub small{color:#6E1A00}
+.item.on[data-item="bomb"] .icnt{background:rgba(255,255,255,.88);color:#4A0E00;box-shadow:none}
 .item.on .iemo{filter:none;opacity:1}
 .item.gain{animation:itemGain .8s cubic-bezier(.2,1.3,.4,1)}
 @keyframes itemGain{0%{transform:scale(1)}35%{transform:scale(1.07)}60%{transform:scale(.98)}100%{transform:scale(1)}}
@@ -524,6 +598,10 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   background:linear-gradient(180deg,#FFFFFF,#FFF0E2);
   box-shadow:0 3px 0 #E8B48F,0 0 0 2px #FFA45C,0 0 16px -2px rgba(255,138,43,.85),0 8px 14px -10px rgba(74,27,94,.5),inset 0 1px 0 #FFF;
 }
+.item.usable[data-item="bomb"]{
+  background:linear-gradient(180deg,#FFFFFF,#FFEDE4);
+  box-shadow:0 3px 0 #E8A68F,0 0 0 2px #FF8A5C,0 0 16px -2px rgba(255,110,60,.85),0 8px 14px -10px rgba(74,27,94,.5),inset 0 1px 0 #FFF;
+}
 .item.usable::after{
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
   background:linear-gradient(100deg,rgba(255,255,255,0) 34%,rgba(255,255,255,.85) 48%,rgba(255,255,255,.15) 58%,rgba(255,255,255,0) 70%);
@@ -531,14 +609,15 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   animation:itemSheen 2.6s linear infinite;
 }
 @keyframes itemSheen{0%{background-position:170% 0}100%{background-position:-70% 0}}
-.item.usable .itxt small{color:#0C7E6A}
-.item.usable[data-item="missile"] .itxt small{color:#B4460A}
+.item.usable .isub small{color:#0C7E6A}
+.item.usable[data-item="missile"] .isub small{color:#B4460A}
+.item.usable[data-item="bomb"] .isub small{color:#B4460A}
 .item.usable .icnt{animation:cntGlow 1.6s ease-in-out infinite}
 @keyframes cntGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
 /* charged but not usable right now (shark with no + cell): visibly greyed out */
 .item.stalled{filter:saturate(.35);opacity:.66}
 .item.stalled.ready .icnt{background:#EDE7F5;color:#8B7899;box-shadow:inset 0 0 0 1.5px #D6C9E6}
-.item.stalled .itxt small{color:#8B7899}
+.item.stalled .isub small{color:#8B7899}
 /* blocked: no + cell, missile ready → strong pulse + bubble pointing at the missile slot */
 .item.blocked[data-item="missile"]{
   z-index:2;background:linear-gradient(180deg,#FFF6EA,#FFDDB8);
@@ -557,8 +636,26 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 }
 .item.blocked[data-item="missile"] .iemo{animation:rocketBob .55s ease-in-out infinite}
 @keyframes rocketBob{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-4px) rotate(-8deg)}}
-.item.blocked[data-item="missile"] .itxt small{color:#B4460A}
+.item.blocked[data-item="missile"] .isub small{color:#B4460A}
 .item.blocked[data-item="missile"] .icnt{background:#FFD9B0;color:#7A2E00;box-shadow:inset 0 0 0 1.5px #FF9E4D}
+.item.blocked[data-item="bomb"]{
+  z-index:2;background:linear-gradient(180deg,#FFF0E8,#FFD4C0);
+  box-shadow:0 3px 0 #C4502A,0 0 0 3px #FF7A3C,0 0 12px 0 rgba(255,90,40,.6),inset 0 1px 0 #FFF;
+  animation:blockedPulseB .8s ease-in-out infinite;
+}
+.item.blocked[data-item="bomb"]::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.9) 48%,rgba(255,255,255,.2) 58%,rgba(255,255,255,0) 72%);
+  background-size:240% 100%;background-repeat:no-repeat;
+  animation:itemSheen 1.4s linear infinite;
+}
+@keyframes blockedPulseB{
+  0%,100%{box-shadow:0 3px 0 #C4502A,0 0 0 3px #FF8A4D,0 0 10px 0 rgba(255,90,40,.55),inset 0 1px 0 #FFF}
+  50%{box-shadow:0 3px 0 #C4502A,0 0 0 4.5px #FF5A00,0 0 26px 5px rgba(255,90,20,.95),inset 0 1px 0 #FFF}
+}
+.item.blocked[data-item="bomb"] .iemo{animation:rocketBob .55s ease-in-out infinite}
+.item.blocked[data-item="bomb"] .isub small{color:#B4460A}
+.item.blocked[data-item="bomb"] .icnt{background:#FFD0B8;color:#7A1E00;box-shadow:inset 0 0 0 1.5px #FF8A5C}
 .item .ibubble{
   display:none;position:absolute;left:50%;bottom:calc(100% + 7px);transform:translateX(-50%);z-index:30;
   align-items:center;white-space:nowrap;pointer-events:none;
@@ -736,6 +833,7 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .stile .ss{font-size:8.5px;line-height:1;letter-spacing:-.5px;color:#FFB020;text-shadow:0 1px 0 #FFF3C4}
 .stile .ss .off{color:#D9CCE6;text-shadow:none}
 .stile .bico{position:absolute;top:-5px;right:-3px;font-size:13px;line-height:1;filter:drop-shadow(0 1px 1px rgba(80,30,0,.35))}
+.stile .nico{position:absolute;top:-4px;left:-2px;font-size:11px;line-height:1;filter:drop-shadow(0 1px 1px rgba(80,50,0,.3))}
 .stile.cleared{background:linear-gradient(180deg,#EAF4FF,#C8E5FF);box-shadow:0 2px 0 #8FBEEC,inset 0 0 0 1.5px #5FA8F0}
 .stile.cleared .sn{color:#0C4F9E}
 .stile.boss{background:linear-gradient(180deg,#3B1259,#6D22C0);color:#FFE066;box-shadow:0 2px 0 #2A0B42,inset 0 0 0 1.5px #FFD34E}
@@ -925,9 +1023,9 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   .rb-confetti{display:none}
 }
 @media (prefers-reduced-motion: reduce){
-  .rush.shark .rushW,.rush.missile .rushW,.bossjelly .bimg{animation:none}
+  .rush.shark .rushW,.rush.missile .rushW,.bossjelly .bimg,.bombdrop,.bombflash,.jelly.gold,.goldcube .gc-spark,.flipgauge .fg-bar i::after{animation:none}
   .jelly.fresh,.jelly.flip{animation-duration:.22s}
-  .bitering,.shock,.minipop,.spray,.drop,.flamep,.spark,.combo.show{animation-duration:.2s}
+  .bitering,.shock,.minipop,.spray,.drop,.flamep,.spark,.combo.show,.cell.bombhit{animation-duration:.2s}
   .board.shake-fx{animation:none}
 }
 [hidden]{display:none!important}
@@ -1002,17 +1100,26 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 
   <div class="legend"><span class="g" id="legA"></span><span class="p" id="legB"></span></div>
 
+  <div class="flipgauge" id="flipGauge" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-label="뒤집기 게이지">
+    <span class="fg-ico" aria-hidden="true">⚡</span>
+    <span class="fg-bar"><i id="flipGaugeFill"></i></span>
+    <span class="fg-num" id="flipGaugeNum">0/5</span>
+  </div>
+
   <div class="items" id="items" role="group" aria-label="아이템">
     <button class="item" id="itemShark" data-item="shark" type="button" aria-pressed="false">
-      <img class="iemo im" src="assets/sprites/item-shark.webp" width="128" height="128" alt="" decoding="async" draggable="false">
-      <span class="itxt"><b>상어</b><span class="isub"><span class="ibar"><i id="barShark"></i></span><small id="subShark">2턴</small></span></span>
-      <span class="icnt" id="cntShark">×0</span>
+      <span class="itop"><img class="iemo im" src="assets/sprites/item-shark.webp" width="128" height="128" alt="" decoding="async" draggable="false"><b>상어</b><span class="icnt" id="cntShark">×0</span></span>
+      <span class="isub"><span class="ibar"><i id="barShark"></i></span><small id="subShark">2턴</small></span>
     </button>
     <button class="item" id="itemMissile" data-item="missile" type="button" aria-pressed="false">
       <span class="ibubble" id="bubbleMissile" aria-hidden="true">🚀 미사일!</span>
-      <img class="iemo im" src="assets/sprites/item-missile.webp" width="128" height="128" alt="" decoding="async" draggable="false">
-      <span class="itxt"><b>미사일</b><span class="isub"><span class="ibar"><i id="barMissile"></i></span><small id="subMissile">4턴</small></span></span>
-      <span class="icnt" id="cntMissile">×0</span>
+      <span class="itop"><img class="iemo im" src="assets/sprites/item-missile.webp" width="128" height="128" alt="" decoding="async" draggable="false"><b>미사일</b><span class="icnt" id="cntMissile">×0</span></span>
+      <span class="isub"><span class="ibar"><i id="barMissile"></i></span><small id="subMissile">4턴</small></span>
+    </button>
+    <button class="item" id="itemBomb" data-item="bomb" type="button" aria-pressed="false">
+      <span class="ibubble" id="bubbleBomb" aria-hidden="true">💣 폭탄!</span>
+      <span class="itop"><img class="iemo im" src="assets/item-bomb.webp" width="128" height="128" alt="" decoding="async" draggable="false"><b>폭탄</b><span class="icnt" id="cntBomb">×0</span></span>
+      <span class="isub"><span class="ibar"><i id="barBomb"></i></span><small id="subBomb">게이지</small></span>
     </button>
   </div>
 
@@ -1107,6 +1214,7 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 var ROWS = 8, COLS = 6, ME = 1, AI = 2;
 var WALL = 9;   /* stage obstacle: never flippable, blocks beams/rays */
 var BOSS = 3;   /* boss stage: roaming un-flippable boss jelly (not counted as AI jelly) */
+var NEUT = 4;   /* neutral golden jelly (stage goal 'neutral'): turns to ME / AI whoever captures it */
 var DIRS  = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
 
 /*
@@ -1123,16 +1231,20 @@ var DIRS  = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
 */
 var ITEMS = {
   shark:   {id:'shark',   icon:'🦈', name:'상어',   every:3, cap:2},
-  missile: {id:'missile', icon:'🚀', name:'미사일', every:5, cap:2}
+  missile: {id:'missile', icon:'🚀', name:'미사일', every:5, cap:2},
+  bomb:    {id:'bomb',    icon:'💣', name:'폭탄',   every:0, cap:99, gaugeOnly:true}  /* gauge reward only */
 };
-var ITEM_IDS = ['shark', 'missile'];
+var ITEM_IDS = ['shark', 'missile', 'bomb'];
+var GAUGE_GOAL = 5;                          /* flip opponent jellies 5 → 1 random item */
+var GAUGE_POOL = ['shark', 'missile', 'bomb'];
 
 /* 3D 스프라이트 (128x128 WebP). 미니앱 빌드는 이 경로들을 data URI로 치환한다. */
 var SPRITES = {
   blue:    'assets/sprites/jelly-blue.webp',
   red:     'assets/sprites/jelly-red.webp',
   shark:   'assets/sprites/item-shark.webp',
-  missile: 'assets/sprites/item-missile.webp'
+  missile: 'assets/sprites/item-missile.webp',
+  bomb:    'assets/item-bomb.webp'
 };
 var BOSS_SPRITES = {
   king:      'assets/sprites/boss-king.webp',
@@ -1142,12 +1254,18 @@ var BOSS_SPRITES = {
   final:     'assets/sprites/boss-final-king.webp'
 };
 var RUSH_BASE = { shark: 180, missile: -64 };   /* 스프라이트 이미지가 가리키는 방향(도, 화면 좌표 기준) */
-function spriteOfJelly(p){ return p === ME ? SPRITES.blue : SPRITES.red; }
+function goldCubeHTML(){
+  return '<span class="goldcube" aria-hidden="true"><i class="gc-back"></i><i class="gc-top"></i><i class="gc-left"></i><i class="gc-right"></i><i class="gc-gloss"></i><i class="gc-spark s1"></i><i class="gc-spark s2"></i></span>';
+}
+function spriteOfJelly(p){ return p === ME ? SPRITES.blue : (p === NEUT ? '' : SPRITES.red); }
 function jellyImgHTML(p){
+  if(p === NEUT) return goldCubeHTML();
   return '<img class="jimg" src="' + spriteOfJelly(p) + '" width="128" height="128" alt="" decoding="async" draggable="false">';
 }
 function setJellySprite(j, p){
   j.dataset.p = p;
+  j.classList.toggle('gold', p === NEUT);
+  if(p === NEUT){ j.innerHTML = goldCubeHTML(); return; }
   var im = j.querySelector('.jimg');
   if(im){ im.src = spriteOfJelly(p); }
   else { j.innerHTML = jellyImgHTML(p); }
@@ -1168,7 +1286,10 @@ var bd, turn, over, busy, lastMove;
 var sharkCell = null;    /* shark item ON: {r,c} chosen + cell showing the 4 direction arrows */
 var selected = null;     /* missile item ON: {r,c} chosen my jelly showing the 4 direction arrows */
 var previewDir = null;   /* direction chip picked once: null | 'up' | 'down' | 'left' | 'right'; a second tap fires */
-var activeItem = null;   /* null | 'shark' | 'missile' — item switched ON for this turn */
+var activeItem = null;   /* null | 'shark' | 'missile' | 'bomb' — item switched ON for this turn */
+var bombCell = null;     /* bomb item ON: {r,c} top-left anchor of the 2x2 block (clamped inside board) */
+var flipGauge = 0, gaugeRewards = 0, lastRewardId = null;   /* flip gauge → random item reward */
+var nMe = 0, nAi = 0;    /* neutral golden jellies captured by each side (stage goal 'neutral') */
 var gameToken = 0;
 var scMe = 0, scAi = 0, moves = 0;
 var MAX_MOVES = 48;
@@ -1181,7 +1302,7 @@ try{ REDUCE_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced
 var mode = 'stage';
 var stageNo = 1, stageCfg = null, stageRule = null, ruleRevealed = true;
 var bossPos = null, bossEl = null, moveLimit = 0, skillCd = 0;
-var itemsEnabled = {shark:true, missile:true};
+var itemsEnabled = {shark:true, missile:true, bomb:false};
 var unlocked = 1, stageStars = {};
 var stageLastResult = null;
 var titleVisible = false;
@@ -1213,10 +1334,13 @@ var legAEl  = document.getElementById('legA');
 var legBEl  = document.getElementById('legB');
 var itemsEl = document.getElementById('items');
 var legendEl = document.querySelector('.legend');
-var itemBtn = { shark: document.getElementById('itemShark'), missile: document.getElementById('itemMissile') };
-var itemCntEl = { shark: document.getElementById('cntShark'), missile: document.getElementById('cntMissile') };
-var itemSubEl = { shark: document.getElementById('subShark'), missile: document.getElementById('subMissile') };
-var itemBarEl = { shark: document.getElementById('barShark'), missile: document.getElementById('barMissile') };
+var itemBtn = { shark: document.getElementById('itemShark'), missile: document.getElementById('itemMissile'), bomb: document.getElementById('itemBomb') };
+var itemCntEl = { shark: document.getElementById('cntShark'), missile: document.getElementById('cntMissile'), bomb: document.getElementById('cntBomb') };
+var itemSubEl = { shark: document.getElementById('subShark'), missile: document.getElementById('subMissile'), bomb: document.getElementById('subBomb') };
+var itemBarEl = { shark: document.getElementById('barShark'), missile: document.getElementById('barMissile'), bomb: document.getElementById('barBomb') };
+var flipGaugeEl = document.getElementById('flipGauge');
+var flipGaugeFill = document.getElementById('flipGaugeFill');
+var flipGaugeNum = document.getElementById('flipGaugeNum');
 var subTitle = document.getElementById('subTitle');
 var modeTabs = document.getElementById('modeTabs');
 var stageBar = document.getElementById('stageBar');
@@ -1250,20 +1374,22 @@ function isFull(b){
     var v=b[r][c];
     if(v===WALL) continue;
     playable++;
-    if(v===ME || v===AI || v===BOSS) filled++;
+    if(v===ME || v===AI || v===BOSS || v===NEUT) filled++;
   }
   return playable>0 && filled===playable;
 }
 function other(p){ return p===ME ? AI : ME; }
 
 /* per-side item inventory and own-turn counter (index 1 = ME, 2 = AI) */
-var itemCount = [null, {shark:0, missile:0}, {shark:0, missile:0}];
+var itemCount = [null, {shark:0, missile:0, bomb:0}, {shark:0, missile:0, bomb:0}];
 var turnNo = [0, 0, 0];
 
 function resetItems(){
-  itemCount[ME] = {shark:0, missile:0};
-  itemCount[AI] = {shark:0, missile:0};
+  itemCount[ME] = {shark:0, missile:0, bomb:0};
+  itemCount[AI] = {shark:0, missile:0, bomb:0};
   turnNo[ME] = 0; turnNo[AI] = 0;
+  flipGauge = 0; gaugeRewards = 0; lastRewardId = null;
+  nMe = 0; nAi = 0;
 }
 function itemCountOf(p, id){ return itemCount[p] ? itemCount[p][id] : 0; }
 /* called once at the start of p's own turn: counts the turn and adds due charges */
@@ -1272,6 +1398,7 @@ function chargeStart(p){
   var n = turnNo[p];
   for(var i=0;i<ITEM_IDS.length;i++){
     var it = ITEMS[ITEM_IDS[i]];
+    if(!it.every) continue;                     /* gauge-only items (bomb) never charge by turn */
     if(!itemsEnabled[it.id]) continue;
     if(n % it.every === 0 && itemCount[p][it.id] < it.cap) itemCount[p][it.id]++;
   }
@@ -1280,6 +1407,7 @@ function chargeStart(p){
 /* how many of p's own turns until this item's next charge (0 when already full) */
 function turnsToCharge(p, id){
   var it = ITEMS[id];
+  if(!it.every) return 0;
   if(itemCount[p][id] >= it.cap) return 0;
   return it.every - (turnNo[p] % it.every);
 }
@@ -1303,12 +1431,12 @@ function placeHints(b, p){
   return out;
 }
 
-/* opponent jellies of p among the 8 cells around (r,c) */
+/* opponent jellies of p among the 8 cells around (r,c) — neutral golden jellies are caught too */
 function auraCells(b, p, r, c){
   var opp = other(p), out = [];
   for(var i=0;i<DIRS.length;i++){
     var rr = r + DIRS[i][0], cc = c + DIRS[i][1];
-    if(inB(rr,cc) && b[rr][cc] === opp) out.push(rr*COLS+cc);
+    if(inB(rr,cc) && (b[rr][cc] === opp || b[rr][cc] === NEUT)) out.push(rr*COLS+cc);
   }
   return out;
 }
@@ -1325,17 +1453,26 @@ function sharkBeam(b, p, r, c, dir){
 }
 function sharkLineFlips(b, p, r, c, dir){
   var beam = sharkBeam(b, p, r, c, dir), opp = other(p), out = [];
-  for(var i=0;i<beam.length;i++) if(b[(beam[i]/COLS)|0][beam[i]%COLS] === opp) out.push(beam[i]);
+  for(var i=0;i<beam.length;i++){
+    var v = b[(beam[i]/COLS)|0][beam[i]%COLS];
+    if(v === opp || v === NEUT) out.push(beam[i]);
+  }
   return out;
 }
-/* shark item at + cell (r,c) toward dir: 8-around PLUS the 3-cell line, unique */
+/* shark item at + cell (r,c) toward dir: 8-around PLUS the 3-cell line, unique.
+   flips = opponent jellies turned, captured = neutral golden jellies caught, all = both */
 function sharkOutcome(b, p, r, c, dir){
   var aura = auraCells(b, p, r, c);
   var line = sharkLineFlips(b, p, r, c, dir);
   var all = aura.slice(), seen = {};
   for(var i=0;i<aura.length;i++) seen[aura[i]] = 1;
   for(var j=0;j<line.length;j++) if(!seen[line[j]]){ seen[line[j]] = 1; all.push(line[j]); }
-  return {aura:aura, line:line, flips:all, beam:sharkBeam(b, p, r, c, dir), fills:[]};
+  var flips = [], captured = [], opp = other(p);
+  for(var k=0;k<all.length;k++){
+    var v = b[(all[k]/COLS)|0][all[k]%COLS];
+    if(v === NEUT) captured.push(all[k]); else if(v === opp) flips.push(all[k]);
+  }
+  return {aura:aura, line:line, all:all, flips:flips, captured:captured, beam:sharkBeam(b, p, r, c, dir), fills:[]};
 }
 /* plain-placement flips: 8-around, or the stage's hidden rule when one is active */
 var RULES = {
@@ -1350,7 +1487,7 @@ function placeFlips(b, p, r, c){
   var out = [], seen = {};
   function add(rr, cc){
     var k = rr*COLS + cc;
-    if(b[rr][cc] === opp && !seen[k]){ seen[k] = 1; out.push(k); }
+    if((b[rr][cc] === opp || b[rr][cc] === NEUT) && !seen[k]){ seen[k] = 1; out.push(k); }
   }
   if(stageRule === 'ortho'){
     if(r>0) add(r-1,c); if(r<ROWS-1) add(r+1,c); if(c>0) add(r,c-1); if(c<COLS-1) add(r,c+1);
@@ -1368,7 +1505,9 @@ function placeFlips(b, p, r, c){
   var aura = auraCells(b, p, r, c);
   for(var i=0;i<aura.length;i++){ seen[aura[i]] = 1; out.push(aura[i]); }
   if(stageRule === 'chain'){
-    var base = aura.slice();
+    /* only opponent jellies chain further (neutral gold is caught by the first ring, never relays) */
+    var base = [];
+    for(var cbi=0;cbi<aura.length;cbi++) if(b[(aura[cbi]/COLS)|0][aura[cbi]%COLS] === opp) base.push(aura[cbi]);
     for(var a=0;a<base.length;a++){
       var br = (base[a]/COLS)|0, bc = base[a]%COLS;
       for(var k2=0;k2<DIRS.length;k2++){
@@ -1396,9 +1535,9 @@ function placeOutcome(b, p, r, c){
   var flips = placeFlips(b, p, r, c);
   return {aura:flips.slice(), flips:flips, beam:[], fills:[]};
 }
-/* missile from (r,c) toward dir: cells to the board edge; opponent → flips, empty → fills (wall / boss stop it) */
+/* missile from (r,c) toward dir: cells to the board edge; opponent → flips, neutral → captured, empty → fills (wall / boss stop it) */
 function rayOutcome(b, p, r, c, dir){
-  var d = ATK_BY_ID[dir], out = {beam:[], flips:[], fills:[]};
+  var d = ATK_BY_ID[dir], out = {beam:[], flips:[], fills:[], captured:[]};
   if(!d) return out;
   var opp = other(p);
   for(var i=1;i<=Math.max(ROWS,COLS);i++){
@@ -1407,6 +1546,7 @@ function rayOutcome(b, p, r, c, dir){
     var k = rr*COLS + cc;
     out.beam.push(k);
     if(b[rr][cc] === opp) out.flips.push(k);
+    else if(b[rr][cc] === NEUT) out.captured.push(k);
     else if(b[rr][cc] === 0) out.fills.push(k);
   }
   return out;
@@ -1420,15 +1560,48 @@ function placeAction(b, p, r, c){
 function sharkActionAt(b, p, r, c, dir){
   if(itemCountOf(p, 'shark') <= 0) return null;
   if(!ATK_BY_ID[dir] || !inB(r,c) || b[r][c] !== 0 || !plusSource(b, p, r, c)) return null;
-  if(!sharkOutcome(b, p, r, c, dir).flips.length) return null;   /* never burn a shark for nothing */
+  var so = sharkOutcome(b, p, r, c, dir);
+  if(!(so.flips.length + so.captured.length)) return null;   /* never burn a shark for nothing */
   return {kind:'shark', p:p, r:r, c:c, dir:dir};
 }
 function missileActionAt(b, p, fr, fc, dir){
   if(itemCountOf(p, 'missile') <= 0) return null;
   if(!ATK_BY_ID[dir] || !inB(fr,fc) || b[fr][fc] !== p) return null;
   var o = rayOutcome(b, p, fr, fc, dir);
-  if(!(o.flips.length + o.fills.length)) return null;             /* nothing in the line to hit */
+  if(!(o.flips.length + o.fills.length + o.captured.length)) return null;   /* nothing in the line to hit */
   return {kind:'missile', p:p, fr:fr, fc:fc, dir:dir};
+}
+/* bomb: anchor the 2x2 block so it always stays inside the board (tap the last row/col → shifted up/left) */
+function bombBlockOf(r, c){
+  return {r: Math.max(0, Math.min(ROWS - 2, r)), c: Math.max(0, Math.min(COLS - 2, c))};
+}
+function bombCells(ar, ac){
+  var out = [];
+  for(var dr=0; dr<2; dr++) for(var dc=0; dc<2; dc++){
+    var rr = ar + dr, cc = ac + dc;
+    if(inB(rr,cc)) out.push(rr*COLS + cc);
+  }
+  return out;
+}
+/* what the bomb anchored at (ar,ac) changes: opponent flips, neutral captures, empty fills (wall / boss untouched) */
+function bombOutcome(b, p, ar, ac){
+  var opp = other(p), flips = [], captured = [], fills = [];
+  var keys = bombCells(ar, ac);
+  for(var i=0;i<keys.length;i++){
+    var k = keys[i], v = b[(k/COLS)|0][k%COLS];
+    if(v === WALL || v === BOSS) continue;
+    if(v === opp) flips.push(k);
+    else if(v === NEUT) captured.push(k);
+    else if(v === 0) fills.push(k);
+  }
+  return {keys:keys, flips:flips, captured:captured, fills:fills, n:flips.length + captured.length + fills.length};
+}
+function bombActionAt(b, p, r, c){
+  if(p !== ME || itemCountOf(p, 'bomb') <= 0) return null;
+  if(!inB(r,c)) return null;
+  var bl = bombBlockOf(r, c);
+  if(!bombOutcome(b, p, bl.r, bl.c).n) return null;
+  return {kind:'bomb', p:p, r:bl.r, c:bl.c};
 }
 
 /* ─────────────────────────── legal actions ─────────────────────────── */
@@ -1464,8 +1637,17 @@ function legalMissiles(b, p){
   }
   return out;
 }
+/* bombs are a player-only tool (gauge reward) — AI never holds one */
+function legalBombs(b, p){
+  var out = [];
+  if(p !== ME || itemCountOf(p, 'bomb') <= 0) return out;
+  for(var r=0; r<=ROWS-2; r++) for(var c=0; c<=COLS-2; c++){
+    if(bombOutcome(b, p, r, c).n) out.push({kind:'bomb', p:p, r:r, c:c});
+  }
+  return out;
+}
 function legalActions(b, p){
-  return legalPlacements(b, p).concat(legalSharks(b, p), legalMissiles(b, p));
+  return legalPlacements(b, p).concat(legalSharks(b, p), legalMissiles(b, p), legalBombs(b, p));
 }
 
 /* items p will be granted at the start of its next own turn (pending charge) */
@@ -1473,6 +1655,7 @@ function pendingChargeIds(p){
   var n = turnNo[p] + 1, out = [];
   for(var i=0;i<ITEM_IDS.length;i++){
     var it = ITEMS[ITEM_IDS[i]];
+    if(!it.every) continue;
     if(!itemsEnabled[it.id]) continue;
     if(n % it.every === 0 && itemCount[p][it.id] < it.cap) out.push(it.id);
   }
@@ -1496,20 +1679,26 @@ function applyAction(b, a){
   if(a.kind === 'place') return applyPlace(b, a);
   if(a.kind === 'shark') return applyShark(b, a);
   if(a.kind === 'missile') return applyMissile(b, a);
+  if(a.kind === 'bomb') return applyBomb(b, a);
   return null;
 }
 
-/* place on the + cell → the cell + every opponent jelly in the 8 cells around it turns */
+/* place on the + cell → the cell + every opponent jelly in the 8 cells around it turns (neutral gold → captured) */
 function applyPlace(b, a){
   var p = a.p;
   if(p !== ME && p !== AI) return null;
   if(!inB(a.r, a.c) || b[a.r][a.c] !== 0 || !plusSource(b, p, a.r, a.c)) return null;
   var nb = cloneBoard(b);
   nb[a.r][a.c] = p;
-  var flips = placeFlips(b, p, a.r, a.c);
-  for(var i=0;i<flips.length;i++) nb[(flips[i]/COLS)|0][flips[i]%COLS] = p;
+  var all = placeFlips(b, p, a.r, a.c), flips = [], captured = [], opp = other(p);
+  for(var i=0;i<all.length;i++){
+    var v = b[(all[i]/COLS)|0][all[i]%COLS];
+    if(v === NEUT) captured.push(all[i]); else if(v === opp) flips.push(all[i]);
+  }
+  for(var f1=0;f1<flips.length;f1++) nb[(flips[f1]/COLS)|0][flips[f1]%COLS] = p;
+  for(var f2=0;f2<captured.length;f2++) nb[(captured[f2]/COLS)|0][captured[f2]%COLS] = p;
   return {
-    board:nb, flipped:flips, aura:flips.slice(), line:[], beam:[], filled:[],
+    board:nb, flipped:flips, captured:captured, aura:flips.slice(), line:[], beam:[], filled:[],
     gain:flips.length, kind:'place', item:null, dir:null, r:a.r, c:a.c
   };
 }
@@ -1522,17 +1711,18 @@ function applyShark(b, a){
   if(!inB(a.r, a.c) || b[a.r][a.c] !== 0 || !plusSource(b, p, a.r, a.c)) return null;
   if(!ATK_BY_ID[a.dir]) return null;
   var o = sharkOutcome(b, p, a.r, a.c, a.dir);
-  if(!o.flips.length) return null;
+  if(!(o.flips.length + o.captured.length)) return null;
   var nb = cloneBoard(b);
   nb[a.r][a.c] = p;
   for(var i=0;i<o.flips.length;i++) nb[(o.flips[i]/COLS)|0][o.flips[i]%COLS] = p;
+  for(var j=0;j<o.captured.length;j++) nb[(o.captured[j]/COLS)|0][o.captured[j]%COLS] = p;
   return {
-    board:nb, flipped:o.flips, aura:o.aura, line:o.line, beam:o.beam, filled:[],
+    board:nb, flipped:o.flips, captured:o.captured, aura:o.aura, line:o.line, beam:o.beam, filled:[],
     gain:o.flips.length, kind:'shark', item:'shark', dir:a.dir, r:a.r, c:a.c
   };
 }
 
-/* missile item: from an already-placed jelly straight to the edge; flips opponents, fills empties */
+/* missile item: from an already-placed jelly straight to the edge; flips opponents, fills empties, captures neutral gold */
 function applyMissile(b, a){
   var p = a.p;
   if(p !== ME && p !== AI) return null;
@@ -1540,13 +1730,32 @@ function applyMissile(b, a){
   if(!inB(a.fr, a.fc) || b[a.fr][a.fc] !== p) return null;
   if(!ATK_BY_ID[a.dir]) return null;
   var o = rayOutcome(b, p, a.fr, a.fc, a.dir);
-  if(!(o.flips.length + o.fills.length)) return null;
+  if(!(o.flips.length + o.fills.length + o.captured.length)) return null;
   var nb = cloneBoard(b);
   for(var i=0;i<o.flips.length;i++) nb[(o.flips[i]/COLS)|0][o.flips[i]%COLS] = p;
-  for(var j=0;j<o.fills.length;j++) nb[(o.fills[j]/COLS)|0][o.fills[j]%COLS] = p;
+  for(var j=0;j<o.captured.length;j++) nb[(o.captured[j]/COLS)|0][o.captured[j]%COLS] = p;
+  for(var k=0;k<o.fills.length;k++) nb[(o.fills[k]/COLS)|0][o.fills[k]%COLS] = p;
   return {
-    board:nb, flipped:o.flips, aura:[], line:[], beam:o.beam, filled:o.fills,
+    board:nb, flipped:o.flips, captured:o.captured, aura:[], line:[], beam:o.beam, filled:o.fills,
     gain:o.flips.length, kind:'missile', item:'missile', dir:a.dir, r:a.fr, c:a.fc, fr:a.fr, fc:a.fc
+  };
+}
+
+/* bomb item: every non-wall, non-boss cell of the 2x2 block becomes mine */
+function applyBomb(b, a){
+  var p = a.p;
+  if(p !== ME) return null;
+  if(itemCountOf(p, 'bomb') <= 0) return null;
+  if(!inB(a.r, a.c)) return null;
+  var o = bombOutcome(b, p, a.r, a.c);
+  if(!o.n) return null;
+  var nb = cloneBoard(b);
+  for(var i=0;i<o.flips.length;i++) nb[(o.flips[i]/COLS)|0][o.flips[i]%COLS] = p;
+  for(var j=0;j<o.captured.length;j++) nb[(o.captured[j]/COLS)|0][o.captured[j]%COLS] = p;
+  for(var k=0;k<o.fills.length;k++) nb[(o.fills[k]/COLS)|0][o.fills[k]%COLS] = p;
+  return {
+    board:nb, flipped:o.flips, captured:o.captured, aura:o.flips.slice(), line:[], beam:[], filled:o.fills,
+    gain:o.flips.length, kind:'bomb', item:'bomb', dir:null, r:a.r, c:a.c
   };
 }
 
@@ -1681,7 +1890,9 @@ function scoreAction(b, p, a){
   if(!r) return null;
   var opp = other(p);
   var gain = r.gain + (count(r.board, opp) === 0 ? 1 : 0);
-  var s = gain*100 + boardDiff(r.board, p) - (a.kind === 'place' ? 0 : ITEM_HOLD);
+  var cap = (r.captured && r.captured.length) || 0;
+  var capW = (mode === 'stage' && stageCfg && stageCfg.goal && stageCfg.goal.type === 'neutral') ? 110 : 40;
+  var s = gain*100 + cap*capW + boardDiff(r.board, p) - (a.kind === 'place' ? 0 : ITEM_HOLD);
   return {a:a, s:s, res:r};
 }
 
@@ -1700,7 +1911,7 @@ function search(b, p, depth, diff, alpha, beta){
   for(var i=0;i<acts.length;i++){
     var r = applyAction(b, acts[i]);
     if(!r) continue;
-    var s = -search(r.board, opp, depth-1, -(diff + r.gain), -beta, -alpha);
+    var s = -search(r.board, opp, depth-1, -(diff + r.gain + ((r.captured && r.captured.length) ? r.captured.length : 0)), -beta, -alpha);
     if(s > best) best = s;
     if(s > alpha) alpha = s;
     if(alpha >= beta) break;
@@ -1819,49 +2030,49 @@ var STAGES = [
 {n:5,map:'diamond',goal:{type:'score',turns:9},ai:'baby'},{n:6,map:'heart',goal:{type:'score',turns:9},ai:'baby'},
 {n:7,map:'mini6',goal:{type:'score',turns:9},ai:'baby'},{n:8,map:'diamond',goal:{type:'score',turns:9},ai:'baby'},
 {n:9,map:'mini5',goal:{type:'score',turns:9},ai:'baby'},{n:10,map:'mini6',goal:{type:'score',turns:10},ai:'baby'},
-{n:11,map:'heart',goal:{type:'score',turns:10},ai:'baby'},{n:12,map:'diamond',goal:{type:'score',turns:10},ai:'baby'},
+{n:11,map:'heart',goal:{type:'score',turns:10},ai:'baby'},{n:12,map:'diamond',goal:{type:'neutral',turns:10,need:3},neutral:5,ai:'baby'},
 {n:13,map:'mini5',goal:{type:'score',turns:9},ai:'baby'},{n:14,map:'mini6',goal:{type:'score',turns:10},ai:'baby'},
 {n:15,map:'heart',goal:{type:'score',turns:10},ai:'baby'},{n:16,map:'star',goal:{type:'score',turns:12},ai:'easy'},
-{n:17,map:'cross',goal:{type:'score',turns:11},ai:'easy'},{n:18,map:'donut',goal:{type:'score',turns:10},ai:'easy'},
+{n:17,map:'cross',goal:{type:'neutral',turns:11,need:3},neutral:5,ai:'easy'},{n:18,map:'donut',goal:{type:'score',turns:10},ai:'easy'},
 {n:19,map:'stepping',goal:{type:'score',turns:10},ai:'easy'},{n:20,map:'donut',goal:{type:'score',turns:14},ai:'normal',boss:'king'},
 {n:21,map:'hourglass',goal:{type:'score',turns:10},ai:'easy'},{n:22,map:'star',goal:{type:'cells',turns:12,cells:12},ai:'easy'},
-{n:23,map:'crossT',goal:{type:'score',turns:10},ai:'easy'},{n:24,map:'fortress',goal:{type:'score',turns:11},ai:'normal'},
+{n:23,map:'crossT',goal:{type:'neutral',turns:10,need:3},neutral:5,ai:'easy'},{n:24,map:'fortress',goal:{type:'score',turns:11},ai:'normal'},
 {n:25,map:'cross',goal:{type:'cells',turns:12,cells:12},ai:'normal'},{n:26,map:'donut',goal:{type:'score',turns:11},ai:'normal'},
-{n:27,map:'stepping',goal:{type:'cells',turns:12,cells:10},ai:'normal'},{n:28,map:'hourglass',goal:{type:'score',turns:11},ai:'easy'},
+{n:27,map:'stepping',goal:{type:'cells',turns:12,cells:10},ai:'normal'},{n:28,map:'hourglass',goal:{type:'neutral',turns:11,need:2},neutral:5,ai:'easy'},
 {n:29,map:'star',goal:{type:'wipe',turns:14},ai:'easy'},{n:30,map:'full',goal:{type:'cells',turns:12,cells:10},ai:'normal'},
 {n:31,map:'fortress',goal:{type:'score',turns:11},ai:'normal'},{n:32,map:'cross',goal:{type:'wipe',turns:14},ai:'normal'},
-{n:33,map:'stepping',goal:{type:'score',turns:11},ai:'normal'},{n:34,map:'donut',goal:{type:'cells',turns:12,cells:13},ai:'normal'},
+{n:33,map:'stepping',goal:{type:'score',turns:11},ai:'normal'},{n:34,map:'donut',goal:{type:'neutral',turns:12,need:3},neutral:5,ai:'normal'},
 {n:35,map:'hourglass',goal:{type:'cells',turns:10,cells:9},ai:'normal'},{n:36,map:'star',goal:{type:'score',turns:12},ai:'easy'},
 {n:37,map:'fortress',goal:{type:'wipe',turns:14},ai:'normal'},{n:38,map:'crossT',goal:{type:'cells',turns:12,cells:11},ai:'normal'},
 {n:39,map:'mini4',goal:{type:'score',turns:10},ai:'easy'},{n:40,map:'cross',goal:{type:'score',turns:12},ai:'baby',boss:'bolt'},
 {n:41,map:'full',goal:{type:'score',turns:10},ai:'easy',items:['shark']},{n:42,map:'diamond',goal:{type:'score',turns:10},ai:'easy',items:['shark']},
-{n:43,map:'cross',goal:{type:'score',turns:10},ai:'easy',items:['shark']},{n:44,map:'heart',goal:{type:'score',turns:11},ai:'normal',items:['shark']},
+{n:43,map:'cross',goal:{type:'neutral',turns:10,need:3},neutral:5,ai:'easy',items:['shark']},{n:44,map:'heart',goal:{type:'score',turns:11},ai:'normal',items:['shark']},
 {n:45,map:'star',goal:{type:'cells',turns:11,cells:11},ai:'normal',items:['shark']},{n:46,map:'donut',goal:{type:'wipe',turns:14},ai:'easy',items:['shark']},
 {n:47,map:'stepping',goal:{type:'score',turns:11},ai:'easy',items:['shark']},{n:48,map:'hourglass',goal:{type:'score',turns:11},ai:'normal',items:['shark']},
-{n:49,map:'fortress',goal:{type:'score',turns:12},ai:'normal',items:['shark']},{n:50,map:'mini6',goal:{type:'score',turns:10},ai:'easy',items:['shark']},
+{n:49,map:'fortress',goal:{type:'neutral',turns:12,need:2},neutral:5,ai:'normal',items:['shark']},{n:50,map:'mini6',goal:{type:'score',turns:10},ai:'easy',items:['shark']},
 {n:51,map:'cross',goal:{type:'cells',turns:12,cells:14},ai:'normal',items:['shark']},{n:52,map:'diamond',goal:{type:'score',turns:11},ai:'easy',items:['shark']},
 {n:53,map:'full',goal:{type:'score',turns:12},ai:'easy',items:['shark','missile']},{n:54,map:'star',goal:{type:'score',turns:12},ai:'normal',items:['shark','missile']},
-{n:55,map:'donut',goal:{type:'score',turns:12},ai:'easy',items:['shark','missile']},{n:56,map:'crossT',goal:{type:'cells',turns:12,cells:12},ai:'normal',items:['shark','missile']},
+{n:55,map:'donut',goal:{type:'score',turns:12},ai:'easy',items:['shark','missile']},{n:56,map:'crossT',goal:{type:'neutral',turns:12,need:5},neutral:7,ai:'normal',items:['shark','missile']},
 {n:57,map:'hourglass',goal:{type:'score',turns:12},ai:'easy',items:['shark','missile']},{n:58,map:'stepping',goal:{type:'score',turns:12},ai:'normal',items:['shark','missile']},
 {n:59,map:'fortress',goal:{type:'score',turns:13},ai:'easy',items:['shark','missile']},{n:60,map:'hourglass',goal:{type:'score',turns:14},ai:'normal',items:['shark'],boss:'sharkking'},
-{n:61,map:'full',goal:{type:'score',turns:12},ai:'easy',items:['shark','missile'],start:{shark:1}},{n:62,map:'star',goal:{type:'score',turns:12},ai:'normal',items:['shark','missile'],start:{missile:1}},
+{n:61,map:'full',goal:{type:'score',turns:12},ai:'easy',items:['shark','missile'],start:{shark:1}},{n:62,map:'star',goal:{type:'neutral',turns:12,need:4},neutral:7,ai:'normal',items:['shark','missile'],start:{missile:1}},
 {n:63,map:'donut',goal:{type:'score',turns:12},ai:'normal',items:['shark','missile'],start:{shark:1,missile:1}},{n:64,map:'fortress',goal:{type:'cells',turns:12,cells:13},ai:'normal',items:['shark','missile'],start:{shark:1}},
 {n:65,map:'cross',goal:{type:'wipe',turns:14},ai:'normal',items:['shark','missile'],start:{missile:1}},{n:66,map:'diamond',goal:{type:'score',turns:12},ai:'normal',items:['shark','missile'],start:{shark:1,missile:1}},
-{n:67,map:'stepping',goal:{type:'score',turns:13},ai:'normal',items:['shark','missile']},{n:68,map:'hourglass',goal:{type:'score',turns:13},ai:'normal',items:['shark','missile'],start:{missile:1}},
+{n:67,map:'stepping',goal:{type:'score',turns:13},ai:'normal',items:['shark','missile']},{n:68,map:'hourglass',goal:{type:'neutral',turns:13,need:5},neutral:7,ai:'normal',items:['shark','missile'],start:{missile:1}},
 {n:69,map:'full',goal:{type:'score',turns:14},ai:'normal',items:['shark','missile'],start:{shark:1,missile:1}},{n:70,map:'maze',goal:{type:'score',turns:14},ai:'normal',items:['shark','missile']},
 {n:71,map:'heart',goal:{type:'score',turns:12},ai:'hard',rule:'ortho'},{n:72,map:'diamond',goal:{type:'score',turns:11},ai:'hard',rule:'diag'},
-{n:73,map:'star',goal:{type:'score',turns:11},ai:'hard',rule:'diag'},{n:74,map:'donut',goal:{type:'score',turns:12},ai:'hard',rule:'line'},
+{n:73,map:'star',goal:{type:'score',turns:11},ai:'hard',rule:'diag'},{n:74,map:'donut',goal:{type:'neutral',turns:12,need:5},neutral:7,ai:'hard',rule:'line'},
 {n:75,map:'star',goal:{type:'score',turns:12},ai:'hard',rule:'ortho'},{n:76,map:'cross',goal:{type:'score',turns:12},ai:'hard',rule:'diag'},
 {n:77,map:'donut',goal:{type:'score',turns:12},ai:'hard',rule:'chain'},{n:78,map:'fortress',goal:{type:'score',turns:12},ai:'hard',rule:'line'},
 {n:79,map:'stepping',goal:{type:'score',turns:12},ai:'hard',rule:'ortho'},{n:80,map:'fortress',goal:{type:'score',turns:14},ai:'baby',items:['missile'],rule:'line',boss:'bomber'},
 {n:81,map:'crossT',goal:{type:'score',turns:12},ai:'hard',rule:'diag'},{n:82,map:'star',goal:{type:'score',turns:12},ai:'hard',rule:'line'},
-{n:83,map:'heart',goal:{type:'score',turns:12},ai:'hard',rule:'chain'},{n:84,map:'heart',goal:{type:'score',turns:12},ai:'hard',items:['shark','missile'],rule:'ortho'},
+{n:83,map:'heart',goal:{type:'neutral',turns:13,need:5},neutral:7,ai:'hard',rule:'chain'},{n:84,map:'heart',goal:{type:'score',turns:12},ai:'hard',items:['shark','missile'],rule:'ortho'},
 {n:85,map:'cross',goal:{type:'score',turns:13},ai:'hard',rule:'diag'},{n:86,map:'fortress',goal:{type:'score',turns:13},ai:'hard',rule:'line'},
 {n:87,map:'fortress',goal:{type:'score',turns:13},ai:'hard',rule:'line'},{n:88,map:'maze',goal:{type:'score',turns:13},ai:'hard',rule:'chain'},
-{n:89,map:'star',goal:{type:'score',turns:13},ai:'hard',items:['shark','missile'],rule:'ortho'},{n:90,map:'donut',goal:{type:'score',turns:14},ai:'hard',rule:'ortho'},
+{n:89,map:'star',goal:{type:'neutral',turns:13,need:4},neutral:7,ai:'hard',items:['shark','missile'],rule:'ortho'},{n:90,map:'donut',goal:{type:'score',turns:14},ai:'hard',rule:'ortho'},
 {n:91,map:'star',goal:{type:'score',turns:14},ai:'hard',rule:'line'},{n:92,map:'star',goal:{type:'score',turns:13},ai:'hard',rule:'ortho'},
 {n:93,map:'cross',goal:{type:'score',turns:13},ai:'hard',rule:'diag'},{n:94,map:'diamond',goal:{type:'score',turns:14},ai:'hard',items:['shark','missile'],rule:'diag'},
-{n:95,map:'maze',goal:{type:'score',turns:14},ai:'hard',rule:'ortho'},{n:96,map:'crossT',goal:{type:'score',turns:14},ai:'hard',rule:'line'},
+{n:95,map:'maze',goal:{type:'neutral',turns:14,need:3},neutral:7,ai:'hard',rule:'ortho'},{n:96,map:'crossT',goal:{type:'score',turns:14},ai:'hard',rule:'line'},
 {n:97,map:'cross',goal:{type:'score',turns:14},ai:'hard',rule:'diag'},{n:98,map:'fortress',goal:{type:'score',turns:14},ai:'hard',items:['shark','missile'],rule:'chain'},
 {n:99,map:'full',goal:{type:'score',turns:15},ai:'hard',rule:'diag'},{n:100,map:'full',goal:{type:'score',turns:16},ai:'hard',items:['shark','missile'],start:{shark:1,missile:1},boss:'final'}
 ];
@@ -1898,7 +2109,10 @@ var sfx = {
   nope  : function(){ tone(210,.10,'square',0,.07); },
   pass  : function(){ tone(340,.10,'sine',0,.08); tone(262,.13,'sine',.09,.08); },
   win   : function(){ var f=[523,659,784,1047]; for(var i=0;i<4;i++) tone(f[i],.24,'triangle',i*.11,.15); },
-  lose  : function(){ var f=[440,392,330,262]; for(var i=0;i<4;i++) tone(f[i],.26,'sine',i*.13,.13); }
+  lose  : function(){ var f=[440,392,330,262]; for(var i=0;i<4;i++) tone(f[i],.26,'sine',i*.13,.13); },
+  capture: function(){ tone(1319,.07,'triangle',0,.11); tone(1760,.09,'triangle',.05,.11); tone(2093,.12,'triangle',.1,.09); },
+  boom  : function(){ tone(120,.22,'sine',0,.2); tone(64,.3,'triangle',.02,.16); tone(340,.08,'square',0,.08); tone(900,.05,'triangle',.05,.07); },
+  gauge : function(){ var f=[784,988,1319,1568]; for(var i=0;i<4;i++) tone(f[i],.1,'triangle',i*.05,.13); }
 };
 
 /* ─────────────────────────── render ─────────────────────────── */
@@ -1913,7 +2127,7 @@ function render(animKeys, animDelay){
     if(v === 0 || v === WALL || v === BOSS){ if(j) j.remove(); continue; }
     if(!j){
       j = document.createElement('div');
-      j.className = 'jelly';
+      j.className = 'jelly' + (v === NEUT ? ' gold' : '');
       j.innerHTML = jellyImgHTML(v);
       j.dataset.p = v;
       j.style.opacity = '';
@@ -1943,12 +2157,12 @@ function restartAnim(el, cls, delayMs){
 }
 
 /* ─────────────────────────── item slots ─────────────────────────── */
-/* does my jelly at (r,c) have any direction a missile can hit (flip or fill)? */
+/* does my jelly at (r,c) have any direction a missile can hit (flip, fill or capture)? */
 function hasShootDir(r, c){
   if(!bd || bd[r][c] !== ME) return false;
   for(var i=0;i<ATK.length;i++){
     var o = rayOutcome(bd, ME, r, c, ATK[i].id);
-    if(o.flips.length + o.fills.length) return true;
+    if(o.flips.length + o.fills.length + o.captured.length) return true;
   }
   return false;
 }
@@ -1961,28 +2175,91 @@ function bestMissileSource(){
     var score = 0;
     for(var i=0;i<ATK.length;i++){
       var o = rayOutcome(bd, ME, r, c, ATK[i].id);
-      var v = o.flips.length*2 + o.fills.length;
+      var v = o.flips.length*2 + o.fills.length + o.captured.length*2;
       if(v > score) score = v;
     }
     if(score > bestScore){ bestScore = score; best = [r, c]; }
   }
   return best;
 }
-/* my turn, no empty + cell next to my jellies, but a missile ray is ready to break through */
-function isBlockedNow(){
-  if(!bd || over || busy || turn !== ME) return false;
-  if(legalPlacements(bd, ME).length > 0) return false;
-  return legalMissiles(bd, ME).length > 0;
+/* my turn, no empty + cell next to my jellies, but a missile or bomb is ready to break through */
+function blockedItemId(){
+  if(!bd || over || busy || turn !== ME) return null;
+  if(legalPlacements(bd, ME).length > 0) return null;
+  if(legalMissiles(bd, ME).length > 0) return 'missile';
+  if(legalBombs(bd, ME).length > 0) return 'bomb';
+  return null;
 }
+function isBlockedNow(){ return blockedItemId() !== null; }
 
 var shakeTimer = null;
-function shakeMissileBtn(){
-  var b = itemBtn.missile; if(!b) return;
+function shakeItemBtn(id){
+  var b = itemBtn[id]; if(!b) return;
   b.classList.remove('hintshake');
   void b.offsetWidth;
   b.classList.add('hintshake');
   if(shakeTimer) clearTimeout(shakeTimer);
   shakeTimer = setTimeout(function(){ b.classList.remove('hintshake'); }, 640);
+}
+function shakeMissileBtn(){ shakeItemBtn('missile'); }
+
+/* ── flip gauge → random item reward ── */
+function renderFlipGauge(forceFull){
+  var pct = forceFull ? 100 : Math.min(100, Math.round(flipGauge / GAUGE_GOAL * 100));
+  if(flipGaugeEl){
+    flipGaugeEl.setAttribute('aria-valuemax', String(GAUGE_GOAL));
+    flipGaugeEl.setAttribute('aria-valuenow', String(flipGauge));
+    flipGaugeEl.setAttribute('aria-valuetext', flipGauge + '/' + GAUGE_GOAL);
+  }
+  if(flipGaugeFill) flipGaugeFill.style.width = pct + '%';
+  if(flipGaugeNum) flipGaugeNum.textContent = (forceFull ? GAUGE_GOAL : flipGauge) + '/' + GAUGE_GOAL;
+}
+function itemPlusPop(id){
+  var btn = itemBtn[id]; if(!btn) return;
+  var pp = document.createElement('span');
+  pp.className = 'pluspop';
+  pp.textContent = '+1';
+  btn.appendChild(pp);
+  setTimeout(function(){ if(pp.parentNode) pp.remove(); }, 1000);
+}
+/* called with the opponent jellies a player move flipped; overflow carries into the next gauge */
+function addFlipGauge(gained){
+  if(!(gained > 0)) return;
+  flipGauge += gained;
+  var rewards = [];
+  while(flipGauge >= GAUGE_GOAL){
+    flipGauge -= GAUGE_GOAL;
+    var id = GAUGE_POOL[(Math.random() * GAUGE_POOL.length) | 0];
+    itemCount[ME][id] = itemCountOf(ME, id) + 1;
+    gaugeRewards++;
+    lastRewardId = id;
+    rewards.push(id);
+  }
+  if(rewards.length){
+    if(flipGaugeEl){
+      flipGaugeEl.classList.remove('burst');
+      void flipGaugeEl.offsetWidth;
+      flipGaugeEl.classList.add('burst');
+      setTimeout(function(){ if(flipGaugeEl) flipGaugeEl.classList.remove('burst'); }, 640);
+    }
+    renderFlipGauge(true);          /* bar flashes to full … */
+    updateItemUI();                 /* … the +1 count lands immediately … */
+    setTimeout(function(){          /* … then settles to the carried-over remainder with the reward pop */
+      renderFlipGauge(false);
+      if(sfx.gauge) sfx.gauge();
+      var names = [];
+      for(var i=0;i<rewards.length;i++){
+        var rid = rewards[i];
+        if(itemBtn[rid]) restartAnim(itemBtn[rid], 'gain');
+        itemPlusPop(rid);
+        names.push(ITEMS[rid].icon + ' ' + ITEMS[rid].name);
+      }
+      toast('🎁 ' + names.join(' · ') + ' 획득!', true);
+    }, 480);
+  }else{
+    renderFlipGauge(false);
+    updateItemUI();
+  }
 }
 
 function updateItemUI(){
@@ -1990,24 +2267,30 @@ function updateItemUI(){
   var plusN = bd ? legalPlacements(bd, ME).length : 0;
   var canShark = idle && plusN > 0 && itemCountOf(ME, 'shark') > 0;
   var canMissile = idle && itemCountOf(ME, 'missile') > 0 && legalMissiles(bd, ME).length > 0;
-  var blockedHint = idle && !activeItem && plusN === 0 && canMissile;
+  var canBomb = idle && itemCountOf(ME, 'bomb') > 0 && legalBombs(bd, ME).length > 0;
+  var blockedId = (!idle || activeItem || plusN > 0) ? null : (canMissile ? 'missile' : (canBomb ? 'bomb' : null));
+  var blockedHint = !!blockedId;
+  renderFlipGauge(false);
   for(var i=0;i<ITEM_IDS.length;i++){
     var id = ITEM_IDS[i], btn = itemBtn[id], it = ITEMS[id];
     if(!btn) continue;
-    if(!itemsEnabled[id]){
+    btn.hidden = false;
+    var n = itemCountOf(ME, id);
+    var enabled = !!itemsEnabled[id];
+    /* ×0 dimmed: a turn-charged item on a locked stage, or a gauge-only item (bomb) before any reward */
+    if(n <= 0 && (!enabled || it.gaugeOnly)){
       btn.classList.remove('on','ready','usable','stalled','blocked','empty');
       btn.classList.add('off');
       btn.setAttribute('aria-pressed','false');
       if(itemCntEl[id]) itemCntEl[id].textContent = '×0';
       if(itemBarEl[id]) itemBarEl[id].style.width = '0%';
-      if(itemSubEl[id]) itemSubEl[id].textContent = '';
+      if(itemSubEl[id]) itemSubEl[id].textContent = '게이지';
       continue;
     }
     btn.classList.remove('off');
-    var n = itemCountOf(ME, id);
     var isOn = activeItem === id;
-    var canNow = id === 'shark' ? canShark : canMissile;
-    var isBlocked = blockedHint && id === 'missile';
+    var canNow = id === 'shark' ? canShark : (id === 'missile' ? canMissile : canBomb);
+    var isBlocked = blockedId === id;
     var usable = idle && n > 0 && !isOn && canNow && !isBlocked;
     var stalled = idle && n > 0 && !isOn && !canNow && !isBlocked;
     btn.classList.toggle('on', isOn);
@@ -2018,14 +2301,23 @@ function updateItemUI(){
     btn.classList.toggle('empty', n <= 0);
     btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
     if(itemCntEl[id]) itemCntEl[id].textContent = '×' + n;
-    var full = n >= it.cap;
-    var until = turnsToCharge(ME, id);
-    if(itemBarEl[id]) itemBarEl[id].style.width = (full ? 100 : Math.round((it.every - until) / it.every * 100)) + '%';
+    var full, pct;
+    if(it.gaugeOnly){
+      full = n > 0;
+      pct = n > 0 ? 100 : 0;
+    }else{
+      full = n >= it.cap;
+      var until = turnsToCharge(ME, id);
+      pct = full ? 100 : Math.round((it.every - until) / it.every * 100);
+    }
+    if(itemBarEl[id]) itemBarEl[id].style.width = pct + '%';
     if(itemSubEl[id]){
       if(isBlocked) itemSubEl[id].textContent = '돌파!';
+      else if(it.gaugeOnly) itemSubEl[id].textContent = n > 0 ? '준비!' : '게이지';
+      else if(!enabled) itemSubEl[id].textContent = '게이지';
       else if(full) itemSubEl[id].textContent = '가득';
       else if(stalled) itemSubEl[id].textContent = (id === 'shark' && plusN === 0) ? '＋칸 없음' : '대상 없음';
-      else itemSubEl[id].textContent = until + '턴';
+      else itemSubEl[id].textContent = turnsToCharge(ME, id) + '턴';
     }
   }
   if(itemsEl) itemsEl.classList.toggle('locked', !idle);
@@ -2038,10 +2330,20 @@ function updateItemUI(){
     appEl.dataset.turnAi = String(turnNo[AI]);
     appEl.dataset.shark = String(itemCountOf(ME, 'shark'));
     appEl.dataset.missile = String(itemCountOf(ME, 'missile'));
+    appEl.dataset.bomb = String(itemCountOf(ME, 'bomb'));
+    appEl.dataset.flipGauge = String(flipGauge);
+    appEl.dataset.gaugeGoal = String(GAUGE_GOAL);
+    appEl.dataset.gaugeRewards = String(gaugeRewards);
+    appEl.dataset.lastReward = lastRewardId || '';
+    appEl.dataset.neutralMe = String(nMe);
+    appEl.dataset.neutralAi = String(nAi);
+    appEl.dataset.neutralLeft = bd ? String(count(bd, NEUT)) : '0';
     appEl.dataset.plus = String(plusN);
     appEl.dataset.blocked = blockedHint ? '1' : '0';
+    appEl.dataset.blockedItem = blockedId || '';
     appEl.dataset.usableShark = (idle && canShark) ? '1' : '0';
     appEl.dataset.usableMissile = (idle && canMissile) ? '1' : '0';
+    appEl.dataset.usableBomb = (idle && canBomb) ? '1' : '0';
     appEl.dataset.mode = mode;
     appEl.dataset.stage = (mode === 'stage') ? String(stageNo) : '';
     appEl.dataset.moves = String(moves);
@@ -2057,22 +2359,25 @@ function updateItemUI(){
 
 function toggleItem(id){
   if(over || busy || turn !== ME || !bd) return;
-  if(!itemsEnabled[id]) return;
+  var it = ITEMS[id];
+  if(!it) return;
   if(activeItem === id){
-    activeItem = null; sharkCell = null; selected = null; previewDir = null;
+    activeItem = null; sharkCell = null; selected = null; previewDir = null; bombCell = null;
     sfx.sel(); updateClasses(); guideForTurn(); return;
   }
   if(itemCountOf(ME, id) <= 0){
     sfx.nope();
-    toast(ITEMS[id].icon + ' ' + turnsToCharge(ME, id) + '턴 뒤 충전');
+    if(itemsEnabled[id] && it.every) toast(it.icon + ' ' + turnsToCharge(ME, id) + '턴 뒤 충전');
+    else toast('⚡ 게이지를 채우면 획득!');
     return;
   }
   var plusN = legalPlacements(bd, ME).length;
   if(id === 'shark' && plusN === 0){
     sfx.nope();
     var canBreak = legalMissiles(bd, ME).length > 0;
-    toast(canBreak ? '🦈 ＋칸 없음 · 🚀!' : '🦈 ＋칸 없음');
-    if(canBreak) shakeMissileBtn();
+    var canBombBreak = legalBombs(bd, ME).length > 0;
+    toast(canBreak ? '🦈 ＋칸 없음 · 🚀!' : (canBombBreak ? '🦈 ＋칸 없음 · 💣!' : '🦈 ＋칸 없음'));
+    if(canBreak) shakeMissileBtn(); else if(canBombBreak) shakeItemBtn('bomb');
     return;
   }
   if(id === 'missile' && legalMissiles(bd, ME).length === 0){
@@ -2080,8 +2385,13 @@ function toggleItem(id){
     toast('🚀 대상 없음');
     return;
   }
+  if(id === 'bomb' && legalBombs(bd, ME).length === 0){
+    sfx.nope();
+    toast('💣 바꿀 칸 없음');
+    return;
+  }
   activeItem = id;
-  sharkCell = null; selected = null; previewDir = null;
+  sharkCell = null; selected = null; previewDir = null; bombCell = null;
   /* blocked with no + cell: jump straight to a jelly that can fire so the direction arrows show at once */
   if(id === 'missile' && plusN === 0){
     var pick = bestMissileSource();
@@ -2100,10 +2410,12 @@ function toggleItem(id){
 function dirEffect(mode, center, dir){
   if(mode === 'missile'){
     var o = rayOutcome(bd, ME, center.r, center.c, dir);
-    return {beam:o.beam, flips:o.flips, fills:o.fills, n:o.flips.length + o.fills.length, ok:(o.flips.length + o.fills.length) > 0};
+    var allM = o.flips.concat(o.captured);
+    return {beam:o.beam, flips:allM, captured:o.captured, fills:o.fills, n:allM.length + o.fills.length, ok:(allM.length + o.fills.length) > 0};
   }
   var so = sharkOutcome(bd, ME, center.r, center.c, dir);
-  return {beam:so.beam, line:so.line, flips:so.flips, fills:[], n:so.flips.length, ok:so.flips.length > 0};
+  var allS = so.flips.concat(so.captured);
+  return {beam:so.beam, line:so.line, flips:allS, captured:so.captured, fills:[], n:allS.length, ok:allS.length > 0};
 }
 
 /* 4-way arrow chips around the chosen cell: shark → per-dir 8-around + 3-line count,
@@ -2141,7 +2453,7 @@ function updateChips(center){
     b.style.left = x + 'px';
     b.style.top  = y + 'px';
     var label = missileMode
-      ? (d.name + ' 방향 미리보기, ' + ef.n + '칸 변함' + (n ? ', 상대 ' + n + '개 전염' : '') + (f ? ', 빈칸 ' + f + '칸 채움' : '') + '. 한 번 더 탭하면 발사')
+      ? (d.name + ' 방향 미리보기, ' + ef.n + '칸 변함' + (n ? ', 상대 ' + (n - (ef.captured ? ef.captured.length : 0)) + '개 전염' : '') + (f ? ', 빈칸 ' + f + '칸 채움' : '') + '. 한 번 더 탭하면 발사')
       : (d.name + ' 방향 미리보기, ' + ef.n + '칸 변함 (주변 8칸 + 3칸). 한 번 더 탭하면 발사');
     b.setAttribute('aria-label', label);
     b.innerHTML = '<span class="arr">' + d.arrow + '</span><span class="cnt' + (ok ? '' : ' zero') + '">' + ef.n + '</span>';
@@ -2243,6 +2555,9 @@ function updateLegend(){
   }else if(activeItem === 'missile'){
     legAEl.className = 'm'; legAEl.innerHTML = '<i>🚀</i>내 젤리 탭';
     legBEl.className = 'm'; legBEl.innerHTML = previewDir ? '<i>✓</i>다시 탭 = 발사' : '<i>→</i>방향 탭';
+  }else if(activeItem === 'bomb'){
+    legAEl.className = 'm'; legAEl.innerHTML = '<i>💣</i>2×2 칸 탭';
+    legBEl.className = 'm'; legBEl.innerHTML = bombCell ? '<i>✓</i>다시 탭 = 팡!' : '<i>2×2</i>범위';
   }else{
     legAEl.className = 'g'; legAEl.innerHTML = '<i>+</i>탭해서 착수';
     if(mode === 'stage' && stageRule && ruleRevealed){
@@ -2264,6 +2579,7 @@ function updateClasses(){
   /* shark item: chosen + cell; missile item: chosen my jelly */
   var shCenter = (mode === 'shark' && sharkCell && isPlusCell(bd, ME, sharkCell.r, sharkCell.c)) ? sharkCell : null;
   var miCenter = (mode === 'missile' && selected && bd[selected.r][selected.c] === ME) ? selected : null;
+  var bombCenter = (mode === 'bomb' && bombCell) ? bombCell : null;
   var center = shCenter || miCenter;
   var amMode = shCenter ? 'shark' : (miCenter ? 'missile' : null);
   var selDir = (center && previewDir) ? previewDir : null;
@@ -2294,14 +2610,15 @@ function updateClasses(){
     var isWall = (v === WALL);
     cell.classList.toggle('wall', isWall);
     if(isWall){
-      cell.classList.remove('tapcopy','sp-center','pvc','shot-center','shootable','last','aim-sh','aim-mi','aim-fill','aim-path-sh','aim-path-mi');
-      var wj = cell.querySelector('.jelly'); if(wj) wj.classList.remove('willflip');
+      cell.classList.remove('tapcopy','sp-center','pvc','shot-center','shootable','last','aim-sh','aim-mi','aim-bomb','aim-fill','aim-path-sh','aim-path-mi');
+      var wj = cell.querySelector('.jelly'); if(wj){ wj.classList.remove('willflip'); wj.classList.remove('aimbomb'); }
       continue;
     }
 
     var isSh = !!shCenter && shCenter.r === r && shCenter.c === c;
     var isMi = !!miCenter && miCenter.r === r && miCenter.c === c;
     var isCenter = isSh || isMi;
+    var isBomb = !!bombCenter && r >= bombCenter.r && r <= bombCenter.r + 1 && c >= bombCenter.c && c <= bombCenter.c + 1 && v !== BOSS;
 
     cell.classList.toggle('tapcopy', !!hints[key] && !isCenter);
     cell.classList.toggle('sp-center', isSh);
@@ -2309,6 +2626,7 @@ function updateClasses(){
     cell.classList.toggle('shot-center', isMi);
     cell.classList.toggle('shootable', mode === 'missile' && v === ME && !isMi);
     cell.classList.toggle('last', !!lastMove && lastMove.r === r && lastMove.c === c && v !== 0);
+    cell.classList.toggle('aim-bomb', isBomb);
 
     var fl = !isCenter && !!aimFlip[key], fi = !isCenter && !!aimFill[key], pa = !isCenter && !!aimPath[key];
     cell.classList.toggle('aim-sh', fl && amMode === 'shark');
@@ -2319,9 +2637,11 @@ function updateClasses(){
 
     var j = cell.querySelector('.jelly');
     if(j){
-      j.classList.toggle('willflip', fl);
+      var bombMark = isBomb && (v === AI || v === NEUT);
+      j.classList.toggle('willflip', fl || bombMark);
       j.classList.toggle('aimsh', fl && amMode === 'shark');
       j.classList.toggle('aimmi', fl && amMode === 'missile');
+      j.classList.toggle('aimbomb', bombMark);
     }
 
     /* ghost jelly on the shark chosen cell */
@@ -2340,8 +2660,28 @@ function updateClasses(){
   else if(miCenter) chipCenter = {mode:'missile', r:miCenter.r, c:miCenter.c};
   updateChips(chipCenter);
   updateAimLayer(center ? {r:center.r, c:center.c} : null, amMode, selDir);
+  updateBombAimTag(bombCenter);
   updateLegend();
   updateItemUI();
+}
+
+/* warm 2x2 preview tag over the bomb target block */
+function updateBombAimTag(bc){
+  if(!bc || !bd) return;
+  if(!aimTag){
+    aimTag = document.createElement('div');
+    aimTag.className = 'aimtag';
+    board.appendChild(aimTag);
+  }
+  var bw = board.clientWidth, bh = board.clientHeight;
+  var p1 = cellCenter(bc.r, bc.c), p2 = cellCenter(bc.r + 1, bc.c + 1);
+  var cx = (p1.x + p2.x) / 2, cy = (p1.y + p2.y) / 2 - p1.h * 0.66;
+  var efB = bombOutcome(bd, ME, bc.r, bc.c);
+  aimTag.style.display = '';
+  aimTag.className = 'aimtag bomb';
+  aimTag.textContent = '2×2 +' + efB.n + '칸 · 다시 탭!';
+  aimTag.style.left = Math.max(56, Math.min(bw - 56, cx)) + 'px';
+  aimTag.style.top = Math.max(13, Math.min(bh - 13, cy)) + 'px';
 }
 
 function updateScore(){
@@ -2365,10 +2705,12 @@ function setLast(html, warn){
 }
 function attackLine(who, res){
   var d = res.dir ? ATK_BY_ID[res.dir] : null;
-  if(res.kind === 'place') return who + ' ＋ ' + res.gain;
-  if(res.kind === 'shark') return who + ' 🦈 ' + d.arrow + ' +' + res.gain;
+  var capTxt = (res.captured && res.captured.length) ? ' · ⭐+' + res.captured.length : '';
+  if(res.kind === 'place') return who + ' ＋ ' + res.gain + capTxt;
+  if(res.kind === 'bomb') return who + ' 💣 +' + res.gain + ((res.filled && res.filled.length) ? ' · +' + res.filled.length : '') + capTxt;
+  if(res.kind === 'shark') return who + ' 🦈 ' + d.arrow + ' +' + res.gain + capTxt;
   var fills = (res.filled && res.filled.length) ? ' · +' + res.filled.length : '';
-  return who + ' 🚀 ' + d.arrow + ' +' + res.gain + fills;
+  return who + ' 🚀 ' + d.arrow + ' +' + res.gain + fills + capTxt;
 }
 
 var GUIDE_PLACE = '＋ 탭해서 착수';
@@ -2380,7 +2722,18 @@ var blockedShown = false;
 function guideForTurn(){
   if(over || turn !== ME) return;
   statusEl.classList.remove('missile');
+  statusEl.classList.remove('bomb');
   statusEl.classList.remove('blocked');
+  if(activeItem === 'bomb'){
+    statusEl.classList.add('bomb');
+    if(bombCell){
+      var efB = bombOutcome(bd, ME, bombCell.r, bombCell.c);
+      setStatus('💣 2×2 +' + efB.n + ' · 다시 탭!', false, true);
+    }else{
+      setStatus('💣 터뜨릴 곳 탭', false, false);
+    }
+    return;
+  }
   if(activeItem === 'shark'){
     if(sharkCell && isPlusCell(bd, ME, sharkCell.r, sharkCell.c)){
       if(previewDir){
@@ -2417,10 +2770,11 @@ function guideForTurn(){
     }
     return;
   }
-  if(isBlockedNow()){
-    setStatus('🚀 미사일!', false, false);
+  var bidG = blockedItemId();
+  if(bidG){
+    setStatus(bidG === 'missile' ? '🚀 미사일!' : '💣 폭탄!', false, false);
     statusEl.classList.add('blocked');
-    if(!blockedShown){ blockedShown = true; setTimeout(shakeMissileBtn, 80); }
+    if(!blockedShown){ blockedShown = true; setTimeout(function(){ shakeItemBtn(bidG); }, 80); }
     return;
   }
   blockedShown = false;
@@ -2441,7 +2795,7 @@ function fit(){
   var cw = (bw - pad*2 - gap*(COLS-1)) / COLS;
   var ch = (bh - pad*2 - gap*(ROWS-1)) / ROWS;
   board.style.setProperty('--cs', Math.min(cw, ch) + 'px');
-  if(activeItem && (sharkCell || selected)) updateClasses();
+  if(activeItem && (sharkCell || selected || bombCell)) updateClasses();
   if(mode === 'stage' && bossPos) renderBoss();
 }
 
@@ -2471,11 +2825,13 @@ var PRAISE = ['Sweet!','Delicious!','Tasty!','Yummy!','Divine!','Sugar Crush!'];
 function showCombo(res, tr, tc){
   var total = res.flipped.length;
   var filled = (res.filled && res.filled.length) || 0;
-  if(!total && !filled) return;
+  var captured = (res.captured && res.captured.length) || 0;
+  if(!total && !filled && !captured) return;
 
   burst(tr,tc,true);
   for(var j=0;j<res.flipped.length;j++) burst((res.flipped[j]/COLS)|0, res.flipped[j]%COLS, false);
   for(var j2=0;j2<filled;j2++) burst((res.filled[j2]/COLS)|0, res.filled[j2]%COLS, false);
+  for(var j3=0;j3<captured;j3++) burst((res.captured[j3]/COLS)|0, res.captured[j3]%COLS, true);
 
   var el = document.createElement('div');
   el.className = 'combo';
@@ -2483,6 +2839,13 @@ function showCombo(res, tr, tc){
   if(res.kind === 'place'){
     big = total >= 4 ? PRAISE[Math.min(PRAISE.length-1, total-3)] : (total >= 2 ? '전염 x' + total + '!' : 'Pop!');
     bits.push('＋ 착수');
+    bits.push('전염 ' + total);
+    if(captured) bits.push('⭐ +' + captured);
+  }else if(res.kind === 'bomb'){
+    big = (total + filled + captured) >= 4 ? 'BOOM!!' : 'Boom!';
+    bits.push('💣 폭탄');
+    if(filled) bits.push('+빈칸 ' + filled);
+    if(captured) bits.push('⭐ +' + captured);
     bits.push('전염 ' + total);
   }else{
     var d = ATK_BY_ID[res.dir];
@@ -2493,6 +2856,7 @@ function showCombo(res, tr, tc){
     else big = 'Pop!';
     if(d) bits.push(d.arrow + ' ' + wp.icon + ' ' + wp.name);
     if(filled) bits.push('+빈칸 ' + filled);
+    if(captured) bits.push('⭐ +' + captured);
     bits.push('전염 ' + total);
   }
   el.innerHTML = '<b>' + big + '</b>' + (bits.length ? '<span>' + bits.join(' · ') + '</span>' : '');
@@ -2659,7 +3023,7 @@ function playInfectFx(res, who, delays){
   var token = gameToken;
   var pal = (who === ME) ? SPLASH_ME : SPLASH_AI;
   var ringCls = who === ME ? 'me' : 'ai';
-  var keys = (res.flipped || []).concat(res.filled || []);
+  var keys = (res.flipped || []).concat(res.filled || [], res.captured || []);
   var tMax = 0;
   for(var i=0;i<keys.length;i++){
     (function(k){
@@ -2674,7 +3038,7 @@ function playInfectFx(res, who, delays){
       }, t + 30);
     })(keys[i]);
   }
-  var n = (res.flipped || []).length;
+  var n = (res.flipped || []).length + (res.captured || []).length;
   if(n > 0){
     /* popup floats beside the farthest flipped jelly so it clears the combo popup over the centre */
     var a = infectAnchor(res);
@@ -2747,12 +3111,13 @@ function rushAttack(a, res, who, done){
         setTimeout(function(){
           if(myToken !== gameToken) return;
           var ar = (k/COLS)|0, ac = k%COLS;
+          var wasGold = bd[ar][ac] === NEUT;
           biteRing(ar, ac, ringCls);
           splash(ar, ac, true, pal);
           flipCellVisual(ar, ac, who);
           bd[ar][ac] = who;
           burst(ar, ac, false);
-          sfx.flip(1);
+          if(wasGold) sfx.capture(); else sfx.flip(1);
         }, 50 + idx * 55);
       })(aura[au], au);
     }
@@ -2783,9 +3148,10 @@ function rushAttack(a, res, who, done){
   }, isMissile ? 34 : 38);
 
   /* per-cell events as the nose sweeps each cell */
-  var flipSet = {}, fillSet = {};
+  var flipSet = {}, fillSet = {}, capSet = {};
   for(var f1=0;f1<res.flipped.length;f1++) flipSet[res.flipped[f1]] = 1;
   for(var f2=0;f2<(res.filled||[]).length;f2++) fillSet[res.filled[f2]] = 1;
+  for(var f3=0;f3<(res.captured||[]).length;f3++) capSet[res.captured[f3]] = 1;
 
   var span = Math.max(1, path.length - 1);
   for(var k=1;k<path.length;k++){
@@ -2798,7 +3164,7 @@ function rushAttack(a, res, who, done){
         cell.classList.remove('sp-mark','sp-missile');
         var ar2 = cell.querySelector('.barrow'); if(ar2) ar2.remove();
         var was = orig[rr][cc];
-        if(flipSet[key] && !flippedDone[key]){
+        if((flipSet[key] || capSet[key]) && !flippedDone[key]){
           if(isMissile){
             biteRing(rr, cc, 'boom');
             splash(rr, cc, true, FLAME_COLORS);
@@ -2810,7 +3176,7 @@ function rushAttack(a, res, who, done){
           burst(rr, cc, false);
           flipCellVisual(rr, cc, who);
           bd[rr][cc] = who;
-          sfx.flip(1);
+          if(capSet[key]) sfx.capture(); else sfx.flip(1);
         }else if(fillSet[key]){
           /* missile: empty cell fills with a fresh jelly right under the nose */
           placeCellVisual(who, rr, cc);
@@ -2849,6 +3215,85 @@ function rushAttack(a, res, who, done){
     if(el.parentNode) el.remove();
     done();
   }, DUR);
+}
+
+/*
+  Bomb item: the 3D bomb pops over the 2x2 block, flashes, then every non-wall cell in the
+  block turns to `who` (oppanst → flip, neutral gold → capture, empty → fill).
+  done() runs when the blast settles (commitMove handles score / gauge / turn).
+*/
+function bombAttack(a, res, who, done){
+  var myToken = gameToken;
+  var p1 = cellCenter(a.r, a.c), p2 = cellCenter(a.r + 1, a.c + 1);
+  var cx = (p1.x + p2.x) / 2, cy = (p1.y + p2.y) / 2;
+  var blockW = Math.abs(p2.x - p1.x) + p1.w, blockH = Math.abs(p2.y - p1.y) + p1.h;
+  var keys = bombCells(a.r, a.c);
+  var cross = Math.max(blockW, blockH);
+  var el = document.createElement('div');
+  el.className = 'bombdrop';
+  var sz = Math.round(Math.min(blockW, blockH) * 0.94);
+  el.style.width = sz + 'px'; el.style.height = sz + 'px';
+  el.style.left = cx + 'px'; el.style.top = cy + 'px';
+  el.innerHTML = '<img src="' + SPRITES.bomb + '" width="128" height="128" alt="" decoding="async" draggable="false">';
+  board.appendChild(el);
+  sfx.copy();
+  var BOOM_AT = 300;
+  setTimeout(function(){
+    if(myToken !== gameToken){ if(el.parentNode) el.remove(); return; }
+    if(el.parentNode) el.remove();
+    var fl = document.createElement('div');
+    fl.className = 'bombflash';
+    var fsz = Math.round(cross * 1.75);
+    fl.style.width = fsz + 'px'; fl.style.height = fsz + 'px';
+    fl.style.left = cx + 'px'; fl.style.top = cy + 'px';
+    board.appendChild(fl);
+    setTimeout(function(){ if(fl.parentNode) fl.remove(); }, 480);
+    var sh = document.createElement('div');
+    sh.className = 'shock bomb';
+    var ssz = Math.round(cross * 2.2);
+    sh.style.width = ssz + 'px'; sh.style.height = ssz + 'px';
+    sh.style.left = cx + 'px'; sh.style.top = cy + 'px';
+    board.appendChild(sh);
+    setTimeout(function(){ if(sh.parentNode) sh.remove(); }, 660);
+    if(sfx.boom) sfx.boom();
+    if(!REDUCE_MOTION) boardShake();
+    var flipSet = {}, capSet = {}, fillSet = {};
+    for(var i=0;i<res.flipped.length;i++) flipSet[res.flipped[i]] = 1;
+    for(var j=0;j<(res.captured||[]).length;j++) capSet[res.captured[j]] = 1;
+    for(var k=0;k<(res.filled||[]).length;k++) fillSet[res.filled[k]] = 1;
+    for(var q=0;q<keys.length;q++){
+      (function(key, idx){
+        var rr = (key/COLS)|0, cc = key%COLS;
+        var cell = cells[rr][cc];
+        if(bd[rr][cc] === WALL) return;
+        setTimeout(function(){
+          if(myToken !== gameToken) return;
+          cell.classList.remove('bombhit'); void cell.offsetWidth; cell.classList.add('bombhit');
+          (function(c){ setTimeout(function(){ c.classList.remove('bombhit'); }, 580); })(cell);
+          biteRing(rr, cc, 'boom');
+          splash(rr, cc, true, FLAME_COLORS);
+          burst(rr, cc, false);
+          if(flipSet[key] || capSet[key]){
+            flipCellVisual(rr, cc, who);
+            bd[rr][cc] = who;
+            if(capSet[key]) sfx.capture(); else sfx.flip(1);
+          }else if(fillSet[key]){
+            placeCellVisual(who, rr, cc);
+            bd[rr][cc] = who;
+            sfx.flip(1);
+          }
+        }, idx * 46);
+      })(keys[q], q);
+    }
+  }, BOOM_AT);
+  setTimeout(function(){
+    if(myToken !== gameToken) return;
+    for(var i=0;i<keys.length;i++){
+      var rr = (keys[i]/COLS)|0, cc = keys[i]%COLS;
+      if(bd[rr][cc] !== WALL && bd[rr][cc] !== BOSS) bd[rr][cc] = who;
+    }
+    done();
+  }, BOOM_AT + 320);
 }
 
 function toast(txt, gold){
@@ -3017,6 +3462,7 @@ function doAutoPlace(a){
   bd = res.board;
   lastMove = {r: res.r, c: res.c};
   scAi += res.gain;
+  if(res.captured && res.captured.length) nAi += res.captured.length;
   var wipeGoal = (mode === 'stage' && stageCfg && stageCfg.goal.type === 'wipe');
   var sv = wipeGoal ? {revived:null, bonus:0} : settleAfter(bd, AI);
   if(sv.bonus) scAi += sv.bonus;
@@ -3092,13 +3538,13 @@ function startAutoFinish(){
   autoFinish = {token: gameToken, timer: null, steps: 0};
   if(appEl) appEl.dataset.autoFinish = '1';
   updateClasses();
-  statusEl.classList.remove('pv', 'blocked', 'missile');
+  statusEl.classList.remove('pv', 'blocked', 'missile', 'bomb');
   setStatus('✨ 자동 마무리…', true, false);
   autoFinish.timer = setTimeout(autoFinishStep, 110);
 }
 
 function clearBoardVisuals(){
-  var junk = board.querySelectorAll('.rush,.spark,.drop,.bitering,.flamep,.combo,.spray,.shock,.minipop');
+  var junk = board.querySelectorAll('.rush,.spark,.drop,.bitering,.flamep,.combo,.spray,.shock,.minipop,.bombdrop,.bombflash');
   for(var q=0;q<junk.length;q++) junk[q].remove();
   board.classList.remove('shake-fx');
   if(chipsEl){ chipsEl.hidden = true; chipsEl.innerHTML = ''; }
@@ -3110,7 +3556,7 @@ function clearBoardVisuals(){
     var pg = cell.querySelector('.pjelly'); if(pg) pg.remove();
     var bg = cell.querySelector('.pvbadge'); if(bg) bg.remove();
     var ar = cell.querySelector('.barrow'); if(ar) ar.remove();
-    cell.classList.remove('ai-src','ai-dst','sp-center','pvc','sp-mark','sp-missile','shot-center','shootable','last','tapcopy','willflip','aim-sh','aim-mi','aim-fill','aim-path-sh','aim-path-mi','wall','struck','boom');
+    cell.classList.remove('ai-src','ai-dst','sp-center','pvc','sp-mark','sp-missile','shot-center','shootable','last','tapcopy','willflip','aim-sh','aim-mi','aim-bomb','aim-fill','aim-path-sh','aim-path-mi','wall','struck','boom','bombhit');
   }
   if(bossEl && bossEl.parentNode) bossEl.parentNode.removeChild(bossEl);
   bossEl = null;
@@ -3123,17 +3569,18 @@ function newGame(){
   mode = 'vs';
   stageCfg = null; stageNo = 0; stageRule = null; ruleRevealed = true;
   bossPos = null; skillCd = 0; moveLimit = 0; stageLastResult = null;
-  itemsEnabled = {shark:true, missile:true};
+  itemsEnabled = {shark:true, missile:true, bomb:false};
   gameToken++;
   resetItems();
   bd = placeStart();                  /* 2 mine + 3 theirs, spread inside d~f / 4~6 */
 
   scMe = 0; scAi = 0; moves = 0;
   turn = ME; over = false; busy = false; lastMove = null;
-  sharkCell = null; selected = null; previewDir = null; activeItem = null;
+  sharkCell = null; selected = null; previewDir = null; activeItem = null; bombCell = null;
   blockedShown = false;
-  statusEl.classList.remove('blocked');
+  statusEl.classList.remove('blocked', 'bomb');
   if(itemBtn.missile) itemBtn.missile.classList.remove('hintshake');
+  if(itemBtn.bomb) itemBtn.bomb.classList.remove('hintshake');
   closeSheet();
   clearBoardVisuals();
   chargeStart(ME);                    /* my 1st turn (turnNo 1) */
@@ -3153,6 +3600,20 @@ function onCellTap(r,c){
     sfx.nope();
     var bsX = (stageCfg && stageCfg.boss) ? BOSSES[stageCfg.boss] : null;
     toast((bsX ? bsX.emoji : '👑') + ' 못 잡음 · 점수로!');
+    return;
+  }
+
+  /* 💣 bomb item ON: tap any cell → 2x2 block preview (clamped inside board); tap the same block again → boom */
+  if(activeItem === 'bomb'){
+    var actB = bombActionAt(bd, ME, r, c);
+    if(!actB){
+      sfx.nope(); toast('💣 바꿀 칸 없음');
+      return;
+    }
+    if(bombCell && bombCell.r === actB.r && bombCell.c === actB.c){ play(actB); return; }
+    bombCell = {r:actB.r, c:actB.c};
+    sfx.sel();
+    updateClasses(); guideForTurn();
     return;
   }
 
@@ -3178,7 +3639,7 @@ function onCellTap(r,c){
       var anyDir = false;
       for(var i2=0;i2<ATK.length;i2++){
         var o2 = rayOutcome(bd, ME, r, c, ATK[i2].id);
-        if(o2.flips.length + o2.fills.length){ anyDir = true; break; }
+        if(o2.flips.length + o2.fills.length + o2.captured.length){ anyDir = true; break; }
       }
       if(!anyDir){ sfx.nope(); toast('🚀 다른 젤리 탭'); }
       updateClasses(); guideForTurn();
@@ -3203,10 +3664,18 @@ function onCellTap(r,c){
     return;
   }
 
-  /* blocked: no + cell to place and a missile is ready → one tap on my jelly jumps straight to missile targeting */
+  /* blocked: no + cell to place and a missile / bomb is ready → one tap jumps straight to that item's targeting */
   if(isBlockedNow()){
-    if(v === ME && hasShootDir(r, c)){
-      activeItem = 'missile'; selected = {r:r, c:c}; previewDir = null; sharkCell = null;
+    var bidNow = blockedItemId();
+    if(bidNow === 'missile' && v === ME && hasShootDir(r, c)){
+      activeItem = 'missile'; selected = {r:r, c:c}; previewDir = null; sharkCell = null; bombCell = null;
+      sfx.sel(); updateClasses(); guideForTurn();
+      return;
+    }
+    if(bidNow === 'bomb'){
+      activeItem = 'bomb'; bombCell = null; selected = null; previewDir = null; sharkCell = null;
+      var actBlk = bombActionAt(bd, ME, r, c);
+      if(actBlk) bombCell = {r:actBlk.r, c:actBlk.c};
       sfx.sel(); updateClasses(); guideForTurn();
       return;
     }
@@ -3274,21 +3743,28 @@ function shake(r,c){
 function animKeysOf(res){
   var anim = {};
   for(var i=0;i<res.flipped.length;i++) anim[res.flipped[i]] = 1;
+  for(var j=0;j<(res.captured||[]).length;j++) anim[res.captured[j]] = 1;
   return anim;
 }
 
 function play(a){
   var res = applyAction(bd, a);
   if(!res) return;
-  sharkCell = null; selected = null; previewDir = null;
+  sharkCell = null; selected = null; previewDir = null; bombCell = null;
   activeItem = null;
   if(a.kind === 'place'){
     commitMove(a, res, ME);
     return;
   }
-  /* lock input, clear the live preview marks, then launch the shark / missile */
+  /* lock input, clear the live preview marks, then launch the shark / missile / bomb */
   busy = true;
   updateClasses();
+  if(a.kind === 'bomb'){
+    setStatus('💣 팡!', false, true);
+    statusEl.classList.add('bomb');
+    bombAttack(a, res, ME, function(){ commitMove(a, res, ME); });
+    return;
+  }
   var d = ATK_BY_ID[a.dir];
   setStatus((res.kind === 'missile' ? '🚀 ' : '🦈 ') + d.arrow + (res.kind === 'missile' ? ' 끝' : ' +' + SHARK_LINE), false, true);
   statusEl.classList.toggle('missile', res.kind === 'missile');
@@ -3300,6 +3776,10 @@ function commitMove(a, res, who){
   lastMove = {r: res.r, c: res.c};
   if(res.item) spendItem(who, res.item);
   if(who === ME) scMe += res.gain; else scAi += res.gain;
+  if(res.captured && res.captured.length){
+    if(who === ME) nMe += res.captured.length; else nAi += res.captured.length;
+    if(res.kind !== 'bomb') sfx.capture();       /* bomb blast plays its own capture chime per cell */
+  }
   var wipeGoal = (mode === 'stage' && stageCfg && stageCfg.goal.type === 'wipe');
   var sv = wipeGoal ? {revived:null, bonus:0} : settleAfter(bd, who);
   if(sv.bonus){ if(who === ME) scMe += sv.bonus; else scAi += sv.bonus; }
@@ -3312,13 +3792,15 @@ function commitMove(a, res, who){
     showCombo(res, res.r, res.c);
     playInfectFx(res, who, delays);
   }else{
-    /* shark / missile: flips were already animated cell by cell during rushAttack */
+    /* shark / missile / bomb: flips were already animated cell by cell during the attack animation */
     render(animKeysOf(res));
     flashHits(res, res.r, res.c);
     showCombo(res, res.r, res.c);
   }
   setLast(attackLine(who === ME ? '나' : 'AI', res));
   if(sv.revived) reviveNote(sv.revived, who, false);
+  /* flip gauge: only the player's own moves charge it (auto finish is AI-only and never lands here) */
+  if(who === ME) addFlipGauge(res.gain);
 
   moves++;
   busy = false;
@@ -3338,7 +3820,7 @@ function commitMove(a, res, who){
 }
 
 function advanceTurn(){
-  activeItem = null; sharkCell = null; selected = null; previewDir = null;
+  activeItem = null; sharkCell = null; selected = null; previewDir = null; bombCell = null;
   var next  = other(turn);
   /* count the item charge next receives at the start of its turn: blocked with 0 + cells is fine
      as long as a missile (already held or charged now) can break through — never pass/end it */
@@ -3375,6 +3857,7 @@ function advanceTurn(){
   }else{
     setStatus('AI 차례…', true);
     statusEl.classList.toggle('missile', false);
+    statusEl.classList.toggle('bomb', false);
     busy = true;
     aiTurn();
   }
@@ -3385,7 +3868,7 @@ function finish(){
   cancelAutoFinish();
   clearResultPresentation();
   over = true; busy = true;
-  sharkCell = null; selected = null; previewDir = null; activeItem = null;
+  sharkCell = null; selected = null; previewDir = null; activeItem = null; bombCell = null;
   updateClasses();
   statusEl.classList.remove('pv');
   if(toastEl) toastEl.classList.remove('show');
@@ -3405,7 +3888,7 @@ function showResult(){
              : (why === 'limit' ? MAX_MOVES + '수 종료' : ''));
   var sub = (whyTxt ? whyTxt + ' · ' : '') + moves + '수 · 보드 ' + count(bd,ME) + ':' + count(bd,AI);
 
-  var rr = '<div class="rr"><div class="rr-row">＋ 착수 · 🦈 상어 · 🚀 미사일</div></div>';
+  var rr = '<div class="rr"><div class="rr-row">＋ 착수 · 🦈 상어 · 🚀 미사일 · 💣 폭탄</div></div>';
 
   openSheet(
     '<div class="res-title ' + cls + '">' + title + '</div>'
@@ -3452,12 +3935,14 @@ function resumeStage(){
 }
 function goalText(cfg){
   var g = cfg.goal;
+  if(g.type === 'neutral') return g.turns + '턴 안에 ⭐ 황금 젤리 ' + g.need + '개 확보!';
   if(g.type === 'cells') return g.turns + '턴 안에 내 젤리 ' + g.cells + '칸을 모으면 승리!';
   if(g.type === 'wipe') return g.turns + '턴 안에 상대 젤리를 모두 없애면 승리!';
   return g.turns + '턴 안에 상대보다 점수가 높으면 승리!';
 }
 function goalShort(cfg){
   var g = cfg.goal;
+  if(g.type === 'neutral') return '⭐ ' + g.need;
   if(g.type === 'cells') return '🔥 ' + g.cells + '칸';
   if(g.type === 'wipe') return '💥 전멸';
   return '🎯 점수';
@@ -3493,26 +3978,45 @@ function pickStageStart(cfg){
     return true;
   }
   var K = pool.length, best = null;
-  for(var minSp = 2; minSp >= 1 && !best; minSp--){
-    for(var a=0; a<K-4 && !best; a++)
-    for(var b2=a+1; b2<K-3 && !best; b2++)
-    for(var c2=b2+1; c2<K-2 && !best; c2++)
-    for(var d=c2+1; d<K-1 && !best; d++)
-    for(var e=d+1; e<K && !best; e++){
-      var five = [pool[a], pool[b2], pool[c2], pool[d], pool[e]];
-      for(var m1=0; m1<5 && !best; m1++) for(var m2=m1+1; m2<5 && !best; m2++){
-        var me = [five[m1], five[m2]], ai = [];
-        for(var q=0;q<5;q++) if(q!==m1 && q!==m2) ai.push(five[q]);
-        if(!spreadOk(me, minSp) || !spreadOk(ai, minSp)) continue;
-        var bb = baseBoard();
-        bb[me[0][0]][me[0][1]] = ME; bb[me[1][0]][me[1][1]] = ME;
-        for(var q2=0;q2<3;q2++) bb[ai[q2][0]][ai[q2][1]] = AI;
-        if(!legalPlacements(bb, ME).length || !legalPlacements(bb, AI).length) continue;
-        if(oneMoveWipe(bb, ME) || oneMoveWipe(bb, AI)) continue;
-        best = {me:me, ai:ai};
+  /* neutral goal: also require enough open cells >= 3 away from BOTH sides' openings (fair gold spots) */
+  function safeSpots(me, ai, b){
+    var cnt = 0;
+    for(var sr=0; sr<ROWS; sr++) for(var sc=0; sc<COLS; sc++){
+      if(b[sr][sc] !== 0 || map[sr].charAt(sc) !== '.') continue;
+      var dm = 99, da = 99;
+      for(var i=0; i<me.length; i++) dm = Math.min(dm, cheb(sr,sc,me[i][0],me[i][1]));
+      for(var j=0; j<ai.length; j++) da = Math.min(da, cheb(sr,sc,ai[j][0],ai[j][1]));
+      if(dm >= 3 && da >= 3) cnt++;
+    }
+    return cnt;
+  }
+  var wantSafe = (cfg.goal && cfg.goal.type === 'neutral') ? (cfg.neutral || 5) : 0;
+  function findLayout(needSafe){
+    for(var minSp = 2; minSp >= 1; minSp--){
+      for(var a=0; a<K-4; a++)
+      for(var b2=a+1; b2<K-3; b2++)
+      for(var c2=b2+1; c2<K-2; c2++)
+      for(var d=c2+1; d<K-1; d++)
+      for(var e=d+1; e<K; e++){
+        var five = [pool[a], pool[b2], pool[c2], pool[d], pool[e]];
+        for(var m1=0; m1<5; m1++) for(var m2=m1+1; m2<5; m2++){
+          var me = [five[m1], five[m2]], ai = [];
+          for(var q=0;q<5;q++) if(q!==m1 && q!==m2) ai.push(five[q]);
+          if(!spreadOk(me, minSp) || !spreadOk(ai, minSp)) continue;
+          var bb = baseBoard();
+          bb[me[0][0]][me[0][1]] = ME; bb[me[1][0]][me[1][1]] = ME;
+          for(var q2=0;q2<3;q2++) bb[ai[q2][0]][ai[q2][1]] = AI;
+          if(needSafe && safeSpots(me, ai, bb) < needSafe) continue;
+          if(!legalPlacements(bb, ME).length || !legalPlacements(bb, AI).length) continue;
+          if(oneMoveWipe(bb, ME) || oneMoveWipe(bb, AI)) continue;
+          return {me:me, ai:ai};
+        }
       }
     }
+    return null;
   }
+  if(wantSafe) best = findLayout(wantSafe);
+  if(!best) best = findLayout(0);
   if(!best){
     var meF = [pool[0], pool[2] || pool[1]], aiF = [pool[1], pool[3] || pool[0], pool[4] || pool[2]];
     best = {me:meF, ai:aiF};
@@ -3538,13 +4042,82 @@ function pickStageStart(cfg){
     }
     if(!bossCell) bossCell = cands[0] || pool[0];
   }
-  var out = {me:best.me, ai:best.ai, boss:bossCell, openCount: open.length};
+  /* neutral golden jellies (goal type 'neutral'): spread across the open cells nearest the centre */
+  var neut = [];
+  var wantNeut = (cfg.goal && cfg.goal.type === 'neutral') ? (cfg.neutral || 5) : 0;
+  if(wantNeut > 0){
+    var taken = {};
+    best.me.concat(best.ai).forEach(function(p){ taken[p[0]*COLS+p[1]] = 1; });
+    if(bossCell) taken[bossCell[0]*COLS+bossCell[1]] = 1;
+    var cand = open.filter(function(p){ return !taken[p[0]*COLS+p[1]]; });
+    var startsMe = best.me, startsAi = best.ai;
+    if(bossCell) startsAi = startsAi.concat([bossCell]);
+    function distTo(set, p){
+      var md = 99;
+      for(var si=0; si<set.length; si++){
+        var dd = Math.max(Math.abs(p[0]-set[si][0]), Math.abs(p[1]-set[si][1]));
+        if(dd < md) md = dd;
+      }
+      return md;
+    }
+    /* contested but out of reach on move 1: prefer cells >= 3 from BOTH openings, then equally close to both sides, then central */
+    cand.sort(function(p1,p2){
+      var dm1 = distTo(startsMe, p1), da1 = distTo(startsAi, p1);
+      var dm2 = distTo(startsMe, p2), da2 = distTo(startsAi, p2);
+      var f1 = dm1 >= 3 ? (da1 >= 3 ? 2 : 1) : 0;
+      var f2 = dm2 >= 3 ? (da2 >= 3 ? 2 : 1) : 0;
+      if(f1 !== f2) return f2 - f1;
+      var b1 = Math.abs(dm1 - da1), b2 = Math.abs(dm2 - da2);
+      if(b1 !== b2) return b1 - b2;
+      var s1 = dm1 + da1, s2 = dm2 + da2;
+      if(s1 !== s2) return s1 - s2;
+      var d1 = (p1[0]-cr)*(p1[0]-cr) + (p1[1]-cc)*(p1[1]-cc);
+      var d2 = (p2[0]-cr)*(p2[0]-cr) + (p2[1]-cc)*(p2[1]-cc);
+      return d1 - d2 || p1[0]-p2[0] || p1[1]-p2[1];
+    });
+    var ring = cand.slice(0, Math.min(cand.length, 24));
+    for(var nsp=2; nsp>=1 && neut.length<wantNeut; nsp--){
+      for(var ni=0; ni<ring.length && neut.length<wantNeut; ni++){
+        var np = ring[ni];
+        if(taken[np[0]*COLS+np[1]]) continue;
+        var okN = true;
+        for(var nj=0; nj<neut.length; nj++){
+          var nx = np[0]-neut[nj][0], ny = np[1]-neut[nj][1];
+          if(Math.max(Math.abs(nx), Math.abs(ny)) < nsp){ okN = false; break; }
+        }
+        if(!okN) continue;
+        neut.push(np); taken[np[0]*COLS+np[1]] = 1;
+      }
+    }
+    for(var nk=0; nk<open.length && neut.length<wantNeut; nk++){
+      var op = open[nk];
+      if(taken[op[0]*COLS+op[1]]) continue;
+      neut.push(op); taken[op[0]*COLS+op[1]] = 1;
+    }
+  }
+  var out = {me:best.me, ai:best.ai, boss:bossCell, neut:neut, openCount: open.length};
   stageStartCache[cacheKey] = out;
   return out;
 }
 
+function neutralLeft(b){ return count(b, NEUT); }
+function neutralWin(sMe, sAi){
+  if(nMe > nAi) return true;
+  if(nMe < nAi) return false;
+  return sMe > sAi;                  /* 같은 수 확보면 점수로 가린다 */
+}
 function stageCheck(b, mv, sMe, sAi, cfg){
   var g = cfg.goal, lim = g.turns * 2;
+  if(g.type === 'neutral'){
+    if(nMe >= g.need) return {win:true, why:'neutral'};              /* 목표 수 확보 → 즉시 클리어 */
+    if(nAi >= g.need) return {win:false, why:'neutral'};             /* 상대가 먼저 목표 수 확보 → 실패 */
+    if(neutralLeft(b) === 0) return {win: neutralWin(sMe, sAi), why:'neutral'};   /* 판의 황금을 모두 나눠 가짐 */
+    if(mv >= lim) return {win: neutralWin(sMe, sAi), why:'limit'};
+    if(isFull(b)) return {win: neutralWin(sMe, sAi), why:'full'};
+    if(!actionsAfterCharge(b, ME).length && !actionsAfterCharge(b, AI).length)
+      return {win: neutralWin(sMe, sAi), why:'stuck'};
+    return null;
+  }
   if(g.type === 'wipe'){
     if(count(b, AI) === 0) return {win:true, why:'wipe'};
     if(count(b, ME) === 0) return {win:false, why:'wiped'};
@@ -3569,6 +4142,10 @@ function calcStars(cfg, r){
     var margin = scMe - scAi;
     var boss = !!cfg.boss;
     return margin >= (boss ? 6 : 4) ? 3 : (margin >= (boss ? 3 : 2) ? 2 : 1);
+  }
+  if(cfg.goal.type === 'neutral'){
+    var nm = nMe - nAi;
+    return nm >= 3 ? 3 : (nm >= 2 ? 2 : 1);
   }
   if(cfg.goal.type === 'cells'){
     var left = cfg.goal.turns - Math.ceil(moves / 2);
@@ -3759,7 +4336,8 @@ function startStage(n){
   gameToken++;
   itemsEnabled = {
     shark: !!(cfg.items && cfg.items.indexOf('shark') >= 0),
-    missile: !!(cfg.items && cfg.items.indexOf('missile') >= 0)
+    missile: !!(cfg.items && cfg.items.indexOf('missile') >= 0),
+    bomb: false
   };
   stageRule = cfg.rule || null;
   ruleRevealed = !stageRule;
@@ -3770,7 +4348,7 @@ function startStage(n){
   }
   scMe = 0; scAi = 0; moves = 0;
   turn = ME; over = false; busy = false; lastMove = null;
-  sharkCell = null; selected = null; previewDir = null; activeItem = null;
+  sharkCell = null; selected = null; previewDir = null; activeItem = null; bombCell = null;
   blockedShown = false;
   stageLastResult = null;
   moveLimit = cfg.goal.turns * 2;
@@ -3784,8 +4362,11 @@ function startStage(n){
   for(var q=0;q<3;q++) bd[ps.ai[q][0]][ps.ai[q][1]] = AI;
   bossPos = null;
   if(bs0 && ps.boss){ bossPos = {r: ps.boss[0], c: ps.boss[1]}; bd[bossPos.r][bossPos.c] = BOSS; }
-  statusEl.classList.remove('blocked','missile');
+  var nk = ps.neut || [];
+  for(var qn=0; qn<nk.length; qn++) bd[nk[qn][0]][nk[qn][1]] = NEUT;     /* ⭐ neutral golden jellies */
+  statusEl.classList.remove('blocked','missile','bomb');
   if(itemBtn.missile) itemBtn.missile.classList.remove('hintshake');
+  if(itemBtn.bomb) itemBtn.bomb.classList.remove('hintshake');
   clearBoardVisuals();
   closeSheet();
   chargeStart(ME);
@@ -3812,9 +4393,10 @@ function syncModeUI(){
   }
   if(stageBar) stageBar.hidden = !isStage;
   if(diffEl) diffEl.hidden = isStage;
-  /* 상어·미사일 버튼은 모든 스테이지·1:1에서 항상 노출. 초반 미해금 스테이지는 ×0 흐림 상태로만 둔다. */
+  /* 상어·미사일·폭탄 버튼은 모든 스테이지·1:1에서 항상 노출 (미보유는 ×0 흐림) */
   if(itemBtn.shark) itemBtn.shark.hidden = false;
   if(itemBtn.missile) itemBtn.missile.hidden = false;
+  if(itemBtn.bomb) itemBtn.bomb.hidden = false;
   if(itemsEl) itemsEl.hidden = false;
   if(subTitle) subTitle.textContent = isStage ? '100스테이지' : '1:1 대전';
   updateBossCard();
@@ -3827,7 +4409,8 @@ function updateStageBar(){
   var left = Math.max(0, g.turns - used);
   var ruleTag = stageCfg.rule ? (ruleRevealed ? ' · ' + RULES[stageCfg.rule].icon + ' ' + RULES[stageCfg.rule].name : ' · ❓') : '';
   stageInfo.textContent = '스테이지 ' + stageNo + ' · ' + MAP_NAMES[stageCfg.map] + ruleTag;
-  if(g.type === 'cells') stageTurn.textContent = '🔥 ' + count(bd, ME) + '/' + g.cells + ' · ⏱' + left;
+  if(g.type === 'neutral') stageTurn.textContent = '⭐ ' + nMe + '/' + g.need + ' · ⏱' + left;
+  else if(g.type === 'cells') stageTurn.textContent = '🔥 ' + count(bd, ME) + '/' + g.cells + ' · ⏱' + left;
   else if(g.type === 'wipe') stageTurn.textContent = '💥 ' + count(bd, AI) + ' · ⏱' + left;
   else stageTurn.textContent = '🎯 점수 · ⏱' + left;
 }
@@ -3870,7 +4453,7 @@ function finishStage(){
     r = {win: g.type === 'cells' ? count(bd, ME) >= g.cells : (scMe > scAi), why:'limit'};
   }
   over = true; busy = true;
-  sharkCell = null; selected = null; previewDir = null; activeItem = null;
+  sharkCell = null; selected = null; previewDir = null; activeItem = null; bombCell = null;
   var stars = 0;
   if(r.win){ stars = calcStars(stageCfg, r); saveStageClear(stageNo, stars); }
   r.stars = stars;
@@ -3892,8 +4475,9 @@ function showStageResult(){
   var cls = r.win ? 'win' : 'lose';
   var title = r.win ? (stageNo === 100 ? '👑 최종 클리어!' : '스테이지 ' + stageNo + ' 클리어!')
                     : ((scMe === scAi && cfg.goal.type === 'score') ? '무승부!' : '아쉬워요!');
-  var whyMap = {limit:'턴 종료', full:'보드 가득', stuck:'둘 곳 없음', wipe:'전멸!', cells:'목표 달성!', wiped:'내 젤리 소진'};
-  var sub = (whyMap[r.why] || '') + ' · ' + scMe + ':' + scAi + ' · ' + Math.ceil(moves / 2) + '/' + cfg.goal.turns + '턴';
+  var whyMap = {limit:'턴 종료', full:'보드 가득', stuck:'둘 곳 없음', wipe:'전멸!', cells:'목표 달성!', wiped:'내 젤리 소진', neutral:'⭐ 황금 확보!'};
+  var scoreTxt = (cfg.goal.type === 'neutral') ? ('⭐ ' + nMe + ':' + nAi) : (scMe + ':' + scAi);
+  var sub = (whyMap[r.why] || '') + ' · ' + scoreTxt + ' · ' + Math.ceil(moves / 2) + '/' + cfg.goal.turns + '턴';
   var starsHtml = '';
   if(r.win){
     for(var i=1;i<=3;i++) starsHtml += '<span' + (i <= r.stars ? '' : ' class="off"') + '>★</span>';
@@ -3942,8 +4526,9 @@ function openStageSelect(){
       stars = '<span class="ss"><span class="off">★★★</span></span>';
     }
     var bico = cfg.boss ? '<span class="bico">' + BOSSES[cfg.boss].emoji + '</span>' : '';
-    html += '<button type="button" class="' + cls + '" data-stage="' + n + '" data-locked="' + (locked ? '1' : '0') + '" aria-label="스테이지 ' + n + (cfg.boss ? ' 보스 ' + BOSSES[cfg.boss].name : '') + (locked ? ' 잠김' : '') + '">'
-      + bico + '<span class="sn">' + n + '</span>' + stars + '</button>';
+    var nico = (cfg.goal && cfg.goal.type === 'neutral') ? '<span class="nico">⭐</span>' : '';
+    html += '<button type="button" class="' + cls + '" data-stage="' + n + '" data-locked="' + (locked ? '1' : '0') + '" aria-label="스테이지 ' + n + (cfg.boss ? ' 보스 ' + BOSSES[cfg.boss].name : '') + ((cfg.goal && cfg.goal.type === 'neutral') ? ' 황금 젤리 목표' : '') + (locked ? ' 잠김' : '') + '">'
+      + bico + nico + '<span class="sn">' + n + '</span>' + stars + '</button>';
   }
   html += '</div><div class="smsg" id="stageSelMsg"></div>'
     + '<button class="btn ghost" data-act="close">닫기</button>';
@@ -3973,14 +4558,14 @@ function markAiAim(a){
     dst = inB(nr,nc) ? {r:nr, c:nc} : src;
     var mo = rayOutcome(bd, AI, a.fr, a.fc, a.dir);
     ray(mo.beam, d.arrow, 'sp-missile');
-    flipRing(mo.flips);
+    flipRing(mo.flips.concat(mo.captured));
   }else if(a.kind === 'shark'){
     var s = plusSource(bd, AI, a.r, a.c);
     if(s) src = {r:s[0], c:s[1]};
     dst = {r:a.r, c:a.c};
     var so = sharkOutcome(bd, AI, a.r, a.c, a.dir);
     ray(so.beam, ATK_BY_ID[a.dir].arrow, 'sp-mark');
-    flipRing(so.flips);
+    flipRing(so.flips.concat(so.captured));
   }else{
     var s2 = plusSource(bd, AI, a.r, a.c);
     if(s2) src = {r:s2[0], c:s2[1]};
@@ -4043,6 +4628,9 @@ function openRules(){
     ['8칸', '전염', '주위 상대 8칸'],
     ['🦈', '상어', '3턴 충전 · 2탭 발사'],
     ['🚀', '미사일', '5턴 충전 · 끝까지'],
+    ['💣', '폭탄', '2×2 다 내 꺼'],
+    ['⚡', '게이지', '꽉 차면 랜덤 아이템'],
+    ['⭐', '황금 젤리', '많이 잡기'],
     ['👑', '보스', '못 바꿈 · 점수로'],
     ['🧱', '벽', '전염·공격 막힘'],
     ['💧', '전멸', '부활 1개 · +1점'],
