@@ -1470,10 +1470,10 @@ var BOSSES = {
 
 var STAGES = [
 {n:1,map:'heart',goal:{type:'score',turns:10},ai:'baby'},{n:2,map:'heart',goal:{type:'score',turns:10},ai:'baby'},
-{n:3,map:'mini4',goal:{type:'score',turns:8},ai:'baby'},{n:4,map:'mini4',goal:{type:'score',turns:8},ai:'baby'},
+{n:3,map:'mini5',goal:{type:'score',turns:8},ai:'baby'},{n:4,map:'heart',goal:{type:'score',turns:8},ai:'baby'},
 {n:5,map:'diamond',goal:{type:'score',turns:9},ai:'baby'},{n:6,map:'heart',goal:{type:'score',turns:9},ai:'baby'},
-{n:7,map:'mini5',goal:{type:'score',turns:9},ai:'baby'},{n:8,map:'diamond',goal:{type:'score',turns:9},ai:'baby'},
-{n:9,map:'mini5',goal:{type:'score',turns:10},ai:'baby'},{n:10,map:'mini6',goal:{type:'score',turns:10},ai:'baby'},
+{n:7,map:'mini6',goal:{type:'score',turns:9},ai:'baby'},{n:8,map:'diamond',goal:{type:'score',turns:9},ai:'baby'},
+{n:9,map:'mini5',goal:{type:'score',turns:9},ai:'baby'},{n:10,map:'mini6',goal:{type:'score',turns:10},ai:'baby'},
 {n:11,map:'heart',goal:{type:'score',turns:10},ai:'baby'},{n:12,map:'diamond',goal:{type:'score',turns:10},ai:'baby'},
 {n:13,map:'mini5',goal:{type:'score',turns:10},ai:'baby'},{n:14,map:'mini6',goal:{type:'score',turns:10},ai:'baby'},
 {n:15,map:'heart',goal:{type:'score',turns:10},ai:'baby'},{n:16,map:'star',goal:{type:'score',turns:12},ai:'easy'},
@@ -1488,7 +1488,7 @@ var STAGES = [
 {n:33,map:'stepping',goal:{type:'score',turns:11},ai:'normal'},{n:34,map:'donut',goal:{type:'cells',turns:12,cells:14},ai:'normal'},
 {n:35,map:'hourglass',goal:{type:'cells',turns:10,cells:13},ai:'normal'},{n:36,map:'star',goal:{type:'score',turns:12},ai:'easy'},
 {n:37,map:'fortress',goal:{type:'wipe',turns:14},ai:'normal'},{n:38,map:'crossT',goal:{type:'cells',turns:12,cells:14},ai:'normal'},
-{n:39,map:'stepping',goal:{type:'score',turns:12},ai:'easy'},{n:40,map:'cross',goal:{type:'score',turns:12},ai:'baby',boss:'bolt'},
+{n:39,map:'mini4',goal:{type:'score',turns:10},ai:'easy'},{n:40,map:'cross',goal:{type:'score',turns:12},ai:'baby',boss:'bolt'},
 {n:41,map:'full',goal:{type:'score',turns:10},ai:'easy',items:['shark']},{n:42,map:'diamond',goal:{type:'score',turns:10},ai:'easy',items:['shark']},
 {n:43,map:'cross',goal:{type:'score',turns:10},ai:'easy',items:['shark']},{n:44,map:'heart',goal:{type:'score',turns:11},ai:'normal',items:['shark']},
 {n:45,map:'star',goal:{type:'cells',turns:11,cells:13},ai:'normal',items:['shark']},{n:46,map:'donut',goal:{type:'wipe',turns:14},ai:'easy',items:['shark']},
@@ -1504,21 +1504,21 @@ var STAGES = [
 {n:65,map:'cross',goal:{type:'wipe',turns:14},ai:'normal',items:['shark','missile'],start:{missile:1}},{n:66,map:'diamond',goal:{type:'score',turns:12},ai:'normal',items:['shark','missile'],start:{shark:1,missile:1}},
 {n:67,map:'stepping',goal:{type:'score',turns:13},ai:'normal',items:['shark','missile']},{n:68,map:'hourglass',goal:{type:'score',turns:13},ai:'normal',items:['shark','missile'],start:{missile:1}},
 {n:69,map:'full',goal:{type:'score',turns:14},ai:'normal',items:['shark','missile'],start:{shark:1,missile:1}},{n:70,map:'maze',goal:{type:'score',turns:14},ai:'normal',items:['shark','missile']},
-{n:71,map:'heart',goal:{type:'score',turns:11},ai:'hard',rule:'ortho'},{n:72,map:'diamond',goal:{type:'score',turns:11},ai:'hard',rule:'diag'},
-{n:73,map:'star',goal:{type:'score',turns:11},ai:'hard',rule:'chain'},{n:74,map:'donut',goal:{type:'score',turns:12},ai:'hard',rule:'line'},
+{n:71,map:'heart',goal:{type:'score',turns:12},ai:'hard',rule:'ortho'},{n:72,map:'diamond',goal:{type:'score',turns:11},ai:'hard',rule:'diag'},
+{n:73,map:'star',goal:{type:'score',turns:11},ai:'hard',rule:'diag'},{n:74,map:'donut',goal:{type:'score',turns:12},ai:'hard',rule:'line'},
 {n:75,map:'star',goal:{type:'score',turns:12},ai:'hard',rule:'ortho'},{n:76,map:'cross',goal:{type:'score',turns:12},ai:'hard',rule:'diag'},
-{n:77,map:'cross',goal:{type:'score',turns:12},ai:'hard',rule:'chain'},{n:78,map:'fortress',goal:{type:'score',turns:12},ai:'hard',rule:'line'},
+{n:77,map:'donut',goal:{type:'score',turns:12},ai:'hard',rule:'chain'},{n:78,map:'fortress',goal:{type:'score',turns:12},ai:'hard',rule:'line'},
 {n:79,map:'stepping',goal:{type:'score',turns:12},ai:'hard',rule:'ortho'},{n:80,map:'fortress',goal:{type:'score',turns:14},ai:'baby',items:['missile'],rule:'line',boss:'bomber'},
 {n:81,map:'crossT',goal:{type:'score',turns:12},ai:'hard',rule:'diag'},{n:82,map:'star',goal:{type:'score',turns:12},ai:'hard',rule:'line'},
 {n:83,map:'heart',goal:{type:'score',turns:12},ai:'hard',rule:'chain'},{n:84,map:'heart',goal:{type:'score',turns:12},ai:'hard',items:['shark','missile'],rule:'ortho'},
-{n:85,map:'cross',goal:{type:'score',turns:13},ai:'hard',rule:'diag'},{n:86,map:'stepping',goal:{type:'score',turns:13},ai:'hard',rule:'line'},
-{n:87,map:'fortress',goal:{type:'score',turns:13},ai:'hard',rule:'line'},{n:88,map:'maze',goal:{type:'score',turns:13},ai:'hard',rule:'diag'},
-{n:89,map:'star',goal:{type:'score',turns:13},ai:'hard',items:['shark','missile'],rule:'ortho'},{n:90,map:'donut',goal:{type:'score',turns:14},ai:'hard',rule:'chain'},
-{n:91,map:'diamond',goal:{type:'score',turns:14},ai:'hard',rule:'line'},{n:92,map:'star',goal:{type:'score',turns:13},ai:'hard',rule:'ortho'},
-{n:93,map:'cross',goal:{type:'score',turns:13},ai:'hard',rule:'diag'},{n:94,map:'diamond',goal:{type:'score',turns:14},ai:'hard',items:['shark','missile'],rule:'chain'},
+{n:85,map:'cross',goal:{type:'score',turns:13},ai:'hard',rule:'diag'},{n:86,map:'fortress',goal:{type:'score',turns:13},ai:'hard',rule:'line'},
+{n:87,map:'fortress',goal:{type:'score',turns:13},ai:'hard',rule:'line'},{n:88,map:'maze',goal:{type:'score',turns:13},ai:'hard',rule:'chain'},
+{n:89,map:'star',goal:{type:'score',turns:13},ai:'hard',items:['shark','missile'],rule:'ortho'},{n:90,map:'donut',goal:{type:'score',turns:14},ai:'hard',rule:'ortho'},
+{n:91,map:'star',goal:{type:'score',turns:14},ai:'hard',rule:'line'},{n:92,map:'star',goal:{type:'score',turns:13},ai:'hard',rule:'ortho'},
+{n:93,map:'cross',goal:{type:'score',turns:13},ai:'hard',rule:'diag'},{n:94,map:'diamond',goal:{type:'score',turns:14},ai:'hard',items:['shark','missile'],rule:'diag'},
 {n:95,map:'maze',goal:{type:'score',turns:14},ai:'hard',rule:'ortho'},{n:96,map:'crossT',goal:{type:'score',turns:14},ai:'hard',rule:'line'},
 {n:97,map:'cross',goal:{type:'score',turns:14},ai:'hard',rule:'diag'},{n:98,map:'fortress',goal:{type:'score',turns:14},ai:'hard',items:['shark','missile'],rule:'chain'},
-{n:99,map:'full',goal:{type:'score',turns:15},ai:'hard',rule:'line'},{n:100,map:'full',goal:{type:'score',turns:16},ai:'hard',items:['shark','missile'],start:{shark:1,missile:1},boss:'final'}
+{n:99,map:'full',goal:{type:'score',turns:15},ai:'hard',rule:'diag'},{n:100,map:'full',goal:{type:'score',turns:16},ai:'hard',items:['shark','missile'],start:{shark:1,missile:1},boss:'final'}
 ];
 
 
@@ -2827,7 +2827,8 @@ function stageOpenCells(mapId){
 }
 var stageStartCache = {};
 function pickStageStart(cfg){
-  if(stageStartCache[cfg.n]) return stageStartCache[cfg.n];
+  var cacheKey = cfg.n + '|' + cfg.map + '|' + (cfg.rule || '') + '|' + (cfg.boss || '');
+  if(stageStartCache[cacheKey]) return stageStartCache[cacheKey];
   var open = stageOpenCells(cfg.map);
   var cr = 0, cc = 0;
   for(var i=0;i<open.length;i++){ cr += open[i][0]; cc += open[i][1]; }
@@ -2895,7 +2896,7 @@ function pickStageStart(cfg){
     if(!bossCell) bossCell = cands[0] || pool[0];
   }
   var out = {me:best.me, ai:best.ai, boss:bossCell, openCount: open.length};
-  stageStartCache[cfg.n] = out;
+  stageStartCache[cacheKey] = out;
   return out;
 }
 
