@@ -7075,6 +7075,7 @@ function pvpEndMatch(opts){
   };
   pvp.phase = 'over';
   pvp.resultShown = true;
+  if(pvp.presLeaveTimer){ clearTimeout(pvp.presLeaveTimer); pvp.presLeaveTimer = null; }
   pvpBrakeOppWatch();
   if(appEl) appEl.dataset.pvpPhase = 'over';
   updatePvpBar();
@@ -7250,7 +7251,7 @@ function pvpConnectRoom(code, role, opts){
   if(pvpConn) pvpLeaveRoom(true, true);
   if(pvp) pvpLeaveRoom(true, true);
   var topic = 'jelly-pvp-room-' + code;
-  pvpConn = { mode: 'room', topic: topic, code: code, role: role, fromQuick: !!opts.fromQuick, hostStarting: false };
+  pvpConn = { mode: 'room', topic: topic, code: code, role: role, fromQuick: !!opts.fromQuick, hostStarting: false, played: false };
   var connRef = pvpConn;
   if(role === 'guest') openPvpWaitSheet(code, opts.fromQuick ? '방에 들어가는 중…' : '방장을 기다리는 중…');
   else openPvpRoomSheet(code);
@@ -7282,9 +7283,10 @@ function pvpRoomPresence(joins, leaves){
     var meta = metas[metas.length - 1] || metas[0] || {};
     var mcid = meta.cid || key;
     if(mcid === pvpCid) continue;
+    if(pvp) pvp.presRev = (pvp.presRev || 0) + 1;     /* opponent presence seen again → cancel any leave re-check */
     if(role === 'host' && meta.role === 'p1' && pvpInGame()) continue;
     if(role === 'host' && (meta.role === 'p2' || meta.role === 'guest')){
-      if(pvpOn() || pvpConn.hostStarting) continue;
+      if(pvpInGame() || pvpConn.hostStarting || pvpConn.played) continue;
       pvpHostStartMatch({ cid: mcid, nick: meta.nick || '젤리', rating: meta.rating || 1000, tier: meta.tier || pvpTier(meta.rating || 1000) });
       return;
     }
@@ -7295,6 +7297,7 @@ function pvpRoomPresence(joins, leaves){
   }
   for(var key2 in leaves){
     if(key2 === pvpCid) continue;
+    if(joins && joins[key2]) continue;                /* leave+join in one frame = re-track (meta update), not a real leave */
     var metas2 = (leaves[key2] && leaves[key2].metas) || [];
     var m2 = metas2[metas2.length - 1] || {};
     var mcid2 = m2.cid || key2;
@@ -7306,7 +7309,18 @@ function pvpRoomOppGone(cid){
   if(pvpInGame()){
     if(pvp.oppInfo && pvp.oppInfo.cid && cid && pvp.oppInfo.cid !== cid && pvp.oppInfo.cid !== 'ai') return;
     pvp.oppLeft = true;
-    if(pvpOn() && !over) pvpOpponentLeft('left');
+    if(pvpOn() && !over){
+      /* presence leaves can flap during a re-track; re-check shortly and only end if the presence really stays gone */
+      if(pvp.presLeaveTimer) clearTimeout(pvp.presLeaveTimer);
+      var rev = pvp.presRev || 0;
+      var tok = pvp;
+      pvp.presLeaveTimer = setTimeout(function(){
+        pvp.presLeaveTimer = null;
+        if(!pvp || pvp !== tok || !pvpOn() || over) return;
+        if((pvp.presRev || 0) !== rev) return;        /* opponent presence came back */
+        pvpOpponentLeft('left');
+      }, 800);
+    }
     else if(pvp.phase === 'over'){
       var note = document.getElementById('pvpRematchWait');
       if(note) note.textContent = '상대가 방을 나가서 재대결할 수 없어요';
@@ -7319,7 +7333,7 @@ function pvpRoomOppGone(cid){
 function pvpRoomBroadcast(evt, data){
   data = data || {};
   if(evt === 'join'){
-    if(pvpConn && pvpConn.role === 'host' && !pvpOn() && !pvpConn.hostStarting && data.cid && data.cid !== pvpCid){
+    if(pvpConn && pvpConn.role === 'host' && !pvpInGame() && !pvpConn.hostStarting && !pvpConn.played && data.cid && data.cid !== pvpCid){
       pvpHostStartMatch({ cid: data.cid, nick: data.nick || '젤리', rating: data.rating || 1000, tier: data.tier || pvpTier(data.rating || 1000) });
     }
     return;
@@ -7337,8 +7351,9 @@ function pvpRoomBroadcast(evt, data){
 }
 function pvpHostStartMatch(guest){
   if(!pvpConn || pvpConn.role !== 'host' || pvpConn.hostStarting) return;
-  if(pvpOn()) return;
+  if(pvpInGame() || pvpOn() || pvpConn.played) return;
   pvpConn.hostStarting = true;
+  pvpConn.played = true;
   var p1 = pvpInfoOf(pvpProfile, pvpCid);
   var p2 = { cid: guest.cid, nick: guest.nick || '젤리', rating: guest.rating || 1000, tier: guest.tier || pvpTier(guest.rating || 1000) };
   var flat = pvpFlatten(placeStart());
