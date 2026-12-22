@@ -4056,6 +4056,10 @@ function playGainTierFx(res, who){
     b.textContent = text;
     b.style.left = x + 'px'; b.style.top = y + 'px';
     board.appendChild(b);
+    /* keep the floating badge fully inside the board even on edge cells */
+    var bw2 = board.clientWidth, bwid = b.offsetWidth;
+    b.style.left = Math.max(bwid/2 + 4, Math.min(bw2 - bwid/2 - 4, x)) + 'px';
+    b.style.top = Math.max(24, y) + 'px';
     setTimeout(function(){ if(b.parentNode) b.remove(); }, fallbackMs || 1000);
   }
 
