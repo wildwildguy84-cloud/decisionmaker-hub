@@ -1333,6 +1333,111 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .tc-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #B9560C}
 .tc-conf{position:absolute;left:50%;top:36%;width:8px;height:12px;border-radius:2px;opacity:0;pointer-events:none;animation:tcConf 1.5s ease-out both}
 @keyframes tcConf{0%{transform:translate(-50%,-50%) scale(.3) rotate(0);opacity:0}10%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(var(--rot));opacity:0}}
+
+/* ── 🌐 online PvP ─────────────────────────── */
+.ts-btn.online{height:46px;color:#EAFFF8;text-shadow:0 1px 2px rgba(4,20,26,.55);
+  background:linear-gradient(180deg,rgba(60,196,190,.42) 0%,rgba(22,104,150,.56) 52%,rgba(12,44,96,.72) 100%);
+  -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
+  box-shadow:inset 0 0 0 1.5px rgba(170,255,240,.28),inset 0 1.5px 0 rgba(255,255,255,.38),0 4px 0 rgba(6,20,44,.62),0 12px 22px -12px rgba(0,0,0,.7)}
+.ts-btn.online::before{background:linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.04) 58%,rgba(255,255,255,0) 100%)}
+.ts-btn.online .ts-label{font-size:18px;letter-spacing:-.02em}
+.ts-btn.online .ts-ico{width:36px;height:36px;border-radius:12px;margin-left:5px;
+  background:linear-gradient(180deg,rgba(255,255,255,.24) 0%,rgba(255,255,255,.06) 100%);color:#FFFFFF;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1px 0 rgba(255,255,255,.32)}
+.ts-btn.online .ts-ico svg{width:22px;height:22px;filter:drop-shadow(0 1px 2px rgba(2,16,26,.55))}
+.ts-btn.online .ts-badge{font-family:"TS UI",Pretendard,system-ui,sans-serif;font-weight:800;font-size:12.5px;letter-spacing:.02em;height:24px;padding:0 10px;
+  background:linear-gradient(180deg,#5FE7D2 0%,#23B3A0 100%);color:#03322C;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(6,88,78,.3),0 3px 8px rgba(16,160,150,.5)}
+.ts-btn.online:active{transform:translateY(3px) scale(.985);box-shadow:inset 0 0 0 1.5px rgba(170,255,240,.24),0 1px 0 rgba(6,20,44,.62)}
+@media (max-height:720px){.ts-btn.online{height:42px}.ts-btn.online .ts-label{font-size:16.5px}}
+
+.stagebar .sbtn.pvp-open{background:linear-gradient(180deg,#7CE9DC,#22AE9C);color:#043B34;box-shadow:0 2px 0 #147C70,inset 0 1px 0 rgba(255,255,255,.5)}
+.stagebar .sbtn.pvp-open:active{box-shadow:0 1px 0 #147C70}
+
+.pvpbar{flex:0 0 auto;display:flex;align-items:center;gap:5px;min-width:0;padding:3px 5px;border-radius:13px;
+  background:linear-gradient(180deg,#FFFFFF,#F4F8FF);box-shadow:0 2px 0 #C9D6E8,inset 0 1px 0 #FFF}
+.pvp-side{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:1px;padding:2px 5px;border-radius:10px}
+.pvp-side.me{align-items:flex-start}
+.pvp-side.ai{align-items:flex-end}
+.pvp-side.turn.me{background:rgba(30,127,232,.12);box-shadow:inset 0 0 0 1.5px rgba(30,127,232,.45)}
+.pvp-side.turn.ai{background:rgba(222,42,91,.10);box-shadow:inset 0 0 0 1.5px rgba(222,42,91,.42)}
+.pvp-nameline{display:flex;align-items:center;gap:3px;max-width:100%;min-width:0}
+.pvp-name{min-width:0;font-size:11.5px;font-weight:800;line-height:1.2;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pvp-side.me .pvp-name{color:#1261BE}
+.pvp-side.ai .pvp-name{color:#C41E4B}
+.pvp-ai-tag{flex:0 0 auto;font-size:8px;font-weight:800;line-height:1;color:#FFF;background:#6D22C0;border-radius:99px;padding:2px 5px;letter-spacing:.02em}
+.pvp-metaline{display:flex;align-items:center;gap:3px;max-width:100%;min-width:0;font-size:9.5px;font-weight:800;color:#7A6B58;line-height:1.15;white-space:nowrap}
+.pvp-mt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pvp-metaline b{font-weight:800;font-variant-numeric:tabular-nums}
+.pvp-side.me .pvp-metaline b{color:#1B72DB}
+.pvp-side.ai .pvp-metaline b{color:#DE2A5B}
+.pvp-warn{flex:0 0 auto;color:#FFF;background:#E02355;border-radius:99px;padding:1px 5px;font-size:9px;font-weight:800;line-height:1.15;box-shadow:0 0 0 1.5px #FFD0DC}
+.pvp-mid{flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.pvp-clock{display:inline-flex;align-items:center;justify-content:center;min-width:58px;height:28px;padding:0 8px;border-radius:99px;
+  font-size:11.5px;font-weight:800;color:#1565C0;background:#EAF4FF;box-shadow:inset 0 0 0 1.5px #9CCBF6;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pvp-clock.opp{color:#8E3404;background:#FFE9D2;box-shadow:inset 0 0 0 1.5px #FFC38E}
+.pvp-clock.low{color:#FFF;background:#E02355;box-shadow:inset 0 0 0 1.5px #FF8FB0;animation:pvpClockPulse .5s ease-in-out infinite}
+@keyframes pvpClockPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+
+/* PvP sheet widgets */
+.pvp-prof{margin:2px 0 6px;padding:9px 10px;border-radius:16px;background:linear-gradient(180deg,#F4FAFF,#EAF3FF);box-shadow:inset 0 0 0 1.5px #C9E0F8}
+.pp-top{display:flex;align-items:center;gap:6px}
+.pp-tag{flex:0 0 auto;font-size:10px;font-weight:800;color:#5A7CA0}
+.pp-nickwrap{flex:1;min-width:0;display:flex;align-items:center;gap:4px}
+.pp-nick{flex:1;min-width:0;height:32px;border:0;border-radius:10px;padding:0 8px;font-family:inherit;font-size:13px;font-weight:800;color:#0C4F9E;
+  background:#FFF;box-shadow:inset 0 0 0 1.5px #9CCBF6;outline:none;-webkit-user-select:text;user-select:text}
+.pp-nick:focus{box-shadow:inset 0 0 0 2px #1E7FE8}
+.pp-reroll{flex:0 0 auto;width:32px;height:32px;border:0;border-radius:10px;cursor:pointer;padding:0;font-size:16px;line-height:1;
+  background:linear-gradient(180deg,#FFFFFF,#FFF0CE);box-shadow:0 2px 0 #E3B871,inset 0 0 0 1px #F2D49A}
+.pp-reroll:active{transform:translateY(2px);box-shadow:0 0 0 #E3B871}
+.pp-meta{display:flex;align-items:center;gap:5px;margin-top:6px;flex-wrap:wrap;font-size:11px;font-weight:800;color:#5A7CA0}
+.pp-meta b{font-size:15px;color:#1565C0;font-family:Barlow Condensed,Pretendard,sans-serif;font-variant-numeric:tabular-nums}
+.pp-tier{font-size:10px;font-weight:800;color:#0C4F9E;background:#D5EAFF;border-radius:99px;padding:2px 7px}
+.pp-meta small{font-size:10px;font-weight:800;color:#8A7A66}
+.pvp-notice{margin:0 0 6px;padding:6px 9px;border-radius:10px;background:#FFF4E0;box-shadow:inset 0 0 0 1.5px #F3D28E;font-size:11px;font-weight:800;color:#8E4A04;text-align:center}
+.pvp-quickbtn{background:linear-gradient(180deg,#FFB238,#F07B1D);box-shadow:0 4px 0 #B9560C,0 10px 20px -10px rgba(240,123,29,.9)}
+.pvp-quickbtn span{display:inline-block;margin-left:5px;padding:1px 7px;border-radius:99px;background:rgba(255,255,255,.35);font-size:11px;vertical-align:2px}
+.pvp-joinrow{display:flex;gap:6px;margin-top:9px}
+.pvp-joinrow input{flex:1;min-width:0;height:42px;border:0;border-radius:13px;padding:0 10px;font-family:inherit;font-size:14px;font-weight:800;letter-spacing:.12em;color:#4A1B5E;background:#FFF;
+  box-shadow:inset 0 0 0 1.5px #DCCDEB;outline:none;-webkit-user-select:text;user-select:text}
+.pvp-joinrow input:focus{box-shadow:inset 0 0 0 2px #A45BF5}
+.pvp-joinbtn{flex:0 0 auto;height:42px;padding:0 14px;border:0;border-radius:13px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:800;color:#FFF;
+  background:linear-gradient(180deg,#A45BF5,#6D22C0);box-shadow:0 3px 0 #521399}
+.pvp-joinbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #521399}
+.pvp-note{margin:9px 1px 0;font-size:10.5px;line-height:1.45;font-weight:700;color:#7A6B58;text-align:center}
+.pvp-note b{color:#4A1B5E}
+.pvp-mecard{margin-top:10px;padding:8px 10px;border-radius:14px;background:#FBF6EC;box-shadow:inset 0 0 0 1.5px #EDE0CB}
+.pm-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:10.5px;font-weight:800;color:#8A6B50}
+.pm-top b{font-size:12.5px;color:#4A1B5E}
+.pm-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-top:5px}
+.pm-grid span{display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 1px;border-radius:9px;background:#FFF;box-shadow:inset 0 0 0 1px #EFE3D0}
+.pm-grid i{font-style:normal;font-size:8.5px;font-weight:800;color:#9A8A76;white-space:nowrap}
+.pm-grid b{font-family:Barlow Condensed,Pretendard,sans-serif;font-size:15px;line-height:1;font-weight:800;color:#3E1352}
+.pvp-codebox{margin:4px 0 8px;padding:8px 10px 10px;border-radius:16px;text-align:center;background:linear-gradient(180deg,#EDF7FF,#DCEBFF);box-shadow:inset 0 0 0 1.5px #BCD8F8}
+.pvp-codebox small{display:block;font-size:10px;font-weight:800;color:#5A7CA0;letter-spacing:.18em}
+.pvp-code{font-family:Barlow Condensed,Pretendard,sans-serif;font-size:42px;line-height:1.05;font-weight:800;letter-spacing:.18em;color:#0C4F9E;padding-left:.18em}
+.pvp-linkrow{display:flex;gap:6px}
+.pvp-linkin{flex:1;min-width:0;height:38px;border:0;border-radius:11px;padding:0 9px;font-family:inherit;font-size:10.5px;font-weight:700;color:#5A7CA0;background:#FFF;
+  box-shadow:inset 0 0 0 1.5px #DCCDEB;outline:none;-webkit-user-select:text;user-select:text}
+.pvp-copybtn{flex:0 0 auto;height:38px;padding:0 13px;border:0;border-radius:11px;cursor:pointer;font-family:inherit;font-size:12px;font-weight:800;color:#FFF;
+  background:linear-gradient(180deg,#6BC4FF,#1E7FE8);box-shadow:0 3px 0 #1660B8}
+.pvp-copybtn:active{transform:translateY(2px);box-shadow:0 1px 0 #1660B8}
+.pvp-waitline{display:flex;align-items:center;justify-content:center;gap:7px;margin:10px 0 0;font-size:12px;font-weight:800;color:#1565C0}
+.pvp-spin{flex:0 0 auto;width:14px;height:14px;border-radius:50%;border:2.5px solid #BCD8F8;border-top-color:#1E7FE8;animation:pvpSpin .8s linear infinite}
+@keyframes pvpSpin{to{transform:rotate(360deg)}}
+.pvp-searchbox{margin:6px 0 4px;padding:14px 10px 12px;border-radius:18px;text-align:center;background:linear-gradient(180deg,#EDF7FF,#DCEBFF);box-shadow:inset 0 0 0 1.5px #BCD8F8}
+.pvp-spinner{width:34px;height:34px;margin:0 auto 6px;border-radius:50%;border:4px solid #BCD8F8;border-top-color:#1E7FE8;animation:pvpSpin .8s linear infinite}
+.pvp-count{font-family:Barlow Condensed,Pretendard,sans-serif;font-size:46px;line-height:1;font-weight:800;color:#0C4F9E;font-variant-numeric:tabular-nums}
+.pvp-count.low{color:#E02355}
+.pvp-searchtxt{margin-top:2px;font-size:11.5px;font-weight:800;color:#5A7CA0}
+.pvp-vsline{display:flex;align-items:center;justify-content:center;gap:6px;margin:2px 0 4px;font-size:10.5px;font-weight:800;color:#7A6B58;flex-wrap:wrap}
+.pvp-vsline .me{color:#1565C0}
+.pvp-vsline .ai{color:#C41E4B}
+.pvp-vsline i{font-style:normal;color:#B39BC4}
+.pvp-delta{margin:4px auto 2px;padding:6px 10px;border-radius:12px;text-align:center;font-size:15px;font-weight:800;color:#FFF;
+  background:linear-gradient(180deg,#6BC4FF,#1E7FE8);box-shadow:0 3px 0 #1660B8}
+.pvp-delta.down{background:linear-gradient(180deg,#FF8FAE,#E02355);box-shadow:0 3px 0 #A81B42}
+.pvp-record{margin:5px 0 2px;text-align:center;font-size:10.5px;font-weight:800;color:#7A6B58}
 </style>
 </head>
 <body>
@@ -1387,7 +1492,20 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 
   <div class="stagebar vsbar" id="vsBar" hidden>
     <span class="sinfo" id="vsInfo">⚔️ 1:1 대전 · 48수 승부</span>
+    <button type="button" class="sbtn pvp-open" id="btnOnlineSmall">🌐 온라인</button>
     <span class="sturn" id="vsTurn">⏱ 남은 48수</span>
+  </div>
+
+  <div class="pvpbar" id="pvpBar" hidden>
+    <div class="pvp-side me" id="pvpMeSide">
+      <div class="pvp-nameline"><span class="pvp-name" id="pvpMeName">—</span></div>
+      <div class="pvp-metaline"><span class="pvp-warn" id="pvpMeWarn" hidden>⏳ 1/3</span><span class="pvp-mt"><b id="pvpMeRating">1,000점</b> · <span id="pvpMeTier">브론즈</span></span></div>
+    </div>
+    <div class="pvp-mid"><span class="pvp-clock" id="pvpClock">⏱ 5초</span></div>
+    <div class="pvp-side ai" id="pvpOppSide">
+      <div class="pvp-nameline"><span class="pvp-ai-tag" id="pvpAiBadge" hidden>AI</span><span class="pvp-name" id="pvpAiName">—</span></div>
+      <div class="pvp-metaline"><span class="pvp-mt"><b id="pvpAiRating">1,000점</b> · <span id="pvpAiTier">브론즈</span></span><span class="pvp-warn" id="pvpAiWarn" hidden>⏳ 1/3</span></div>
+    </div>
   </div>
 
   <div class="bosscard" id="bossCard" hidden>
@@ -1536,6 +1654,11 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
           </svg></span>
           <span class="ts-label">1:1 대전</span>
           <span class="ts-badge">VS</span>
+        </button>
+        <button type="button" class="ts-btn online" id="titleOnlineBtn">
+          <span class="ts-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.6 2.4 3.9 5.3 3.9 8.6s-1.3 6.2-3.9 8.6c-2.6-2.4-3.9-5.3-3.9-8.6s1.3-6.2 3.9-8.6Z"/></svg></span>
+          <span class="ts-label">온라인 대전</span>
+          <span class="ts-badge">🌐 PvP</span>
         </button>
       </div>
       <div class="ts-tut" id="titleTutRow" hidden>
@@ -2175,7 +2298,7 @@ function applyMissile(b, a){
 /* bomb item: every non-wall, non-boss cell of the 2x2 block becomes mine */
 function applyBomb(b, a){
   var p = a.p;
-  if(p !== ME) return null;
+  if(p !== ME && p !== AI) return null;
   if(itemCountOf(p, 'bomb') <= 0) return null;
   if(!inB(a.r, a.c)) return null;
   var o = bombOutcome(b, p, a.r, a.c);
@@ -2193,7 +2316,7 @@ function applyBomb(b, a){
 /* valkyrie item: lands on any playable empty/gold cell and turns the 8 cells around it */
 function applyValkyrie(b, a){
   var p = a.p;
-  if(p !== ME) return null;
+  if(p !== ME && p !== AI) return null;
   if(itemCountOf(p, 'valkyrie') <= 0) return null;
   if(!inB(a.r, a.c) || (b[a.r][a.c] !== 0 && b[a.r][a.c] !== NEUT)) return null;
   var o = valkyrieOutcome(b, p, a.r, a.c);
@@ -2283,6 +2406,7 @@ function placeStart(){
 /* ─────────────────────────── revive / end ─────────────────────────── */
 /* place one jelly of p in the empty cell furthest from the other side */
 function farthestEmpty(b, p){
+  if(pvpReviveCell){ var _rv = pvpReviveCell; pvpReviveCell = null; return [_rv[0], _rv[1]]; }
   var opp = other(p), best = [], bestD = -1;
   for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++){
     if(b[r][c] !== 0) continue;
@@ -2976,6 +3100,7 @@ function addFlipGauge(gained){
     rewards.push(id);
   }
   if(rewards.length){
+    if(pvpOn() && !pvp.ai) pvpSendGaugeReward(rewards);
     var myToken = gameToken;
     if(flipGaugeEl){
       flipGaugeEl.classList.remove('burst');
@@ -4523,6 +4648,7 @@ function showTitleScreen(){
   cancelPendingModeSwitch();
   clearResultPresentation();
   cancelTutorial();
+  if(pvp || pvpConn) pvpLeaveRoom(true);
   modeSnapshots.stage = null; modeSnapshots.vs = null;
   gameToken++;
   closeSheet();
@@ -4680,6 +4806,7 @@ function clearBoardVisuals(){
 }
 
 function newGame(){
+  if(pvp || pvpConn) pvpLeaveRoom(true);
   cancelAutoFinish();
   cancelPendingModeSwitch();
   clearResultPresentation();
@@ -4894,6 +5021,7 @@ function animKeysOf(res){
 function play(a){
   var res = applyAction(bd, a);
   if(!res) return;
+  if(pvpOn()){ pvpStopMyTimer(); pvpStopClock(); }
   sharkCell = null; selected = null; previewDir = null; bombCell = null; valkCell = null;
   activeItem = null;
   if(a.kind === 'place'){
@@ -4925,6 +5053,11 @@ function commitMove(a, res, who){
   bd = res.board;
   lastMove = {r: res.r, c: res.c};
   if(res.item) spendItem(who, res.item);
+  if(pvpOn() && !pvp.ai && who === AI && pvpRemoteInv){
+    for(var _pk in pvpRemoteInv) itemCount[AI][_pk] = pvpRemoteInv[_pk] | 0;
+    if(typeof pvpRemoteTurnNo === 'number') turnNo[AI] = pvpRemoteTurnNo;
+    pvpRemoteInv = null; pvpRemoteTurnNo = null;
+  }
   if(who === ME) scMe += res.gain; else scAi += res.gain;
   if(res.captured && res.captured.length){
     if(who === ME) nMe += res.captured.length; else nAi += res.captured.length;
@@ -4932,6 +5065,8 @@ function commitMove(a, res, who){
   }
   var wipeGoal = (mode === 'stage' && stageCfg && stageCfg.goal.type === 'wipe');
   var sv = wipeGoal ? {revived:null, bonus:0} : settleAfter(bd, who);
+  pvpReviveCell = null;
+  pvpLastRevive = sv.revived ? [sv.revived[0], sv.revived[1]] : null;
   if(sv.bonus){ if(who === ME) scMe += sv.bonus; else scAi += sv.bonus; }
   if(mode === 'stage' && stageRule && !ruleRevealed && a.kind === 'place') revealRule();
   if(res.kind === 'place'){
@@ -4952,12 +5087,13 @@ function commitMove(a, res, who){
     playGainTierFx(res, ME);
     if(sfx.gainTier) sfx.gainTier(res.gain);
   }
-  setLast(attackLine(who === ME ? '나' : 'AI', res));
+  setLast(attackLine(who === ME ? '나' : (pvpOn() && pvp.oppInfo && pvp.oppInfo.nick ? pvpEsc(pvp.oppInfo.nick) : 'AI'), res));
   if(sv.revived) reviveNote(sv.revived, who, false);
   /* flip gauge: only the player's own moves charge it (auto finish is AI-only and never lands here) */
   if(who === ME) addFlipGauge(res.gain);
 
   moves++;
+  if(pvpOn() && !pvp.ai && who === ME) pvpSendMove(a);
   busy = false;
   if(tutOn()){ tutAfterMove(a, res, who); return; }
   if(mode === 'stage'){
@@ -4972,12 +5108,42 @@ function commitMove(a, res, who){
     return;
   }
   if(mode !== 'stage') updateVsTurn();
+  if(pvpOn()){
+    if(who === ME){ pvpStopMyTimer(); pvpStopClock(); }
+    var _pvpWhy = pvpEndCheck();
+    if(_pvpWhy){ pvpFinishBoard(_pvpWhy); return; }
+    advanceTurn();
+    return;
+  }
   if(endReason(bd, moves)){ finish(); return; }
   advanceTurn();
 }
 
 function advanceTurn(){
   activeItem = null; sharkCell = null; selected = null; previewDir = null; bombCell = null; valkCell = null;
+  if(pvpOn() && !pvp.ai){
+    /* online PvP: no local AI, no auto pass — the side whose turn it is decides (and broadcasts) */
+    turn = other(turn);
+    if(turn === AI){
+      chargeStart(AI);
+      busy = false;
+      statusEl.classList.remove('missile', 'bomb', 'valkyrie', 'blocked', 'pv');
+      setStatus('상대 차례…', true, false);
+      updateClasses();
+      updateVsTurn();
+      updateItemUI();
+      pvpBeginOppTurn();
+      return;
+    }
+    chargeStart(ME);
+    busy = false;
+    updateClasses();
+    updateVsTurn();
+    updateItemUI();
+    pvpBeginMyTurn();
+    guideForTurn();
+    return;
+  }
   var next  = other(turn);
   /* count the item charge next receives at the start of its turn: blocked with 0 + cells is fine
      as long as a missile (already held or charged now) can break through — never pass/end it */
@@ -5012,17 +5178,20 @@ function advanceTurn(){
       toast(msgs.join(' · ') + ' +1', true);
     }
     guideForTurn();
+    if(pvpOn()){ pvpStopClock(); pvpBeginMyTurn(); }
   }else{
     setStatus('AI 차례…', true);
     statusEl.classList.toggle('missile', false);
     statusEl.classList.toggle('bomb', false);
     busy = true;
     aiTurn();
+    if(pvpOn()) pvpBeginOppTurn();
   }
 }
 
 function finish(){
   if(over) return;
+  if(pvpOn()){ pvpFinishBoard('stuck'); return; }
   cancelAutoFinish();
   clearResultPresentation();
   over = true; busy = true;
@@ -5496,6 +5665,7 @@ function runBossSkill(){
 }
 
 function startStage(n){
+  if(pvp || pvpConn) pvpLeaveRoom(true);
   cancelAutoFinish();
   cancelPendingModeSwitch();
   clearResultPresentation();
@@ -5573,15 +5743,18 @@ function syncModeUI(){
   if(tutBarEl) tutBarEl.hidden = !tutNow;
   if(stageBar) stageBar.hidden = !isStage || tutNow;
   if(vsBar) vsBar.hidden = isStage || tutNow;
-  if(lvlBar) lvlBar.hidden = isStage || tutNow;
+  if(lvlBar) lvlBar.hidden = isStage || tutNow || pvpInGame();
   if(!isStage && !tutNow){ updateVsLevelUI(); updateVsTurn(); }
+  if(pvpBar) pvpBar.hidden = !(pvpInGame() && !isStage && !tutNow);
+  if(btnOnlineSmall) btnOnlineSmall.hidden = (isStage || tutNow || pvpInGame());
+  if(pvpInGame() && !isStage && !tutNow) updatePvpBar();
   /* 상어·미사일·폭탄·발키리 버튼은 모든 스테이지·1:1에서 항상 노출 (미보유는 ×0 흐림) */
   if(itemBtn.shark) itemBtn.shark.hidden = false;
   if(itemBtn.missile) itemBtn.missile.hidden = false;
   if(itemBtn.bomb) itemBtn.bomb.hidden = false;
   if(itemBtn.valkyrie) itemBtn.valkyrie.hidden = false;
   if(itemsEl) itemsEl.hidden = false;
-  if(subTitle) subTitle.textContent = tutNow ? '🎓 튜토리얼' : (isStage ? '100스테이지' : '1:1 대전');
+  if(subTitle) subTitle.textContent = tutNow ? '🎓 튜토리얼' : (isStage ? '100스테이지' : (pvpInGame() ? (pvp.ai ? '🤖 AI 대타' : '🌐 온라인 대전') : '1:1 대전'));
   updateBossCard();
 }
 
@@ -5619,7 +5792,7 @@ function updateVsLevelUI(){
   if(lvlBar) lvlBar.classList.toggle('max', vsLevel >= 99);
   if(lvMinus) lvMinus.disabled = (vsLevel <= 1);
   if(lvPlus) lvPlus.disabled = (vsLevel >= 99);
-  if(vsInfo) vsInfo.textContent = '⚔️ 1:1 대전 · Lv.' + vsLevel;
+  if(vsInfo) vsInfo.textContent = pvpInGame() ? (pvp.ai ? '🤖 AI 대타 · Lv.' + vsLevel : '🌐 실시간 대전 · 방 ' + (pvp.code || '')) : ('⚔️ 1:1 대전 · Lv.' + vsLevel);
   if(appEl){
     appEl.dataset.vsLevel = String(vsLevel);
     appEl.dataset.vsTier = vsLevelTier(vsLevel);
@@ -5981,6 +6154,7 @@ function restoreModeSnapshot(snap){
 }
 function performModeSwitch(target){
   if(!target || target === mode) return;
+  if(pvp || pvpConn) pvpLeaveRoom(true);
   var prev = mode;
   modeSnapshots[prev] = takeModeSnapshot();
   resetTransientForSwitch();
@@ -6166,6 +6340,7 @@ function tutNudge(){
 }
 
 function startTutorial(){
+  if(pvp || pvpConn) pvpLeaveRoom(true);
   cancelAutoFinish();
   cancelPendingModeSwitch();
   clearResultPresentation();
@@ -6328,6 +6503,1098 @@ function skipTutorial(){
   showTitleScreen();
 }
 
+/* ─────────────────────────── 🌐 online PvP (Supabase Realtime: Broadcast + Presence) ─────────────────────────── */
+var PVP_LOBBY = 'jelly-pvp-lobby';
+var PVP_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJzemlrdXFicmVsd2ptd2Nwa2dkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMTc0MDYsImV4cCI6MjExMTg5MzQwNn0.ng1OTlHEHbM9tDNJp3mkXK6qupdC8J3cjzs4gjrTtuA';
+var PVP_WS_URL = 'wss://bszikuqbrelwjmwcpkgd.supabase.co/realtime/v1/websocket?apikey=' + PVP_ANON + '&vsn=1.0.0';
+var PVP_TURN_SEC = 5;             /* 한 수 착수 제한 시간(초) */
+var PVP_TIMEOUT_MAX = 3;          /* 5초 초과 3회 누적 → 즉시 기권패 */
+var PVP_GRACE_MS = 2500;          /* 상대 턴 지연 여유(+2.5초) */
+var PVP_LEFT_MS = 20000;          /* 상대 20초 무응답 → 이탈 처리 */
+var PVP_PROF_KEY = 'jelly_pvp_profile';
+var PVP_ADJ = ['날씬한','말랑한','새콤한','엉뚱한','수줍은','용감한','당당한','졸린','반짝이는','귀여운','씩씩한','다정한','촉촉한','탱글한','포근한','발랄한','영리한','느긋한','상냥한','활발한','조용한','대담한'];
+var PVP_FLAV = ['콜라맛','복숭아','레몬','청포도','딸기맛','망고','사이다','포도맛','자두','오렌지','수박','체리맛','파인애플','키위','블루베리','사과맛','멜론','소다맛','밀크티맛','라임맛'];
+
+var pvpProfile = null;            /* {nick, rating, wins, losses, draws, streak, bestStreak} */
+var pvp = null;                   /* active match session (null when none) */
+var pvpConn = null;               /* room / lobby connection state */
+var pvpSearch = null;             /* quick-match search state */
+var pvpCid = 'c' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+var pvpTimeouts = { p1: 0, p2: 0 };   /* canonical seats: p1 = host(선공) · p2 = guest(후공) */
+var pvpPendingTimeout = 0;        /* >0: the next broadcast carries timeout:true */
+var pvpReviveCell = null;         /* forced revive cell while applying the opponent's move */
+var pvpLastRevive = null;         /* revive cell produced by my last local move */
+var pvpRemoteInv = null, pvpRemoteTurnNo = null;
+var pvpLastResult = null;
+var pvpMyDeadline = 0, pvpMyTimerId = null, pvpOppDeadline = 0;
+var pvpOppGraceTimer = null, pvpOppLeftTimer = null, pvpUiTimer = null;
+
+var pvpBar = document.getElementById('pvpBar');
+var pvpMeSide = document.getElementById('pvpMeSide');
+var pvpOppSide = document.getElementById('pvpOppSide');
+var pvpMeNameEl = document.getElementById('pvpMeName');
+var pvpMeRatingEl = document.getElementById('pvpMeRating');
+var pvpMeTierEl = document.getElementById('pvpMeTier');
+var pvpMeWarnEl = document.getElementById('pvpMeWarn');
+var pvpAiNameEl = document.getElementById('pvpAiName');
+var pvpAiRatingEl = document.getElementById('pvpAiRating');
+var pvpAiTierEl = document.getElementById('pvpAiTier');
+var pvpAiWarnEl = document.getElementById('pvpAiWarn');
+var pvpAiBadgeEl = document.getElementById('pvpAiBadge');
+var pvpClockEl = document.getElementById('pvpClock');
+var titleOnlineBtn = document.getElementById('titleOnlineBtn');
+var btnOnlineSmall = document.getElementById('btnOnlineSmall');
+
+/* ── profile · nickname · tier ── */
+function pvpJellyName(){
+  return PVP_ADJ[(Math.random() * PVP_ADJ.length) | 0] + PVP_FLAV[(Math.random() * PVP_FLAV.length) | 0] + '젤리';
+}
+function pvpSanitizeNick(s){
+  s = String(s == null ? '' : s).replace(/[\u0000-\u001f<>"'`\\]/g, '').replace(/\s+/g, ' ').trim();
+  if(s.length > 14) s = s.slice(0, 14);
+  return s;
+}
+function pvpTier(r){
+  r = +r || 0;
+  if(r < 1050) return '브론즈';
+  if(r < 1200) return '실버';
+  if(r < 1400) return '골드';
+  if(r < 1600) return '플래티넘';
+  return '마스터';
+}
+function pvpFmt(n){ return String(Math.max(0, Math.round(+n || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function pvpEsc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(ch){
+    return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[ch];
+  });
+}
+function pvpLoadProfile(){
+  var raw = null;
+  try{ raw = localStorage.getItem(PVP_PROF_KEY); }catch(e){}
+  var p = null;
+  try{ p = raw ? JSON.parse(raw) : null; }catch(e){ p = null; }
+  if(!p || typeof p !== 'object') p = {};
+  var nick = pvpSanitizeNick(p.nick);
+  pvpProfile = {
+    nick: nick || pvpJellyName(),
+    rating: (typeof p.rating === 'number' && isFinite(p.rating)) ? Math.max(0, Math.round(p.rating)) : 1000,
+    wins: Math.max(0, p.wins | 0),
+    losses: Math.max(0, p.losses | 0),
+    draws: Math.max(0, p.draws | 0),
+    streak: Math.max(0, p.streak | 0),
+    bestStreak: Math.max(0, p.bestStreak | 0)
+  };
+  return pvpProfile;
+}
+function pvpSaveProfile(){ try{ localStorage.setItem(PVP_PROF_KEY, JSON.stringify(pvpProfile)); }catch(e){} }
+function pvpEnsureProfile(){
+  if(!pvpProfile){ pvpLoadProfile(); pvpSaveProfile(); }
+  return pvpProfile;
+}
+function pvpNickSafe(){ return (pvpProfile && pvpProfile.nick) ? pvpProfile.nick : '젤리'; }
+function pvpInfoOf(prof, cid){
+  prof = prof || pvpProfile || { nick: '젤리', rating: 1000 };
+  return { cid: cid || pvpCid, nick: prof.nick || '젤리', rating: prof.rating || 0, tier: pvpTier(prof.rating || 0) };
+}
+function pvpOn(){ return !!(pvp && pvp.phase === 'playing'); }
+function pvpInGame(){ return !!(pvp && (pvp.phase === 'playing' || pvp.phase === 'over')); }
+
+/* ── Supabase Realtime (Phoenix WebSocket) client ── */
+var pvpNet = {
+  ws: null, connecting: false, waiters: [], ref: 0, chans: {}, hb: null,
+  raw: function(o){
+    if(!this.ws || this.ws.readyState !== 1) return false;
+    try{ this.ws.send(JSON.stringify(o)); return true; }catch(e){ return false; }
+  },
+  send: function(topic, event, payload){
+    var ch = this.chans[topic];
+    var m = { topic: 'realtime:' + topic, event: event, payload: payload, ref: String(++this.ref) };
+    if(ch && ch.joinRef) m.join_ref = ch.joinRef;
+    return this.raw(m);
+  },
+  connect: function(cb){
+    var self = this;
+    if(this.ws && this.ws.readyState === 1){ cb(true); return; }
+    this.waiters.push(cb);
+    if(this.connecting) return;
+    if(typeof WebSocket === 'undefined'){ cb(false); return; }
+    this.connecting = true;
+    var ws;
+    try{ ws = new WebSocket(PVP_WS_URL); }catch(e){ this.connecting = false; this.flush(false); return; }
+    this.ws = ws;
+    var settled = false;
+    var timer = setTimeout(function(){
+      if(settled) return; settled = true;
+      self.connecting = false;
+      try{ ws.close(); }catch(e){}
+      if(self.ws === ws) self.ws = null;
+      self.flush(false);
+    }, 5000);
+    ws.onopen = function(){
+      if(settled) return; settled = true;
+      clearTimeout(timer);
+      self.connecting = false;
+      if(self.hb) clearInterval(self.hb);
+      self.hb = setInterval(function(){ self.raw({ topic: 'phoenix', event: 'heartbeat', payload: {}, ref: String(++self.ref) }); }, 25000);
+      self.flush(true);
+    };
+    ws.onmessage = function(ev){
+      var m; try{ m = JSON.parse(ev.data); }catch(e){ return; }
+      self.onMsg(m);
+    };
+    ws.onerror = function(){};
+    ws.onclose = function(){
+      if(self.ws === ws) self.ws = null;
+      if(self.hb){ clearInterval(self.hb); self.hb = null; }
+      for(var t in self.chans){ self.chans[t].joined = false; }
+      self.connecting = false;
+      if(!settled){ settled = true; clearTimeout(timer); self.flush(false); }
+      self.onClosed && self.onClosed();
+    };
+  },
+  flush: function(ok){
+    var w = this.waiters; this.waiters = [];
+    for(var i = 0; i < w.length; i++){ try{ w[i](ok); }catch(e){} }
+  },
+  joinChannelWithMeta: function(topic, role, extra, handlers, cb){
+    var self = this;
+    var old = this.chans[topic];
+    if(old && old.joined){
+      old.role = role; old.extra = extra || null; old.handlers = handlers || {};
+      this.trackPresence(topic);
+      if(cb) cb(true);
+      return;
+    }
+    var ch = this.chans[topic] = { topic: topic, joined: false, joinRef: '', role: role, extra: extra || null, handlers: handlers || {}, cb: cb || null };
+    this.connect(function(ok){
+      if(self.chans[topic] !== ch) return;
+      if(!ok){ ch.cb = null; if(cb) cb(false); return; }
+      var jref = String(++self.ref);
+      ch.joinRef = jref;
+      self.raw({ topic: 'realtime:' + topic, event: 'phx_join', payload: { config: { broadcast: { self: false, ack: false }, presence: { key: pvpCid } }, access_token: null }, ref: jref, join_ref: jref });
+    });
+  },
+  leaveChannel: function(topic){
+    var ch = this.chans[topic];
+    if(!ch) return;
+    try{ this.raw({ topic: 'realtime:' + topic, event: 'phx_leave', payload: {}, ref: String(++this.ref), join_ref: ch.joinRef }); }catch(e){}
+    delete this.chans[topic];
+  },
+  closeAll: function(){
+    for(var t in this.chans){ try{ this.leaveChannel(t); }catch(e){} }
+    this.chans = {};
+    if(this.hb){ clearInterval(this.hb); this.hb = null; }
+    if(this.ws){ try{ this.ws.onclose = null; this.ws.close(); }catch(e){} this.ws = null; }
+    this.connecting = false; this.waiters = [];
+  },
+  trackPresence: function(topic){
+    var ch = this.chans[topic];
+    if(!ch || !ch.joined) return;
+    var meta = { role: ch.role || 'guest', cid: pvpCid, nick: pvpNickSafe(), rating: pvpProfile ? pvpProfile.rating : 1000, tier: pvpTier(pvpProfile ? pvpProfile.rating : 1000), ts: Date.now() };
+    if(ch.extra) for(var k in ch.extra) meta[k] = ch.extra[k];
+    this.send(topic, 'presence', { type: 'presence', event: 'track', payload: meta });
+  },
+  onMsg: function(m){
+    var topic = String(m.topic || '').replace(/^realtime:/, '');
+    if(m.event === 'phx_reply'){
+      var c = this.chans[topic];
+      if(c && !c.joined && m.payload && m.payload.status === 'ok' && String(m.ref) === String(c.joinRef)){
+        c.joined = true;
+        this.trackPresence(topic);
+        var cb = c.cb; c.cb = null;
+        if(cb) cb(true);
+      }
+      return;
+    }
+    var ch = this.chans[topic];
+    if(!ch || !ch.handlers) return;
+    if(m.event === 'broadcast' && m.payload){
+      if(ch.handlers.broadcast) ch.handlers.broadcast(m.payload.event, m.payload.payload || {});
+    } else if(m.event === 'presence_state'){
+      if(ch.handlers.presence) ch.handlers.presence(m.payload || {}, {});
+    } else if(m.event === 'presence_diff'){
+      if(ch.handlers.presence) ch.handlers.presence((m.payload && m.payload.joins) || {}, (m.payload && m.payload.leaves) || {});
+    }
+  }
+};
+
+function pvpNetAvailable(){
+  try{
+    if(typeof WebSocket === 'undefined') return false;
+    if(location.protocol === 'file:') return false;
+    if(navigator && navigator.onLine === false) return false;
+  }catch(e){ return false; }
+  return true;
+}
+function pvpSend(evt, data){
+  if(!pvpNet || !pvpConn) return false;
+  var topic = pvpConn.topic;
+  var ch = pvpNet.chans[topic];
+  if(!ch || !ch.joined) return false;
+  return pvpNet.send(topic, 'broadcast', { type: 'broadcast', event: evt, payload: data || {} });
+}
+function pvpLobbySend(evt, data){
+  var ch = pvpNet.chans[PVP_LOBBY];
+  if(!ch || !ch.joined) return false;
+  return pvpNet.send(PVP_LOBBY, 'broadcast', { type: 'broadcast', event: evt, payload: data || {} });
+}
+
+/* ── PvP HUD (names · ratings · tier · timeout badge · 5s clock) ── */
+function updatePvpBar(){
+  if(!pvpBar) return;
+  if(!pvpInGame() || titleVisible || tutOn()){ pvpBar.hidden = true; return; }
+  pvpBar.hidden = false;
+  var me = pvp.myInfo || {}, op = pvp.oppInfo || {};
+  if(pvpMeNameEl) pvpMeNameEl.textContent = me.nick || '—';
+  if(pvpMeRatingEl) pvpMeRatingEl.textContent = pvpFmt(me.rating) + '점';
+  if(pvpMeTierEl) pvpMeTierEl.textContent = me.tier || pvpTier(me.rating);
+  if(pvpAiNameEl) pvpAiNameEl.textContent = op.nick || '—';
+  if(pvpAiRatingEl) pvpAiRatingEl.textContent = pvpFmt(op.rating) + '점';
+  if(pvpAiTierEl) pvpAiTierEl.textContent = op.tier || pvpTier(op.rating);
+  if(pvpAiBadgeEl) pvpAiBadgeEl.hidden = !pvp.ai;
+  var mt = pvpTimeouts[pvp.mySeat] | 0, ot = pvpTimeouts[pvp.oppSeat] | 0;
+  if(pvpMeWarnEl){ pvpMeWarnEl.hidden = mt < 1; pvpMeWarnEl.textContent = '⏳ ' + mt + '/' + PVP_TIMEOUT_MAX; }
+  if(pvpAiWarnEl){ pvpAiWarnEl.hidden = ot < 1; pvpAiWarnEl.textContent = '⏳ ' + ot + '/' + PVP_TIMEOUT_MAX; }
+  var playing = pvpOn() && !over;
+  if(pvpMeSide) pvpMeSide.classList.toggle('turn', playing && turn === ME);
+  if(pvpOppSide) pvpOppSide.classList.toggle('turn', playing && turn === AI);
+}
+function pvpUpdateTimeoutsFromMsg(t){
+  if(!t) return;
+  pvpTimeouts.p1 = Math.max(0, t.p1 | 0);
+  pvpTimeouts.p2 = Math.max(0, t.p2 | 0);
+}
+
+/* ── turn clock (5s per move) ── */
+function pvpStartClock(){ if(!pvpUiTimer) pvpUiTimer = setInterval(pvpTickClock, 100); }
+function pvpStopClock(){ if(pvpUiTimer){ clearInterval(pvpUiTimer); pvpUiTimer = null; } }
+function pvpStopMyTimer(){ if(pvpMyTimerId){ clearTimeout(pvpMyTimerId); pvpMyTimerId = null; } pvpMyDeadline = 0; }
+function pvpStopOppWatch(){
+  if(pvpOppGraceTimer){ clearTimeout(pvpOppGraceTimer); pvpOppGraceTimer = null; }
+  if(pvpOppLeftTimer){ clearTimeout(pvpOppLeftTimer); pvpOppLeftTimer = null; }
+  pvpOppDeadline = 0;
+}
+function pvpStopAllTimers(){ pvpStopMyTimer(); pvpStopOppWatch(); pvpStopClock(); }
+function pvpTickClock(){
+  if(!pvpOn() || !pvpClockEl) return;
+  var now = Date.now(), txt = null, low = false, opp = false;
+  if(turn === ME && pvpMyDeadline){
+    var rem = Math.max(0, pvpMyDeadline - now);
+    txt = '⏱ ' + Math.ceil(rem / 1000) + '초';
+    low = rem <= 2000;
+  } else if(turn === AI && pvpOppDeadline){
+    var rem2 = Math.max(0, pvpOppDeadline - now);
+    txt = '상대 턴 · ' + Math.ceil(rem2 / 1000) + '초';
+    opp = true;
+    if(!pvp.ai && now > pvpOppDeadline + PVP_GRACE_MS) txt = '상대 확인…';
+  }
+  if(txt === null) return;
+  if(pvpClockEl.textContent !== txt) pvpClockEl.textContent = txt;
+  pvpClockEl.classList.toggle('low', low);
+  pvpClockEl.classList.toggle('opp', opp);
+}
+function pvpBeginMyTurn(){
+  if(!pvpOn()) return;
+  pvpStopOppWatch();
+  pvpStopMyTimer();
+  if(!pvp.ai && !legalActions(bd, ME).length){ pvpAutoPass(); return; }
+  if(pvpClockEl) pvpClockEl.classList.remove('opp', 'low');
+  var wait = PVP_TURN_SEC * 1000;
+  pvpMyDeadline = Date.now() + wait;
+  pvpMyTimerId = setTimeout(pvpOnMyTurnTimeout, wait);
+  pvpStartClock();
+  updatePvpBar();
+  pvpTickClock();
+}
+function pvpBeginOppTurn(){
+  if(!pvpOn()) return;
+  pvpStopMyTimer();
+  pvpStopOppWatch();
+  if(pvpClockEl){ pvpClockEl.classList.remove('low'); }
+  pvpOppDeadline = Date.now() + PVP_TURN_SEC * 1000;
+  pvpStartClock();
+  updatePvpBar();
+  pvpTickClock();
+  if(pvp.ai) return;                       /* AI answers by itself */
+  var tok = pvp;
+  pvpOppGraceTimer = setTimeout(function(){
+    if(pvp !== tok || !pvpOn() || turn !== AI) return;
+    if(pvpClockEl) pvpClockEl.textContent = '상대 확인…';
+  }, PVP_TURN_SEC * 1000 + PVP_GRACE_MS);
+  pvpOppLeftTimer = setTimeout(function(){
+    if(pvp !== tok || !pvpOn() || turn !== AI) return;
+    pvpOpponentLeft('timeout');
+  }, PVP_LEFT_MS);
+}
+function pvpCancelTargeting(){
+  activeItem = null; sharkCell = null; selected = null; previewDir = null; bombCell = null; valkCell = null;
+}
+function pvpOnMyTurnTimeout(){
+  pvpMyTimerId = null;
+  if(!pvpOn() || over || turn !== ME) return;
+  if(busy){ pvpMyTimerId = setTimeout(pvpOnMyTurnTimeout, 120); return; }
+  pvpStopMyTimer();
+  pvpStopClock();
+  pvpCancelTargeting();
+  var seat = pvp.mySeat;
+  pvpTimeouts[seat] = (pvpTimeouts[seat] | 0) + 1;
+  var n = pvpTimeouts[seat];
+  updatePvpBar();
+  if(n >= PVP_TIMEOUT_MAX){
+    if(!pvp.ai) pvpSendForfeitTimeout();
+    pvpEndMatch({ outcome: 'lose', reason: 'timeout_forfeit', why: 'timeout' });
+    return;
+  }
+  toast('⏱ 시간 초과 ' + n + '/' + PVP_TIMEOUT_MAX + ' · 자동 착수!', true);
+  updateClasses();
+  var acts = legalPlacements(bd, ME);
+  if(acts.length){
+    var a = acts[(Math.random() * acts.length) | 0];
+    pvpPendingTimeout = n;
+    play(a);
+    return;
+  }
+  /* no + cell: pass with the timeout flag */
+  pvpPendingTimeout = n;
+  if(pvp.ai){ advanceTurn(); return; }
+  pvpSendPass();
+  advanceTurn();
+}
+
+/* ── action serialisation / remote application ── */
+function pvpFlatten(b){ var a = []; for(var r = 0; r < ROWS; r++) for(var c = 0; c < COLS; c++) a.push(b[r][c] || 0); return a; }
+function pvpInvOf(p){ return { shark: itemCount[p].shark, missile: itemCount[p].missile, bomb: itemCount[p].bomb, valkyrie: itemCount[p].valkyrie }; }
+function pvpApplyRemoteInv(inv, tno){
+  if(!inv) return;
+  for(var k in inv) itemCount[AI][k] = inv[k] | 0;
+  if(typeof tno === 'number') turnNo[AI] = tno;
+}
+function pvpSendMove(a){
+  if(!pvp || pvp.ai || !pvpConn) return;
+  var evt = a.kind === 'place' ? 'place' : (a.kind === 'shark' ? 'item_shark' : (a.kind === 'missile' ? 'item_missile' : (a.kind === 'bomb' ? 'item_bomb' : 'item_valkyrie')));
+  var msg = {
+    seq: ++pvp.seq, kind: a.kind,
+    r: (typeof a.r === 'number') ? a.r : null, c: (typeof a.c === 'number') ? a.c : null,
+    fr: (typeof a.fr === 'number') ? a.fr : null, fc: (typeof a.fc === 'number') ? a.fc : null,
+    dir: a.dir || null,
+    timeout: pvpPendingTimeout || 0,
+    timeouts: { p1: pvpTimeouts.p1, p2: pvpTimeouts.p2 },
+    inv: pvpInvOf(ME),
+    turnNo: turnNo[ME],
+    rv: pvpLastRevive || null,
+    moves: moves,
+    ts: Date.now()
+  };
+  pvpPendingTimeout = 0;
+  pvpSend(evt, msg);
+}
+function pvpSendPass(){
+  if(!pvp || pvp.ai || !pvpConn) return;
+  var msg = {
+    seq: ++pvp.seq, kind: 'pass',
+    timeout: pvpPendingTimeout || 0,
+    timeouts: { p1: pvpTimeouts.p1, p2: pvpTimeouts.p2 },
+    inv: pvpInvOf(ME), turnNo: turnNo[ME], rv: null, moves: moves, ts: Date.now()
+  };
+  pvpPendingTimeout = 0;
+  pvpSend('pass', msg);
+}
+function pvpSendGaugeReward(rewards){
+  if(!pvp || pvp.ai || !pvpConn || !rewards || !rewards.length) return;
+  pvpSend('gauge_reward', { items: rewards.slice(), inv: pvpInvOf(ME), turnNo: turnNo[ME], ts: Date.now() });
+}
+function pvpSendForfeitTimeout(){
+  if(!pvp || pvp.ai || !pvpConn) return;
+  pvpSend('forfeit_timeout', { seq: ++pvp.seq, seat: pvp.mySeat, timeouts: { p1: pvpTimeouts.p1, p2: pvpTimeouts.p2 }, ts: Date.now() });
+}
+function pvpAutoPass(){
+  if(!pvpOn() || turn !== ME || over) return;
+  pvpStopMyTimer(); pvpStopClock();
+  toast('둘 곳이 없어요 · 턴 넘김');
+  if(!pvp.ai){ pvpSendPass(); }
+  advanceTurn();
+}
+function pvpHandleGaugeReward(data){
+  if(!pvpOn() || pvp.ai) return;
+  pvpApplyRemoteInv(data && data.inv, data && data.turnNo);
+}
+function pvpHandlePass(msg){
+  if(!pvpOn()) return;
+  if(!msg) return;
+  if(msg.seq && msg.seq <= pvp.oppSeq) return;
+  if(msg.seq) pvp.oppSeq = msg.seq;
+  pvpStopOppWatch(); pvpStopMyTimer(); pvpStopClock();
+  if(msg.timeout){ pvpUpdateTimeoutsFromMsg(msg.timeouts); toast('⏳ 상대 시간 초과 ' + msg.timeout + '/' + PVP_TIMEOUT_MAX, true); }
+  else if(msg.timeouts) pvpUpdateTimeoutsFromMsg(msg.timeouts);
+  pvpApplyRemoteInv(msg.inv, msg.turnNo);
+  updatePvpBar();
+  advanceTurn();
+}
+function pvpHandleRemoteMove(msg){
+  if(!pvpOn() || !msg || !msg.kind) return;
+  if(msg.seq && msg.seq <= pvp.oppSeq) return;
+  if(msg.seq) pvp.oppSeq = msg.seq;
+  pvpStopOppWatch(); pvpStopMyTimer(); pvpStopClock();
+  if(msg.timeout){ pvpUpdateTimeoutsFromMsg(msg.timeouts); toast('⏳ 상대 시간 초과 ' + msg.timeout + '/' + PVP_TIMEOUT_MAX, true); }
+  else if(msg.timeouts) pvpUpdateTimeoutsFromMsg(msg.timeouts);
+  updatePvpBar();
+  pvpApplyRemoteInv(msg.inv, msg.turnNo);
+  if(msg.kind === 'shark' || msg.kind === 'missile' || msg.kind === 'bomb' || msg.kind === 'valkyrie'){
+    /* msg.inv is post-spend: give applyAction the pre-spend count, commitMove spends it back and re-syncs to msg.inv */
+    itemCount[AI][msg.kind] = (itemCount[AI][msg.kind] | 0) + 1;
+  }
+  pvpRemoteInv = msg.inv || null;
+  pvpRemoteTurnNo = (typeof msg.turnNo === 'number') ? msg.turnNo : null;
+  pvpReviveCell = (msg.rv && msg.rv.length === 2) ? [msg.rv[0] | 0, msg.rv[1] | 0] : null;
+  var a;
+  if(msg.kind === 'place') a = { p: AI, kind: 'place', r: msg.r, c: msg.c };
+  else if(msg.kind === 'shark') a = { p: AI, kind: 'shark', r: msg.r, c: msg.c, dir: msg.dir };
+  else if(msg.kind === 'missile') a = { p: AI, kind: 'missile', fr: msg.fr, fc: msg.fc, dir: msg.dir };
+  else if(msg.kind === 'bomb') a = { p: AI, kind: 'bomb', r: msg.r, c: msg.c };
+  else if(msg.kind === 'valkyrie') a = { p: AI, kind: 'valkyrie', r: msg.r, c: msg.c };
+  else { pvpHandlePass(msg); return; }
+  var res = applyAction(bd, a);
+  if(!res){
+    pvpRemoteInv = null; pvpRemoteTurnNo = null; pvpReviveCell = null;
+    toast('상대 수를 받지 못했어요 · 턴 넘김');
+    advanceTurn();
+    return;
+  }
+  var oppName = (pvp.oppInfo && pvp.oppInfo.nick) || '상대';
+  if(msg.kind === 'place'){
+    setStatus(oppName + ' 차례…', true, false);
+    commitMove(a, res, AI);
+    return;
+  }
+  busy = true;
+  updateClasses();
+  var d = ATK_BY_ID[a.dir];
+  var ico = msg.kind === 'shark' ? '🦈' : (msg.kind === 'missile' ? '🚀' : (msg.kind === 'bomb' ? '💣' : '⚔️'));
+  setStatus(oppName + ' ' + ico + (d ? ' ' + d.arrow : ''), true, true);
+  statusEl.classList.toggle('missile', msg.kind === 'missile');
+  statusEl.classList.toggle('bomb', msg.kind === 'bomb');
+  statusEl.classList.toggle('valkyrie', msg.kind === 'valkyrie');
+  var done = function(){ commitMove(a, res, AI); };
+  if(msg.kind === 'bomb') bombAttack(a, res, AI, done);
+  else if(msg.kind === 'valkyrie') valkyrieAttack(a, res, AI, done);
+  else rushAttack(a, res, AI, done);
+}
+
+/* ── end / result / rating ── */
+function pvpBasicActions(b, p){
+  var pend = pendingChargeIds(p);
+  for(var i = 0; i < pend.length; i++) itemCount[p][pend[i]]++;
+  var acts = legalPlacements(b, p).concat(legalSharks(b, p), legalMissiles(b, p));
+  for(var j = 0; j < pend.length; j++) itemCount[p][pend[j]]--;
+  return acts;
+}
+function pvpEndCheck(){
+  if(isFull(bd)) return 'full';
+  if(!pvpBasicActions(bd, ME).length && !pvpBasicActions(bd, AI).length) return 'stuck';
+  if(moves >= MAX_MOVES) return 'limit';
+  return null;
+}
+function pvpFinishBoard(why){
+  if(!pvpOn()) return;
+  var outcome = scMe > scAi ? 'win' : (scMe < scAi ? 'lose' : 'draw');
+  pvpEndMatch({ outcome: outcome, reason: 'board', why: why });
+}
+function pvpOpponentLeft(reason){
+  if(!pvpOn() || over) return;
+  pvpEndMatch({ outcome: 'win', reason: 'opp_left', why: reason || 'left' });
+}
+function pvpApplyRating(outcome, reason){
+  var p = pvpEnsureProfile();
+  var before = p.rating;
+  var delta;
+  var forfeitWin = (reason === 'opp_timeout_forfeit' || reason === 'opp_left');
+  var forfeitLose = (reason === 'timeout_forfeit' || reason === 'forfeit_leave');
+  if(outcome === 'win'){
+    p.wins++;
+    p.streak = (p.streak | 0) + 1;
+    if(p.streak > (p.bestStreak | 0)) p.bestStreak = p.streak;
+    var base = forfeitWin ? 20 : 25;
+    var bonus = Math.min(10, Math.max(0, p.streak - 1) * 5);
+    delta = base + bonus;
+    p.rating = Math.max(0, before + delta);
+  } else if(outcome === 'lose'){
+    p.losses++;
+    p.streak = 0;
+    var pen = forfeitLose ? 20 : 15;
+    p.rating = Math.max(0, before - pen);
+    delta = p.rating - before;
+  } else {
+    p.draws++;
+    p.streak = 0;
+    delta = 5;
+    p.rating = Math.max(0, before + delta);
+  }
+  pvpSaveProfile();
+  if(pvp){
+    if(pvp.myInfo){
+      pvp.myInfo.rating = p.rating;
+      pvp.myInfo.tier = pvpTier(p.rating);
+    }
+  }
+  return { outcome: outcome, before: before, after: p.rating, delta: delta, tierBefore: pvpTier(before), tierAfter: pvpTier(p.rating), streak: p.streak, bestStreak: p.bestStreak };
+}
+function pvpResultTitle(res){
+  if(res.reason === 'timeout_forfeit') return '시간 초과 패배';
+  if(res.reason === 'opp_timeout_forfeit') return '상대 시간 초과 승리!';
+  if(res.reason === 'opp_left') return '상대가 나갔어요 — 승리!';
+  return res.outcome === 'win' ? '승리!' : (res.outcome === 'lose' ? '패배' : '무승부!');
+}
+function pvpResultBannerSub(res){
+  if(res.reason === 'timeout_forfeit') return '5초 제한을 3회 초과했어요';
+  if(res.reason === 'opp_timeout_forfeit') return '상대가 5초 제한을 3회 초과했어요';
+  if(res.reason === 'opp_left') return '상대 연결이 끊겼어요';
+  return '';
+}
+function pvpResultSub(res){
+  if(res.reason === 'timeout_forfeit') return '5초 제한을 3회 초과했어요';
+  if(res.reason === 'opp_timeout_forfeit') return '상대가 5초 제한을 3회 초과했어요';
+  if(res.reason === 'opp_left') return '상대 연결이 끊겨 승리 처리됐어요';
+  var w = res.why === 'full' ? '보드 가득' : (res.why === 'stuck' ? '둘 곳 없음' : (res.why === 'limit' ? MAX_MOVES + '수 종료' : ''));
+  return (w ? w + ' · ' : '') + res.moves + '수 · 젤리 ' + count(bd, ME) + ':' + count(bd, AI) + (pvp.ai ? ' · Lv.' + vsLevel : '');
+}
+function pvpEndMatch(opts){
+  if(!pvp || pvp.phase !== 'playing') return;
+  cancelAutoFinish();
+  clearResultPresentation();
+  pvpStopAllTimers();
+  over = true; busy = true;
+  sharkCell = null; selected = null; previewDir = null; activeItem = null; bombCell = null; valkCell = null;
+  pvpPendingTimeout = 0;
+  statusEl.classList.remove('pv', 'blocked', 'missile', 'bomb', 'valkyrie');
+  updateClasses();
+  if(toastEl) toastEl.classList.remove('show');
+  var delta = pvpApplyRating(opts.outcome, opts.reason);
+  var res = pvpLastResult = {
+    outcome: opts.outcome, reason: opts.reason, why: opts.why || null,
+    delta: delta, scoreMe: scMe, scoreAi: scAi, moves: moves
+  };
+  pvp.phase = 'over';
+  pvp.resultShown = true;
+  pvpBrakeOppWatch();
+  if(appEl) appEl.dataset.pvpPhase = 'over';
+  updatePvpBar();
+  var cls = opts.outcome === 'win' ? 'win' : (opts.outcome === 'lose' ? 'lose' : 'draw');
+  showResultBanner(pvpResultTitle(res), cls, { sub: opts.reason === 'board' ? '' : pvpResultBannerSub(res) });
+  playResultSfx(cls);
+  scheduleResultModal(pvpShowResult);
+}
+function pvpBrakeOppWatch(){
+  if(pvpOppGraceTimer){ clearTimeout(pvpOppGraceTimer); pvpOppGraceTimer = null; }
+  if(pvpOppLeftTimer){ clearTimeout(pvpOppLeftTimer); pvpOppLeftTimer = null; }
+}
+function pvpShowResult(){
+  var r = pvpLastResult;
+  if(!r || !pvp) return;
+  var cls = r.outcome === 'win' ? 'win' : (r.outcome === 'lose' ? 'lose' : 'draw');
+  var title = pvpResultTitle(r);
+  var sub = pvpResultSub(r);
+  var me = pvp.myInfo || {}, op = pvp.oppInfo || {};
+  var dt = r.delta || { delta: 0, after: pvpProfile ? pvpProfile.rating : 0, tierAfter: pvpTier(pvpProfile ? pvpProfile.rating : 0) };
+  var sign = dt.delta >= 0 ? '+' : '';
+  var html = '<div class="res-title ' + cls + '">' + title + '</div>';
+  if(r.reason === 'board') html += '<div class="res-score"><i class="me">' + r.scoreMe + '</i><span>:</span><i class="ai">' + r.scoreAi + '</i></div>';
+  html += '<div class="res-sub">' + pvpEsc(sub) + '</div>';
+  html += '<div class="pvp-vsline"><span class="me">' + pvpEsc(me.nick || '') + ' <b>' + pvpFmt(dt.after) + '점</b></span><i>vs</i><span class="ai">' + pvpEsc(op.nick || '') + ' <b>' + pvpFmt(op.rating || 0) + '점</b>' + (pvp.ai ? ' 🤖' : '') + '</span></div>';
+  html += '<div class="pvp-delta' + (dt.delta >= 0 ? '' : ' down') + '">' + sign + dt.delta + '점 → ' + pvpFmt(dt.after) + '점 · ' + pvpEsc(dt.tierAfter) + '</div>';
+  html += '<div class="pvp-record">내 전적 · ' + pvpProfile.wins + '승 ' + pvpProfile.losses + '패 ' + pvpProfile.draws + '무 · 연승 ' + (pvpProfile.streak | 0) + ' (최고 ' + (pvpProfile.bestStreak | 0) + ')</div>';
+  if(!pvp.ai && pvp.rematch && pvp.rematch.opp && !pvp.rematch.me) html += '<div class="pvp-record" id="pvpRematchWait">상대가 재대결을 기다려요!</div>';
+  if(pvp.ai){
+    html += '<button type="button" class="btn" data-act="pvp-rematch">다시 하기</button>'
+      + '<button type="button" class="btn ghost" data-act="pvp-leave-room">타이틀로</button>';
+  } else {
+    html += '<button type="button" class="btn" data-act="pvp-rematch">🔄 재대결</button>'
+      + '<button type="button" class="btn ghost" data-act="pvp-leave-room">방 나가기</button>';
+  }
+  openSheet(html);
+}
+function pvpRequestRematch(){
+  if(!pvp || pvp.phase !== 'over') return;
+  sfx.sel();
+  if(pvp.ai){ closeSheet(); pvpStartAiMatch(); return; }
+  if(pvp.oppLeft){ toast('상대가 방을 나갔어요'); return; }
+  if(pvp.rematch.me) return;
+  pvp.rematch.me = true;
+  pvpSend('rematch', { cid: pvpCid, ts: Date.now() });
+  if(pvp.rematch.opp) pvpDoRematch();
+  else openSheet('<div class="shead"><h2>🔄 재대결</h2><span class="sprog">상대 응답 대기</span></div>'
+    + '<div class="pvp-searchbox"><div class="pvp-spinner"></div><div class="pvp-searchtxt">상대가 수락하길 기다리는 중…</div></div>'
+    + '<div class="pvp-note">상대가 재대결을 누르면 새 판이 바로 시작돼요.</div>'
+    + '<button type="button" class="btn ghost" data-act="pvp-leave-room">방 나가기</button>');
+}
+function pvpHandleOppRematch(data){
+  if(!pvp || pvp.phase !== 'over' || pvp.ai) return;
+  pvp.rematch.opp = true;
+  if(pvp.rematch.me) pvpDoRematch();
+  else toast('🔄 상대가 재대결을 원해요!', true);
+}
+function pvpDoRematch(){
+  if(!pvp || pvp.phase !== 'over') return;
+  if(pvp.oppLeft){ toast('상대가 방을 나갔어요'); return; }
+  if(pvp.ai){ pvpStartAiMatch(); return; }
+  if(pvp.role === 'p1'){
+    var flat = pvpFlatten(placeStart());
+    var p1 = pvpInfoOf(pvpProfile, pvpCid);
+    var p2 = pvp.oppInfo;
+    var mid = (pvp.mid || 1) + 1;
+    pvpSend('start', { mid: mid, bd: flat, p1: p1, p2: p2, rematch: true, ts: Date.now() });
+    pvpStartMatch({ role: 'p1', ai: false, boardFlat: flat, p1: p1, p2: p2, code: pvp.code, topic: pvpConn && pvpConn.topic, mid: mid });
+  } else {
+    openSheet('<div class="shead"><h2>🔄 재대결</h2><span class="sprog">새 판 준비</span></div>'
+      + '<div class="pvp-searchbox"><div class="pvp-spinner"></div><div class="pvp-searchtxt">방장이 새 판을 준비하고 있어요…</div></div>'
+      + '<div class="pvp-note">잠시만 기다리면 새 대전이 시작돼요.</div>'
+      + '<button type="button" class="btn ghost" data-act="pvp-leave-room">방 나가기</button>');
+  }
+}
+function pvpHandleOppTimeoutForfeit(data){
+  if(!pvpOn()) return;
+  if(data && data.timeouts) pvpUpdateTimeoutsFromMsg(data.timeouts);
+  pvpEndMatch({ outcome: 'win', reason: 'opp_timeout_forfeit', why: 'timeout' });
+}
+function pvpHandleOppLeave(data){
+  if(!pvp) return;
+  if(pvp.phase === 'playing'){ pvpOpponentLeft('leave'); return; }
+  if(pvp.phase === 'over'){
+    pvp.oppLeft = true;
+    var note = document.getElementById('pvpRematchWait');
+    if(note) note.textContent = '상대가 방을 나가서 재대결할 수 없어요';
+  }
+}
+
+/* ── match bootstrap ── */
+function pvpStartMatch(opt){
+  opt = opt || {};
+  cancelAutoFinish(); cancelPendingModeSwitch(); clearResultPresentation(); cancelTutorial();
+  modeSnapshots.stage = null; modeSnapshots.vs = null;
+  hideTitleScreen(); closeSheet();
+  mode = 'vs';
+  stageCfg = null; stageNo = 0; stageRule = null; ruleRevealed = true;
+  bossPos = null; skillCd = 0; moveLimit = 0; stageLastResult = null;
+  itemsEnabled = { shark: true, missile: true, bomb: false, valkyrie: false };
+  gameToken++;
+  resetItems();
+  var flat = opt.boardFlat || pvpFlatten(placeStart());
+  var isP2 = (opt.role === 'p2');
+  var nb = emptyBoard();
+  for(var r = 0; r < ROWS; r++) for(var c = 0; c < COLS; c++){
+    var v = flat[r * COLS + c] || 0;
+    if(isP2 && (v === ME || v === AI)) v = other(v);
+    nb[r][c] = v;
+  }
+  bd = nb;
+  scMe = 0; scAi = 0; moves = 0;
+  over = false; busy = false; lastMove = null;
+  sharkCell = null; selected = null; previewDir = null; activeItem = null; bombCell = null; valkCell = null;
+  blockedShown = false;
+  statusEl.classList.remove('blocked', 'missile', 'bomb', 'valkyrie', 'pv');
+  if(toastEl) toastEl.classList.remove('show');
+  for(var k4 in itemBtn){ if(itemBtn[k4]) itemBtn[k4].classList.remove('on', 'hintshake', 'receiving'); }
+  clearBoardVisuals();
+  pvpStopAllTimers();
+  pvpTimeouts = { p1: 0, p2: 0 };
+  pvpPendingTimeout = 0; pvpReviveCell = null; pvpLastRevive = null; pvpRemoteInv = null; pvpRemoteTurnNo = null;
+  pvp = {
+    phase: 'playing', ai: !!opt.ai, role: opt.role || 'p1',
+    mySeat: isP2 ? 'p2' : 'p1', oppSeat: isP2 ? 'p1' : 'p2',
+    code: opt.code || null, topic: opt.topic || null, mid: opt.mid || 1,
+    seq: 0, oppSeq: 0,
+    myInfo: (isP2 ? opt.p2 : opt.p1) || pvpInfoOf(pvpProfile, pvpCid),
+    oppInfo: (isP2 ? opt.p1 : opt.p2) || {},
+    rematch: { me: false, opp: false }, oppLeft: false, resultShown: false
+  };
+  pvpLastResult = null;
+  turn = isP2 ? AI : ME;
+  chargeStart(turn);
+  syncModeUI();
+  render();
+  renderFlipGauge(false);
+  updateItemUI();
+  updatePvpBar();
+  updateVsTurn();
+  fit();
+  if(appEl){ appEl.dataset.pvp = pvp.ai ? 'ai' : pvp.role; appEl.dataset.pvpPhase = 'playing'; }
+  setLast(pvp.ai ? '🤖 AI 대타 · ⏱ 5초 · 3회 초과 = 기권패' : '⏱ 한 수 5초 · 3회 초과 = 기권패');
+  updateClasses();
+  if(turn === ME){
+    pvpBeginMyTurn();
+    guideForTurn();
+  } else {
+    setStatus('상대 차례…', true, false);
+    busy = false;
+    updateClasses();
+    pvpBeginOppTurn();
+  }
+  sfx.start();
+}
+function pvpStartAiMatch(){
+  pvpEnsureProfile();
+  if(pvpConn) pvpLeaveRoom(true, true);
+  var lv = Math.max(1, Math.min(99, vsLevel || 1));
+  var aiRating = 800 + lv * 8;
+  var p1 = pvpInfoOf(pvpProfile, pvpCid);
+  var p2 = { nick: pvpJellyName(), rating: aiRating, tier: pvpTier(aiRating), cid: 'ai', ai: true };
+  pvpStartMatch({ role: 'p1', ai: true, boardFlat: pvpFlatten(placeStart()), p1: p1, p2: p2, code: null, topic: null, mid: 1 });
+}
+
+/* ── rooms (friend invite) & quick match ── */
+function pvpNewCode(){ return String(1000 + ((Math.random() * 9000) | 0)); }
+function pvpConnectRoom(code, role, opts){
+  opts = opts || {};
+  pvpEnsureProfile();
+  code = String(code || '').replace(/[^0-9]/g, '').slice(0, 6);
+  if(code.length < 4) return false;
+  if(pvpConn) pvpLeaveRoom(true, true);
+  if(pvp) pvpLeaveRoom(true, true);
+  var topic = 'jelly-pvp-room-' + code;
+  pvpConn = { mode: 'room', topic: topic, code: code, role: role, fromQuick: !!opts.fromQuick, hostStarting: false };
+  var connRef = pvpConn;
+  if(role === 'guest') openPvpWaitSheet(code, opts.fromQuick ? '방에 들어가는 중…' : '방장을 기다리는 중…');
+  else openPvpRoomSheet(code);
+  pvpNet.joinChannelWithMeta(topic, role === 'host' ? 'p1' : 'p2', null,
+    { broadcast: pvpRoomBroadcast, presence: pvpRoomPresence },
+    function(ok){
+      if(pvpConn !== connRef) return;
+      if(!ok){
+        pvpConn = null;
+        if(opts.fromQuick){ pvpStopQuick(true); openPvpSheet('⚠️ 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.'); }
+        else openPvpSheet('⚠️ 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.');
+        return;
+      }
+      if(role === 'guest') setTimeout(function(){ if(pvpConn === connRef) pvpGuestAnnounce(); }, 180);
+    });
+  return true;
+}
+function pvpGuestAnnounce(){
+  if(!pvpConn || pvpConn.role !== 'guest') return;
+  pvpNet.trackPresence(pvpConn.topic);
+  pvpSend('join', { cid: pvpCid, nick: pvpNickSafe(), rating: pvpProfile.rating, tier: pvpTier(pvpProfile.rating) });
+}
+function pvpRoomPresence(joins, leaves){
+  if(!pvpConn) return;
+  var role = pvpConn.role;
+  for(var key in joins){
+    if(key === pvpCid) continue;
+    var metas = (joins[key] && joins[key].metas) || [];
+    var meta = metas[metas.length - 1] || metas[0] || {};
+    var mcid = meta.cid || key;
+    if(mcid === pvpCid) continue;
+    if(role === 'host' && meta.role === 'p1' && pvpInGame()) continue;
+    if(role === 'host' && (meta.role === 'p2' || meta.role === 'guest')){
+      if(pvpOn() || pvpConn.hostStarting) continue;
+      pvpHostStartMatch({ cid: mcid, nick: meta.nick || '젤리', rating: meta.rating || 1000, tier: meta.tier || pvpTier(meta.rating || 1000) });
+      return;
+    }
+    if(role === 'guest' && meta.role === 'p1'){
+      if(pvpOn()) continue;
+      pvpGuestAnnounce();
+    }
+  }
+  for(var key2 in leaves){
+    if(key2 === pvpCid) continue;
+    var metas2 = (leaves[key2] && leaves[key2].metas) || [];
+    var m2 = metas2[metas2.length - 1] || {};
+    var mcid2 = m2.cid || key2;
+    if(mcid2 === pvpCid) continue;
+    pvpRoomOppGone(mcid2);
+  }
+}
+function pvpRoomOppGone(cid){
+  if(pvpInGame()){
+    if(pvp.oppInfo && pvp.oppInfo.cid && cid && pvp.oppInfo.cid !== cid && pvp.oppInfo.cid !== 'ai') return;
+    pvp.oppLeft = true;
+    if(pvpOn() && !over) pvpOpponentLeft('left');
+    else if(pvp.phase === 'over'){
+      var note = document.getElementById('pvpRematchWait');
+      if(note) note.textContent = '상대가 방을 나가서 재대결할 수 없어요';
+    }
+  } else if(pvpConn && pvpConn.role === 'host'){
+    var wl = document.getElementById('pvpWaitLine');
+    if(wl) wl.innerHTML = '상대가 나갔어요 · 다시 들어오길 기다리는 중…';
+  }
+}
+function pvpRoomBroadcast(evt, data){
+  data = data || {};
+  if(evt === 'join'){
+    if(pvpConn && pvpConn.role === 'host' && !pvpOn() && !pvpConn.hostStarting && data.cid && data.cid !== pvpCid){
+      pvpHostStartMatch({ cid: data.cid, nick: data.nick || '젤리', rating: data.rating || 1000, tier: data.tier || pvpTier(data.rating || 1000) });
+    }
+    return;
+  }
+  if(evt === 'start'){
+    if(pvpConn && pvpConn.role === 'guest') pvpGuestStartMatch(data);
+    return;
+  }
+  if(evt === 'gauge_reward'){ pvpHandleGaugeReward(data); return; }
+  if(evt === 'move' || evt === 'place' || evt === 'item_shark' || evt === 'item_missile' || evt === 'item_bomb' || evt === 'item_valkyrie'){ pvpHandleRemoteMove(data); return; }
+  if(evt === 'pass'){ pvpHandlePass(data); return; }
+  if(evt === 'forfeit_timeout'){ pvpHandleOppTimeoutForfeit(data); return; }
+  if(evt === 'rematch'){ pvpHandleOppRematch(data); return; }
+  if(evt === 'leave'){ pvpHandleOppLeave(data); return; }
+}
+function pvpHostStartMatch(guest){
+  if(!pvpConn || pvpConn.role !== 'host' || pvpConn.hostStarting) return;
+  if(pvpOn()) return;
+  pvpConn.hostStarting = true;
+  var p1 = pvpInfoOf(pvpProfile, pvpCid);
+  var p2 = { cid: guest.cid, nick: guest.nick || '젤리', rating: guest.rating || 1000, tier: guest.tier || pvpTier(guest.rating || 1000) };
+  var flat = pvpFlatten(placeStart());
+  var mid = (pvp && pvp.mid) ? pvp.mid + 1 : 1;
+  var isRematch = !!(pvp && pvp.phase === 'over');
+  var code = pvpConn.code, topic = pvpConn.topic;
+  pvpSend('start', { mid: mid, bd: flat, p1: p1, p2: p2, rematch: isRematch, ts: Date.now() });
+  pvpStopQuick(false);
+  pvpStartMatch({ role: 'p1', ai: false, boardFlat: flat, p1: p1, p2: p2, code: code, topic: topic, mid: mid });
+  if(pvpConn) pvpConn.hostStarting = false;
+}
+function pvpGuestStartMatch(data){
+  if(!pvpConn || pvpConn.role !== 'guest') return;
+  if(!data || !data.bd || !data.p1 || !data.p2) return;
+  if(data.p2.cid && data.p2.cid !== pvpCid) return;
+  var code = pvpConn.code, topic = pvpConn.topic;
+  pvpStopQuick(false);
+  pvpStartMatch({ role: 'p2', ai: false, boardFlat: data.bd, p1: data.p1, p2: data.p2, code: code, topic: topic, mid: data.mid || 1 });
+}
+
+function pvpStopQuick(alsoLeaveLobby){
+  if(pvpSearch){
+    if(pvpSearch.timer){ clearTimeout(pvpSearch.timer); }
+    if(pvpSearch.intv){ clearInterval(pvpSearch.intv); }
+    if(pvpSearch.handshake){ clearTimeout(pvpSearch.handshake); }
+    pvpSearch = null;
+  }
+  if(alsoLeaveLobby){ try{ pvpNet.leaveChannel(PVP_LOBBY); }catch(e){} }
+}
+function pvpQuickMatch(){
+  pvpEnsureProfile();
+  sfx.sel();
+  if(!pvpNetAvailable()){ openPvpOfflineSheet(); return; }
+  pvpStopQuick(true);
+  if(pvp) pvpLeaveRoom(true, true);
+  if(pvpConn) pvpLeaveRoom(true, true);
+  var s = pvpSearch = { active: true, phase: 'search', t0: Date.now(), timer: null, intv: null, handshake: null };
+  openSheet(pvpQuickSheetHTML(PVP_TURN_SEC));
+  pvpNet.joinChannelWithMeta(PVP_LOBBY, 'lobby', { searching: true },
+    { broadcast: pvpLobbyBroadcast, presence: pvpLobbyPresence },
+    function(ok){
+      if(pvpSearch !== s) return;
+      if(!ok){
+        pvpStopQuick(true);
+        openPvpSheet('⚠️ 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.');
+        return;
+      }
+      s.t0 = Date.now();
+      s.intv = setInterval(pvpQuickTick, 100);
+      s.timer = setTimeout(pvpQuickTimeout, PVP_TURN_SEC * 1000);
+      pvpQuickTick();
+    });
+}
+function pvpQuickTick(){
+  if(!pvpSearch || !pvpSearch.active || pvpSearch.phase !== 'search') return;
+  var rem = PVP_TURN_SEC * 1000 - (Date.now() - pvpSearch.t0);
+  var sec = Math.max(0, Math.ceil(rem / 1000));
+  var el = document.getElementById('pvpCount');
+  if(el){ el.textContent = String(sec); el.classList.toggle('low', sec <= 2); }
+}
+function pvpQuickTimeout(){
+  if(!pvpSearch || !pvpSearch.active || pvpSearch.phase !== 'search') return;
+  pvpStopQuick(true);
+  closeSheet();
+  toast('🤖 5초 안에 상대가 없어 AI 대타로 시작!', true);
+  pvpStartAiMatch();
+}
+function pvpLobbyPresence(joins, leaves){
+  if(!pvpSearch || !pvpSearch.active || pvpSearch.phase !== 'search') return;
+  for(var key in joins){
+    if(key === pvpCid) continue;
+    var metas = (joins[key] && joins[key].metas) || [];
+    var meta = metas[0] || {};
+    if(!meta.searching) continue;
+    var otherCid = meta.cid || key;
+    if(otherCid === pvpCid) continue;
+    if(pvpCid < otherCid){ pvpQuickInitiate(meta); return; }
+  }
+}
+function pvpQuickInitiate(meta){
+  if(!pvpSearch || !pvpSearch.active || pvpSearch.phase !== 'search') return;
+  var s = pvpSearch;
+  s.phase = 'pairing';
+  if(s.timer){ clearTimeout(s.timer); s.timer = null; }
+  if(s.intv){ clearInterval(s.intv); s.intv = null; }
+  var code = pvpNewCode();
+  var p1 = pvpInfoOf(pvpProfile, pvpCid);
+  var p2 = { cid: meta.cid, nick: meta.nick || '젤리', rating: meta.rating || 1000, tier: meta.tier || pvpTier(meta.rating || 1000) };
+  pvpLobbySend('pair', { from: pvpCid, to: p2.cid, mid: code, p1: p1, p2: p2, ts: Date.now() });
+  var el = document.getElementById('pvpSearchTxt'); if(el) el.textContent = '상대를 찾았어요! 연결 중…';
+  var el2 = document.getElementById('pvpCount'); if(el2) el2.textContent = '✓';
+  try{ pvpNet.leaveChannel(PVP_LOBBY); }catch(e){}
+  pvpStopQuick(false);
+  var searchRef = { active: true, phase: 'pairing', handshake: null };
+  pvpSearch = searchRef;
+  searchRef.handshake = setTimeout(function(){
+    if(pvpOn()) return;
+    var c = pvpConn;
+    if(c && c.code === code){ pvpLeaveRoom(true, true); }
+    pvpStopQuick(false);
+    closeSheet();
+    toast('🤖 연결이 늦어 AI 대타로 시작!', true);
+    pvpStartAiMatch();
+  }, 4500);
+  pvpConnectRoom(code, 'host', { fromQuick: true, p1: p1, p2: p2 });
+}
+function pvpLobbyBroadcast(evt, data){
+  if(evt !== 'pair' || !data) return;
+  if(!pvpSearch || !pvpSearch.active || pvpSearch.phase !== 'search') return;
+  if(data.to !== pvpCid) return;
+  if(!data.from || data.from === pvpCid) return;
+  if(!data.mid || !data.p1 || !data.p2) return;
+  pvpStopQuick(true);
+  pvpConnectRoom(data.mid, 'guest', { fromQuick: true, p1: data.p1, p2: data.p2 });
+}
+
+/* ── leaving ── */
+function pvpLeaveRoom(sendLeave, silent){
+  var wasPlaying = !!(pvp && pvp.phase === 'playing' && !over && !pvp.ai);
+  pvpStopAllTimers();
+  pvpStopQuick(true);
+  if(pvpConn && pvp && !pvp.ai){
+    if(sendLeave !== false){ try{ pvpSend('leave', { cid: pvpCid, ts: Date.now() }); }catch(e){} }
+  }
+  if(wasPlaying && sendLeave !== false && !silent){
+    pvpApplyRating('lose', 'forfeit_leave');
+  }
+  try{ if(pvpConn && pvpNet) pvpNet.leaveChannel(pvpConn.topic); }catch(e){}
+  try{ pvpNet.closeAll(); }catch(e){}
+  pvpConn = null;
+  pvp = null;
+  pvpLastResult = null;
+  pvpTimeouts = { p1: 0, p2: 0 };
+  pvpPendingTimeout = 0; pvpReviveCell = null; pvpLastRevive = null; pvpRemoteInv = null; pvpRemoteTurnNo = null;
+  if(appEl){ appEl.dataset.pvp = ''; appEl.dataset.pvpPhase = ''; }
+  if(pvpBar) pvpBar.hidden = true;
+  if(!titleVisible && mode === 'vs'){ syncModeUI(); }
+}
+
+/* ── PvP sheets ── */
+function pvpQuickSheetHTML(sec){
+  return '<div class="shead"><h2>⚡ 빠른 매칭</h2><span class="sprog">5초 안에 상대 찾기</span></div>'
+    + '<div class="pvp-searchbox"><div class="pvp-spinner" aria-hidden="true"></div><div class="pvp-count" id="pvpCount">' + sec + '</div><div class="pvp-searchtxt" id="pvpSearchTxt">상대를 찾는 중…</div></div>'
+    + '<div class="pvp-note">5초 안에 상대가 잡히면 <b>실시간 PvP</b>가 시작돼요!<br>안 잡히면 🤖 <b>AI 대타</b>로 바로 이어져요.</div>'
+    + '<button type="button" class="btn ghost" data-act="pvp-quick-cancel">취소</button>';
+}
+function pvpWaitSheetHTML(code, txt){
+  return '<div class="shead"><h2>🌐 방 참가</h2><span class="sprog">방 코드 ' + pvpEsc(code) + '</span></div>'
+    + '<div class="pvp-searchbox"><div class="pvp-spinner" aria-hidden="true"></div><div class="pvp-searchtxt" id="pvpWaitTxt">' + pvpEsc(txt || '방장을 기다리는 중…') + '</div></div>'
+    + '<div class="pvp-note">방 코드 <b>' + pvpEsc(code) + '</b> · 방장이 시작하면 바로 대전이 열려요.</div>'
+    + '<button type="button" class="btn ghost" data-act="pvp-room-cancel">나가기</button>';
+}
+function openPvpWaitSheet(code, txt){ openSheet(pvpWaitSheetHTML(code, txt)); }
+function openPvpRoomSheet(code){
+  var base = '';
+  try{ if(location.protocol !== 'file:' && location.origin && location.origin !== 'null') base = location.origin + location.pathname; }catch(e){}
+  var link = base + '?room=' + code;
+  openSheet('<div class="shead"><h2>🔗 친구 초대 방</h2><span class="sprog">1:1 실시간</span></div>'
+    + '<div class="pvp-codebox"><small>방 코드</small><div class="pvp-code" id="pvpRoomCode">' + pvpEsc(code) + '</div></div>'
+    + '<div class="pvp-linkrow"><input class="pvp-linkin" id="pvpInviteLink" readonly value="' + pvpEsc(link) + '" aria-label="초대 링크"><button type="button" class="pvp-copybtn" data-act="pvp-copy">복사</button></div>'
+    + '<div class="pvp-waitline" id="pvpWaitLine"><i class="pvp-spin"></i> 친구가 들어오길 기다리는 중…</div>'
+    + '<div class="pvp-note">링크를 보내거나 방 코드 <b>' + pvpEsc(code) + '</b>를 알려 주세요.<br>들어오면 바로 <b>파랑(나) vs 빨강(친구)</b> 대전이 시작돼요.</div>'
+    + '<button type="button" class="btn ghost" data-act="pvp-room-cancel">방 닫기</button>');
+}
+function openPvpSheet(msg){
+  pvpEnsureProfile();
+  var p = pvpProfile;
+  var html = '<div class="shead"><h2>🌐 온라인 대전</h2><span class="sprog">1:1 · 한 수 5초</span></div>';
+  html += '<div class="pvp-prof">'
+    + '<div class="pp-top"><span class="pp-tag">내 젤리 이름</span>'
+    + '<div class="pp-nickwrap"><input class="pp-nick" id="pvpNickInput" maxlength="14" value="' + pvpEsc(p.nick) + '" autocomplete="off" spellcheck="false" aria-label="내 닉네임"><button type="button" class="pp-reroll" id="pvpReroll" data-act="pvp-reroll" aria-label="닉네임 다시 뽑기">🎲</button></div></div>'
+    + '<div class="pp-meta"><b>' + pvpFmt(p.rating) + '점</b><span class="pp-tier">' + pvpTier(p.rating) + '</span><small>' + p.wins + '승 ' + p.losses + '패 ' + p.draws + '무 · 연승 ' + (p.streak | 0) + ' (최고 ' + (p.bestStreak | 0) + ')</small></div>'
+    + '</div>';
+  if(msg) html += '<div class="pvp-notice">' + pvpEsc(msg) + '</div>';
+  html += '<button type="button" class="btn pvp-quickbtn" data-act="pvp-quick">⚡ 빠른 매칭 <span>5초</span></button>'
+    + '<button type="button" class="btn ghost" data-act="pvp-create">🔗 친구 초대 방 만들기</button>'
+    + '<div class="pvp-joinrow"><input id="pvpJoinCode" inputmode="numeric" maxlength="6" placeholder="방 코드" autocomplete="off" aria-label="방 코드"><button type="button" class="pvp-joinbtn" data-act="pvp-join">참가</button></div>'
+    + '<div class="pvp-note">5초 안에 상대가 없으면 🤖 <b>AI 대타</b>로 시작해요.<br>한 수 <b>5초</b> 제한 · 3회 초과하면 기권패!<br>승리 <b>+25점</b> · 기권승 +20점 · 패배 -15점 · 무승부 +5점</div>'
+    + '<div class="pvp-mecard"><div class="pm-top"><span>내 기록 · 티어</span><b>' + pvpTier(p.rating) + ' · ' + pvpFmt(p.rating) + '점</b></div>'
+    + '<div class="pm-grid"><span><i>승리</i><b>' + p.wins + '</b></span><span><i>패배</i><b>' + p.losses + '</b></span><span><i>무승부</i><b>' + p.draws + '</b></span><span><i>연승</i><b>' + (p.streak | 0) + '</b></span><span><i>최고 연승</i><b>' + (p.bestStreak | 0) + '</b></span></div></div>'
+    + '<div class="pvp-note">내 승점·전적은 이 기기에 저장돼요</div>'
+    + '<button type="button" class="btn ghost" data-act="close">닫기</button>';
+  openSheet(html);
+}
+function openPvpOfflineSheet(){
+  openSheet('<div class="shead"><h2>🌐 온라인 대전</h2><span class="sprog">오프라인</span></div>'
+    + '<div class="pvp-note">지금은 오프라인(미니앱)이라 실시간 친구 대전을 연결할 수 없어요.<br>웹 <b>decisionmaker.kr/jelly</b>에서 친구와 실시간 대전을 즐겨 보세요!</div>'
+    + '<button type="button" class="btn" data-act="pvp-ai-fallback">🤖 AI 대타와 연습 대전</button>'
+    + '<button type="button" class="btn ghost" data-act="close">닫기</button>');
+}
+function openPvpLeaveConfirm(){
+  openSheet('<h2>🌐 대전 중이에요</h2><ul><li>나가면 <b>기권패(-20점)</b>로 처리되고 상대가 승리해요</li></ul>'
+    + '<button type="button" class="btn" data-act="pvp-leave-confirm">대전 나가기</button>'
+    + '<button type="button" class="btn ghost" data-act="close">계속하기</button>');
+}
+function pvpCreateRoom(){
+  sfx.sel();
+  pvpEnsureProfile();
+  if(!pvpNetAvailable()){ openPvpOfflineSheet(); return; }
+  if(pvp && pvp.phase === 'playing') return;
+  pvpConnectRoom(pvpNewCode(), 'host', {});
+}
+function pvpJoinFromSheet(){
+  var inp = document.getElementById('pvpJoinCode');
+  var code = inp ? String(inp.value || '').replace(/[^0-9]/g, '') : '';
+  if(code.length < 4){ openPvpSheet('4~6자리 방 코드를 입력해 주세요.'); return; }
+  pvpJoinRoom(code);
+}
+function pvpJoinRoom(code){
+  code = String(code || '').replace(/[^0-9]/g, '').slice(0, 6);
+  pvpEnsureProfile();
+  if(!pvpNetAvailable()){ openPvpOfflineSheet(); return; }
+  if(code.length < 4){ openPvpSheet('4~6자리 방 코드를 입력해 주세요.'); return; }
+  if(pvp && pvp.phase === 'playing') return;
+  pvpConnectRoom(code, 'guest', {});
+}
+function pvpCopyInvite(){
+  var inp = document.getElementById('pvpInviteLink');
+  var link = inp ? inp.value : '';
+  if(!link) return;
+  var ok = function(){
+    var b = document.querySelector('[data-act="pvp-copy"]');
+    if(b) b.textContent = '✓ 복사됨';
+    toast('초대 링크를 복사했어요!', true);
+  };
+  var fallback = function(){
+    try{
+      if(inp){ inp.focus(); inp.select(); if(inp.setSelectionRange) inp.setSelectionRange(0, 999); }
+      if(document.execCommand && document.execCommand('copy')){ ok(); return; }
+    }catch(e){}
+    toast('링크를 길게 눌러 복사해 주세요');
+  };
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(link).then(ok, fallback);
+      return;
+    }
+  }catch(e){}
+  fallback();
+}
+function pvpRerollNick(){
+  pvpEnsureProfile();
+  pvpProfile.nick = pvpJellyName();
+  pvpSaveProfile();
+  var inp = document.getElementById('pvpNickInput');
+  if(inp) inp.value = pvpProfile.nick;
+  sfx.sel();
+}
+function pvpOpenOnline(){
+  sfx.sel();
+  pvpEnsureProfile();
+  if(!pvpNetAvailable()){ openPvpOfflineSheet(); return; }
+  if(pvpOn()){ toast('이미 대전 중이에요!'); return; }
+  openPvpSheet(null);
+}
+
 /* ─────────────────────────── wiring ─────────────────────────── */
 (function buildBoard(){
   for(var r=0;r<ROWS;r++){
@@ -6365,6 +7632,8 @@ if(brandHome){
 }
 if(titleStageBtn) titleStageBtn.addEventListener('click', function(){ enterFromTitle('stage'); });
 if(titleVsBtn) titleVsBtn.addEventListener('click', function(){ enterFromTitle('vs'); });
+if(titleOnlineBtn) titleOnlineBtn.addEventListener('click', function(){ pvpOpenOnline(); });
+if(btnOnlineSmall) btnOnlineSmall.addEventListener('click', function(){ pvpOpenOnline(); });
 if(titleTutBtn) titleTutBtn.addEventListener('click', function(){ sfx.sel(); startTutorial(); });
 if(titleTutSkipBtn) titleTutSkipBtn.addEventListener('click', function(){ sfx.sel(); markTutDone(); });
 if(tutSkipBtn) tutSkipBtn.addEventListener('click', skipTutorial);
@@ -6372,6 +7641,8 @@ document.getElementById('btnRules').addEventListener('click', function(){ sfx.se
 document.getElementById('btnNew').addEventListener('click', function(){
   sfx.sel();
   if(tutOn()){ startTutorial(); return; }
+  if(pvpOn()){ openPvpLeaveConfirm(); return; }
+  if(pvp && pvp.phase === 'over'){ pvpLeaveRoom(true); showTitleScreen(); return; }
   var played = (scMe + scAi) > 0 || moves > 0;
   if(played && !over) openRestart();
   else if(mode === 'stage') startStage(stageNo);
@@ -6414,6 +7685,18 @@ overlay.addEventListener('click', function(e){
     else if(act === 'retry') startStage(stageNo);
     else if(act === 'next') startStage(Math.min(100, stageNo + 1));
     else if(act === 'stages') openStageSelect();
+    else if(act === 'pvp-quick'){ closeSheet(); pvpQuickMatch(); }
+    else if(act === 'pvp-quick-cancel'){ sfx.sel(); pvpStopQuick(true); openPvpSheet(null); }
+    else if(act === 'pvp-create'){ closeSheet(); pvpCreateRoom(); }
+    else if(act === 'pvp-join'){ sfx.sel(); pvpJoinFromSheet(); }
+    else if(act === 'pvp-copy'){ pvpCopyInvite(); }
+    else if(act === 'pvp-reroll'){ pvpRerollNick(); }
+    else if(act === 'pvp-room-cancel'){ sfx.sel(); pvpLeaveRoom(true, true); showTitleScreen(); }
+    else if(act === 'pvp-leave-room'){ sfx.sel(); pvpLeaveRoom(true, true); showTitleScreen(); }
+    else if(act === 'pvp-leave-confirm'){ sfx.sel(); pvpLeaveRoom(true); showTitleScreen(); }
+    else if(act === 'pvp-rematch'){ pvpRequestRematch(); }
+    else if(act === 'pvp-close'){ closeSheet(); }
+    else if(act === 'pvp-ai-fallback'){ sfx.sel(); closeSheet(); pvpStartAiMatch(); }
     return;
   }
   if(e.target === overlay) closeSheet();
@@ -6426,6 +7709,17 @@ modeTabs.addEventListener('click', function(e){
   requestModeSwitch(b.dataset.mode);
 });
 document.getElementById('btnStages').addEventListener('click', function(){ sfx.sel(); openStageSelect(); });
+sheet.addEventListener('input', function(e){
+  if(!e.target) return;
+  if(e.target.id === 'pvpNickInput'){
+    pvpEnsureProfile();
+    var v = pvpSanitizeNick(e.target.value);
+    if(v){ pvpProfile.nick = v; pvpSaveProfile(); }
+  } else if(e.target.id === 'pvpJoinCode'){
+    var c = String(e.target.value || '').replace(/[^0-9]/g, '').slice(0, 6);
+    if(c !== e.target.value) e.target.value = c;
+  }
+});
 sheet.addEventListener('click', function(e){
   var tile = e.target.closest ? e.target.closest('.stile') : null;
   if(!tile) return;
@@ -6441,6 +7735,7 @@ sheet.addEventListener('click', function(e){
   startStage(n);
 });
 
+window.addEventListener('pagehide', function(){ if(pvp || pvpConn) pvpLeaveRoom(true, true); });
 window.addEventListener('resize', fit);
 window.addEventListener('orientationchange', function(){ setTimeout(fit, 120); });
 if(window.ResizeObserver){ new ResizeObserver(fit).observe(bwrap); }
@@ -6452,9 +7747,11 @@ updateVsLevelUI();
 btnSound.classList.toggle('muted', !soundOn);
 fit();
 loadProgress();
-var urlStage = null, urlMode = null;
+var urlStage = null, urlMode = null, urlRoom = null;
 try{
   var qs = new URLSearchParams(location.search);
+  var rm2 = (qs.get('room') || '').replace(/[^0-9]/g, '');
+  if(/^\d{4,6}$/.test(rm2)) urlRoom = rm2;
   var sv2 = qs.get('stage');
   if(sv2 && /^\d+$/.test(sv2)){ var nv = parseInt(sv2, 10); if(nv >= 1 && nv <= 100) urlStage = nv; }
   var m2 = (qs.get('mode') || '').toLowerCase();
@@ -6463,7 +7760,8 @@ try{
   var lv2 = qs.get('level') || qs.get('lv');
   if(lv2 && /^\d+$/.test(lv2)){ var lvv = parseInt(lv2, 10); if(lvv >= 1 && lvv <= 99){ vsLevel = lvv; updateVsLevelUI(); } }
 }catch(e){}
-if(urlStage){ hideTitleScreen(); startStage(urlStage); }
+if(urlRoom){ showTitleScreen(); pvpJoinRoom(urlRoom); }
+else if(urlStage){ hideTitleScreen(); startStage(urlStage); }
 else if(urlMode === 'vs'){ hideTitleScreen(); newGame(); }
 else if(urlMode === 'stage'){ hideTitleScreen(); startStage(resumeStage()); }
 else { showTitleScreen(); }
