@@ -884,6 +884,8 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .rules-note{margin:6px 2px 4px;padding:7px 10px;border-radius:11px;background:#FFF6E4;
   box-shadow:inset 0 0 0 1.5px #FFDFA8;font-size:10.5px;font-weight:800;line-height:1.35;color:#6B4E20;text-align:center}
 .rules-note b{color:#8E3404}
+.rules-grid + .rules-note + .tut-replay{margin-top:6px;color:#6B3A86}
+.tut-replay{color:#6B3A86;font-size:13.5px;height:44px}
 
 /* ── difficulty ─────────────────────────── */
 .diff{flex:0 0 auto;display:flex;gap:5px;padding:3px;border-radius:13px;
@@ -1248,6 +1250,89 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   .board.shake-fx,.board.shake-sm,.board.shake-lg{animation:none}
 }
 [hidden]{display:none!important}
+/* ── 🎓 3-step tutorial ─────────────────────────── */
+.ts-tut{width:100%;max-width:362px;margin-top:10px;display:flex;align-items:center;gap:8px;
+  animation:tsBtnIn .55s cubic-bezier(.2,1.2,.35,1) both .24s}
+.ts-tut[hidden]{display:none!important}
+.ts-tut-btn{flex:1;height:46px;border:0;border-radius:16px;padding:0 12px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  font-family:"TS UI",Pretendard,system-ui,sans-serif;font-weight:800;font-size:15.5px;letter-spacing:-.02em;
+  color:#EAF6FF;background:linear-gradient(180deg,rgba(120,190,255,.30) 0%,rgba(40,50,130,.42) 100%);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:inset 0 0 0 1.5px rgba(143,211,255,.6),inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 rgba(8,5,34,.55),0 10px 18px -10px rgba(0,0,0,.7);
+  text-shadow:0 1px 2px rgba(6,6,30,.6);-webkit-tap-highlight-color:transparent}
+.ts-tut-btn .tt-ico{font-size:17px;line-height:1}
+.ts-tut-btn:active{transform:translateY(2px);box-shadow:inset 0 0 0 1.5px rgba(143,211,255,.6),0 1px 0 rgba(8,5,34,.55)}
+.ts-tut-skip{flex:0 0 auto;height:46px;padding:0 13px;border:0;border-radius:16px;cursor:pointer;
+  font-family:"TS UI",Pretendard,system-ui,sans-serif;font-weight:800;font-size:12.5px;letter-spacing:-.01em;
+  color:rgba(214,230,255,.86);background:rgba(10,8,36,.42);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);-webkit-tap-highlight-color:transparent}
+.ts-tut-skip:active{transform:translateY(2px)}
+@media (max-height:720px){
+  .ts-tut{margin-top:8px}
+  .ts-tut-btn,.ts-tut-skip{height:44px}
+  .ts-tut-btn{font-size:14.5px}
+}
+
+.tutbar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:6px;
+  height:32px;padding:0 4px 0 8px;border-radius:12px;
+  background:linear-gradient(90deg,#3B1259 0%,#5B27A8 58%,#B4460A 100%);
+  box-shadow:0 2px 0 #2A0B42,0 8px 16px -8px rgba(60,10,100,.65),inset 0 1px 0 rgba(255,255,255,.28)}
+.tutbar[hidden]{display:none!important}
+.tut-pill{display:flex;align-items:center;gap:5px;min-width:0;font-size:11.5px;font-weight:800;color:#FFE9A8;white-space:nowrap;letter-spacing:-.1px}
+.tut-pill b{font-weight:800;color:#FFF6D8;margin-left:3px}
+.tut-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.28);box-shadow:inset 0 1px 1px rgba(0,0,0,.25);flex:0 0 auto}
+.tut-dot.on{background:linear-gradient(180deg,#FFE066,#FFB020);box-shadow:0 0 0 1.5px #FFF,0 0 8px rgba(255,208,70,.9)}
+.tut-dot.done{background:#7CC8FF;box-shadow:0 0 0 1.5px #FFF}
+.tut-skip{flex:0 0 auto;height:26px;padding:0 10px;border:0;border-radius:9px;cursor:pointer;
+  font-family:inherit;font-size:11px;font-weight:800;color:#5B27A8;background:rgba(255,255,255,.92);
+  box-shadow:0 2px 0 rgba(20,6,40,.5);-webkit-tap-highlight-color:transparent}
+.tut-skip:active{transform:translateY(1px);box-shadow:none}
+
+.tut-bubble{position:absolute;z-index:72;pointer-events:none;max-width:calc(100% - 8px);
+  padding:8px 13px;border-radius:14px;background:linear-gradient(180deg,#FFFFFF,#FFF7E3);
+  color:#4A1B5E;font-size:13px;font-weight:800;line-height:1.22;letter-spacing:-.2px;white-space:nowrap;
+  box-shadow:0 0 0 2px #FFC83D,0 8px 18px -4px rgba(70,30,10,.5);
+  animation:tutBubbleIn .26s cubic-bezier(.2,1.4,.4,1) both}
+.tut-bubble[hidden]{display:none!important}
+.tut-bubble::after{content:"";position:absolute;left:var(--ax,50%);bottom:-6px;width:11px;height:11px;
+  transform:translateX(-50%) rotate(45deg);background:#FFF8E7;
+  box-shadow:2px 2px 0 0 #FFC83D}
+.tut-bubble.below::after{bottom:auto;top:-6px;box-shadow:-2px -2px 0 0 #FFC83D}
+.tut-bubble.shake{animation:tutBubbleShake .38s ease}
+@keyframes tutBubbleIn{0%{opacity:0;transform:translateY(6px) scale(.86)}100%{opacity:1;transform:none}}
+@keyframes tutBubbleShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+.cell.tut-target{z-index:9;box-shadow:inset 0 0 0 3px #FFD34E,0 0 0 2.5px #FFFFFF,0 0 20px 3px rgba(255,196,40,.95);
+  animation:tutTargetPulse .8s ease-in-out infinite}
+@keyframes tutTargetPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.tut-finger{position:absolute;left:50%;bottom:calc(100% - 4px);z-index:40;pointer-events:none;
+  transform:translateX(-50%);font-size:calc(var(--cs,56px) * .7);line-height:1;
+  filter:drop-shadow(0 2px 3px rgba(70,30,90,.45));animation:tutFingerTap .62s ease-in-out infinite}
+@keyframes tutFingerTap{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,40%) scale(.92)}}
+.item.tut-target{z-index:6;box-shadow:0 3px 0 #E8A68F,0 0 0 3px #FFD34E,0 0 0 5.5px #FFFFFF,0 0 22px 6px rgba(255,186,40,.95);
+  animation:tutTargetPulse .8s ease-in-out infinite}
+.item .tut-finger{font-size:24px;bottom:calc(100% + 1px)}
+
+.tut-complete{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:22px;
+  background:rgba(36,14,60,.52);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:titleFade .25s ease both}
+.tut-complete[hidden]{display:none!important}
+.tc-card{position:relative;width:100%;max-width:324px;padding:24px 20px 20px;border-radius:28px;text-align:center;
+  background:linear-gradient(180deg,#FFFFFF,#FFF6E4);
+  box-shadow:0 0 0 3px rgba(255,255,255,.9),0 8px 0 #E8DAC6,0 26px 50px -16px rgba(60,30,10,.55),0 0 60px rgba(255,221,152,.55);
+  animation:tcCardIn .5s cubic-bezier(.2,1.5,.35,1) both}
+@keyframes tcCardIn{0%{transform:scale(.5) rotate(-6deg);opacity:0}60%{transform:scale(1.06) rotate(2deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+.tc-emoji{font-size:46px;line-height:1;margin-bottom:6px;animation:tcEmoji .9s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes tcEmoji{0%{transform:scale(0) rotate(-30deg)}60%{transform:scale(1.25) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
+.tc-title{font-family:Jua,Pretendard,sans-serif;font-size:34px;line-height:1.05;letter-spacing:-.5px;
+  background:linear-gradient(180deg,#FFC33D,#FF7A2F 58%,#F02F6E);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 #FFF3D0)}
+.tc-sub{font-family:Jua,Pretendard,sans-serif;font-size:20px;color:#5E3A72;margin-top:2px}
+.tc-btn{width:100%;height:52px;margin-top:16px;border:0;border-radius:17px;cursor:pointer;font-family:inherit;font-size:17px;font-weight:800;color:#fff;
+  background:linear-gradient(180deg,#FFB238,#F07B1D);box-shadow:0 4px 0 #B9560C,0 12px 22px -10px rgba(240,123,29,.9)}
+.tc-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #B9560C}
+.tc-conf{position:absolute;left:50%;top:36%;width:8px;height:12px;border-radius:2px;opacity:0;pointer-events:none;animation:tcConf 1.5s ease-out both}
+@keyframes tcConf{0%{transform:translate(-50%,-50%) scale(.3) rotate(0);opacity:0}10%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(var(--rot));opacity:0}}
 </style>
 </head>
 <body>
@@ -1287,6 +1372,11 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   <div class="modetabs" id="modeTabs" role="tablist" aria-label="모드 선택">
     <button type="button" data-mode="stage" role="tab" aria-selected="true">🎯 스테이지</button>
     <button type="button" data-mode="vs" role="tab" aria-selected="false">⚔️ 1:1 대전</button>
+  </div>
+
+  <div class="tutbar" id="tutBar" hidden>
+    <span class="tut-pill"><i class="tut-dot" id="tutDot1"></i><i class="tut-dot" id="tutDot2"></i><i class="tut-dot" id="tutDot3"></i><b id="tutStepLabel">튜토리얼 1/3</b></span>
+    <button type="button" class="tut-skip" id="tutSkip">건너뛰기</button>
   </div>
 
   <div class="stagebar" id="stageBar" hidden>
@@ -1367,8 +1457,18 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
     </div>
     <button type="button" class="lvbtn" id="lvPlus" aria-label="레벨 높이기">+</button>
   </div>
+
+  <div class="tut-bubble" id="tutBubble" hidden></div>
 </div>
 
+<div class="tut-complete" id="tutComplete" hidden>
+  <div class="tc-card" role="dialog" aria-modal="true" aria-label="튜토리얼 완료">
+    <div class="tc-emoji" aria-hidden="true">🎉</div>
+    <div class="tc-title">준비 끝!</div>
+    <div class="tc-sub">바로 시작해요</div>
+    <button type="button" class="tc-btn" id="tutStartBtn">스테이지 1 시작</button>
+  </div>
+</div>
 
 <div id="titleScreen" class="title-screen" hidden>
   <div class="ts-stage">
@@ -1437,6 +1537,10 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
           <span class="ts-label">1:1 대전</span>
           <span class="ts-badge">VS</span>
         </button>
+      </div>
+      <div class="ts-tut" id="titleTutRow" hidden>
+        <button type="button" class="ts-tut-btn" id="titleTutBtn"><span class="tt-ico" aria-hidden="true">🎓</span> 튜토리얼</button>
+        <button type="button" class="ts-tut-skip" id="titleTutSkip">건너뛰기</button>
       </div>
     </div>
   </div>
@@ -1563,6 +1667,17 @@ var resultTimer = null;
 var resultBannerEl = null;
 var RESULT_BANNER_MS = 1050;
 
+/* 🎓 3-step tutorial (localStorage jelly_tut_done: '1' = title entry hidden) */
+var TUT_KEY = 'jelly_tut_done';
+var TUT_START_GAUGE = 1;                 /* 1 + 4 flips = 5 → one 🎁 reward */
+var TUT_REWARD = 'bomb';                 /* gauge reward given in step 2 */
+var TUT_S1 = {r:3, c:3};                 /* step 1: the glowing + cell (4 reds flip) */
+var TUT_S2 = {r:5, c:3};                 /* step 2: the 2x2 bomb block anchor */
+var TUT_S3 = {r:6, c:2};                 /* step 3: golden jelly cell next to the bomb block */
+var TUT_LAYOUT = ['......', '....2.', '..222.', '..2...', '..11..', '...22.', '..422.', '......'];
+var tut = null;                          /* null | {step, phase, token, timers, _poll} */
+var tutNudgeT = null;
+
 try{ if(sessionStorage.getItem('jd.diff')) difficulty = sessionStorage.getItem('jd.diff'); }catch(e){}
 try{ var _vsLv = parseInt(localStorage.getItem(VS_LEVEL_KEY), 10); if(_vsLv >= 1 && _vsLv <= 99) vsLevel = _vsLv; }catch(e){}
 try{ if(sessionStorage.getItem('jd.sound') === '0') soundOn = false; }catch(e){}
@@ -1628,6 +1743,15 @@ var titleVsBtn = document.getElementById('titleVsBtn');
 var titleStageMeta = document.getElementById('titleStageMeta');
 var btnHome = document.getElementById('btnHome');
 var brandHome = document.getElementById('brandHome');
+var titleTutRow = document.getElementById('titleTutRow');
+var titleTutBtn = document.getElementById('titleTutBtn');
+var titleTutSkipBtn = document.getElementById('titleTutSkip');
+var tutBarEl = document.getElementById('tutBar');
+var tutStepLabel = document.getElementById('tutStepLabel');
+var tutSkipBtn = document.getElementById('tutSkip');
+var tutBubbleEl = document.getElementById('tutBubble');
+var tutCompleteEl = document.getElementById('tutComplete');
+var tutStartBtn = document.getElementById('tutStartBtn');
 
 var chipsEl = null;
 var aimSvg = null, aimTag = null;
@@ -2844,7 +2968,7 @@ function addFlipGauge(gained){
   var rewards = [];
   while(flipGauge >= GAUGE_GOAL){
     flipGauge -= GAUGE_GOAL;
-    var id = GAUGE_POOL[(Math.random() * GAUGE_POOL.length) | 0];
+    var id = (tutOn() && TUT_REWARD) ? TUT_REWARD : GAUGE_POOL[(Math.random() * GAUGE_POOL.length) | 0];
     itemCount[ME][id] = itemCountOf(ME, id) + 1;
     pendingRewardCount[id] = (pendingRewardCount[id] || 0) + 1;   /* +1 shows once the sprite lands */
     gaugeRewards++;
@@ -3004,6 +3128,7 @@ function updateItemUI(){
 
 function toggleItem(id){
   if(over || busy || turn !== ME || !bd) return;
+  if(tutOn() && !(tut.step === 2 && tut.phase === 'item' && id === TUT_REWARD)){ tutNudge(); return; }
   var it = ITEMS[id];
   if(!it) return;
   if(activeItem === id){
@@ -3050,6 +3175,7 @@ function toggleItem(id){
   }
   sfx.sel();
   updateClasses(); guideForTurn();
+  if(tutOn()) tutAfterItemToggle(id);
 }
 
 /* ─────────────────────────── board UI ─────────────────────────── */
@@ -3343,6 +3469,7 @@ function updateClasses(){
 /* warm 2x2 preview tag over the bomb target block */
 function updateBombAimTag(bc){
   if(!bc || !bd) return;
+  if(tutOn()){ if(aimTag) aimTag.style.display = 'none'; return; }
   if(!aimTag){
     aimTag = document.createElement('div');
     aimTag.className = 'aimtag';
@@ -3506,6 +3633,7 @@ function fit(){
   board.style.setProperty('--cs', Math.min(cw, ch) + 'px');
   if(activeItem && (sharkCell || selected || bombCell || valkCell)) updateClasses();
   if(mode === 'stage' && bossPos) renderBoss();
+  if(tutOn()) tutUpdateSpot();
 }
 
 /* ─────────────────────────── effects ─────────────────────────── */
@@ -4394,6 +4522,7 @@ function showTitleScreen(){
   cancelAutoFinish();
   cancelPendingModeSwitch();
   clearResultPresentation();
+  cancelTutorial();
   modeSnapshots.stage = null; modeSnapshots.vs = null;
   gameToken++;
   closeSheet();
@@ -4404,6 +4533,7 @@ function showTitleScreen(){
     appEl.dataset.screen = 'title';
   }
   updateTitleMeta();
+  updateTitleTut();
 }
 function hideTitleScreen(){
   titleVisible = false;
@@ -4553,6 +4683,7 @@ function newGame(){
   cancelAutoFinish();
   cancelPendingModeSwitch();
   clearResultPresentation();
+  cancelTutorial();
   modeSnapshots.vs = null;
   hideTitleScreen();
   mode = 'vs';
@@ -4584,6 +4715,7 @@ function newGame(){
 
 function onCellTap(r,c){
   if(over || busy || turn !== ME || !bd) return;
+  if(tutOn()){ tutTap(r, c); return; }
   var v = bd[r][c];
   if(v === WALL){ sfx.nope(); toast('🧱 벽!'); return; }
   if(v === BOSS){
@@ -4827,6 +4959,7 @@ function commitMove(a, res, who){
 
   moves++;
   busy = false;
+  if(tutOn()){ tutAfterMove(a, res, who); return; }
   if(mode === 'stage'){
     if(stageEndCheck()){ finishStage(); return; }
     if(who === ME && stageCfg.boss && BOSSES[stageCfg.boss].skillEvery){
@@ -5366,6 +5499,7 @@ function startStage(n){
   cancelAutoFinish();
   cancelPendingModeSwitch();
   clearResultPresentation();
+  cancelTutorial();
   modeSnapshots.stage = null;
   hideTitleScreen();
   n = Math.max(1, Math.min(100, n | 0));
@@ -5427,24 +5561,27 @@ function startStage(n){
 
 function syncModeUI(){
   var isStage = (mode === 'stage');
+  var tutNow = tutOn();
   if(modeTabs){
     Array.prototype.forEach.call(modeTabs.children, function(x){
       var on = x.dataset.mode === mode;
       x.classList.toggle('on', on);
       x.setAttribute('aria-selected', on ? 'true' : 'false');
     });
+    modeTabs.hidden = tutNow;
   }
-  if(stageBar) stageBar.hidden = !isStage;
-  if(vsBar) vsBar.hidden = isStage;
-  if(lvlBar) lvlBar.hidden = isStage;
-  if(!isStage){ updateVsLevelUI(); updateVsTurn(); }
+  if(tutBarEl) tutBarEl.hidden = !tutNow;
+  if(stageBar) stageBar.hidden = !isStage || tutNow;
+  if(vsBar) vsBar.hidden = isStage || tutNow;
+  if(lvlBar) lvlBar.hidden = isStage || tutNow;
+  if(!isStage && !tutNow){ updateVsLevelUI(); updateVsTurn(); }
   /* 상어·미사일·폭탄·발키리 버튼은 모든 스테이지·1:1에서 항상 노출 (미보유는 ×0 흐림) */
   if(itemBtn.shark) itemBtn.shark.hidden = false;
   if(itemBtn.missile) itemBtn.missile.hidden = false;
   if(itemBtn.bomb) itemBtn.bomb.hidden = false;
   if(itemBtn.valkyrie) itemBtn.valkyrie.hidden = false;
   if(itemsEl) itemsEl.hidden = false;
-  if(subTitle) subTitle.textContent = isStage ? '100스테이지' : '1:1 대전';
+  if(subTitle) subTitle.textContent = tutNow ? '🎓 튜토리얼' : (isStage ? '100스테이지' : '1:1 대전');
   updateBossCard();
 }
 
@@ -5726,7 +5863,9 @@ function openRules(){
   for(var i=0;i<cards.length;i++){
     html += '<div class="rule-card"><span class="ri">' + cards[i][0] + '</span><span class="rt"><b>' + cards[i][1] + '</b><span>' + cards[i][2] + '</span></span></div>';
   }
-  html += '</div><p class="rules-note">큰 숫자 = 누적 먹은 젤리 · 아래 <b>젤리 N개</b> = 지금 판 위 내 젤리 수</p><button class="btn" data-act="close">알겠어요</button>';
+  html += '</div><p class="rules-note">큰 숫자 = 누적 먹은 젤리 · 아래 <b>젤리 N개</b> = 지금 판 위 내 젤리 수</p>'
+    + '<button class="btn ghost tut-replay" data-act="tutorial">🎓 튜토리얼 다시 보기</button>'
+    + '<button class="btn" data-act="close">알겠어요</button>';
   openSheet(html, true);
 }
 
@@ -5866,6 +6005,329 @@ function requestModeSwitch(target){
   performModeSwitch(target);
 }
 
+/* ─────────────────────────── 🎓 3-step tutorial ─────────────────────────── */
+function tutDone(){
+  try{ return localStorage.getItem(TUT_KEY) === '1'; }catch(e){ return false; }
+}
+function markTutDone(){
+  try{ localStorage.setItem(TUT_KEY, '1'); }catch(e){}
+  updateTitleTut();
+  tutSyncData();
+}
+function updateTitleTut(){
+  if(titleTutRow) titleTutRow.hidden = tutDone();
+}
+function tutOn(){ return !!tut; }
+function tutSyncData(){
+  if(!appEl) return;
+  appEl.dataset.tut = tut ? String(tut.step || 1) : '';
+  appEl.dataset.tutPhase = tut ? (tut.phase || '') : '';
+  if(!tut) appEl.dataset.tutComplete = '';
+}
+
+function tutClearSpot(){
+  var tg = document.querySelectorAll('.tut-target');
+  for(var i=0;i<tg.length;i++) tg[i].classList.remove('tut-target');
+  var fg = document.querySelectorAll('.tut-finger');
+  for(var j=0;j<fg.length;j++) if(fg[j].parentNode) fg[j].parentNode.removeChild(fg[j]);
+  if(tutBubbleEl) tutBubbleEl.hidden = true;
+}
+function tutClearUI(){
+  tutClearSpot();
+  if(tutBarEl) tutBarEl.hidden = true;
+  if(tutCompleteEl) tutCompleteEl.hidden = true;
+  if(tutBubbleEl){ tutBubbleEl.hidden = true; tutBubbleEl.textContent = ''; }
+}
+function cancelTutorial(){
+  if(tut && tut.timers){ for(var i=0;i<tut.timers.length;i++) clearTimeout(tut.timers[i]); }
+  if(tutNudgeT){ clearTimeout(tutNudgeT); tutNudgeT = null; }
+  tut = null;
+  tutClearUI();
+  if(modeTabs) modeTabs.hidden = false;
+  tutSyncData();
+}
+
+function tutLater(fn, ms){
+  if(!tut) return null;
+  var tk = tut.token;
+  var t = setTimeout(function(){
+    if(!tut || tut.token !== tk) return;
+    fn();
+  }, ms);
+  tut.timers.push(t);
+  return t;
+}
+
+function tutUpdateBar(){
+  if(!tut || !tutBarEl) return;
+  tutBarEl.hidden = false;
+  var step = tut.step || 1;
+  var done = (tut.phase === 'done');
+  if(tutStepLabel) tutStepLabel.textContent = done ? '튜토리얼 완료!' : ('튜토리얼 ' + step + '/3');
+  for(var i=1;i<=3;i++){
+    var d = document.getElementById('tutDot' + i);
+    if(!d) continue;
+    d.classList.toggle('on', i === step && !done);
+    d.classList.toggle('done', done || i < step);
+  }
+}
+
+function tutShowBubble(text, rect, gap){
+  if(!tutBubbleEl || !appEl) return;
+  var b = tutBubbleEl;
+  b.textContent = text;
+  b.hidden = false;
+  b.classList.remove('below', 'shake');
+  b.style.visibility = 'hidden';
+  var ar = appEl.getBoundingClientRect();
+  var bw = b.offsetWidth, bh = b.offsetHeight;
+  var cx = rect.left + rect.width/2 - ar.left;
+  var left = Math.max(6, Math.min(ar.width - bw - 6, cx - bw/2));
+  var top = rect.top - ar.top - bh - (gap || 16);
+  if(top < 4){ top = rect.bottom - ar.top + (gap || 16); b.classList.add('below'); }
+  b.style.left = left + 'px';
+  b.style.top = top + 'px';
+  b.style.setProperty('--ax', Math.max(14, Math.min(bw - 14, cx - left)) + 'px');
+  b.style.visibility = '';
+}
+
+function tutMakeFinger(){
+  var f = document.createElement('div');
+  f.className = 'tut-finger'; f.setAttribute('aria-hidden', 'true'); f.textContent = '👆';
+  return f;
+}
+function tutShowBubbleTopBoard(text, cellRect){
+  if(!tutBubbleEl || !appEl || !board) return;
+  var b = tutBubbleEl;
+  b.textContent = text; b.hidden = false; b.classList.remove('below', 'shake');
+  b.style.visibility = 'hidden';
+  var ar = appEl.getBoundingClientRect(), br = board.getBoundingClientRect();
+  var bw = b.offsetWidth, bh = b.offsetHeight;
+  var boardLeft = br.left - ar.left;
+  var left = Math.max(6, Math.min(ar.width - bw - 6, boardLeft + br.width/2 - bw/2));
+  var top = br.top - ar.top + 6;
+  var arrow = Math.max(16, Math.min(bw - 16, cellRect.left + cellRect.width/2 - ar.left - left));
+  b.style.left = left + 'px'; b.style.top = top + 'px';
+  b.style.setProperty('--ax', arrow + 'px');
+  b.style.visibility = '';
+}
+function tutSpotCell(r, c, text, topBoard){
+  var cell = cells[r] && cells[r][c];
+  if(!cell) return;
+  cell.classList.add('tut-target');
+  cell.appendChild(tutMakeFinger());
+  var rc = cell.getBoundingClientRect();
+  if(topBoard) tutShowBubbleTopBoard(text, rc);
+  else tutShowBubble(text, rc, 30);
+}
+function tutSpotBlock(r, c, text){
+  var minL = 1e9, minT = 1e9, maxR = -1e9, maxB = -1e9, anchor = null;
+  for(var dr=0; dr<2; dr++) for(var dc=0; dc<2; dc++){
+    var cell = cells[r+dr] && cells[r+dr][c+dc];
+    if(!cell) continue;
+    cell.classList.add('tut-target');
+    if(!anchor) anchor = cell;
+    var rct = cell.getBoundingClientRect();
+    minL = Math.min(minL, rct.left); minT = Math.min(minT, rct.top);
+    maxR = Math.max(maxR, rct.right); maxB = Math.max(maxB, rct.bottom);
+  }
+  if(!anchor) return;
+  anchor.appendChild(tutMakeFinger());
+  tutShowBubble(text, {left:minL, top:minT, right:maxR, bottom:maxB, width:maxR-minL, height:maxB-minT}, 26);
+}
+function tutSpotItem(id, text){
+  var btn = itemBtn[id];
+  if(!btn) return;
+  btn.classList.add('tut-target');
+  btn.appendChild(tutMakeFinger());
+  tutShowBubble(text, btn.getBoundingClientRect(), 30);
+}
+
+function tutUpdateSpot(){
+  if(!tut){ tutClearSpot(); return; }
+  tutClearSpot();
+  var step = tut.step, phase = tut.phase;
+  if(step === 1 && phase === 'tap') tutSpotCell(TUT_S1.r, TUT_S1.c, '빛나는 + 칸을 눌러 봐요!', true);
+  else if(step === 2 && phase === 'item') tutSpotItem(TUT_REWARD, '아이템이 찼어요! 눌러 써 봐요');
+  else if(step === 2 && phase === 'target') tutSpotBlock(TUT_S2.r, TUT_S2.c, '여기 터뜨려 봐요!');
+  else if(step === 3 && phase === 'tap') tutSpotCell(TUT_S3.r, TUT_S3.c, '⭐ 황금 젤리는 눌러서 바로 먹어요!', false);
+  tutUpdateBar();
+  tutSyncData();
+}
+
+function tutNudge(){
+  sfx.nope();
+  if(!tutBubbleEl || tutBubbleEl.hidden) return;
+  tutBubbleEl.classList.remove('shake');
+  void tutBubbleEl.offsetWidth;
+  tutBubbleEl.classList.add('shake');
+  if(tutNudgeT) clearTimeout(tutNudgeT);
+  tutNudgeT = setTimeout(function(){ if(tutBubbleEl) tutBubbleEl.classList.remove('shake'); }, 420);
+}
+
+function startTutorial(){
+  cancelAutoFinish();
+  cancelPendingModeSwitch();
+  clearResultPresentation();
+  cancelTutorial();
+  hideTitleScreen();
+  closeSheet();
+  gameToken++;
+  modeSnapshots.stage = null; modeSnapshots.vs = null;
+  mode = 'stage';
+  stageNo = 0; stageCfg = null; stageRule = null; ruleRevealed = true;
+  bossPos = null; skillCd = 0; moveLimit = 0; stageLastResult = null;
+  itemsEnabled = {shark:false, missile:false, bomb:false, valkyrie:false};
+  resetItems();
+  flipGauge = TUT_START_GAUGE;
+  tut = {step:1, phase:'tap', token: gameToken, timers:[], _poll:0};
+  bd = emptyBoard();
+  for(var r=0;r<ROWS;r++) for(var c=0;c<COLS;c++){
+    var ch = TUT_LAYOUT[r].charAt(c);
+    bd[r][c] = (ch === '1') ? ME : ((ch === '2') ? AI : ((ch === '4') ? NEUT : 0));
+  }
+  scMe = 0; scAi = 0; moves = 0;
+  turn = ME; over = false; busy = false; lastMove = null;
+  sharkCell = null; selected = null; previewDir = null; activeItem = null; bombCell = null; valkCell = null;
+  blockedShown = false;
+  statusEl.classList.remove('blocked','missile','bomb','valkyrie','pv');
+  if(toastEl) toastEl.classList.remove('show');
+  if(itemBtn.missile) itemBtn.missile.classList.remove('hintshake');
+  if(itemBtn.bomb) itemBtn.bomb.classList.remove('hintshake');
+  if(itemBtn.valkyrie) itemBtn.valkyrie.classList.remove('hintshake');
+  clearBoardVisuals();
+  syncModeUI();
+  render();
+  renderFlipGauge(false);
+  updateItemUI();
+  setLast('3스텝 체험');
+  guideForTurn();
+  fit();
+  if(tutBarEl) tutBarEl.hidden = false;
+  tutUpdateSpot();
+  sfx.start();
+}
+
+function tutTap(r, c){
+  if(!tut) return true;
+  if(tut.step === 1 && tut.phase === 'tap'){
+    if(r === TUT_S1.r && c === TUT_S1.c){
+      var a1 = placeAction(bd, ME, r, c);
+      if(a1){ play(a1); return true; }
+    }
+    tutNudge(); return true;
+  }
+  if(tut.step === 2 && tut.phase === 'target' && activeItem === TUT_REWARD){
+    if(r >= TUT_S2.r && r <= TUT_S2.r + 1 && c >= TUT_S2.c && c <= TUT_S2.c + 1){
+      var ab = bombActionAt(bd, ME, TUT_S2.r, TUT_S2.c);
+      if(ab){ play(ab); return true; }
+    }
+    tutNudge(); return true;
+  }
+  if(tut.step === 3 && tut.phase === 'tap'){
+    if(r === TUT_S3.r && c === TUT_S3.c){
+      var a3 = placeAction(bd, ME, r, c);
+      if(a3){ play(a3); return true; }
+    }
+    tutNudge(); return true;
+  }
+  tutNudge();
+  return true;
+}
+
+function tutAfterItemToggle(id){
+  if(!tut) return;
+  if(tut.step === 2 && tut.phase === 'item' && activeItem === TUT_REWARD){
+    tut.phase = 'target';
+    bombCell = {r: TUT_S2.r, c: TUT_S2.c};
+    updateClasses();
+    guideForTurn();
+    tutUpdateSpot();
+  }
+}
+
+function tutAfterMove(a, res, who){
+  if(!tut || who !== ME) return;
+  tutClearSpot();
+  if(tut.step === 1){
+    tut.phase = 'reward';
+    tutSyncData();
+    tutUpdateBar();
+    tutLater(tutWaitReward, 1000);
+  }else if(tut.step === 2){
+    tut.phase = 'wait';
+    tutSyncData();
+    tutUpdateBar();
+    tutLater(function(){ tutEnterStep(3); }, 1000);
+  }else if(tut.step === 3){
+    tut.phase = 'done';
+    tutSyncData();
+    tutUpdateBar();
+    tutLater(tutShowComplete, 560);
+  }
+}
+function tutWaitReward(){
+  if(!tut) return;
+  var pend = (pendingRewardCount.shark||0) + (pendingRewardCount.missile||0) + (pendingRewardCount.bomb||0) + (pendingRewardCount.valkyrie||0);
+  if(pend > 0 && (tut._poll || 0) < 40){
+    tut._poll = (tut._poll || 0) + 1;
+    tutLater(tutWaitReward, 70);
+    return;
+  }
+  tutEnterStep(2);
+}
+function tutEnterStep(step){
+  if(!tut) return;
+  tut.step = step;
+  tut.phase = (step === 2) ? 'item' : 'tap';
+  tut._poll = 0;
+  updateClasses();
+  guideForTurn();
+  tutUpdateSpot();
+  sfx.sel();
+}
+
+function tutShowComplete(){
+  if(!tut || !tutCompleteEl) return;
+  tut.phase = 'done';
+  tutClearSpot();
+  tutUpdateBar();
+  tutSyncData();
+  var cols = ['#FFC83D','#FF8FAE','#7CC8FF','#65D6B2','#FFE08A','#C69BFF'];
+  var conf = '';
+  for(var i=0;i<16;i++){
+    var ang = (Math.PI * 2) * (i / 16) + (Math.random() - .5) * .5;
+    var dist = 90 + Math.random() * 110;
+    conf += '<i class="tc-conf" style="--dx:' + (Math.cos(ang)*dist).toFixed(0) + 'px;--dy:' + (Math.sin(ang)*dist + 40).toFixed(0) + 'px;--rot:' + ((Math.random()*500-250)|0) + 'deg;background:' + cols[i % cols.length] + ';animation-delay:' + (Math.random()*.12).toFixed(2) + 's"></i>';
+  }
+  tutCompleteEl.innerHTML = conf
+    + '<div class="tc-card" role="dialog" aria-modal="true" aria-label="튜토리얼 완료">'
+    + '<div class="tc-emoji" aria-hidden="true">🎉</div>'
+    + '<div class="tc-title">준비 끝!</div>'
+    + '<div class="tc-sub">바로 시작해요</div>'
+    + '<button type="button" class="tc-btn" id="tutStartBtn">스테이지 1 시작</button>'
+    + '</div>';
+  tutCompleteEl.hidden = false;
+  tutStartBtn = document.getElementById('tutStartBtn');
+  if(tutStartBtn) tutStartBtn.addEventListener('click', tutFinishToStage1);
+  if(appEl) appEl.dataset.tutComplete = '1';
+  sfx.win();
+}
+function tutFinishToStage1(){
+  if(tutStartBtn && tutStartBtn.disabled) return;
+  if(tutStartBtn) tutStartBtn.disabled = true;
+  sfx.sel();
+  markTutDone();
+  cancelTutorial();
+  startStage(1);
+}
+function skipTutorial(){
+  sfx.sel();
+  markTutDone();
+  cancelTutorial();
+  showTitleScreen();
+}
+
 /* ─────────────────────────── wiring ─────────────────────────── */
 (function buildBoard(){
   for(var r=0;r<ROWS;r++){
@@ -5903,9 +6365,13 @@ if(brandHome){
 }
 if(titleStageBtn) titleStageBtn.addEventListener('click', function(){ enterFromTitle('stage'); });
 if(titleVsBtn) titleVsBtn.addEventListener('click', function(){ enterFromTitle('vs'); });
+if(titleTutBtn) titleTutBtn.addEventListener('click', function(){ sfx.sel(); startTutorial(); });
+if(titleTutSkipBtn) titleTutSkipBtn.addEventListener('click', function(){ sfx.sel(); markTutDone(); });
+if(tutSkipBtn) tutSkipBtn.addEventListener('click', skipTutorial);
 document.getElementById('btnRules').addEventListener('click', function(){ sfx.sel(); openRules(); });
 document.getElementById('btnNew').addEventListener('click', function(){
   sfx.sel();
+  if(tutOn()){ startTutorial(); return; }
   var played = (scMe + scAi) > 0 || moves > 0;
   if(played && !over) openRestart();
   else if(mode === 'stage') startStage(stageNo);
@@ -5941,6 +6407,7 @@ overlay.addEventListener('click', function(e){
   if(t){
     var act = t.dataset.act;
     if(act === 'close') closeSheet();
+    else if(act === 'tutorial'){ sfx.sel(); closeSheet(); startTutorial(); }
     else if(act === 'again'){ if(mode === 'stage') startStage(stageNo); else newGame(); }
     else if(act === 'nextlv'){ setVsLevel(Math.min(99, vsLevel + 1)); }
     else if(act === 'prevlv'){ setVsLevel(Math.max(1, vsLevel - 1)); }
