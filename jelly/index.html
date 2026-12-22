@@ -129,7 +129,7 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   font-family:Barlow Condensed,Pretendard,sans-serif}
 .side b.mine{color:#1B72DB;text-shadow:0 1px 0 #FFF}
 .side b.ai{color:#E02355;text-shadow:0 1px 0 #FFF}
-.side small{font-size:8.5px;line-height:1.1;font-weight:800;color:#8A7A66;margin-top:0}
+.side small{font-size:8.5px;line-height:1.1;font-weight:800;color:#8A7A66;margin-top:0;white-space:nowrap}
 .gauge{
   flex:1;height:10px;border-radius:99px;overflow:hidden;display:flex;
   background:#EDE4D6;box-shadow:inset 0 1px 2px rgba(96,72,44,.22);
@@ -881,6 +881,9 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .rule-card .rt{min-width:0;display:flex;flex-direction:column;gap:1px}
 .rule-card .rt b{font-size:12px;font-weight:800;line-height:1.12;color:#4A1B5E;letter-spacing:-.2px}
 .rule-card .rt span{font-size:10px;font-weight:800;line-height:1.2;color:#7A6B58;letter-spacing:-.2px;white-space:nowrap}
+.rules-note{margin:6px 2px 4px;padding:7px 10px;border-radius:11px;background:#FFF6E4;
+  box-shadow:inset 0 0 0 1.5px #FFDFA8;font-size:10.5px;font-weight:800;line-height:1.35;color:#6B4E20;text-align:center}
+.rules-note b{color:#8E3404}
 
 /* ── difficulty ─────────────────────────── */
 .diff{flex:0 0 auto;display:flex;gap:5px;padding:3px;border-radius:13px;
@@ -893,6 +896,22 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   background:linear-gradient(180deg,#A45BF5,#6D22C0);color:#fff;
   box-shadow:0 3px 0 #521399,0 7px 14px -6px rgba(109,34,192,.9);
 }
+
+/* ── 1:1 level control (Lv.1 ~ Lv.99) ───── */
+.lvlbar{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:3px 4px;border-radius:13px;
+  background:rgba(255,255,255,.76);box-shadow:0 2px 0 rgba(196,180,158,.5),inset 0 1px 0 #FFF}
+.lvlbar .lvbtn{flex:0 0 auto;width:36px;height:34px;border:0;border-radius:10px;cursor:pointer;padding:0;
+  background:linear-gradient(180deg,#A45BF5,#6D22C0);color:#fff;font-family:inherit;font-size:19px;font-weight:800;line-height:1;
+  box-shadow:0 2px 0 #521399,0 5px 10px -6px rgba(109,34,192,.9)}
+.lvlbar .lvbtn:active{transform:translateY(2px);box-shadow:0 0 0 #521399}
+.lvlbar .lvbtn:disabled{opacity:.32;cursor:default;transform:none;box-shadow:0 2px 0 #521399}
+.lvlbar .lvcenter{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding:0 2px}
+.lvlbar .lvrow{display:flex;align-items:baseline;justify-content:center;gap:6px}
+.lvlbar .lvlabel{font-family:Barlow Condensed,Pretendard,sans-serif;font-size:17px;font-weight:800;line-height:1;color:#4A1B5E;font-variant-numeric:tabular-nums}
+.lvlbar .lvtier{font-size:10px;font-weight:800;color:#8E3404;padding:1px 6px;border-radius:99px;background:#FFE9D2}
+.lvlbar .lvtrack{height:7px;border-radius:99px;background:#EDE4D6;overflow:hidden;box-shadow:inset 0 1px 2px rgba(96,72,44,.22);cursor:pointer}
+.lvlbar .lvtrack i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#7CC8FF,#6D22C0 60%,#FF8A2B);transition:width .25s ease}
+.lvlbar.max .lvlabel{color:#B4460A}
 
 /* ── sheet ──────────────────────────────── */
 .overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
@@ -934,6 +953,7 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .res-score i.ai{color:#E02355}
 .res-score span{font-size:18px;color:#B39BC4}
 .res-sub{text-align:center;font-size:11.5px;color:#7A5C92;margin:2px 0 11px}
+.rlv{text-align:center;font-size:11px;font-weight:800;color:#6B3A86;margin:2px 0 10px;padding:5px 8px;border-radius:99px;background:#F4ECFF;box-shadow:inset 0 0 0 1.5px #DDC9F5}
 .rr{border-radius:14px;padding:8px 11px;background:#F8F2E8;
   box-shadow:inset 0 0 0 1.5px #EDE2CF;display:flex;flex-direction:column;gap:4px}
 .rr-row{display:flex;align-items:baseline;gap:6px;font-size:13px;font-weight:800;color:#4A1B5E}
@@ -959,6 +979,8 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   padding:5px 8px;border-radius:10px;background:rgba(255,255,255,.82);box-shadow:0 2px 0 rgba(196,180,158,.45)}
 .stagebar .sturn{flex:0 0 auto;font-size:11.5px;font-weight:800;color:#8E3404;white-space:nowrap;
   padding:5px 8px;border-radius:10px;background:#FFE9D2;box-shadow:inset 0 0 0 1.5px #FFC38E}
+.stagebar .sturn.low{color:#B4161E;background:#FFE0D8;box-shadow:inset 0 0 0 1.5px #FF8B74;animation:vsLow .9s ease-in-out infinite}
+@keyframes vsLow{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 
 /* ── v5: boss card ───────────────────── */
 .bosscard{flex:0 0 auto;display:flex;align-items:center;gap:7px;min-width:0;padding:4px 9px;border-radius:12px;
@@ -1273,6 +1295,11 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
     <span class="sturn" id="stageTurn"></span>
   </div>
 
+  <div class="stagebar vsbar" id="vsBar" hidden>
+    <span class="sinfo" id="vsInfo">⚔️ 1:1 대전 · 48수 승부</span>
+    <span class="sturn" id="vsTurn">⏱ 남은 48수</span>
+  </div>
+
   <div class="bosscard" id="bossCard" hidden>
     <span class="bemoji" id="bossEmoji" aria-hidden="true"><img class="bemojiImg" src="assets/sprites/boss-king.webp" width="128" height="128" alt="" decoding="async" draggable="false"></span>
     <div class="btxt"><b id="bossName">먹보 젤리킹</b><small id="bossTaunt"></small></div>
@@ -1280,9 +1307,9 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   </div>
 
   <div class="score">
-    <div class="side"><b class="mine" id="scoreMe">0</b><small id="boardMe">보드 1</small></div>
+    <div class="side"><b class="mine" id="scoreMe">0</b><small id="boardMe">젤리 2개</small></div>
     <div class="gauge"><i class="me" id="gaugeMe" style="width:50%"></i><i class="ai"></i></div>
-    <div class="side"><b class="ai" id="scoreAi">0</b><small id="boardAi">보드 2</small></div>
+    <div class="side"><b class="ai" id="scoreAi">0</b><small id="boardAi">젤리 3개</small></div>
   </div>
 
   <div class="banner" id="status">
@@ -1332,10 +1359,13 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
     </button>
   </div>
 
-  <div class="diff" id="diff">
-    <button data-d="easy">쉬움</button>
-    <button data-d="normal" class="on">보통</button>
-    <button data-d="hard">어려움</button>
+  <div class="lvlbar" id="vsLevelBar" role="group" aria-label="1:1 대전 레벨">
+    <button type="button" class="lvbtn" id="lvMinus" aria-label="레벨 낮추기">−</button>
+    <div class="lvcenter">
+      <div class="lvrow"><b class="lvlabel" id="lvLabel">Lv.1</b><span class="lvtier" id="lvTier">입문</span></div>
+      <div class="lvtrack" id="lvTrack"><i id="lvBarFill"></i></div>
+    </div>
+    <button type="button" class="lvbtn" id="lvPlus" aria-label="레벨 높이기">+</button>
   </div>
 </div>
 
@@ -1512,6 +1542,8 @@ var gameToken = 0;
 var scMe = 0, scAi = 0, moves = 0;
 var MAX_MOVES = 48;
 var difficulty = 'normal';
+var vsLevel = 1;
+var VS_LEVEL_KEY = 'jelly_vs_level';
 var soundOn = true;
 var REDUCE_MOTION = false;
 try{ REDUCE_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
@@ -1523,6 +1555,8 @@ var bossPos = null, bossEl = null, moveLimit = 0, skillCd = 0;
 var itemsEnabled = {shark:true, missile:true, bomb:false, valkyrie:false};
 var unlocked = 1, stageStars = {};
 var stageLastResult = null;
+var modeSnapshots = { stage: null, vs: null };
+var pendingModeSwitch = null, pendingModeSwitchTimer = null;
 var titleVisible = false;
 var autoFinish = null;
 var resultTimer = null;
@@ -1530,6 +1564,7 @@ var resultBannerEl = null;
 var RESULT_BANNER_MS = 1050;
 
 try{ if(sessionStorage.getItem('jd.diff')) difficulty = sessionStorage.getItem('jd.diff'); }catch(e){}
+try{ var _vsLv = parseInt(localStorage.getItem(VS_LEVEL_KEY), 10); if(_vsLv >= 1 && _vsLv <= 99) vsLevel = _vsLv; }catch(e){}
 try{ if(sessionStorage.getItem('jd.sound') === '0') soundOn = false; }catch(e){}
 
 var appEl   = document.getElementById('app');
@@ -1547,6 +1582,13 @@ var overlay = document.getElementById('overlay');
 var sheet   = document.getElementById('sheet');
 var btnSound= document.getElementById('btnSound');
 var diffEl  = document.getElementById('diff');
+var lvlBar  = document.getElementById('vsLevelBar');
+var lvMinus = document.getElementById('lvMinus');
+var lvPlus  = document.getElementById('lvPlus');
+var lvLabel = document.getElementById('lvLabel');
+var lvTier  = document.getElementById('lvTier');
+var lvTrack = document.getElementById('lvTrack');
+var lvBarFill = document.getElementById('lvBarFill');
 var lastText= document.getElementById('lastText');
 var legAEl  = document.getElementById('legA');
 var legBEl  = document.getElementById('legB');
@@ -1572,6 +1614,9 @@ var modeTabs = document.getElementById('modeTabs');
 var stageBar = document.getElementById('stageBar');
 var stageInfo = document.getElementById('stageInfo');
 var stageTurn = document.getElementById('stageTurn');
+var vsBar = document.getElementById('vsBar');
+var vsInfo = document.getElementById('vsInfo');
+var vsTurn = document.getElementById('vsTurn');
 var bossCard = document.getElementById('bossCard');
 var bossEmojiEl = document.getElementById('bossEmoji');
 var bossNameEl = document.getElementById('bossName');
@@ -2199,6 +2244,10 @@ function search(b, p, depth, diff, alpha, beta){
 }
 
 function pickAIAction(b, p, diff){
+  if(typeof diff === 'string' && diff.indexOf('lv') === 0){
+    var lvNum = parseInt(diff.slice(2), 10);
+    return pickAIActionLevel(b, p, isNaN(lvNum) ? 1 : lvNum);
+  }
   var acts = legalActions(b, p);
   if(!acts.length) return null;
   var opp = other(p);
@@ -2265,6 +2314,137 @@ function pickAIAction(b, p, diff){
   cand.sort(function(x,y){ return y.s - x.s; });
   if(Math.random() < HARD_BEST_P) return cand[0].a;
   return cand[(Math.random()*Math.min(HARD_PICK, cand.length))|0].a;
+}
+
+/* ── 1:1 대전 레벨 AI (Lv.1 ~ Lv.99): smooth ladder from forgiving rookie to 2-ply master ──
+   Lv.1~20  : random-heavy / very noisy one-ply (parents & beginners win comfortably)
+   Lv.21~50 : greedy one-ply with a fading handicap → mostly-best picks
+   Lv.51~80 : top candidates judged with the opponent's best reply (1-ply counter),
+              stronger item / golden / corner weights and a shrinking slip rate
+   Lv.81~99 : alpha-beta search over opponent replies (81~90 depth 1, 91~99 depth 2),
+              almost never slips — Lv.99 master */
+function vsLevelTier(lv){
+  if(lv >= 99) return '마스터';
+  if(lv >= 81) return '달인';
+  if(lv >= 51) return '고수';
+  if(lv >= 21) return '성장';
+  return '입문';
+}
+function vsLevelParams(lv){
+  lv = Math.max(1, Math.min(99, lv | 0));
+  if(lv <= 20){
+    var t1 = (lv - 1) / 19;
+    return {band:1, lv:lv, randomP:.46 - .34*t1, noise:850 - 560*t1};
+  }
+  if(lv <= 50){
+    var t2 = (lv - 21) / 29;
+    return {band:2, lv:lv, noise:240*(1-t2), bestP:.60 + .35*t2, topK:3};
+  }
+  if(lv <= 80){
+    var t3 = (lv - 51) / 29;
+    return {band:3, lv:lv, topK:Math.round(4 + 2*t3), replyW:.45 + .25*t3, mistakeP:.10 - .06*t3,
+            itemW:1 - .4*t3, capW:40 + 45*t3, cornerW:8 + 22*t3};
+  }
+  var t4 = (lv - 81) / 18;
+  return {band:4, lv:lv, topK:Math.round(3 + 2*t4), depth:(lv >= 91 ? 2 : 1), mistakeP:.04 - .035*t4,
+          itemW:.6, capW:85 + 20*t4, cornerW:30 + 15*t4};
+}
+function scoreActionLevel(b, p, a, par){
+  var r = applyAction(b, a);
+  if(!r) return null;
+  var opp = other(p);
+  var gain = r.gain + (count(r.board, opp) === 0 ? 1 : 0);
+  var cap = (r.captured && r.captured.length) || 0;
+  var s = gain*100 + cap*(par.capW || 40) + boardDiff(r.board, p);
+  if(a.kind !== 'place') s -= ITEM_HOLD * (par.itemW || 1);
+  if(par.cornerW && a.kind === 'place'){
+    var edge = ((a.r === 0 || a.r === ROWS-1) ? 1 : 0) + ((a.c === 0 || a.c === COLS-1) ? 1 : 0);
+    s += edge * par.cornerW;
+  }
+  return {a:a, s:s, res:r};
+}
+function distinctTopActions(scored, k){
+  var top = [], seenKey = {};
+  for(var q=0;q<scored.length && top.length<k;q++){
+    var sa = scored[q].a;
+    if(sa.kind !== 'missile' && sa.kind !== 'shark' && sa.kind !== 'valkyrie'){
+      var ck = sa.kind + ':' + sa.r*COLS + sa.c;
+      if(seenKey[ck]) continue;
+      seenKey[ck] = 1;
+    }
+    top.push(scored[q]);
+  }
+  return top.length ? top : scored.slice(0, k);
+}
+function pickAIActionLevel(b, p, lv){
+  var acts = legalActions(b, p);
+  if(!acts.length) return null;
+  var opp = other(p);
+  var par = vsLevelParams(lv);
+  var scored = [];
+  for(var i=0;i<acts.length;i++){
+    var sc = scoreActionLevel(b, p, acts[i], par);
+    if(sc) scored.push(sc);
+  }
+  if(!scored.length) return null;
+
+  if(par.band === 1){
+    if(Math.random() < par.randomP) return acts[(Math.random()*acts.length)|0];
+    var pick1 = scored[0].a, v1 = -1e18;
+    for(var e1=0;e1<scored.length;e1++){
+      var val1 = scored[e1].s + Math.random()*par.noise;
+      if(val1 > v1){ v1 = val1; pick1 = scored[e1].a; }
+    }
+    return pick1;
+  }
+
+  scored.sort(function(x,y){ return y.s - x.s; });
+
+  if(par.band === 2){
+    if(par.noise > 1){
+      var pick2 = scored[0].a, v2 = -1e18;
+      for(var e2=0;e2<scored.length;e2++){
+        var val2 = scored[e2].s + Math.random()*par.noise;
+        if(val2 > v2){ v2 = val2; pick2 = scored[e2].a; }
+      }
+      return pick2;
+    }
+    if(Math.random() < par.bestP) return scored[0].a;
+    return scored[(Math.random()*Math.min(scored.length, par.topK))|0].a;
+  }
+
+  if(par.band === 3){
+    var top3 = distinctTopActions(scored, par.topK);
+    var cand3 = [];
+    for(var k3=0;k3<top3.length;k3++){
+      var rr3 = applyAction(b, top3[k3].a);
+      if(!rr3) continue;
+      var oppActs = legalActions(rr3.board, opp);
+      var oppBest = 0;
+      for(var j3=0;j3<oppActs.length;j3++){
+        var osc = scoreAction(rr3.board, opp, oppActs[j3]);
+        if(osc && osc.s > oppBest) oppBest = osc.s;
+      }
+      cand3.push({a: top3[k3].a, s: top3[k3].s - par.replyW * oppBest});
+    }
+    if(!cand3.length) return scored[0].a;
+    cand3.sort(function(x,y){ return y.s - x.s; });
+    if(Math.random() < par.mistakeP && cand3.length > 1) return cand3[1 + ((Math.random()*(cand3.length-1))|0)].a;
+    return cand3[0].a;
+  }
+
+  var top4 = distinctTopActions(scored, par.topK);
+  var cand4 = [];
+  for(var k4=0;k4<top4.length;k4++){
+    var rr4 = applyAction(b, top4[k4].a);
+    if(!rr4) continue;
+    var sv = -search(rr4.board, opp, par.depth, -(rr4.gain), -1e18, 1e18);
+    cand4.push({a: top4[k4].a, s: sv});
+  }
+  if(!cand4.length) return scored[0].a;
+  cand4.sort(function(x,y){ return y.s - x.s; });
+  if(Math.random() < par.mistakeP && cand4.length > 1) return cand4[1 + ((Math.random()*(cand4.length-1))|0)].a;
+  return cand4[0].a;
 }
 /*#AI-END*/
 
@@ -3202,11 +3382,11 @@ function updateValkAimTag(vc){
 function updateScore(){
   scoreMe.textContent = scMe;
   scoreAi.textContent = scAi;
-  boardMe.textContent = '보드 ' + count(bd,ME);
-  boardAi.textContent = '보드 ' + count(bd,AI);
+  boardMe.textContent = '젤리 ' + count(bd,ME) + '개';
+  boardAi.textContent = '젤리 ' + count(bd,AI) + '개';
   var total = scMe + scAi;
   gaugeMe.style.width = (total ? scMe/total*100 : 50) + '%';
-  if(mode === 'stage') updateStageBar();
+  if(mode === 'stage') updateStageBar(); else updateVsTurn();
 }
 
 function setStatus(txt, aiTurn, pv){
@@ -4212,7 +4392,9 @@ function updateTitleMeta(){
 }
 function showTitleScreen(){
   cancelAutoFinish();
+  cancelPendingModeSwitch();
   clearResultPresentation();
+  modeSnapshots.stage = null; modeSnapshots.vs = null;
   gameToken++;
   closeSheet();
   titleVisible = true;
@@ -4369,7 +4551,9 @@ function clearBoardVisuals(){
 
 function newGame(){
   cancelAutoFinish();
+  cancelPendingModeSwitch();
   clearResultPresentation();
+  modeSnapshots.vs = null;
   hideTitleScreen();
   mode = 'vs';
   stageCfg = null; stageNo = 0; stageRule = null; ruleRevealed = true;
@@ -4654,6 +4838,7 @@ function commitMove(a, res, who){
     advanceTurn();
     return;
   }
+  if(mode !== 'stage') updateVsTurn();
   if(endReason(bd, moves)){ finish(); return; }
   advanceTurn();
 }
@@ -4686,6 +4871,7 @@ function advanceTurn(){
   updateClasses();
   if(turn === ME){
     if(mode === 'stage'){ updateStageBar(); updateBossCard(); }
+    else updateVsTurn();
     if(gotS || gotM){
       var msgs = [];
       if(gotS){ msgs.push('🦈 상어'); restartAnim(itemBtn.shark, 'gain'); }
@@ -4725,17 +4911,31 @@ function showResult(){
   var whyTxt = why === 'full' ? '보드 가득'
              : (why === 'stuck' ? '둘 곳 없음'
              : (why === 'limit' ? MAX_MOVES + '수 종료' : ''));
-  var sub = (whyTxt ? whyTxt + ' · ' : '') + moves + '수 · 보드 ' + count(bd,ME) + ':' + count(bd,AI);
+  var sub = (whyTxt ? whyTxt + ' · ' : '') + moves + '수 · 젤리 ' + count(bd,ME) + ':' + count(bd,AI) + ' · Lv.' + vsLevel;
 
   var rr = '<div class="rr"><div class="rr-row">＋ 착수 · 🦈 상어 · 🚀 미사일 · 💣 폭탄 · ⚔️ 발키리</div></div>';
 
+  var btns = '';
+  var isWin = scMe > scAi, isLose = scMe < scAi;
+  if(isWin){
+    if(vsLevel < 99){
+      btns += '<button class="btn" data-act="nextlv">Lv.' + (vsLevel + 1) + ' 도전하기</button>';
+      btns += '<button class="btn ghost" data-act="again">다시 하기</button>';
+    }else{
+      btns += '<button class="btn" data-act="again">🏆 Lv.99 마스터! 다시 도전</button>';
+    }
+  }else{
+    btns += '<button class="btn" data-act="again">Lv.' + vsLevel + ' 다시 하기</button>';
+    if(vsLevel >= 2) btns += '<button class="btn ghost" data-act="prevlv">Lv.' + (vsLevel - 1) + '로 낮추기</button>';
+  }
+  btns += '<button class="btn ghost" data-act="close">보드 보기</button>';
   openSheet(
     '<div class="res-title ' + cls + '">' + title + '</div>'
     + '<div class="res-score"><i class="me">' + scMe + '</i><span>:</span><i class="ai">' + scAi + '</i></div>'
     + '<div class="res-sub">' + sub + '</div>'
     + rr
-    + '<button class="btn" data-act="again">한 판 더</button>'
-    + '<button class="btn ghost" data-act="close">보드 보기</button>'
+    + '<div class="rlv">⚔️ 1:1 대전 · Lv.' + vsLevel + ' ' + vsLevelTier(vsLevel) + '</div>'
+    + btns
   );
 }
 
@@ -5164,7 +5364,9 @@ function runBossSkill(){
 
 function startStage(n){
   cancelAutoFinish();
+  cancelPendingModeSwitch();
   clearResultPresentation();
+  modeSnapshots.stage = null;
   hideTitleScreen();
   n = Math.max(1, Math.min(100, n | 0));
   if(!STAGES[n-1]) n = 1;
@@ -5233,7 +5435,9 @@ function syncModeUI(){
     });
   }
   if(stageBar) stageBar.hidden = !isStage;
-  if(diffEl) diffEl.hidden = isStage;
+  if(vsBar) vsBar.hidden = isStage;
+  if(lvlBar) lvlBar.hidden = isStage;
+  if(!isStage){ updateVsLevelUI(); updateVsTurn(); }
   /* 상어·미사일·폭탄·발키리 버튼은 모든 스테이지·1:1에서 항상 노출 (미보유는 ×0 흐림) */
   if(itemBtn.shark) itemBtn.shark.hidden = false;
   if(itemBtn.missile) itemBtn.missile.hidden = false;
@@ -5255,6 +5459,43 @@ function updateStageBar(){
   else if(g.type === 'cells') stageTurn.textContent = '🔥 ' + count(bd, ME) + '/' + g.cells + ' · ⏱' + left;
   else if(g.type === 'wipe') stageTurn.textContent = '💥 ' + count(bd, AI) + ' · ⏱' + left;
   else stageTurn.textContent = '🎯 점수 · ⏱' + left;
+}
+
+function updateVsTurn(){
+  if(!vsTurn) return;
+  var left = Math.max(0, MAX_MOVES - moves);
+  vsTurn.textContent = '⏱ 남은 ' + left + '수';
+  var low = left <= 10;
+  vsTurn.classList.toggle('low', low);
+  if(vsBar) vsBar.classList.toggle('low', low);
+  if(appEl) appEl.dataset.vsLeft = String(left);
+}
+
+function saveVsLevel(){
+  try{ localStorage.setItem(VS_LEVEL_KEY, String(vsLevel)); }catch(e){}
+}
+function updateVsLevelUI(){
+  vsLevel = Math.max(1, Math.min(99, vsLevel | 0));
+  if(lvLabel) lvLabel.textContent = 'Lv.' + vsLevel;
+  if(lvTier) lvTier.textContent = vsLevelTier(vsLevel);
+  if(lvBarFill) lvBarFill.style.width = Math.round((vsLevel - 1) / 98 * 100) + '%';
+  if(lvlBar) lvlBar.classList.toggle('max', vsLevel >= 99);
+  if(lvMinus) lvMinus.disabled = (vsLevel <= 1);
+  if(lvPlus) lvPlus.disabled = (vsLevel >= 99);
+  if(vsInfo) vsInfo.textContent = '⚔️ 1:1 대전 · Lv.' + vsLevel;
+  if(appEl){
+    appEl.dataset.vsLevel = String(vsLevel);
+    appEl.dataset.vsTier = vsLevelTier(vsLevel);
+  }
+}
+function setVsLevel(n){
+  n = Math.max(1, Math.min(99, n | 0));
+  if(n === vsLevel) return;
+  vsLevel = n;
+  saveVsLevel();
+  updateVsLevelUI();
+  modeSnapshots.vs = null;
+  if(mode === 'vs') newGame();
 }
 
 function updateBossCard(){
@@ -5428,7 +5669,7 @@ function clearAiAim(){
   }
 }
 
-function currentAIDiff(){ return (mode === 'stage' && stageCfg) ? stageCfg.ai : difficulty; }
+function currentAIDiff(){ return (mode === 'stage' && stageCfg) ? stageCfg.ai : ('lv' + vsLevel); }
 function aiTurn(){
   var a = pickAIAction(bd, AI, currentAIDiff());
   if(!a){ busy = false; advanceTurn(); return; }
@@ -5479,13 +5720,13 @@ function openRules(){
     ['💧', '전멸', '부활 1개 · +1점'],
     ['❓', '히든 규칙', '71~99 · 첫 수 공개'],
     ['🎯', '스테이지', '100개 · 보스 5'],
-    ['⚔️', '1:1 대전', '48수 · 더 많이 승리']
+    ['⚔️', '1:1 대전', '48수 · Lv.1~99']
   ];
   var html = '<h2>규칙</h2><div class="rules-grid">';
   for(var i=0;i<cards.length;i++){
     html += '<div class="rule-card"><span class="ri">' + cards[i][0] + '</span><span class="rt"><b>' + cards[i][1] + '</b><span>' + cards[i][2] + '</span></span></div>';
   }
-  html += '</div><button class="btn" data-act="close">알겠어요</button>';
+  html += '</div><p class="rules-note">큰 숫자 = 누적 먹은 젤리 · 아래 <b>젤리 N개</b> = 지금 판 위 내 젤리 수</p><button class="btn" data-act="close">알겠어요</button>';
   openSheet(html, true);
 }
 
@@ -5497,6 +5738,132 @@ function openRestart(){
     + '<button class="btn" data-act="again">' + (isStage ? '다시 시작' : '새로 시작') + '</button>'
     + '<button class="btn ghost" data-act="close">계속하기</button>'
   );
+}
+
+/* ─────────────────────────── mode state preserve (stage ↔ 1:1) ─────────────────────────── */
+function cancelPendingModeSwitch(){
+  if(pendingModeSwitchTimer){ clearTimeout(pendingModeSwitchTimer); pendingModeSwitchTimer = null; }
+  pendingModeSwitch = null;
+}
+function splitCell(c){ return c ? {r:c.r, c:c.c} : null; }
+function takeModeSnapshot(){
+  var ic = [null, null, null];
+  for(var p=1;p<=2;p++){ ic[p] = {}; for(var k in ITEMS){ ic[p][k] = itemCountOf(p, k); } }
+  var ed = {};
+  for(var k2 in itemsEnabled){ ed[k2] = !!itemsEnabled[k2]; }
+  var slr = null;
+  if(stageLastResult) slr = {win: !!stageLastResult.win, why: stageLastResult.why, stars: stageLastResult.stars || 0};
+  return {
+    mode: mode,
+    bd: bd ? cloneBoard(bd) : null,
+    turn: turn, over: !!over,
+    lastMove: splitCell(lastMove),
+    sharkCell: splitCell(sharkCell), selected: splitCell(selected),
+    previewDir: previewDir, activeItem: activeItem,
+    bombCell: splitCell(bombCell), valkCell: splitCell(valkCell),
+    flipGauge: flipGauge, gaugeRewards: gaugeRewards, lastRewardId: lastRewardId,
+    pendingRewardCount: {shark:0, missile:0, bomb:0, valkyrie:0},
+    nMe: nMe, nAi: nAi,
+    scMe: scMe, scAi: scAi, moves: moves,
+    itemCount: ic, turnNo: [0, turnNo[ME], turnNo[AI]],
+    stageNo: stageNo, stageRule: stageRule, ruleRevealed: !!ruleRevealed,
+    bossPos: splitCell(bossPos), moveLimit: moveLimit, skillCd: skillCd,
+    itemsEnabled: ed, stageLastResult: slr,
+    difficulty: difficulty,
+    vsLevel: vsLevel,
+    lastText: lastText ? lastText.innerHTML : '', lastWarn: lastText ? lastText.classList.contains('warn') : false,
+    blockedShown: !!blockedShown
+  };
+}
+function resetTransientForSwitch(){
+  cancelAutoFinish();
+  clearResultPresentation();
+  clearRewardFx();
+  if(toastEl) toastEl.classList.remove('show');
+  gameToken++;
+}
+function restoreModeSnapshot(snap){
+  if(!snap) return false;
+  cancelPendingModeSwitch();
+  cancelAutoFinish();
+  clearResultPresentation();
+  clearRewardFx();
+  hideTitleScreen();
+  closeSheet();
+  gameToken++;
+  mode = snap.mode;
+  bd = snap.bd ? cloneBoard(snap.bd) : emptyBoard();
+  turn = snap.turn; over = !!snap.over; busy = false;
+  lastMove = splitCell(snap.lastMove);
+  sharkCell = splitCell(snap.sharkCell); selected = splitCell(snap.selected);
+  previewDir = snap.previewDir || null; activeItem = snap.activeItem || null;
+  bombCell = splitCell(snap.bombCell); valkCell = splitCell(snap.valkCell);
+  flipGauge = snap.flipGauge || 0; gaugeRewards = snap.gaugeRewards || 0; lastRewardId = snap.lastRewardId || null;
+  gaugeFlashUntil = 0;
+  pendingRewardCount = {shark:0, missile:0, bomb:0, valkyrie:0};
+  nMe = snap.nMe || 0; nAi = snap.nAi || 0;
+  scMe = snap.scMe || 0; scAi = snap.scAi || 0; moves = snap.moves || 0;
+  for(var p=1;p<=2;p++){
+    for(var k in ITEMS){
+      itemCount[p][k] = (snap.itemCount && snap.itemCount[p] && typeof snap.itemCount[p][k] === 'number') ? snap.itemCount[p][k] : 0;
+    }
+  }
+  turnNo[ME] = (snap.turnNo && snap.turnNo[ME]) || 0;
+  turnNo[AI] = (snap.turnNo && snap.turnNo[AI]) || 0;
+  stageNo = snap.stageNo || 0;
+  stageCfg = (mode === 'stage') ? (STAGES[stageNo - 1] || null) : null;
+  stageRule = snap.stageRule || null; ruleRevealed = !!snap.ruleRevealed;
+  bossPos = splitCell(snap.bossPos); moveLimit = snap.moveLimit || 0; skillCd = snap.skillCd || 0;
+  for(var k3 in itemsEnabled){ itemsEnabled[k3] = !!(snap.itemsEnabled && snap.itemsEnabled[k3]); }
+  stageLastResult = snap.stageLastResult ? {win: !!snap.stageLastResult.win, why: snap.stageLastResult.why, stars: snap.stageLastResult.stars || 0} : null;
+  difficulty = snap.difficulty || 'normal';
+  vsLevel = (snap.vsLevel >= 1 && snap.vsLevel <= 99) ? snap.vsLevel : 1;
+  updateVsLevelUI();
+  if(diffEl) Array.prototype.forEach.call(diffEl.children, function(x){ x.classList.toggle('on', x.dataset.d === difficulty); });
+  blockedShown = !!snap.blockedShown;
+  statusEl.classList.remove('pv', 'blocked', 'missile', 'bomb', 'valkyrie');
+  for(var k4 in itemBtn){ if(itemBtn[k4]) itemBtn[k4].classList.remove('on', 'hintshake', 'receiving'); }
+  clearBoardVisuals();
+  syncModeUI();
+  render();
+  updateItemUI();
+  renderFlipGauge(false);
+  if(snap.lastText !== undefined) setLast(snap.lastText, snap.lastWarn);
+  if(over){
+    setStatus('결과 확인', false, false);
+    if(mode === 'stage') showStageResult(); else showResult();
+  }else{
+    if(mode === 'stage'){ updateStageBar(); updateBossCard(); }
+    else updateVsTurn();
+    guideForTurn();
+  }
+  fit();
+  return true;
+}
+function performModeSwitch(target){
+  if(!target || target === mode) return;
+  var prev = mode;
+  modeSnapshots[prev] = takeModeSnapshot();
+  resetTransientForSwitch();
+  if(modeSnapshots[target]){ restoreModeSnapshot(modeSnapshots[target]); return; }
+  if(target === 'stage') startStage(resumeStage());
+  else newGame();
+}
+function pollPendingModeSwitch(){
+  pendingModeSwitchTimer = null;
+  if(!pendingModeSwitch) return;
+  if(busy && !over){ pendingModeSwitchTimer = setTimeout(pollPendingModeSwitch, 60); return; }
+  var target = pendingModeSwitch; pendingModeSwitch = null;
+  performModeSwitch(target);
+}
+function requestModeSwitch(target){
+  if(!target || target === mode) return;
+  if(busy && !over){
+    pendingModeSwitch = target;
+    if(!pendingModeSwitchTimer) pendingModeSwitchTimer = setTimeout(pollPendingModeSwitch, 60);
+    return;
+  }
+  performModeSwitch(target);
 }
 
 /* ─────────────────────────── wiring ─────────────────────────── */
@@ -5550,13 +5917,24 @@ btnSound.addEventListener('click', function(){
   try{ sessionStorage.setItem('jd.sound', soundOn ? '1' : '0'); }catch(e){}
   if(soundOn) sfx.sel();
 });
-diffEl.addEventListener('click', function(e){
+diffEl && diffEl.addEventListener('click', function(e){
   var b = e.target.closest('button[data-d]');
   if(!b) return;
   difficulty = b.dataset.d;
   try{ sessionStorage.setItem('jd.diff', difficulty); }catch(e){}
   Array.prototype.forEach.call(diffEl.children, function(x){ x.classList.toggle('on', x === b); });
   sfx.sel();
+  modeSnapshots.vs = null;
+  if(mode === 'vs') newGame();
+});
+if(lvMinus) lvMinus.addEventListener('click', function(){ sfx.sel(); setVsLevel(vsLevel - 1); });
+if(lvPlus) lvPlus.addEventListener('click', function(){ sfx.sel(); setVsLevel(vsLevel + 1); });
+if(lvTrack) lvTrack.addEventListener('click', function(e){
+  var tr = lvTrack.getBoundingClientRect();
+  if(!tr.width) return;
+  var ratio = Math.max(0, Math.min(1, (e.clientX - tr.left) / tr.width));
+  sfx.sel();
+  setVsLevel(1 + Math.round(ratio * 98));
 });
 overlay.addEventListener('click', function(e){
   var t = e.target.closest('[data-act]');
@@ -5564,6 +5942,8 @@ overlay.addEventListener('click', function(e){
     var act = t.dataset.act;
     if(act === 'close') closeSheet();
     else if(act === 'again'){ if(mode === 'stage') startStage(stageNo); else newGame(); }
+    else if(act === 'nextlv'){ setVsLevel(Math.min(99, vsLevel + 1)); }
+    else if(act === 'prevlv'){ setVsLevel(Math.max(1, vsLevel - 1)); }
     else if(act === 'retry') startStage(stageNo);
     else if(act === 'next') startStage(Math.min(100, stageNo + 1));
     else if(act === 'stages') openStageSelect();
@@ -5576,8 +5956,7 @@ modeTabs.addEventListener('click', function(e){
   var b = e.target.closest ? e.target.closest('button[data-mode]') : null;
   if(!b || b.dataset.mode === mode) return;
   sfx.sel();
-  if(b.dataset.mode === 'stage') startStage(resumeStage());
-  else newGame();
+  requestModeSwitch(b.dataset.mode);
 });
 document.getElementById('btnStages').addEventListener('click', function(){ sfx.sel(); openStageSelect(); });
 sheet.addEventListener('click', function(e){
@@ -5599,9 +5978,10 @@ window.addEventListener('resize', fit);
 window.addEventListener('orientationchange', function(){ setTimeout(fit, 120); });
 if(window.ResizeObserver){ new ResizeObserver(fit).observe(bwrap); }
 
-Array.prototype.forEach.call(diffEl.children, function(x){
+Array.prototype.forEach.call(diffEl ? diffEl.children : [], function(x){
   x.classList.toggle('on', x.dataset.d === difficulty);
 });
+updateVsLevelUI();
 btnSound.classList.toggle('muted', !soundOn);
 fit();
 loadProgress();
@@ -5613,6 +5993,8 @@ try{
   var m2 = (qs.get('mode') || '').toLowerCase();
   if(m2 === 'vs' || m2 === '1v1' || m2 === 'battle' || m2 === 'versus') urlMode = 'vs';
   else if(m2 === 'stage') urlMode = 'stage';
+  var lv2 = qs.get('level') || qs.get('lv');
+  if(lv2 && /^\d+$/.test(lv2)){ var lvv = parseInt(lv2, 10); if(lvv >= 1 && lvv <= 99){ vsLevel = lvv; updateVsLevelUI(); } }
 }catch(e){}
 if(urlStage){ hideTitleScreen(); startStage(urlStage); }
 else if(urlMode === 'vs'){ hideTitleScreen(); newGame(); }
