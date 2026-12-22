@@ -532,20 +532,90 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .legend.hide-for-block{visibility:hidden}
 
 /* ── flip gauge (fills as I flip opponent jellies → random item) ── */
-.flipgauge{flex:0 0 auto;display:flex;align-items:center;gap:6px;height:24px;padding:0 8px 0 7px;border-radius:99px;min-width:0;
-  background:linear-gradient(180deg,#FFFFFF,#F3F6FF);box-shadow:0 2px 0 #D9E0F0,inset 0 1px 0 #FFF}
-.flipgauge .fg-ico{flex:0 0 auto;font-size:13px;line-height:1;filter:drop-shadow(0 1px 1px rgba(120,70,0,.25))}
-.flipgauge .fg-bar{flex:1;min-width:0;height:9px;border-radius:99px;background:#E7ECF7;box-shadow:inset 0 1px 2px rgba(70,90,140,.28);overflow:hidden;display:block}
+.flipgauge{flex:0 0 auto;display:flex;align-items:center;gap:6px;height:32px;padding:0 9px 0 8px;border-radius:99px;min-width:0;position:relative;
+  background:linear-gradient(180deg,#FFFEF8,#FFF3D2);box-shadow:0 2px 0 #E7D5A8,inset 0 1px 0 #FFF,0 0 0 1.5px rgba(255,186,60,.42)}
+.flipgauge .fg-ico{flex:0 0 auto;font-size:15px;line-height:1;filter:drop-shadow(0 1px 1px rgba(120,70,0,.25))}
+.flipgauge .fg-label{flex:0 0 auto;font-family:Jua,Pretendard,sans-serif;font-size:12.5px;line-height:1;color:#8A5200;letter-spacing:-.2px;white-space:nowrap}
+.flipgauge .fg-bar{flex:1;min-width:0;height:14px;border-radius:99px;background:#E9DDC2;box-shadow:inset 0 1.5px 3px rgba(96,70,24,.34),inset 0 0 0 1px rgba(160,130,70,.24);overflow:hidden;display:block;position:relative}
 .flipgauge .fg-bar i{display:block;height:100%;width:0;border-radius:inherit;position:relative;transition:width .36s cubic-bezier(.2,.9,.3,1);
   background:linear-gradient(90deg,#FFE066 0%,#FFB020 52%,#FF5C7A 100%);box-shadow:0 0 8px rgba(255,170,40,.85)}
 .flipgauge .fg-bar i::after{content:"";position:absolute;inset:0;border-radius:inherit;
   background:linear-gradient(100deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.75) 48%,rgba(255,255,255,0) 66%);
   background-size:220% 100%;animation:fgShine 2.2s linear infinite}
 @keyframes fgShine{0%{background-position:180% 0}100%{background-position:-80% 0}}
-.flipgauge .fg-num{flex:0 0 auto;min-width:24px;text-align:right;font-family:Barlow Condensed,Pretendard,sans-serif;font-size:14px;font-weight:800;line-height:1;color:#7A5A12;font-variant-numeric:tabular-nums}
+.flipgauge .fg-gift{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:15px;line-height:1;
+  background:radial-gradient(circle at 50% 32%,#FFF8CC,#FFD34E 62%,#FFA51F 100%);
+  box-shadow:0 0 0 2px #FFF,0 2px 4px rgba(140,80,0,.35),inset 0 1px 0 rgba(255,255,255,.85);
+  animation:fgGiftPulse 1.7s ease-in-out infinite}
+@keyframes fgGiftPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 2px #FFF,0 2px 4px rgba(140,80,0,.35),0 0 0 0 rgba(255,186,40,0),inset 0 1px 0 rgba(255,255,255,.85)}
+  50%{transform:scale(1.12) rotate(-5deg);box-shadow:0 0 0 2px #FFF,0 2px 4px rgba(140,80,0,.35),0 0 0 5px rgba(255,186,40,.22),inset 0 1px 0 rgba(255,255,255,.85)}}
+.flipgauge.near{box-shadow:0 2px 0 #E0B04A,inset 0 1px 0 #FFF,0 0 0 2px #FFB020,0 0 18px -2px rgba(255,166,30,.85)}
+.flipgauge.near .fg-gift{animation:fgGiftNear .5s ease-in-out infinite;background:radial-gradient(circle at 50% 32%,#FFFDE4,#FFE168 55%,#FF8A1F 100%)}
+@keyframes fgGiftNear{0%,100%{transform:scale(1.05) rotate(-10deg);box-shadow:0 0 0 2px #FFF,0 0 0 1px rgba(255,150,20,.8),0 0 10px rgba(255,166,30,.75),inset 0 1px 0 rgba(255,255,255,.85)}
+  50%{transform:scale(1.34) rotate(9deg);box-shadow:0 0 0 2px #FFF,0 0 0 7px rgba(255,150,20,0),0 0 22px 3px rgba(255,166,30,.98),inset 0 1px 0 rgba(255,255,255,.85)}}
+.flipgauge.near .fg-bar{box-shadow:inset 0 1.5px 3px rgba(96,70,24,.34),inset 0 0 0 1px #FFB020,0 0 10px rgba(255,176,32,.55)}
+.flipgauge.near .fg-num{color:#C23A10}
+.flipgauge .fg-num{flex:0 0 auto;min-width:30px;text-align:right;font-family:Barlow Condensed,Pretendard,sans-serif;font-size:16px;font-weight:800;line-height:1;color:#7A5A12;font-variant-numeric:tabular-nums}
 .flipgauge.burst{animation:fgBurst .55s cubic-bezier(.2,1.5,.4,1)}
 @keyframes fgBurst{0%{transform:scale(1)}30%{transform:scale(1.05);box-shadow:0 0 0 2px #FFD34E,0 0 20px 2px rgba(255,190,50,.95),inset 0 1px 0 #FFF}100%{transform:scale(1)}}
 .flipgauge.burst .fg-bar i{filter:brightness(1.18)}
+
+/* ── item reward FX: center banner + flying sprite → slot (gauge 5/5 → 🎁) ── */
+.reward-banner{position:absolute;left:50%;top:50%;z-index:30;pointer-events:none;display:flex;align-items:center;gap:10px;
+  padding:10px 16px 10px 10px;border-radius:24px;white-space:nowrap;font-family:Jua,Pretendard,sans-serif;color:#5C2600;
+  background:linear-gradient(180deg,#FFFEF4 0%,#FFF1BC 52%,#FFD55C 100%);
+  box-shadow:0 0 0 2.5px #FFFFFF,0 0 0 5px #FFB81F,0 12px 28px -6px rgba(150,84,0,.68),inset 0 2px 0 rgba(255,255,255,.92);
+  transform:translate(-50%,-50%)}
+.reward-banner[hidden]{display:none!important}
+.reward-banner.show{animation:rewardBannerIn 1.3s cubic-bezier(.2,1.5,.35,1) both}
+@keyframes rewardBannerIn{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-7deg)}
+  13%{opacity:1;transform:translate(-50%,-50%) scale(1.14) rotate(2.5deg)}
+  23%{transform:translate(-50%,-50%) scale(.97) rotate(0)}
+  31%{transform:translate(-50%,-50%) scale(1)}
+  80%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-64%) scale(.92)}
+}
+@keyframes rewardBannerFade{0%{opacity:1}80%{opacity:1}100%{opacity:0}}
+.reward-banner .rb-imgwrap{flex:0 0 auto;width:52px;height:52px;display:grid;place-items:center;border-radius:16px;
+  background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.95),rgba(255,236,170,.65) 70%,rgba(255,214,90,.25));
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),0 4px 10px -4px rgba(150,84,0,.5)}
+.reward-banner .rb-img{width:48px;height:48px;display:block;object-fit:contain;pointer-events:none;-webkit-user-drag:none;
+  filter:drop-shadow(0 3px 3px rgba(120,60,0,.35))}
+.reward-banner.show .rb-img{animation:rbImgBob .5s ease-in-out infinite alternate}
+@keyframes rbImgBob{0%{transform:scale(.94) rotate(-6deg)}100%{transform:scale(1.08) rotate(5deg)}}
+.reward-banner .rb-text{display:flex;flex-direction:column;gap:3px;min-width:0}
+.reward-banner .rb-title{font-weight:400;font-size:20px;line-height:1.05;letter-spacing:-.3px;color:#5C2600;
+  text-shadow:0 1px 0 rgba(255,255,255,.85)}
+.reward-banner .rb-hint{font-family:Pretendard,sans-serif;font-size:11px;line-height:1.1;font-weight:800;color:#8A5200}
+.reward-banner .rb-multi{position:absolute;right:-8px;top:-12px;padding:3px 8px 2px;border-radius:99px;
+  font-family:Jua,Pretendard,sans-serif;font-size:12px;line-height:1.1;color:#FFF;background:linear-gradient(180deg,#FF6A8E,#E02355);
+  box-shadow:0 0 0 2px #FFF,0 3px 8px rgba(160,20,60,.45)}
+.reward-banner .rb-multi[hidden]{display:none!important}
+.reward-fx-layer{position:fixed;inset:0;pointer-events:none;z-index:95;overflow:hidden}
+.fx-fly{position:fixed;left:0;top:0;width:74px;height:74px;pointer-events:none;z-index:96;opacity:0;will-change:transform;transform-origin:50% 50%}
+.fx-fly img{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none;-webkit-user-drag:none;
+  filter:drop-shadow(0 5px 6px rgba(90,44,0,.4)) drop-shadow(0 0 8px rgba(255,214,90,.85))}
+.fx-trail{position:fixed;left:0;top:0;width:22px;height:22px;border-radius:50%;pointer-events:none;z-index:94;opacity:0;will-change:transform;
+  background:radial-gradient(circle,#FFFCE0 0%,var(--tc,#FFD34E) 42%,rgba(255,190,40,0) 72%)}
+.item.receiving{filter:none!important;opacity:1!important}
+.item.receiving .iemo{filter:none!important;opacity:1!important}
+.item.landed{animation:itemLanded .68s cubic-bezier(.2,1.35,.35,1);z-index:5}
+@keyframes itemLanded{
+  0%{transform:scale(1) translateY(0);box-shadow:0 3px 0 #E0D3BF,0 0 0 0 rgba(255,208,64,.95),0 0 0 0 rgba(46,216,182,.85)}
+  20%{transform:scale(1.17) translateY(-5px);box-shadow:0 0 0 4px #FFD34E,0 0 0 0 rgba(46,216,182,.85),0 0 24px 8px rgba(255,190,40,.9)}
+  42%{transform:scale(.94) translateY(2px);box-shadow:0 0 0 2px #FFD34E,0 0 0 7px rgba(46,216,182,.45),0 0 14px 2px rgba(255,190,40,.6)}
+  64%{transform:scale(1.06) translateY(-1px);box-shadow:0 0 0 2px rgba(255,211,78,.8),0 0 0 4px rgba(46,216,182,.3),0 0 10px rgba(255,190,40,.45)}
+  82%{transform:scale(.985) translateY(0)}
+  100%{transform:scale(1) translateY(0)}
+}
+.fx-ripple{position:absolute;inset:-2px;border-radius:inherit;pointer-events:none;z-index:4;border:3px solid #FFD34E;
+  box-shadow:0 0 12px rgba(255,200,60,.95),inset 0 0 8px rgba(255,214,80,.55);
+  animation:fxRipple .66s cubic-bezier(.15,.75,.3,1) both}
+.fx-ripple.mint{border-color:#2ED8B6;box-shadow:0 0 12px rgba(46,216,182,.95),inset 0 0 8px rgba(46,216,182,.5);animation-delay:.09s}
+@keyframes fxRipple{0%{opacity:0;transform:scale(.86)}16%{opacity:1}100%{opacity:0;transform:scale(1.5)}}
+.item .icnt.bump{animation:icntBump .58s cubic-bezier(.2,1.5,.4,1)}
+@keyframes icntBump{0%{transform:scale(1)}30%{transform:scale(1.5) rotate(-5deg);box-shadow:0 0 0 2px #FFF,0 0 14px 2px rgba(255,190,40,.95)}62%{transform:scale(.94) rotate(2deg)}100%{transform:scale(1)}}
 .pluspop{position:absolute;left:50%;top:-4px;transform:translate(-50%,0);z-index:22;pointer-events:none;white-space:nowrap;
   font-family:Barlow Condensed,Pretendard,sans-serif;font-size:17px;font-weight:800;line-height:1;color:#C23A10;
   text-shadow:0 1px 0 #FFF,0 0 6px rgba(255,210,120,.9);animation:plusPop .95s cubic-bezier(.2,1.4,.4,1) forwards}
@@ -554,6 +624,7 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 /* ── items: 3 equal bottom slots (shark · missile · bomb) ────────── */
 .items{flex:0 0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;min-width:0}
 .items.locked .item{filter:saturate(.45);opacity:.72}
+.items.locked .item.receiving{filter:none;opacity:1}
 .item{
   position:relative;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px;
   height:57px;padding:5px 7px 6px;border:0;border-radius:14px;cursor:pointer;font-family:inherit;text-align:left;color:#4A1B5E;
@@ -580,11 +651,11 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .item.ready .icnt{color:#07695A;background:#CFF5EA;box-shadow:inset 0 0 0 1.5px #8FE1CF}
 .item[data-item="missile"].ready .icnt{color:#8E3404;background:#FFE2C8;box-shadow:inset 0 0 0 1.5px #FFB37A}
 .item[data-item="bomb"].ready .icnt{color:#9B1C12;background:#FFDAD0;box-shadow:inset 0 0 0 1.5px #FF9E8A}
-.item.empty .iemo{filter:grayscale(.8);opacity:.6}
+.item.empty .iemo{filter:grayscale(.5);opacity:.78}
 .item.empty .itop b{color:#6B4E85}
 /* locked stage (no item granted): always visible, dimmed, x0 */
-.item.off{filter:saturate(.25);opacity:.5;cursor:default}
-.item.off .iemo{filter:grayscale(.85)}
+.item.off{filter:saturate(.6);opacity:.68;cursor:default}
+.item.off .iemo{filter:grayscale(.35)}
 .item.on .ibar{background:rgba(255,255,255,.45)}
 .item.on .ibar i{background:#06302A}
 .item.on[data-item="missile"] .ibar i{background:#481600}
@@ -1042,7 +1113,9 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   .rb-confetti{display:none}
 }
 @media (prefers-reduced-motion: reduce){
-  .rush.shark .rushW,.rush.missile .rushW,.bossjelly .bimg,.bombdrop,.bombflash,.jelly.gold,.goldcube .gc-spark,.flipgauge .fg-bar i::after,.cell.tapcopy.tapgold,.cell.tapcopy.tapgold::before,.cell.tapcopy.tapgold::after{animation:none}
+  .rush.shark .rushW,.rush.missile .rushW,.bossjelly .bimg,.bombdrop,.bombflash,.jelly.gold,.goldcube .gc-spark,.flipgauge .fg-bar i::after,.cell.tapcopy.tapgold,.cell.tapcopy.tapgold::before,.cell.tapcopy.tapgold::after,.flipgauge .fg-gift,.flipgauge.near .fg-gift,.reward-banner.show .rb-img,.item.landed,.fx-ripple,.item .icnt.bump{animation:none}
+  .fx-fly,.fx-trail{display:none}
+  .reward-banner.show{animation:rewardBannerFade 1.3s linear both}
   .jelly.fresh,.jelly.flip{animation-duration:.22s}
   .bitering,.shock,.minipop,.spray,.drop,.flamep,.spark,.combo.show,.cell.bombhit{animation-duration:.2s}
   .board.shake-fx{animation:none}
@@ -1115,13 +1188,20 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   <div id="bwrap">
     <div class="board" id="board"></div>
     <div class="toast" id="toast"></div>
+    <div class="reward-banner" id="rewardBanner" hidden>
+      <span class="rb-imgwrap"><img class="rb-img" id="rewardBannerImg" src="assets/sprites/item-shark.webp" width="128" height="128" alt="" decoding="async" draggable="false"></span>
+      <span class="rb-text"><b class="rb-title" id="rewardBannerTitle">🎁 상어 획득!</b><small class="rb-hint" id="rewardBannerHint">주위 8칸+직진 3칸</small></span>
+      <span class="rb-multi" id="rewardBannerMulti" hidden></span>
+    </div>
   </div>
 
   <div class="legend"><span class="g" id="legA"></span><span class="p" id="legB"></span></div>
 
-  <div class="flipgauge" id="flipGauge" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-label="뒤집기 게이지">
+  <div class="flipgauge" id="flipGauge" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-label="뒤집기 게이지 — 5개마다 🎁 랜덤 아이템">
     <span class="fg-ico" aria-hidden="true">⚡</span>
+    <span class="fg-label" id="flipGaugeLabel" aria-hidden="true">5개 →</span>
     <span class="fg-bar"><i id="flipGaugeFill"></i></span>
+    <span class="fg-gift" id="flipGaugeGift" aria-hidden="true">🎁</span>
     <span class="fg-num" id="flipGaugeNum">0/5</span>
   </div>
 
@@ -1223,6 +1303,7 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 </div>
 
 <div class="overlay" id="overlay" hidden><div class="sheet" id="sheet"></div></div>
+<div class="reward-fx-layer" id="rewardFxLayer" aria-hidden="true"></div>
 
 <script>
 (function(){
@@ -1308,6 +1389,11 @@ var previewDir = null;   /* direction chip picked once: null | 'up' | 'down' | '
 var activeItem = null;   /* null | 'shark' | 'missile' | 'bomb' — item switched ON for this turn */
 var bombCell = null;     /* bomb item ON: {r,c} top-left anchor of the 2x2 block (clamped inside board) */
 var flipGauge = 0, gaugeRewards = 0, lastRewardId = null;   /* flip gauge → random item reward */
+var pendingRewardCount = {shark:0, missile:0, bomb:0};   /* reward +1s whose sprite is still flying to its slot */
+var rewardFxTimers = [];                                  /* timers of the reward FX sequence, cleared on reset */
+var REWARD_FLASH_MS = 440;                                /* gauge flashes 5/5 before the reward pops */
+var gaugeFlashUntil = 0;                                  /* while set, renderFlipGauge keeps the full 5/5 flash on screen */
+var REWARD_STAGGER_MS = 220;                              /* gap between queued rewards (2+ in one move) */
 var nMe = 0, nAi = 0;    /* neutral golden jellies captured by each side (stage goal 'neutral') */
 var gameToken = 0;
 var scMe = 0, scAi = 0, moves = 0;
@@ -1360,6 +1446,14 @@ var itemBarEl = { shark: document.getElementById('barShark'), missile: document.
 var flipGaugeEl = document.getElementById('flipGauge');
 var flipGaugeFill = document.getElementById('flipGaugeFill');
 var flipGaugeNum = document.getElementById('flipGaugeNum');
+var flipGaugeGift = document.getElementById('flipGaugeGift');
+var rewardBannerEl = document.getElementById('rewardBanner');
+var rewardBannerImg = document.getElementById('rewardBannerImg');
+var rewardBannerTitle = document.getElementById('rewardBannerTitle');
+var rewardBannerHint = document.getElementById('rewardBannerHint');
+var rewardBannerMulti = document.getElementById('rewardBannerMulti');
+var rewardFxLayer = document.getElementById('rewardFxLayer');
+var rewardBannerHideT = null;
 var subTitle = document.getElementById('subTitle');
 var modeTabs = document.getElementById('modeTabs');
 var stageBar = document.getElementById('stageBar');
@@ -1407,8 +1501,10 @@ function resetItems(){
   itemCount[ME] = {shark:0, missile:0, bomb:0};
   itemCount[AI] = {shark:0, missile:0, bomb:0};
   turnNo[ME] = 0; turnNo[AI] = 0;
-  flipGauge = 0; gaugeRewards = 0; lastRewardId = null;
+  flipGauge = 0; gaugeRewards = 0; lastRewardId = null; gaugeFlashUntil = 0;
   nMe = 0; nAi = 0;
+  pendingRewardCount = {shark:0, missile:0, bomb:0};
+  clearRewardFx();
 }
 function itemCountOf(p, id){ return itemCount[p] ? itemCount[p][id] : 0; }
 /* called once at the start of p's own turn: counts the turn and adds due charges */
@@ -2135,7 +2231,8 @@ var sfx = {
   lose  : function(){ var f=[440,392,330,262]; for(var i=0;i<4;i++) tone(f[i],.26,'sine',i*.13,.13); },
   capture: function(){ tone(1319,.07,'triangle',0,.11); tone(1760,.09,'triangle',.05,.11); tone(2093,.12,'triangle',.1,.09); },
   boom  : function(){ tone(120,.22,'sine',0,.2); tone(64,.3,'triangle',.02,.16); tone(340,.08,'square',0,.08); tone(900,.05,'triangle',.05,.07); },
-  gauge : function(){ var f=[784,988,1319,1568]; for(var i=0;i<4;i++) tone(f[i],.1,'triangle',i*.05,.13); }
+  gauge : function(){ var f=[784,988,1319,1568]; for(var i=0;i<4;i++) tone(f[i],.1,'triangle',i*.05,.13); },
+  reward: function(){ tone(988,.07,'triangle',0,.10); tone(1319,.09,'triangle',.06,.11); tone(1760,.16,'triangle',.13,.10); }
 };
 
 /* ─────────────────────────── render ─────────────────────────── */
@@ -2227,15 +2324,38 @@ function shakeItemBtn(id){
 function shakeMissileBtn(){ shakeItemBtn('missile'); }
 
 /* ── flip gauge → random item reward ── */
+var ITEM_HINT = { shark: '주위 8칸+직진 3칸', missile: '끝까지 직선', bomb: '2×2 내 젤리' };
+var ITEM_FX_COLOR = { shark: '#2ED8B6', missile: '#FF9E4D', bomb: '#FF6A3D' };
+function fxLater(fn, ms){
+  var t = setTimeout(function(){
+    var k = rewardFxTimers.indexOf(t); if(k >= 0) rewardFxTimers.splice(k, 1);
+    fn();
+  }, ms);
+  rewardFxTimers.push(t);
+  return t;
+}
+function clearRewardFx(){
+  for(var i=0;i<rewardFxTimers.length;i++) clearTimeout(rewardFxTimers[i]);
+  rewardFxTimers = [];
+  if(rewardBannerHideT){ clearTimeout(rewardBannerHideT); rewardBannerHideT = null; }
+  if(rewardBannerEl){ rewardBannerEl.hidden = true; rewardBannerEl.classList.remove('show'); }
+  if(rewardFxLayer) rewardFxLayer.innerHTML = '';
+  for(var k=0;k<ITEM_IDS.length;k++){ var b = itemBtn[ITEM_IDS[k]]; if(b) b.classList.remove('receiving'); }
+}
 function renderFlipGauge(forceFull){
-  var pct = forceFull ? 100 : Math.min(100, Math.round(flipGauge / GAUGE_GOAL * 100));
+  var now = (window.performance && performance.now) ? performance.now() : Date.now();
+  var flashing = !forceFull && gaugeFlashUntil && now < gaugeFlashUntil;
+  var shown = (forceFull || flashing) ? GAUGE_GOAL : flipGauge;
+  var pct = (forceFull || flashing) ? 100 : Math.min(100, Math.round(flipGauge / GAUGE_GOAL * 100));
+  var near = !forceFull && !flashing && flipGauge === GAUGE_GOAL - 1;
   if(flipGaugeEl){
+    flipGaugeEl.classList.toggle('near', near);
     flipGaugeEl.setAttribute('aria-valuemax', String(GAUGE_GOAL));
-    flipGaugeEl.setAttribute('aria-valuenow', String(flipGauge));
-    flipGaugeEl.setAttribute('aria-valuetext', flipGauge + '/' + GAUGE_GOAL);
+    flipGaugeEl.setAttribute('aria-valuenow', String(shown));
+    flipGaugeEl.setAttribute('aria-valuetext', shown + '/' + GAUGE_GOAL + (near ? ' · 다음 1개면 🎁!' : ''));
   }
   if(flipGaugeFill) flipGaugeFill.style.width = pct + '%';
-  if(flipGaugeNum) flipGaugeNum.textContent = (forceFull ? GAUGE_GOAL : flipGauge) + '/' + GAUGE_GOAL;
+  if(flipGaugeNum) flipGaugeNum.textContent = shown + '/' + GAUGE_GOAL;
 }
 function itemPlusPop(id){
   var btn = itemBtn[id]; if(!btn) return;
@@ -2244,6 +2364,132 @@ function itemPlusPop(id){
   pp.textContent = '+1';
   btn.appendChild(pp);
   setTimeout(function(){ if(pp.parentNode) pp.remove(); }, 1000);
+}
+/* center board banner: "🎁 상어 획득!" + one-line hint */
+function showRewardBanner(id, total){
+  if(!rewardBannerEl || !ITEMS[id]) return;
+  if(rewardBannerImg) rewardBannerImg.src = SPRITES[id] || '';
+  if(rewardBannerTitle) rewardBannerTitle.textContent = '🎁 ' + ITEMS[id].name + ' 획득!';
+  if(rewardBannerHint) rewardBannerHint.textContent = ITEM_HINT[id] || '';
+  if(rewardBannerMulti){
+    if(total > 1){ rewardBannerMulti.hidden = false; rewardBannerMulti.textContent = '+' + (total - 1) + '개 더!'; }
+    else { rewardBannerMulti.hidden = true; rewardBannerMulti.textContent = ''; }
+  }
+  rewardBannerEl.hidden = false;
+  rewardBannerEl.classList.remove('show');
+  void rewardBannerEl.offsetWidth;
+  rewardBannerEl.classList.add('show');
+  if(rewardBannerHideT) clearTimeout(rewardBannerHideT);
+  rewardBannerHideT = setTimeout(function(){
+    rewardBannerHideT = null;
+    if(rewardBannerEl){ rewardBannerEl.hidden = true; rewardBannerEl.classList.remove('show'); }
+  }, 1300);
+}
+/* the flying sprite reaches its slot: ×N→×(N+1) count-up + bounce + gold/mint ripple + "+1" */
+function playRewardLand(id, token){
+  pendingRewardCount[id] = Math.max(0, (pendingRewardCount[id] || 0) - 1);
+  updateItemUI();
+  if(token !== gameToken) return;
+  var btn = itemBtn[id]; if(!btn) return;
+  btn.classList.remove('landed');
+  void btn.offsetWidth;
+  btn.classList.add('landed');
+  fxLater(function(){ if(btn){ btn.classList.remove('landed'); btn.classList.remove('receiving'); } }, 720);
+  for(var r=0;r<2;r++){
+    (function(k){
+      var rp = document.createElement('span');
+      rp.className = 'fx-ripple' + (k ? ' mint' : '');
+      btn.appendChild(rp);
+      fxLater(function(){ if(rp.parentNode) rp.remove(); }, 860);
+    })(r);
+  }
+  var c = itemCntEl[id];
+  if(c){
+    c.classList.remove('bump');
+    void c.offsetWidth;
+    c.classList.add('bump');
+    fxLater(function(){ if(c) c.classList.remove('bump'); }, 640);
+  }
+  itemPlusPop(id);
+  if(sfx.reward) sfx.reward();
+}
+function qbez(p0, p1, p2, t){
+  var u = 1 - t;
+  return { x: u*u*p0.x + 2*u*t*p1.x + t*t*p2.x, y: u*u*p0.y + 2*u*t*p1.y + t*t*p2.y };
+}
+/* gift badge → pop → arc/bezier flight → lands inside the target item button */
+function launchRewardSprite(id, total, token){
+  var btn = itemBtn[id];
+  var gift = flipGaugeGift || flipGaugeEl;
+  if(!btn || !gift || !rewardFxLayer){
+    fxLater(function(){ if(token === gameToken) playRewardLand(id, token); }, 60);
+    return;
+  }
+  var gb = gift.getBoundingClientRect();
+  var tb = btn.getBoundingClientRect();
+  var p0 = { x: gb.left + gb.width/2, y: gb.top + gb.height/2 };
+  var p2 = { x: tb.left + tb.width/2, y: tb.top + tb.height/2 };
+  var p1 = { x: p0.x + (p2.x - p0.x) * 0.5, y: Math.min(p0.y, p2.y) - Math.max(110, Math.abs(p2.y - p0.y) * 1.6) };
+  btn.classList.add('receiving');
+
+  var canAnimate = !REDUCE_MOTION && typeof document.createElement('div').animate === 'function';
+  if(!canAnimate){
+    fxLater(function(){ if(token === gameToken) playRewardLand(id, token); }, 90);
+    return;
+  }
+  var SIZE = 74, TSIZE = 22, STEPS = 18, FLIGHT_MS = 560;
+  var fly = document.createElement('div');
+  fly.className = 'fx-fly';
+  fly.dataset.item = id;
+  fly.innerHTML = '<img src="' + (SPRITES[id] || '') + '" alt="" width="128" height="128" draggable="false">';
+  rewardFxLayer.appendChild(fly);
+  var flyXY = function(pt, sc, rot){
+    return 'translate(' + (pt.x - SIZE/2).toFixed(1) + 'px,' + (pt.y - SIZE/2).toFixed(1) + 'px) scale(' + sc.toFixed(3) + ') rotate(' + rot.toFixed(1) + 'deg)';
+  };
+  var POP_MS = 250, TOTAL_MS = POP_MS + FLIGHT_MS;
+  var dirSign = p2.x >= p0.x ? 1 : -1;
+  /* 1) pop at the 🎁 badge (0 → POP_MS) · 2) bezier arc to the slot (POP_MS → TOTAL_MS) */
+  var frames = [
+    { offset: 0, opacity: 0, transform: flyXY(p0, .25, -14) },
+    { offset: +((POP_MS * .45) / TOTAL_MS).toFixed(4), opacity: 1, transform: flyXY({x:p0.x, y:p0.y - 18}, 1.42, 8) },
+    { offset: +(POP_MS / TOTAL_MS).toFixed(4), opacity: 1, transform: flyXY({x:p0.x, y:p0.y - 8}, 1.18, 0) }
+  ];
+  var trailFrames = [];
+  for(var s=1;s<=STEPS;s++){
+    var u = s / STEPS;
+    var ue = u * u * (3 - 2 * u);                 /* ease in/out along the arc */
+    var pt = qbez(p0, p1, p2, ue);
+    var sc = 1.18 - 0.72 * ue;
+    var rot = dirSign * (10 + 20 * Math.sin(ue * Math.PI)) * (1 - ue * .3);
+    var op = ue > .9 ? Math.max(0, 1 - (ue - .9) * 10) : 1;
+    frames.push({ offset: +((POP_MS + FLIGHT_MS * u) / TOTAL_MS).toFixed(4), opacity: +op.toFixed(2), transform: flyXY(pt, sc, rot) });
+    var tr = 'translate(' + (pt.x - TSIZE/2).toFixed(1) + 'px,' + (pt.y - TSIZE/2).toFixed(1) + 'px) scale(' + (1 - .55*ue).toFixed(3) + ')';
+    var top = (u <= 0 || u >= 1) ? 0 : +(0.85 * Math.sin(u * Math.PI)).toFixed(2);
+    trailFrames.push({ offset: +(s / STEPS).toFixed(4), opacity: top, transform: tr });
+  }
+  var flight = fly.animate(frames, { duration: TOTAL_MS, easing: 'linear', fill: 'both' });
+  var trails = [];
+  for(var k=0;k<3;k++){
+    var el = document.createElement('div');
+    el.className = 'fx-trail';
+    el.style.setProperty('--tc', ITEM_FX_COLOR[id] || '#FFD34E');
+    rewardFxLayer.appendChild(el);
+    el.animate(trailFrames, { duration: FLIGHT_MS, delay: POP_MS + 80 + k * 70, easing: 'linear', fill: 'both' });
+    trails.push(el);
+  }
+  var landed = false;
+  function finish(){
+    if(landed) return; landed = true;
+    if(fly.parentNode) fly.remove();
+    if(token !== gameToken){
+      for(var q=0;q<trails.length;q++) if(trails[q].parentNode) trails[q].remove();
+      return;
+    }
+    playRewardLand(id, token);
+    fxLater(function(){ for(var q=0;q<trails.length;q++) if(trails[q].parentNode) trails[q].remove(); }, 340);
+  }
+  try{ flight.finished.then(finish, finish); }catch(e){ fxLater(finish, TOTAL_MS + 30); }
+  fxLater(finish, TOTAL_MS + 420);   /* safety net if Animation.finished never resolves */
 }
 /* called with the opponent jellies a player move flipped; overflow carries into the next gauge */
 function addFlipGauge(gained){
@@ -2254,35 +2500,59 @@ function addFlipGauge(gained){
     flipGauge -= GAUGE_GOAL;
     var id = GAUGE_POOL[(Math.random() * GAUGE_POOL.length) | 0];
     itemCount[ME][id] = itemCountOf(ME, id) + 1;
+    pendingRewardCount[id] = (pendingRewardCount[id] || 0) + 1;   /* +1 shows once the sprite lands */
     gaugeRewards++;
     lastRewardId = id;
     rewards.push(id);
   }
   if(rewards.length){
+    var myToken = gameToken;
     if(flipGaugeEl){
       flipGaugeEl.classList.remove('burst');
       void flipGaugeEl.offsetWidth;
       flipGaugeEl.classList.add('burst');
-      setTimeout(function(){ if(flipGaugeEl) flipGaugeEl.classList.remove('burst'); }, 640);
+      fxLater(function(){ if(flipGaugeEl) flipGaugeEl.classList.remove('burst'); }, 640);
     }
-    renderFlipGauge(true);          /* bar flashes to full … */
-    updateItemUI();                 /* … the +1 count lands immediately … */
-    setTimeout(function(){          /* … then settles to the carried-over remainder with the reward pop */
+    renderFlipGauge(true);          /* bar flashes to full 5/5 … */
+    gaugeFlashUntil = ((window.performance && performance.now) ? performance.now() : Date.now()) + REWARD_FLASH_MS;
+    updateItemUI();                 /* … counts stay at ×N (pending) while the sprite is in the air; node stays 5/5 … */
+    renderFlipGauge(true);          /* … keep the 5/5 flash drawn … */
+    fxLater(function(){              /* … then the bar settles and the reward sequence starts */
+      gaugeFlashUntil = 0;
+      if(myToken !== gameToken) return;
       renderFlipGauge(false);
       if(sfx.gauge) sfx.gauge();
-      var names = [];
-      for(var i=0;i<rewards.length;i++){
-        var rid = rewards[i];
-        if(itemBtn[rid]) restartAnim(itemBtn[rid], 'gain');
-        itemPlusPop(rid);
-        names.push(ITEMS[rid].icon + ' ' + ITEMS[rid].name);
-      }
-      toast('🎁 ' + names.join(' · ') + ' 획득!', true);
-    }, 480);
+      runRewardSequence(rewards, myToken);
+    }, REWARD_FLASH_MS);
   }else{
     renderFlipGauge(false);
     updateItemUI();
   }
+}
+function runRewardSequence(rewards, token){
+  if(!rewards.length) return;
+  if(REDUCE_MOTION){
+    showRewardBanner(rewards[0], rewards.length);
+    if(rewardBannerTitle && rewards.length > 1){
+      var seen = {}, parts = [], tot = {};
+      for(var i=0;i<rewards.length;i++){ tot[rewards[i]] = (tot[rewards[i]]||0) + 1; }
+      for(var j=0;j<rewards.length;j++){ var rid = rewards[j]; if(seen[rid]) continue; seen[rid] = 1; parts.push(ITEMS[rid].name + (tot[rid] > 1 ? ' ×' + tot[rid] : '')); }
+      rewardBannerTitle.textContent = '🎁 ' + parts.join(' · ') + ' 획득!';
+      if(rewardBannerMulti){ rewardBannerMulti.hidden = true; rewardBannerMulti.textContent = ''; }
+    }
+    for(var k=0;k<rewards.length;k++) playRewardLand(rewards[k], token);
+    return;
+  }
+  var queue = rewards.slice();
+  function step(){
+    if(token !== gameToken) return;
+    var id = queue.shift();
+    var total = queue.length + 1;
+    showRewardBanner(id, total);
+    launchRewardSprite(id, total, token);
+    if(queue.length) fxLater(step, REWARD_STAGGER_MS);
+  }
+  step();
 }
 
 function updateItemUI(){
@@ -2299,9 +2569,10 @@ function updateItemUI(){
     if(!btn) continue;
     btn.hidden = false;
     var n = itemCountOf(ME, id);
+    var visN = Math.max(0, n - (pendingRewardCount[id] || 0));   /* gauge reward +1 appears once its sprite lands */
     var enabled = !!itemsEnabled[id];
     /* ×0 dimmed: a turn-charged item on a locked stage, or a gauge-only item (bomb) before any reward */
-    if(n <= 0 && (!enabled || it.gaugeOnly)){
+    if(visN <= 0 && (!enabled || it.gaugeOnly)){
       btn.classList.remove('on','ready','usable','stalled','blocked','empty');
       btn.classList.add('off');
       btn.setAttribute('aria-pressed','false');
@@ -2314,29 +2585,29 @@ function updateItemUI(){
     var isOn = activeItem === id;
     var canNow = id === 'shark' ? canShark : (id === 'missile' ? canMissile : canBomb);
     var isBlocked = blockedId === id;
-    var usable = idle && n > 0 && !isOn && canNow && !isBlocked;
-    var stalled = idle && n > 0 && !isOn && !canNow && !isBlocked;
+    var usable = idle && visN > 0 && !isOn && canNow && !isBlocked;
+    var stalled = idle && visN > 0 && !isOn && !canNow && !isBlocked;
     btn.classList.toggle('on', isOn);
-    btn.classList.toggle('ready', n > 0 && !isOn);
+    btn.classList.toggle('ready', visN > 0 && !isOn);
     btn.classList.toggle('usable', usable);
     btn.classList.toggle('stalled', stalled);
     btn.classList.toggle('blocked', isBlocked);
-    btn.classList.toggle('empty', n <= 0);
+    btn.classList.toggle('empty', visN <= 0);
     btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
-    if(itemCntEl[id]) itemCntEl[id].textContent = '×' + n;
+    if(itemCntEl[id]) itemCntEl[id].textContent = '×' + visN;
     var full, pct;
     if(it.gaugeOnly){
-      full = n > 0;
-      pct = n > 0 ? 100 : 0;
+      full = visN > 0;
+      pct = visN > 0 ? 100 : 0;
     }else{
-      full = n >= it.cap;
+      full = visN >= it.cap;
       var until = turnsToCharge(ME, id);
       pct = full ? 100 : Math.round((it.every - until) / it.every * 100);
     }
     if(itemBarEl[id]) itemBarEl[id].style.width = pct + '%';
     if(itemSubEl[id]){
       if(isBlocked) itemSubEl[id].textContent = '돌파!';
-      else if(it.gaugeOnly) itemSubEl[id].textContent = n > 0 ? '준비!' : '게이지';
+      else if(it.gaugeOnly) itemSubEl[id].textContent = visN > 0 ? '준비!' : '게이지';
       else if(!enabled) itemSubEl[id].textContent = '게이지';
       else if(full) itemSubEl[id].textContent = '가득';
       else if(stalled) itemSubEl[id].textContent = (id === 'shark' && plusN === 0) ? '＋칸 없음' : '대상 없음';
@@ -2358,6 +2629,7 @@ function updateItemUI(){
     appEl.dataset.gaugeGoal = String(GAUGE_GOAL);
     appEl.dataset.gaugeRewards = String(gaugeRewards);
     appEl.dataset.lastReward = lastRewardId || '';
+    appEl.dataset.rewardPending = String((pendingRewardCount.shark||0) + (pendingRewardCount.missile||0) + (pendingRewardCount.bomb||0));
     appEl.dataset.neutralMe = String(nMe);
     appEl.dataset.neutralAi = String(nAi);
     appEl.dataset.neutralLeft = bd ? String(count(bd, NEUT)) : '0';
@@ -4657,7 +4929,7 @@ function openRules(){
     ['🦈', '상어', '3턴 충전 · 2탭 발사'],
     ['🚀', '미사일', '5턴 충전 · 끝까지'],
     ['💣', '폭탄', '2×2 다 내 꺼'],
-    ['⚡', '게이지', '꽉 차면 랜덤 아이템'],
+    ['⚡', '게이지', '5개 뒤집으면 🎁 랜덤 아이템'],
     ['⭐', '황금 젤리', '옆에 놓거나 그 칸에 착수해 흡수'],
     ['👑', '보스', '못 바꿈 · 점수로'],
     ['🧱', '벽', '전염·공격 막힘'],
