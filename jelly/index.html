@@ -587,6 +587,32 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   100%{opacity:0;transform:translate(-50%,-8px)}
 }
 
+/* blocked with no + cell: auto-armed breakthrough item banner + "그냥 마무리" escape */
+.blocked-help{
+  position:absolute;left:50%;top:4px;transform:translateX(-50%);z-index:34;
+  display:flex;align-items:center;gap:8px;max-width:94%;padding:7px 7px 7px 13px;border-radius:16px;
+  pointer-events:none;background:linear-gradient(180deg,#FFF6D2,#FFE28F);
+  box-shadow:0 0 0 2.5px #E0561C,0 10px 22px -8px rgba(120,50,0,.65);
+  opacity:0;
+}
+.blocked-help[hidden]{display:none!important}
+.blocked-help.at-bottom{top:auto;bottom:6px}
+.blocked-help.show{animation:blockedHelpIn .28s cubic-bezier(.2,1.5,.4,1) both}
+.blocked-help.at-bottom.show{animation-name:blockedHelpInBottom}
+.blocked-help .bh-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.blocked-help .bh-title{font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:14.5px;line-height:1.15;
+  color:#7A2A00;letter-spacing:-.2px;white-space:nowrap}
+.blocked-help .bh-sub{font-family:Pretendard,sans-serif;font-size:10.5px;font-weight:800;line-height:1.15;
+  color:#9A4A0A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blocked-help .bh-skip{flex:0 0 auto;pointer-events:auto;height:38px;min-width:48px;padding:4px 11px 0;border:0;border-radius:12px;
+  cursor:pointer;font-family:inherit;font-size:11.5px;font-weight:800;color:#8A5200;white-space:nowrap;
+  background:rgba(255,255,255,.9);box-shadow:inset 0 0 0 1.5px rgba(224,86,28,.5),0 2px 0 rgba(224,86,28,.25)}
+.blocked-help .bh-skip:active{transform:translateY(1px);box-shadow:inset 0 0 0 1.5px rgba(224,86,28,.5)}
+@keyframes blockedHelpIn{0%{opacity:0;transform:translateX(-50%) translateY(-10px) scale(.92)}
+  100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+@keyframes blockedHelpInBottom{0%{opacity:0;transform:translateX(-50%) translateY(10px) scale(.92)}
+  100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+
 /* ── legend ─────────────────────────────── */
 .legend{display:none!important;flex:0 0 auto;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;padding:0 2px;min-width:0}
 .legend span{
@@ -1533,6 +1559,10 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
       <span class="rb-text"><b class="rb-title" id="rewardBannerTitle">🎁 상어 획득!</b><small class="rb-hint" id="rewardBannerHint">주위 8칸+직진 3칸</small></span>
       <span class="rb-multi" id="rewardBannerMulti" hidden></span>
     </div>
+    <div class="blocked-help" id="blockedHelp" role="status" aria-live="polite" hidden>
+      <div class="bh-text"><b class="bh-title" id="blockedHelpTitle"></b><small class="bh-sub" id="blockedHelpSub"></small></div>
+      <button type="button" class="bh-skip" id="blockedHelpSkip">그냥 마무리</button>
+    </div>
   </div>
 
   <div class="legend"><span class="g" id="legA"></span><span class="p" id="legB"></span></div>
@@ -1847,6 +1877,10 @@ var rewardBannerHint = document.getElementById('rewardBannerHint');
 var rewardBannerMulti = document.getElementById('rewardBannerMulti');
 var rewardFxLayer = document.getElementById('rewardFxLayer');
 var rewardBannerHideT = null;
+var blockedHelpEl = document.getElementById('blockedHelp');
+var blockedHelpTitleEl = document.getElementById('blockedHelpTitle');
+var blockedHelpSubEl = document.getElementById('blockedHelpSub');
+var blockedHelpSkipEl = document.getElementById('blockedHelpSkip');
 var subTitle = document.getElementById('subTitle');
 var modeTabs = document.getElementById('modeTabs');
 var stageBar = document.getElementById('stageBar');
@@ -3256,6 +3290,7 @@ function toggleItem(id){
   if(tutOn() && !(tut.step === 2 && tut.phase === 'item' && id === TUT_REWARD)){ tutNudge(); return; }
   var it = ITEMS[id];
   if(!it) return;
+  hideBlockedHelp();
   if(activeItem === id){
     activeItem = null; sharkCell = null; selected = null; previewDir = null; bombCell = null; valkCell = null;
     sfx.sel(); updateClasses(); guideForTurn(); return;
@@ -4686,6 +4721,7 @@ function cancelAutoFinish(){
     if(autoFinish.timer) clearTimeout(autoFinish.timer);
     autoFinish = null;
   }
+  hideBlockedHelp();
   if(appEl) appEl.dataset.autoFinish = '0';
 }
 function bestAutoPlacement(){
@@ -4730,7 +4766,7 @@ function autoFinishStep(){
     return;
   }
   /* A wipe-out revive can hand the player a new + cell; then it is a real turn again. */
-  if(actionsAfterCharge(bd, ME).length > 0){
+  if(!autoFinish.ignoreItems && actionsAfterCharge(bd, ME).length > 0){
     cancelAutoFinish();
     busy = false;
     turn = AI;
@@ -4764,7 +4800,7 @@ function autoFinishStep(){
     if(mode === 'stage') finishStage(); else finish();
     return;
   }
-  if(actionsAfterCharge(bd, ME).length > 0){
+  if(!autoFinish.ignoreItems && actionsAfterCharge(bd, ME).length > 0){
     cancelAutoFinish();
     busy = false;
     turn = AI;
@@ -4773,17 +4809,93 @@ function autoFinishStep(){
   }
   autoFinish.timer = setTimeout(autoFinishStep, REDUCE_MOTION ? 90 : 55);
 }
-function startAutoFinish(){
+function startAutoFinish(opt){
   if(autoFinish || over || !bd) return;
   if(mode === 'stage' && !stageCfg) return;
+  hideBlockedHelp();
   busy = true;
-  sharkCell = null; selected = null; previewDir = null; activeItem = null;
-  autoFinish = {token: gameToken, timer: null, steps: 0};
+  sharkCell = null; selected = null; previewDir = null; activeItem = null; bombCell = null; valkCell = null;
+  autoFinish = {token: gameToken, timer: null, steps: 0, ignoreItems: !!(opt && opt.ignoreItems)};
   if(appEl) appEl.dataset.autoFinish = '1';
   updateClasses();
   statusEl.classList.remove('pv', 'blocked', 'missile', 'bomb');
   setStatus('✨ 자동 마무리…', true, false);
   autoFinish.timer = setTimeout(autoFinishStep, 110);
+}
+
+/* ─────────────────────────── blocked breakthrough offer ─────────────────────────── */
+/* No + cell to place on, but a held missile / valkyrie / bomb can break through.
+   Auto-arm the best use on the best cell so ONE tap fires it, with a clear banner and a
+   "그냥 마무리" escape that still runs the 55ms auto cascade. With no usable item the
+   auto cascade already starts by itself in advanceTurn() (the original behaviour).
+   One offer per blocked turn (blockedOfferSig); an online PvP turn keeps its manual flow. */
+var blockedOfferSig = '';
+var blockedHelpText = {
+  bomb:     {title: '💣 폭탄으로 뚫어요!',   sub: '착수할 곳이 없어요 · 빛나는 2×2를 톡!'},
+  valkyrie: {title: '⚔️ 발키리로 뚫어요!', sub: '착수할 곳이 없어요 · 금테 칸을 한 번 더 톡!'},
+  missile:  {title: '🚀 미사일로 뚫어요!',  sub: '착수할 곳이 없어요 · 빛나는 화살표를 톡!'}
+};
+function blockedSigNow(){ return gameToken + ':' + moves + ':' + turnNo[ME]; }
+function hideBlockedHelp(){
+  if(blockedHelpEl) blockedHelpEl.hidden = true;
+  if(appEl) appEl.dataset.blockedHelp = '';
+}
+function bestBreakthroughAction(){
+  if(!bd || over || busy || turn !== ME) return null;
+  if(legalPlacements(bd, ME).length > 0) return null;
+  var cands = [], arr, i;
+  arr = legalValkyries(bd, ME); for(i=0;i<arr.length;i++) cands.push(arr[i]);
+  arr = legalBombs(bd, ME);     for(i=0;i<arr.length;i++) cands.push(arr[i]);
+  arr = legalMissiles(bd, ME);  for(i=0;i<arr.length;i++) cands.push(arr[i]);
+  if(!cands.length) return null;
+  var best = null, bestS = -1e18;
+  for(i=0;i<cands.length;i++){
+    var sc = scoreAction(bd, ME, cands[i]);
+    if(sc && sc.s > bestS){ bestS = sc.s; best = cands[i]; }
+  }
+  return best || cands[0];
+}
+function armBreakthrough(a){
+  activeItem = a.kind;
+  sharkCell = null; selected = null; previewDir = null; bombCell = null; valkCell = null;
+  if(a.kind === 'bomb') bombCell = {r:a.r, c:a.c};
+  else if(a.kind === 'valkyrie') valkCell = {r:a.r, c:a.c};
+  else if(a.kind === 'missile'){ selected = {r:a.fr, c:a.fc}; previewDir = a.dir; }
+}
+function offerBlockedBreakthrough(){
+  if(!bd || over || busy || turn !== ME || tutOn() || pvpOn()){ hideBlockedHelp(); return; }
+  if(legalPlacements(bd, ME).length > 0){ hideBlockedHelp(); return; }
+  var sig = blockedSigNow();
+  if(blockedOfferSig === sig) return;      /* already offered (or dismissed) this blocked turn */
+  var a = bestBreakthroughAction();
+  if(!a){ hideBlockedHelp(); return; }
+  blockedOfferSig = sig;
+  armBreakthrough(a);
+  updateClasses();
+  guideForTurn();
+  if(blockedHelpEl){
+    var tx = blockedHelpText[a.kind] || {title: '아이템으로 뚫어요!', sub: '착수할 곳이 없어요'};
+    if(blockedHelpTitleEl) blockedHelpTitleEl.textContent = tx.title;
+    if(blockedHelpSubEl) blockedHelpSubEl.textContent = tx.sub;
+    /* put the banner on the far side of the board from the highlighted target */
+    var trRow = (a.kind === 'missile') ? a.fr : a.r, trCol = (a.kind === 'missile') ? a.fc : a.c;
+    var bhNow = board.clientHeight || 1, tyNow = bhNow / 2;
+    try{ tyNow = cellCenter(trRow, trCol).y; }catch(e){}
+    blockedHelpEl.classList.toggle('at-bottom', tyNow < bhNow / 2);
+    blockedHelpEl.hidden = false;
+    blockedHelpEl.classList.remove('show');
+    void blockedHelpEl.offsetWidth;
+    blockedHelpEl.classList.add('show');
+    if(appEl) appEl.dataset.blockedHelp = a.kind;
+  }
+}
+function skipBlockedFinish(){
+  if(!bd || over || busy || turn !== ME) return;
+  if(legalPlacements(bd, ME).length > 0) return;
+  sfx.sel();
+  hideBlockedHelp();
+  activeItem = null; sharkCell = null; selected = null; previewDir = null; bombCell = null; valkCell = null;
+  startAutoFinish({ignoreItems: true});
 }
 
 function clearBoardVisuals(){
@@ -4852,8 +4964,13 @@ function onCellTap(r,c){
     return;
   }
 
-  /* 💣 bomb item ON: tap any cell → 2x2 block preview (clamped inside board); tap the same block again → boom */
+  /* 💣 bomb item ON: tap any cell → 2x2 block preview (clamped inside board);
+     tapping any cell of the previewed block again → boom */
   if(activeItem === 'bomb'){
+    if(bombCell && r >= bombCell.r && r <= bombCell.r + 1 && c >= bombCell.c && c <= bombCell.c + 1){
+      var actB0 = bombActionAt(bd, ME, bombCell.r, bombCell.c);
+      if(actB0){ play(actB0); return; }
+    }
     var actB = bombActionAt(bd, ME, r, c);
     if(!actB){
       sfx.nope(); toast('💣 바꿀 칸 없음');
@@ -5021,6 +5138,7 @@ function animKeysOf(res){
 function play(a){
   var res = applyAction(bd, a);
   if(!res) return;
+  hideBlockedHelp();
   if(pvpOn()){ pvpStopMyTimer(); pvpStopClock(); }
   sharkCell = null; selected = null; previewDir = null; bombCell = null; valkCell = null;
   activeItem = null;
@@ -5178,6 +5296,7 @@ function advanceTurn(){
       toast(msgs.join(' · ') + ' +1', true);
     }
     guideForTurn();
+    offerBlockedBreakthrough();
     if(pvpOn()){ pvpStopClock(); pvpBeginMyTurn(); }
   }else{
     setStatus('AI 차례…', true);
@@ -6148,6 +6267,7 @@ function restoreModeSnapshot(snap){
     if(mode === 'stage'){ updateStageBar(); updateBossCard(); }
     else updateVsTurn();
     guideForTurn();
+    offerBlockedBreakthrough();
   }
   fit();
   return true;
@@ -7652,6 +7772,7 @@ if(btnOnlineSmall) btnOnlineSmall.addEventListener('click', function(){ pvpOpenO
 if(titleTutBtn) titleTutBtn.addEventListener('click', function(){ sfx.sel(); startTutorial(); });
 if(titleTutSkipBtn) titleTutSkipBtn.addEventListener('click', function(){ sfx.sel(); markTutDone(); });
 if(tutSkipBtn) tutSkipBtn.addEventListener('click', skipTutorial);
+if(blockedHelpSkipEl) blockedHelpSkipEl.addEventListener('click', function(e){ if(e && e.stopPropagation) e.stopPropagation(); skipBlockedFinish(); });
 document.getElementById('btnRules').addEventListener('click', function(){ sfx.sel(); openRules(); });
 document.getElementById('btnNew').addEventListener('click', function(){
   sfx.sel();
