@@ -30,6 +30,7 @@
 <link rel="preload" as="image" type="image/webp" href="assets/sprites/item-shark.webp">
 <link rel="preload" as="image" type="image/webp" href="assets/sprites/item-missile.webp">
 <link rel="preload" as="image" type="image/webp" href="assets/item-bomb.webp">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-valkyrie.webp">
 <link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-king.webp">
 <link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-lightning.webp">
 <link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-shark.webp">
@@ -154,6 +155,10 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .banner.pv.missile #statusText{color:#B4460A}
 .banner:not(.ai-t).missile #statusText{color:#B4460A}
 .banner.bomb #statusText{color:#B4300A}
+.banner.valkyrie #statusText{color:#8A5600}
+.banner.valkyrie.blocked{background:linear-gradient(180deg,#FFFBE6,#FFE9A6);
+  box-shadow:0 2px 0 #E8B74A,0 6px 14px -10px rgba(224,150,20,.65),inset 0 1px 0 #FFF}
+.banner.valkyrie.blocked .dot{background:#F5A91E;box-shadow:0 0 0 2px rgba(245,169,30,.32)}
 #lastText{flex:0 1 auto;max-width:46%;font-size:10.5px;font-weight:800;color:#7A6B58;line-height:1.25;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
 #lastText b{color:#5E3A72}
@@ -302,6 +307,7 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   animation:aimTagPop .18s cubic-bezier(.2,1.4,.4,1)}
 .aimtag.missile{background:linear-gradient(180deg,#FF9E4D,#E0561C);box-shadow:0 0 0 2px #FFFFFF,0 4px 10px -3px rgba(224,86,28,.85)}
 .aimtag.bomb{background:linear-gradient(180deg,#FF8A4D,#E23B2A);box-shadow:0 0 0 2px #FFFFFF,0 4px 10px -3px rgba(255,90,40,.85)}
+.aimtag.valkyrie{background:linear-gradient(180deg,#FFD95E,#E89B00);box-shadow:0 0 0 2px #FFFFFF,0 4px 10px -3px rgba(200,130,0,.85),0 0 12px rgba(124,200,255,.75)}
 .aimtag.zero{background:linear-gradient(180deg,#FFFFFF,#EDE5F6);color:#7A5C92;box-shadow:0 0 0 2px #C9B8DC,0 3px 8px -3px rgba(74,27,94,.4)}
 @keyframes aimTagPop{0%{transform:translate(-50%,-50%) scale(.6);opacity:0}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
 
@@ -315,6 +321,39 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   border:2px dashed rgba(255,255,255,.92);animation:aimBombPulse .7s ease-in-out infinite}
 @keyframes aimBombPulse{0%,100%{opacity:.55}50%{opacity:1}}
 .jelly.willflip.aimbomb::after{border-color:#FF7A2C;box-shadow:0 0 10px rgba(255,122,44,.95),inset 0 0 8px rgba(255,122,44,.6)}
+/* ── valkyrie item: every playable empty / gold cell glows with gold-sky wing light ── */
+.cell.vktarget{animation:vkTargetPulse 1.8s ease-in-out infinite;z-index:1}
+@keyframes vkTargetPulse{
+  0%,100%{box-shadow:inset 0 0 0 1.5px rgba(255,196,60,.68),0 0 8px -2px rgba(124,200,255,.55)}
+  50%{box-shadow:inset 0 0 0 2.5px rgba(255,170,0,.98),0 0 13px 0 rgba(124,200,255,.85),0 0 10px -2px rgba(255,190,60,.85)}
+}
+.cell.vktarget::after{content:"✦";position:absolute;inset:8%;display:grid;place-items:center;line-height:1;border-radius:50%;pointer-events:none;
+  font-family:Jua,Pretendard,sans-serif;font-size:calc(var(--cs)*.34);color:#FFF9D6;text-shadow:0 0 6px #FFC83D,0 0 10px rgba(124,200,255,.95);
+  background:radial-gradient(closest-side,rgba(255,250,220,.85) 0%,rgba(255,214,90,.5) 42%,rgba(124,200,255,0) 75%);
+  animation:vkWingGlow 1.8s ease-in-out infinite}
+@keyframes vkWingGlow{0%,100%{opacity:.7;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
+.cell.vk-center{z-index:2;box-shadow:inset 0 0 0 2.5px #F5A91E,inset 0 0 0 5px rgba(255,255,255,.88),0 0 16px -2px rgba(255,190,60,.95)}
+.cell.vk-center .pjelly{opacity:.72;filter:drop-shadow(0 0 2px #FFFFFF) drop-shadow(0 0 4px #F5A91E)}
+.cell.aim-vk{box-shadow:inset 0 0 0 2px rgba(245,160,20,.95),inset 0 0 0 100px rgba(255,206,80,.30);z-index:2}
+.jelly.willflip.aimvk::after{border-color:#FFC83D;box-shadow:0 0 10px rgba(255,190,50,.95),inset 0 0 8px rgba(124,200,255,.6)}
+/* ── valkyrie item: descent + golden wing wave FX ── */
+.valkdrop{position:absolute;z-index:14;pointer-events:none;transform:translate(-50%,-50%);will-change:transform,opacity;
+  filter:drop-shadow(0 6px 8px rgba(120,70,0,.45)) drop-shadow(0 0 14px rgba(255,214,90,.9))}
+.valkdrop img{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.valkhalo{position:absolute;z-index:11;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%) scale(.2);opacity:0;
+  background:radial-gradient(closest-side,rgba(255,252,220,.98) 0%,rgba(255,214,84,.75) 36%,rgba(124,200,255,.35) 62%,rgba(124,200,255,0) 80%);
+  animation:valkHalo .62s ease-out forwards}
+@keyframes valkHalo{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}20%{opacity:1;transform:translate(-50%,-50%) scale(.75)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.55)}}
+.valkring{position:absolute;z-index:12;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%) scale(.3);opacity:1;
+  border:3px solid #FFD34E;box-shadow:0 0 16px rgba(255,200,60,.95),inset 0 0 12px rgba(124,200,255,.6);
+  animation:valkRing .6s cubic-bezier(.15,.8,.3,1) forwards}
+.valkring.sky{border-color:#7CC8FF;box-shadow:0 0 16px rgba(124,200,255,.95),inset 0 0 12px rgba(255,214,90,.6);animation-delay:.09s}
+@keyframes valkRing{0%{opacity:1;transform:translate(-50%,-50%) scale(.3)}70%{opacity:.85}100%{opacity:0;transform:translate(-50%,-50%) scale(1.45)}}
+.valkfeather{position:absolute;z-index:13;pointer-events:none;width:8px;height:12px;border-radius:60% 60% 60% 60%/80% 80% 20% 20%;
+  background:linear-gradient(180deg,#FFFFFF,#CFE9FF);box-shadow:0 0 6px rgba(255,236,160,.9);
+  animation:valkFeather .7s cubic-bezier(.2,.7,.35,1) forwards}
+@keyframes valkFeather{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0)}18%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.85) rotate(var(--rot))}}
+.bitering.vk{border-color:#FFC83D;box-shadow:0 0 16px rgba(255,190,50,.95),inset 0 0 10px rgba(124,200,255,.55)}
 /* ── bomb item: 2x2 blast FX ── */
 .bombdrop{position:absolute;z-index:12;pointer-events:none;transform:translate(-50%,-50%);
   filter:drop-shadow(0 4px 6px rgba(80,30,0,.45));animation:bombDrop .36s cubic-bezier(.2,1.5,.4,1) both}
@@ -482,6 +521,37 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   78%{transform:translate(1.5px,1px) rotate(.1deg)}
 }
 .board.shake-fx{animation:boardShake .34s ease-out}
+/* ── capture size tiers: 1칸 톡! / 2칸 팡팡! / 3칸 쾅! / 4칸+ 대박! ── */
+.board.shake-sm{animation:boardShakeSm .26s ease-out}
+@keyframes boardShakeSm{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-3px,1.5px) rotate(-.3deg)}50%{transform:translate(3px,-1.5px) rotate(.3deg)}75%{transform:translate(-2px,1px)}}
+.board.shake-lg{animation:boardShakeLg .56s cubic-bezier(.2,.8,.3,1)}
+@keyframes boardShakeLg{0%,100%{transform:translate(0,0) rotate(0)}10%{transform:translate(-7px,4px) rotate(-.8deg) scale(1.015)}22%{transform:translate(7px,-4px) rotate(.8deg) scale(1.02)}36%{transform:translate(-6px,-3px) rotate(-.6deg)}50%{transform:translate(5px,3px) rotate(.5deg)}66%{transform:translate(-3px,2px) rotate(-.3deg)}82%{transform:translate(2px,-1px) rotate(.15deg)}}
+.gfx-ring{position:absolute;z-index:14;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%) scale(.3);opacity:0;animation:gfxRing .56s cubic-bezier(.15,.8,.3,1) forwards}
+.gfx-ring.t1{border:2px solid rgba(255,214,90,.95);box-shadow:0 0 8px rgba(255,200,60,.8);animation-duration:.42s}
+.gfx-ring.t2{border:3px solid #7CC8FF;box-shadow:0 0 14px rgba(124,200,255,.95),inset 0 0 8px rgba(255,236,160,.6)}
+.gfx-ring.t3{border:3.5px solid #FFD34E;box-shadow:0 0 18px rgba(255,200,60,.95),inset 0 0 10px rgba(255,236,160,.7)}
+.gfx-ring.t3b{border:2px solid #7CC8FF;box-shadow:0 0 16px rgba(124,200,255,.9);animation-delay:.07s}
+.gfx-ring.t4{border:4px solid #FFD34E;box-shadow:0 0 24px rgba(255,200,60,.98),inset 0 0 14px rgba(124,200,255,.7);animation-duration:.72s}
+.gfx-ring.t4b{border:2.5px solid #7CC8FF;box-shadow:0 0 20px rgba(124,200,255,.95);animation-duration:.82s;animation-delay:.1s}
+@keyframes gfxRing{0%{opacity:.95;transform:translate(-50%,-50%) scale(.28)}65%{opacity:.8}100%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
+.gfx-drop{position:absolute;z-index:15;pointer-events:none;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;box-shadow:0 0 6px rgba(180,240,255,.85);animation:gfxDrop .5s cubic-bezier(.2,.8,.4,1) forwards}
+@keyframes gfxDrop{0%{opacity:1;transform:translate(0,0) scale(1.05)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
+.gfx-spark{position:absolute;z-index:15;pointer-events:none;border-radius:50%;box-shadow:0 0 8px rgba(255,255,255,.9);animation:gfxSpark .66s cubic-bezier(.2,.8,.4,1) forwards}
+@keyframes gfxSpark{0%{opacity:1;transform:translate(0,0) scale(1.15) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.15) rotate(var(--rot))}}
+.gfx-confetti{position:absolute;z-index:16;pointer-events:none;border-radius:2px;opacity:0;animation:gfxConfetti .9s cubic-bezier(.16,.7,.3,1) forwards}
+@keyframes gfxConfetti{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(0)}10%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(var(--rot))}}
+.gfx-badge{position:absolute;z-index:17;pointer-events:none;transform:translate(-50%,-50%);white-space:nowrap;font-family:Jua,Pretendard,sans-serif;font-weight:400;line-height:1;animation:gfxBadge .95s linear forwards}
+.gfx-badge.pop{font-size:calc(var(--cs)*.5);color:#FFFFFF;-webkit-text-stroke:calc(var(--cs)*.055) #1E7FE8;paint-order:stroke fill;filter:drop-shadow(0 2px 0 rgba(10,40,90,.25))}
+.gfx-badge.good{font-size:calc(var(--cs)*.76);color:#FFFFFF;-webkit-text-stroke:calc(var(--cs)*.085) #E0561C;paint-order:stroke fill;filter:drop-shadow(0 0 10px rgba(255,200,60,.95)) drop-shadow(0 3px 0 rgba(120,50,0,.35))}
+@keyframes gfxBadge{0%{opacity:0;transform:translate(-50%,-40%) scale(.35)}9%{opacity:1;transform:translate(-50%,-60%) scale(1.22)}18%{transform:translate(-50%,-64%) scale(1)}68%{opacity:1;transform:translate(-50%,-80%) scale(1)}100%{opacity:0;transform:translate(-50%,-145%) scale(.94)}}
+.gfx-jackpot{position:absolute;z-index:26;pointer-events:none;transform:translate(-50%,-50%);white-space:nowrap;font-family:Jua,Pretendard,sans-serif;font-weight:400;line-height:1;
+  font-size:calc(var(--cs)*1.12);letter-spacing:-1px;color:#FFFCE0;
+  -webkit-text-stroke:calc(var(--cs)*.12) #E88900;paint-order:stroke fill;
+  text-shadow:0 0 calc(var(--cs)*.45) rgba(255,206,80,.95),0 4px 0 rgba(120,60,0,.4),0 0 2px #FFFFFF;
+  filter:drop-shadow(0 0 18px rgba(255,200,60,.85)) drop-shadow(0 0 30px rgba(124,200,255,.6));
+  animation:gfxJackpot 1.35s linear forwards}
+.gfx-jackpot.super{font-size:calc(var(--cs)*1.0);-webkit-text-stroke-color:#D2530A;color:#FFFDEB}
+@keyframes gfxJackpot{0%{opacity:0;transform:translate(-50%,-50%) scale(.25) rotate(-8deg)}5%{opacity:1;transform:translate(-50%,-54%) scale(1.24) rotate(3deg)}10%{transform:translate(-50%,-56%) scale(.97) rotate(-1deg)}14%{transform:translate(-50%,-56%) scale(1) rotate(0)}76%{opacity:1;transform:translate(-50%,-56%) scale(1.03)}100%{opacity:0;transform:translate(-50%,-80%) scale(1.18)}}
 
 .combo{position:absolute;left:0;top:0;transform:translate(-50%,-50%) scale(.6);opacity:0;
   pointer-events:none;z-index:9;text-align:center;white-space:nowrap}
@@ -621,36 +691,40 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   text-shadow:0 1px 0 #FFF,0 0 6px rgba(255,210,120,.9);animation:plusPop .95s cubic-bezier(.2,1.4,.4,1) forwards}
 @keyframes plusPop{0%{opacity:0;transform:translate(-50%,8px) scale(.6)}22%{opacity:1;transform:translate(-50%,-8px) scale(1.2)}100%{opacity:0;transform:translate(-50%,-28px) scale(1)}}
 
-/* ── items: 3 equal bottom slots (shark · missile · bomb) ────────── */
-.items{flex:0 0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;min-width:0}
+/* ── items: 4 equal bottom slots (shark · missile · bomb · valkyrie) ── */
+.items{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;min-width:0}
 .items.locked .item{filter:saturate(.45);opacity:.72}
 .items.locked .item.receiving{filter:none;opacity:1}
 .item{
-  position:relative;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px;
-  height:57px;padding:5px 7px 6px;border:0;border-radius:14px;cursor:pointer;font-family:inherit;text-align:left;color:#4A1B5E;
+  position:relative;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px;
+  height:58px;padding:4px 5px 5px;border:0;border-radius:12px;cursor:pointer;font-family:inherit;text-align:left;color:#4A1B5E;
   background:linear-gradient(180deg,#FFFFFF,#FBF5EB);
   box-shadow:0 3px 0 #E0D3BF,0 8px 14px -10px rgba(92,68,40,.42),inset 0 1px 0 #FFF;
   transition:transform .08s, box-shadow .12s, background .15s, opacity .15s;
 }
 .item:active{transform:translateY(2px);box-shadow:0 1px 0 #E0D3BF,inset 0 1px 0 #FFF}
-.item .itop{display:flex;align-items:center;gap:4px;min-width:0}
-.item .iemo{flex:0 0 auto;font-size:23px;line-height:1;filter:drop-shadow(0 2px 2px rgba(74,27,94,.22))}
-.item .iemo.im{width:26px;height:26px;font-size:0;display:block;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
-.item .itop b{flex:1;min-width:0;font-size:12.5px;font-weight:800;line-height:1.05;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.item .isub{display:flex;align-items:center;gap:4px;min-width:0}
-.item .isub small{font-size:9.5px;font-weight:800;color:#8A7560;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.item .itop{display:flex;align-items:center;gap:3px;min-width:0}
+.item .iemo{flex:0 0 auto;font-size:21px;line-height:1;filter:drop-shadow(0 2px 2px rgba(74,27,94,.22))}
+.item .iemo.im{width:23px;height:23px;font-size:0;display:block;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.item .itop b{flex:1;min-width:0;font-size:11.5px;font-weight:800;line-height:1.05;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .isub{display:flex;align-items:center;gap:3px;min-width:0}
+.item .isub small{font-size:9px;font-weight:800;color:#8A7560;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
 .item .ibar{flex:1;min-width:10px;height:5px;border-radius:99px;background:#EFE6D6;box-shadow:inset 0 1px 1px rgba(110,85,55,.20);overflow:hidden;display:block}
 .item .ibar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#8FDCCB,#2ED8B6);transition:width .25s}
 .item[data-item="missile"] .ibar i{background:linear-gradient(90deg,#FFC28F,#FF8A2B)}
 .item[data-item="bomb"] .ibar i{background:linear-gradient(90deg,#FFB59C,#FF5A36)}
+.item[data-item="valkyrie"] .ibar i{background:linear-gradient(90deg,#FFE9A8,#F2A81C)}
 .item .icnt{
-  flex:0 0 auto;min-width:26px;padding:3px 3px 2px;border-radius:9px;text-align:center;
-  font-family:Barlow Condensed,Pretendard,sans-serif;font-size:16px;font-weight:800;line-height:1;
+  position:absolute;top:-5px;right:-3px;z-index:3;
+  flex:0 0 auto;min-width:0;padding:1px 5px 0;border-radius:9px;border:1.5px solid #FFFFFF;text-align:center;
+  font-family:Barlow Condensed,Pretendard,sans-serif;font-size:12.5px;font-weight:800;line-height:1.15;
   color:#7A6754;background:#F2EADC;font-variant-numeric:tabular-nums;
+  box-shadow:0 2px 5px rgba(74,27,94,.26);
 }
 .item.ready .icnt{color:#07695A;background:#CFF5EA;box-shadow:inset 0 0 0 1.5px #8FE1CF}
 .item[data-item="missile"].ready .icnt{color:#8E3404;background:#FFE2C8;box-shadow:inset 0 0 0 1.5px #FFB37A}
 .item[data-item="bomb"].ready .icnt{color:#9B1C12;background:#FFDAD0;box-shadow:inset 0 0 0 1.5px #FF9E8A}
+.item[data-item="valkyrie"].ready .icnt{color:#6B4300;background:#FFF0BF;box-shadow:inset 0 0 0 1.5px #FFD35C}
 .item.empty .iemo{filter:grayscale(.5);opacity:.78}
 .item.empty .itop b{color:#6B4E85}
 /* locked stage (no item granted): always visible, dimmed, x0 */
@@ -674,6 +748,12 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   box-shadow:0 3px 0 #B93A12,0 0 0 2.5px #FFFFFF,0 8px 18px -4px rgba(255,90,54,.8)}
 .item.on[data-item="bomb"] .isub small{color:#6E1A00}
 .item.on[data-item="bomb"] .icnt{background:rgba(255,255,255,.88);color:#4A0E00;box-shadow:none}
+.item.on[data-item="valkyrie"] .ibar{background:rgba(255,255,255,.45)}
+.item.on[data-item="valkyrie"] .ibar i{background:#5A3900}
+.item.on[data-item="valkyrie"]{background:linear-gradient(180deg,#FFF3B8,#F5B12A);color:#4A3000;
+  box-shadow:0 3px 0 #B97A0A,0 0 0 2.5px #FFFFFF,0 8px 18px -4px rgba(245,177,42,.85)}
+.item.on[data-item="valkyrie"] .isub small{color:#6B4A00}
+.item.on[data-item="valkyrie"] .icnt{background:rgba(255,255,255,.9);color:#4A3000;box-shadow:none}
 .item.on .iemo{filter:none;opacity:1}
 .item.gain{animation:itemGain .8s cubic-bezier(.2,1.3,.4,1)}
 @keyframes itemGain{0%{transform:scale(1)}35%{transform:scale(1.07)}60%{transform:scale(.98)}100%{transform:scale(1)}}
@@ -702,6 +782,11 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .item.usable .isub small{color:#0C7E6A}
 .item.usable[data-item="missile"] .isub small{color:#B4460A}
 .item.usable[data-item="bomb"] .isub small{color:#B4460A}
+.item.usable[data-item="valkyrie"]{
+  background:linear-gradient(180deg,#FFFFFF,#FFF6D9);
+  box-shadow:0 3px 0 #E4C57E,0 0 0 2px #FFC02E,0 0 16px -2px rgba(255,186,40,.9),0 8px 14px -10px rgba(74,27,94,.5),inset 0 1px 0 #FFF;
+}
+.item.usable[data-item="valkyrie"] .isub small{color:#8A5600}
 .item.usable .icnt{animation:cntGlow 1.6s ease-in-out infinite}
 @keyframes cntGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
 /* charged but not usable right now (shark with no + cell): visibly greyed out */
@@ -746,6 +831,24 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .item.blocked[data-item="bomb"] .iemo{animation:rocketBob .55s ease-in-out infinite}
 .item.blocked[data-item="bomb"] .isub small{color:#B4460A}
 .item.blocked[data-item="bomb"] .icnt{background:#FFD0B8;color:#7A1E00;box-shadow:inset 0 0 0 1.5px #FF8A5C}
+.item.blocked[data-item="valkyrie"]{
+  z-index:2;background:linear-gradient(180deg,#FFFBE6,#FFE59A);
+  box-shadow:0 3px 0 #C8901A,0 0 0 3px #FFC02E,0 0 12px 0 rgba(255,180,30,.65),inset 0 1px 0 #FFF;
+  animation:blockedPulseV .8s ease-in-out infinite;
+}
+.item.blocked[data-item="valkyrie"]::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.9) 48%,rgba(255,255,255,.2) 58%,rgba(255,255,255,0) 72%);
+  background-size:240% 100%;background-repeat:no-repeat;
+  animation:itemSheen 1.4s linear infinite;
+}
+@keyframes blockedPulseV{
+  0%,100%{box-shadow:0 3px 0 #C8901A,0 0 0 3px #FFCE4D,0 0 10px 0 rgba(255,180,30,.6),inset 0 1px 0 #FFF}
+  50%{box-shadow:0 3px 0 #C8901A,0 0 0 4.5px #FF9E00,0 0 26px 5px rgba(255,170,20,.95),inset 0 1px 0 #FFF}
+}
+.item.blocked[data-item="valkyrie"] .iemo{animation:rocketBob .55s ease-in-out infinite}
+.item.blocked[data-item="valkyrie"] .isub small{color:#8A5600}
+.item.blocked[data-item="valkyrie"] .icnt{background:#FFE7A6;color:#5E3A00;box-shadow:inset 0 0 0 1.5px #FFC83D}
 .item .ibubble{
   display:none;position:absolute;left:50%;bottom:calc(100% + 7px);transform:translateX(-50%);z-index:30;
   align-items:center;white-space:nowrap;pointer-events:none;
@@ -1113,12 +1216,14 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   .rb-confetti{display:none}
 }
 @media (prefers-reduced-motion: reduce){
-  .rush.shark .rushW,.rush.missile .rushW,.bossjelly .bimg,.bombdrop,.bombflash,.jelly.gold,.goldcube .gc-spark,.flipgauge .fg-bar i::after,.cell.tapcopy.tapgold,.cell.tapcopy.tapgold::before,.cell.tapcopy.tapgold::after,.flipgauge .fg-gift,.flipgauge.near .fg-gift,.reward-banner.show .rb-img,.item.landed,.fx-ripple,.item .icnt.bump{animation:none}
-  .fx-fly,.fx-trail{display:none}
+  .rush.shark .rushW,.rush.missile .rushW,.bossjelly .bimg,.bombdrop,.bombflash,.jelly.gold,.goldcube .gc-spark,.flipgauge .fg-bar i::after,.cell.tapcopy.tapgold,.cell.tapcopy.tapgold::before,.cell.tapcopy.tapgold::after,.flipgauge .fg-gift,.flipgauge.near .fg-gift,.reward-banner.show .rb-img,.item.landed,.fx-ripple,.item .icnt.bump,.cell.vktarget,.cell.vktarget::after,.valkhalo,.valkring,.valkfeather,.valkdrop,.gfx-ring,.gfx-drop,.gfx-spark,.gfx-confetti,.gfx-badge,.gfx-jackpot{animation:none}
+  .fx-fly,.fx-trail,.gfx-confetti,.valkhalo,.valkring,.valkfeather{display:none}
+  .gfx-badge,.gfx-jackpot{opacity:1}
+  .gfx-ring{opacity:.6}
   .reward-banner.show{animation:rewardBannerFade 1.3s linear both}
   .jelly.fresh,.jelly.flip{animation-duration:.22s}
   .bitering,.shock,.minipop,.spray,.drop,.flamep,.spark,.combo.show,.cell.bombhit{animation-duration:.2s}
-  .board.shake-fx{animation:none}
+  .board.shake-fx,.board.shake-sm,.board.shake-lg{animation:none}
 }
 [hidden]{display:none!important}
 </style>
@@ -1219,6 +1324,11 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
       <span class="ibubble" id="bubbleBomb" aria-hidden="true">💣 폭탄!</span>
       <span class="itop"><img class="iemo im" src="assets/item-bomb.webp" width="128" height="128" alt="" decoding="async" draggable="false"><b>폭탄</b><span class="icnt" id="cntBomb">×0</span></span>
       <span class="isub"><span class="ibar"><i id="barBomb"></i></span><small id="subBomb">게이지</small></span>
+    </button>
+    <button class="item" id="itemValkyrie" data-item="valkyrie" type="button" aria-pressed="false">
+      <span class="ibubble" id="bubbleValkyrie" aria-hidden="true">⚔️ 발키리!</span>
+      <span class="itop"><img class="iemo im" src="assets/sprites/item-valkyrie.webp" width="128" height="128" alt="" decoding="async" draggable="false"><b>발키리</b><span class="icnt" id="cntValkyrie">×0</span></span>
+      <span class="isub"><span class="ibar"><i id="barValkyrie"></i></span><small id="subValkyrie">게이지</small></span>
     </button>
   </div>
 
@@ -1332,11 +1442,12 @@ var DIRS  = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
 var ITEMS = {
   shark:   {id:'shark',   icon:'🦈', name:'상어',   every:3, cap:2},
   missile: {id:'missile', icon:'🚀', name:'미사일', every:5, cap:2},
-  bomb:    {id:'bomb',    icon:'💣', name:'폭탄',   every:0, cap:99, gaugeOnly:true}  /* gauge reward only */
+  bomb:    {id:'bomb',    icon:'💣', name:'폭탄',   every:0, cap:99, gaugeOnly:true},  /* gauge reward only */
+  valkyrie:{id:'valkyrie',icon:'⚔️', name:'발키리', every:0, cap:99, gaugeOnly:true}   /* gauge reward only, player only */
 };
-var ITEM_IDS = ['shark', 'missile', 'bomb'];
+var ITEM_IDS = ['shark', 'missile', 'bomb', 'valkyrie'];
 var GAUGE_GOAL = 5;                          /* flip opponent jellies 5 → 1 random item */
-var GAUGE_POOL = ['shark', 'missile', 'bomb'];
+var GAUGE_POOL = ['shark', 'missile', 'bomb', 'valkyrie'];
 
 /* 3D 스프라이트 (128x128 WebP). 미니앱 빌드는 이 경로들을 data URI로 치환한다. */
 var SPRITES = {
@@ -1344,7 +1455,8 @@ var SPRITES = {
   red:     'assets/sprites/jelly-red.webp',
   shark:   'assets/sprites/item-shark.webp',
   missile: 'assets/sprites/item-missile.webp',
-  bomb:    'assets/item-bomb.webp'
+  bomb:    'assets/item-bomb.webp',
+  valkyrie:'assets/sprites/item-valkyrie.webp'
 };
 var BOSS_SPRITES = {
   king:      'assets/sprites/boss-king.webp',
@@ -1386,10 +1498,11 @@ var bd, turn, over, busy, lastMove;
 var sharkCell = null;    /* shark item ON: {r,c} chosen + cell showing the 4 direction arrows */
 var selected = null;     /* missile item ON: {r,c} chosen my jelly showing the 4 direction arrows */
 var previewDir = null;   /* direction chip picked once: null | 'up' | 'down' | 'left' | 'right'; a second tap fires */
-var activeItem = null;   /* null | 'shark' | 'missile' | 'bomb' — item switched ON for this turn */
+var activeItem = null;   /* null | 'shark' | 'missile' | 'bomb' | 'valkyrie' — item switched ON for this turn */
 var bombCell = null;     /* bomb item ON: {r,c} top-left anchor of the 2x2 block (clamped inside board) */
+var valkCell = null;     /* valkyrie item ON: {r,c} chosen landing cell (1st tap previews the 8-around wave, 2nd tap descends) */
 var flipGauge = 0, gaugeRewards = 0, lastRewardId = null;   /* flip gauge → random item reward */
-var pendingRewardCount = {shark:0, missile:0, bomb:0};   /* reward +1s whose sprite is still flying to its slot */
+var pendingRewardCount = {shark:0, missile:0, bomb:0, valkyrie:0};   /* reward +1s whose sprite is still flying to its slot */
 var rewardFxTimers = [];                                  /* timers of the reward FX sequence, cleared on reset */
 var REWARD_FLASH_MS = 440;                                /* gauge flashes 5/5 before the reward pops */
 var gaugeFlashUntil = 0;                                  /* while set, renderFlipGauge keeps the full 5/5 flash on screen */
@@ -1407,7 +1520,7 @@ try{ REDUCE_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced
 var mode = 'stage';
 var stageNo = 1, stageCfg = null, stageRule = null, ruleRevealed = true;
 var bossPos = null, bossEl = null, moveLimit = 0, skillCd = 0;
-var itemsEnabled = {shark:true, missile:true, bomb:false};
+var itemsEnabled = {shark:true, missile:true, bomb:false, valkyrie:false};
 var unlocked = 1, stageStars = {};
 var stageLastResult = null;
 var titleVisible = false;
@@ -1439,10 +1552,10 @@ var legAEl  = document.getElementById('legA');
 var legBEl  = document.getElementById('legB');
 var itemsEl = document.getElementById('items');
 var legendEl = document.querySelector('.legend');
-var itemBtn = { shark: document.getElementById('itemShark'), missile: document.getElementById('itemMissile'), bomb: document.getElementById('itemBomb') };
-var itemCntEl = { shark: document.getElementById('cntShark'), missile: document.getElementById('cntMissile'), bomb: document.getElementById('cntBomb') };
-var itemSubEl = { shark: document.getElementById('subShark'), missile: document.getElementById('subMissile'), bomb: document.getElementById('subBomb') };
-var itemBarEl = { shark: document.getElementById('barShark'), missile: document.getElementById('barMissile'), bomb: document.getElementById('barBomb') };
+var itemBtn = { shark: document.getElementById('itemShark'), missile: document.getElementById('itemMissile'), bomb: document.getElementById('itemBomb'), valkyrie: document.getElementById('itemValkyrie') };
+var itemCntEl = { shark: document.getElementById('cntShark'), missile: document.getElementById('cntMissile'), bomb: document.getElementById('cntBomb'), valkyrie: document.getElementById('cntValkyrie') };
+var itemSubEl = { shark: document.getElementById('subShark'), missile: document.getElementById('subMissile'), bomb: document.getElementById('subBomb'), valkyrie: document.getElementById('subValkyrie') };
+var itemBarEl = { shark: document.getElementById('barShark'), missile: document.getElementById('barMissile'), bomb: document.getElementById('barBomb'), valkyrie: document.getElementById('barValkyrie') };
 var flipGaugeEl = document.getElementById('flipGauge');
 var flipGaugeFill = document.getElementById('flipGaugeFill');
 var flipGaugeNum = document.getElementById('flipGaugeNum');
@@ -1494,16 +1607,16 @@ function isFull(b){
 function other(p){ return p===ME ? AI : ME; }
 
 /* per-side item inventory and own-turn counter (index 1 = ME, 2 = AI) */
-var itemCount = [null, {shark:0, missile:0, bomb:0}, {shark:0, missile:0, bomb:0}];
+var itemCount = [null, {shark:0, missile:0, bomb:0, valkyrie:0}, {shark:0, missile:0, bomb:0, valkyrie:0}];
 var turnNo = [0, 0, 0];
 
 function resetItems(){
-  itemCount[ME] = {shark:0, missile:0, bomb:0};
-  itemCount[AI] = {shark:0, missile:0, bomb:0};
+  itemCount[ME] = {shark:0, missile:0, bomb:0, valkyrie:0};
+  itemCount[AI] = {shark:0, missile:0, bomb:0, valkyrie:0};
   turnNo[ME] = 0; turnNo[AI] = 0;
   flipGauge = 0; gaugeRewards = 0; lastRewardId = null; gaugeFlashUntil = 0;
   nMe = 0; nAi = 0;
-  pendingRewardCount = {shark:0, missile:0, bomb:0};
+  pendingRewardCount = {shark:0, missile:0, bomb:0, valkyrie:0};
   clearRewardFx();
 }
 function itemCountOf(p, id){ return itemCount[p] ? itemCount[p][id] : 0; }
@@ -1720,6 +1833,27 @@ function bombActionAt(b, p, r, c){
   if(!bombOutcome(b, p, bl.r, bl.c).n) return null;
   return {kind:'bomb', p:p, r:bl.r, c:bl.c};
 }
+/* valkyrie: descends on ANY playable empty / golden cell (no + adjacency needed) and turns
+   every opponent (and golden) jelly in the 8 cells around it (walls / boss untouched) */
+function valkyrieOutcome(b, p, r, c){
+  var flips = [], captured = [], opp = other(p);
+  if(!inB(r,c) || b[r][c] === WALL || b[r][c] === BOSS) return {aura:[], flips:flips, captured:captured, fills:[]};
+  var onGold = (b[r][c] === NEUT);
+  var aura = auraCells(b, p, r, c);           /* 8 neighbours: opponent or NEUT */
+  for(var i=0;i<aura.length;i++){
+    var v = b[(aura[i]/COLS)|0][aura[i]%COLS];
+    if(v === NEUT) captured.push(aura[i]); else if(v === opp) flips.push(aura[i]);
+  }
+  if(onGold) captured.push(r*COLS + c);       /* landing on a golden cell absorbs it too */
+  var fills = (b[r][c] === 0) ? [r*COLS + c] : [];
+  return {aura:aura, flips:flips, captured:captured, fills:fills};
+}
+function valkyrieActionAt(b, p, r, c){
+  if(p !== ME || itemCountOf(p, 'valkyrie') <= 0) return null;   /* player-only item */
+  if(!inB(r,c) || b[r][c] === WALL || b[r][c] === BOSS) return null;
+  if(b[r][c] !== 0 && b[r][c] !== NEUT) return null;
+  return {kind:'valkyrie', p:p, r:r, c:c};
+}
 
 /* ─────────────────────────── legal actions ─────────────────────────── */
 function legalPlacements(b, p){
@@ -1754,7 +1888,7 @@ function legalMissiles(b, p){
   }
   return out;
 }
-/* bombs are a player-only tool (gauge reward) — AI never holds one */
+/* bombs and valkyries are a player-only tool (gauge reward) — AI never holds one */
 function legalBombs(b, p){
   var out = [];
   if(p !== ME || itemCountOf(p, 'bomb') <= 0) return out;
@@ -1763,8 +1897,16 @@ function legalBombs(b, p){
   }
   return out;
 }
+function legalValkyries(b, p){
+  var out = [];
+  if(p !== ME || itemCountOf(p, 'valkyrie') <= 0) return out;
+  for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++){
+    if(b[r][c] === 0 || b[r][c] === NEUT) out.push({kind:'valkyrie', p:p, r:r, c:c});
+  }
+  return out;
+}
 function legalActions(b, p){
-  return legalPlacements(b, p).concat(legalSharks(b, p), legalMissiles(b, p), legalBombs(b, p));
+  return legalPlacements(b, p).concat(legalSharks(b, p), legalMissiles(b, p), legalBombs(b, p), legalValkyries(b, p));
 }
 
 /* items p will be granted at the start of its next own turn (pending charge) */
@@ -1797,6 +1939,7 @@ function applyAction(b, a){
   if(a.kind === 'shark') return applyShark(b, a);
   if(a.kind === 'missile') return applyMissile(b, a);
   if(a.kind === 'bomb') return applyBomb(b, a);
+  if(a.kind === 'valkyrie') return applyValkyrie(b, a);
   return null;
 }
 
@@ -1875,6 +2018,23 @@ function applyBomb(b, a){
   return {
     board:nb, flipped:o.flips, captured:o.captured, aura:o.flips.slice(), line:[], beam:[], filled:o.fills,
     gain:o.flips.length, kind:'bomb', item:'bomb', dir:null, r:a.r, c:a.c
+  };
+}
+
+/* valkyrie item: lands on any playable empty/gold cell and turns the 8 cells around it */
+function applyValkyrie(b, a){
+  var p = a.p;
+  if(p !== ME) return null;
+  if(itemCountOf(p, 'valkyrie') <= 0) return null;
+  if(!inB(a.r, a.c) || (b[a.r][a.c] !== 0 && b[a.r][a.c] !== NEUT)) return null;
+  var o = valkyrieOutcome(b, p, a.r, a.c);
+  var nb = cloneBoard(b);
+  nb[a.r][a.c] = p;
+  for(var i=0;i<o.flips.length;i++) nb[(o.flips[i]/COLS)|0][o.flips[i]%COLS] = p;
+  for(var j=0;j<o.captured.length;j++) nb[(o.captured[j]/COLS)|0][o.captured[j]%COLS] = p;
+  return {
+    board:nb, flipped:o.flips, captured:o.captured, aura:o.aura, line:[], beam:[], filled:o.fills,
+    gain:o.flips.length, kind:'valkyrie', item:'valkyrie', dir:null, r:a.r, c:a.c
   };
 }
 
@@ -2232,7 +2392,12 @@ var sfx = {
   capture: function(){ tone(1319,.07,'triangle',0,.11); tone(1760,.09,'triangle',.05,.11); tone(2093,.12,'triangle',.1,.09); },
   boom  : function(){ tone(120,.22,'sine',0,.2); tone(64,.3,'triangle',.02,.16); tone(340,.08,'square',0,.08); tone(900,.05,'triangle',.05,.07); },
   gauge : function(){ var f=[784,988,1319,1568]; for(var i=0;i<4;i++) tone(f[i],.1,'triangle',i*.05,.13); },
-  reward: function(){ tone(988,.07,'triangle',0,.10); tone(1319,.09,'triangle',.06,.11); tone(1760,.16,'triangle',.13,.10); }
+  reward: function(){ tone(988,.07,'triangle',0,.10); tone(1319,.09,'triangle',.06,.11); tone(1760,.16,'triangle',.13,.10); },
+  gain1 : function(){ tone(1319,.045,'triangle',0,.10); tone(1760,.055,'triangle',.028,.065); },
+  gain2 : function(){ tone(988,.05,'triangle',0,.11); tone(1319,.06,'triangle',.055,.11); tone(1760,.085,'triangle',.12,.09); },
+  gain3 : function(){ tone(196,.11,'sine',0,.16); tone(880,.06,'triangle',.02,.11); tone(1319,.07,'triangle',.08,.12); tone(1760,.10,'triangle',.14,.10); },
+  gain4 : function(){ tone(140,.16,'sine',0,.18); var f=[784,988,1319,1568,2093]; for(var i=0;i<f.length;i++) tone(f[i],.16,'triangle',.03+i*.05,.13); tone(2637,.22,'sine',.30,.07); },
+  gainTier: function(n){ if(n >= 4) sfx.gain4(); else if(n === 3) sfx.gain3(); else if(n === 2) sfx.gain2(); else if(n === 1) sfx.gain1(); }
 };
 
 /* ─────────────────────────── render ─────────────────────────── */
@@ -2302,11 +2467,12 @@ function bestMissileSource(){
   }
   return best;
 }
-/* my turn, no empty + cell next to my jellies, but a missile or bomb is ready to break through */
+/* my turn, no empty + cell next to my jellies, but a missile / valkyrie / bomb is ready to break through */
 function blockedItemId(){
   if(!bd || over || busy || turn !== ME) return null;
   if(legalPlacements(bd, ME).length > 0) return null;
   if(legalMissiles(bd, ME).length > 0) return 'missile';
+  if(legalValkyries(bd, ME).length > 0) return 'valkyrie';
   if(legalBombs(bd, ME).length > 0) return 'bomb';
   return null;
 }
@@ -2324,8 +2490,8 @@ function shakeItemBtn(id){
 function shakeMissileBtn(){ shakeItemBtn('missile'); }
 
 /* ── flip gauge → random item reward ── */
-var ITEM_HINT = { shark: '주위 8칸+직진 3칸', missile: '끝까지 직선', bomb: '2×2 내 젤리' };
-var ITEM_FX_COLOR = { shark: '#2ED8B6', missile: '#FF9E4D', bomb: '#FF6A3D' };
+var ITEM_HINT = { shark: '주위 8칸+직진 3칸', missile: '끝까지 직선', bomb: '2×2 내 젤리', valkyrie: '아무 칸 착수+주위 8칸' };
+var ITEM_FX_COLOR = { shark: '#2ED8B6', missile: '#FF9E4D', bomb: '#FF6A3D', valkyrie: '#FFC83D' };
 function fxLater(fn, ms){
   var t = setTimeout(function(){
     var k = rewardFxTimers.indexOf(t); if(k >= 0) rewardFxTimers.splice(k, 1);
@@ -2561,7 +2727,8 @@ function updateItemUI(){
   var canShark = idle && plusN > 0 && itemCountOf(ME, 'shark') > 0;
   var canMissile = idle && itemCountOf(ME, 'missile') > 0 && legalMissiles(bd, ME).length > 0;
   var canBomb = idle && itemCountOf(ME, 'bomb') > 0 && legalBombs(bd, ME).length > 0;
-  var blockedId = (!idle || activeItem || plusN > 0) ? null : (canMissile ? 'missile' : (canBomb ? 'bomb' : null));
+  var canValkyrie = idle && itemCountOf(ME, 'valkyrie') > 0 && legalValkyries(bd, ME).length > 0;
+  var blockedId = (!idle || activeItem || plusN > 0) ? null : (canMissile ? 'missile' : (canValkyrie ? 'valkyrie' : (canBomb ? 'bomb' : null)));
   var blockedHint = !!blockedId;
   renderFlipGauge(false);
   for(var i=0;i<ITEM_IDS.length;i++){
@@ -2583,7 +2750,7 @@ function updateItemUI(){
     }
     btn.classList.remove('off');
     var isOn = activeItem === id;
-    var canNow = id === 'shark' ? canShark : (id === 'missile' ? canMissile : canBomb);
+    var canNow = id === 'shark' ? canShark : (id === 'missile' ? canMissile : (id === 'bomb' ? canBomb : canValkyrie));
     var isBlocked = blockedId === id;
     var usable = idle && visN > 0 && !isOn && canNow && !isBlocked;
     var stalled = idle && visN > 0 && !isOn && !canNow && !isBlocked;
@@ -2625,11 +2792,12 @@ function updateItemUI(){
     appEl.dataset.shark = String(itemCountOf(ME, 'shark'));
     appEl.dataset.missile = String(itemCountOf(ME, 'missile'));
     appEl.dataset.bomb = String(itemCountOf(ME, 'bomb'));
+    appEl.dataset.valkyrie = String(itemCountOf(ME, 'valkyrie'));
     appEl.dataset.flipGauge = String(flipGauge);
     appEl.dataset.gaugeGoal = String(GAUGE_GOAL);
     appEl.dataset.gaugeRewards = String(gaugeRewards);
     appEl.dataset.lastReward = lastRewardId || '';
-    appEl.dataset.rewardPending = String((pendingRewardCount.shark||0) + (pendingRewardCount.missile||0) + (pendingRewardCount.bomb||0));
+    appEl.dataset.rewardPending = String((pendingRewardCount.shark||0) + (pendingRewardCount.missile||0) + (pendingRewardCount.bomb||0) + (pendingRewardCount.valkyrie||0));
     appEl.dataset.neutralMe = String(nMe);
     appEl.dataset.neutralAi = String(nAi);
     appEl.dataset.neutralLeft = bd ? String(count(bd, NEUT)) : '0';
@@ -2639,6 +2807,8 @@ function updateItemUI(){
     appEl.dataset.usableShark = (idle && canShark) ? '1' : '0';
     appEl.dataset.usableMissile = (idle && canMissile) ? '1' : '0';
     appEl.dataset.usableBomb = (idle && canBomb) ? '1' : '0';
+    appEl.dataset.usableValkyrie = (idle && canValkyrie) ? '1' : '0';
+    appEl.dataset.enabledValkyrie = '1';
     appEl.dataset.mode = mode;
     appEl.dataset.stage = (mode === 'stage') ? String(stageNo) : '';
     appEl.dataset.moves = String(moves);
@@ -2657,7 +2827,7 @@ function toggleItem(id){
   var it = ITEMS[id];
   if(!it) return;
   if(activeItem === id){
-    activeItem = null; sharkCell = null; selected = null; previewDir = null; bombCell = null;
+    activeItem = null; sharkCell = null; selected = null; previewDir = null; bombCell = null; valkCell = null;
     sfx.sel(); updateClasses(); guideForTurn(); return;
   }
   if(itemCountOf(ME, id) <= 0){
@@ -2670,9 +2840,10 @@ function toggleItem(id){
   if(id === 'shark' && plusN === 0){
     sfx.nope();
     var canBreak = legalMissiles(bd, ME).length > 0;
+    var canValkBreak = legalValkyries(bd, ME).length > 0;
     var canBombBreak = legalBombs(bd, ME).length > 0;
-    toast(canBreak ? '🦈 ＋칸 없음 · 🚀!' : (canBombBreak ? '🦈 ＋칸 없음 · 💣!' : '🦈 ＋칸 없음'));
-    if(canBreak) shakeMissileBtn(); else if(canBombBreak) shakeItemBtn('bomb');
+    toast(canBreak ? '🦈 ＋칸 없음 · 🚀!' : (canValkBreak ? '🦈 ＋칸 없음 · ⚔️!' : (canBombBreak ? '🦈 ＋칸 없음 · 💣!' : '🦈 ＋칸 없음')));
+    if(canBreak) shakeMissileBtn(); else if(canValkBreak) shakeItemBtn('valkyrie'); else if(canBombBreak) shakeItemBtn('bomb');
     return;
   }
   if(id === 'missile' && legalMissiles(bd, ME).length === 0){
@@ -2685,8 +2856,13 @@ function toggleItem(id){
     toast('💣 바꿀 칸 없음');
     return;
   }
+  if(id === 'valkyrie' && legalValkyries(bd, ME).length === 0){
+    sfx.nope();
+    toast('⚔️ 놓을 칸 없음');
+    return;
+  }
   activeItem = id;
-  sharkCell = null; selected = null; previewDir = null; bombCell = null;
+  sharkCell = null; selected = null; previewDir = null; bombCell = null; valkCell = null;
   /* blocked with no + cell: jump straight to a jelly that can fire so the direction arrows show at once */
   if(id === 'missile' && plusN === 0){
     var pick = bestMissileSource();
@@ -2853,6 +3029,9 @@ function updateLegend(){
   }else if(activeItem === 'bomb'){
     legAEl.className = 'm'; legAEl.innerHTML = '<i>💣</i>2×2 칸 탭';
     legBEl.className = 'm'; legBEl.innerHTML = bombCell ? '<i>✓</i>다시 탭 = 팡!' : '<i>2×2</i>범위';
+  }else if(activeItem === 'valkyrie'){
+    legAEl.className = 'm'; legAEl.innerHTML = '<i>⚔️</i>아무 빈 칸 탭';
+    legBEl.className = 'm'; legBEl.innerHTML = valkCell ? '<i>✓</i>다시 탭 = 강림!' : '<i>8칸</i>전염';
   }else{
     legAEl.className = 'g'; legAEl.innerHTML = '<i>+</i>탭해서 착수';
     if(mode === 'stage' && stageRule && ruleRevealed){
@@ -2870,11 +3049,18 @@ function updateClasses(){
 
   var hints = {};
   if(myTurn && (mode === 'place' || mode === 'shark')) hints = placeHints(bd, ME);
+  var vkTargets = {};
+  if(myTurn && mode === 'valkyrie'){
+    for(var vr=0;vr<ROWS;vr++)for(var vc=0;vc<COLS;vc++){
+      if(bd[vr][vc] === 0 || bd[vr][vc] === NEUT) vkTargets[vr*COLS + vc] = 1;   /* ANY playable empty / golden cell */
+    }
+  }
 
-  /* shark item: chosen + cell; missile item: chosen my jelly */
+  /* shark item: chosen + cell; missile item: chosen my jelly; valkyrie: chosen landing cell */
   var shCenter = (mode === 'shark' && sharkCell && isPlusCell(bd, ME, sharkCell.r, sharkCell.c)) ? sharkCell : null;
   var miCenter = (mode === 'missile' && selected && bd[selected.r][selected.c] === ME) ? selected : null;
   var bombCenter = (mode === 'bomb' && bombCell) ? bombCell : null;
+  var vkCenter = (mode === 'valkyrie' && valkCell && (bd[valkCell.r][valkCell.c] === 0 || bd[valkCell.r][valkCell.c] === NEUT)) ? valkCell : null;
   var center = shCenter || miCenter;
   var amMode = shCenter ? 'shark' : (miCenter ? 'missile' : null);
   var selDir = (center && previewDir) ? previewDir : null;
@@ -2882,6 +3068,12 @@ function updateClasses(){
   /* cells the active item would change: with no direction picked yet the four directions
      are pooled as a faint hint; with one direction picked only that direction is marked */
   var aimFlip = {}, aimFill = {}, aimPath = {};
+  if(vkCenter){
+    var vo = valkyrieOutcome(bd, ME, vkCenter.r, vkCenter.c);
+    var vkKey = vkCenter.r*COLS + vkCenter.c;
+    for(var v1=0;v1<vo.flips.length;v1++) if(vo.flips[v1] !== vkKey) aimFlip[vo.flips[v1]] = 1;
+    for(var v2=0;v2<vo.captured.length;v2++) if(vo.captured[v2] !== vkKey) aimFlip[vo.captured[v2]] = 1;
+  }
   if(center){
     var dirs = selDir ? [ATK_BY_ID[selDir]] : ATK;
     for(var di=0;di<dirs.length;di++){
@@ -2905,18 +3097,22 @@ function updateClasses(){
     var isWall = (v === WALL);
     cell.classList.toggle('wall', isWall);
     if(isWall){
-      cell.classList.remove('tapcopy','tapgold','sp-center','pvc','shot-center','shootable','last','aim-sh','aim-mi','aim-bomb','aim-fill','aim-path-sh','aim-path-mi');
-      var wj = cell.querySelector('.jelly'); if(wj){ wj.classList.remove('willflip'); wj.classList.remove('aimbomb'); }
+      cell.classList.remove('tapcopy','tapgold','sp-center','pvc','shot-center','shootable','last','aim-sh','aim-mi','aim-bomb','aim-fill','aim-path-sh','aim-path-mi','vktarget','vk-center','aim-vk');
+      var wj = cell.querySelector('.jelly'); if(wj){ wj.classList.remove('willflip'); wj.classList.remove('aimbomb'); wj.classList.remove('aimvk'); }
+      var wpj = cell.querySelector('.pjelly'); if(wpj) wpj.remove();
       continue;
     }
 
     var isSh = !!shCenter && shCenter.r === r && shCenter.c === c;
     var isMi = !!miCenter && miCenter.r === r && miCenter.c === c;
-    var isCenter = isSh || isMi;
+    var isVkCenter = !!vkCenter && vkCenter.r === r && vkCenter.c === c;
+    var isCenter = isSh || isMi || isVkCenter;
     var isBomb = !!bombCenter && r >= bombCenter.r && r <= bombCenter.r + 1 && c >= bombCenter.c && c <= bombCenter.c + 1 && v !== BOSS;
 
     cell.classList.toggle('tapcopy', !!hints[key] && !isCenter);
     cell.classList.toggle('tapgold', !!hints[key] && !isCenter && v === NEUT);
+    cell.classList.toggle('vktarget', !!vkTargets[key] && !isVkCenter);
+    cell.classList.toggle('vk-center', isVkCenter);
     cell.classList.toggle('sp-center', isSh);
     cell.classList.toggle('pvc', isSh);
     cell.classList.toggle('shot-center', isMi);
@@ -2927,6 +3123,7 @@ function updateClasses(){
     var fl = !isCenter && !!aimFlip[key], fi = !isCenter && !!aimFill[key], pa = !isCenter && !!aimPath[key];
     cell.classList.toggle('aim-sh', fl && amMode === 'shark');
     cell.classList.toggle('aim-mi', fl && amMode === 'missile');
+    cell.classList.toggle('aim-vk', fl && !!vkCenter);
     cell.classList.toggle('aim-fill', fi && amMode === 'missile');
     cell.classList.toggle('aim-path-sh', pa && !fl && !fi && amMode === 'shark');
     cell.classList.toggle('aim-path-mi', pa && !fl && !fi && amMode === 'missile');
@@ -2937,14 +3134,15 @@ function updateClasses(){
       j.classList.toggle('willflip', fl || bombMark);
       j.classList.toggle('aimsh', fl && amMode === 'shark');
       j.classList.toggle('aimmi', fl && amMode === 'missile');
+      j.classList.toggle('aimvk', fl && !!vkCenter);
       j.classList.toggle('aimbomb', bombMark);
     }
 
-    /* ghost jelly on the shark chosen cell */
+    /* ghost jelly on the shark chosen cell / valkyrie landing cell */
     var pg = cell.querySelector('.pjelly');
-    if(isSh){
+    if(isSh || isVkCenter){
       if(!pg){ pg = document.createElement('div'); pg.className = 'pjelly'; pg.innerHTML = jellyImgHTML(ME); cell.appendChild(pg); }
-      pg.classList.remove('fill');
+      pg.classList.toggle('fill', isSh);
     }else if(pg) pg.remove();
 
     var badge = cell.querySelector('.pvbadge');
@@ -2957,6 +3155,7 @@ function updateClasses(){
   updateChips(chipCenter);
   updateAimLayer(center ? {r:center.r, c:center.c} : null, amMode, selDir);
   updateBombAimTag(bombCenter);
+  updateValkAimTag(vkCenter);
   updateLegend();
   updateItemUI();
 }
@@ -2977,6 +3176,26 @@ function updateBombAimTag(bc){
   aimTag.className = 'aimtag bomb';
   aimTag.textContent = '2×2 +' + efB.n + '칸 · 다시 탭!';
   aimTag.style.left = Math.max(56, Math.min(bw - 56, cx)) + 'px';
+  aimTag.style.top = Math.max(13, Math.min(bh - 13, cy)) + 'px';
+}
+
+/* golden preview tag over the valkyrie landing cell */
+function updateValkAimTag(vc){
+  if(!vc || !bd) return;
+  if(!aimTag){
+    aimTag = document.createElement('div');
+    aimTag.className = 'aimtag';
+    board.appendChild(aimTag);
+  }
+  var bw = board.clientWidth, bh = board.clientHeight;
+  var p0 = cellCenter(vc.r, vc.c);
+  var vo = valkyrieOutcome(bd, ME, vc.r, vc.c);
+  var n = vo.flips.length + vo.captured.length;
+  var cx = p0.x, cy = p0.y - p0.h * 0.96;
+  aimTag.style.display = '';
+  aimTag.className = 'aimtag valkyrie';
+  aimTag.textContent = '⚔️ ' + (n > 0 ? '+' + n + '칸 변환' : '착수') + ' · 다시 탭!';
+  aimTag.style.left = Math.max(64, Math.min(bw - 64, cx)) + 'px';
   aimTag.style.top = Math.max(13, Math.min(bh - 13, cy)) + 'px';
 }
 
@@ -3004,6 +3223,7 @@ function attackLine(who, res){
   var capTxt = (res.captured && res.captured.length) ? ' · ⭐+' + res.captured.length : '';
   if(res.kind === 'place') return who + ' ＋ ' + res.gain + capTxt;
   if(res.kind === 'bomb') return who + ' 💣 +' + res.gain + ((res.filled && res.filled.length) ? ' · +' + res.filled.length : '') + capTxt;
+  if(res.kind === 'valkyrie') return who + ' ⚔️ +' + res.gain + ((res.filled && res.filled.length) ? ' · +' + res.filled.length : '') + capTxt;
   if(res.kind === 'shark') return who + ' 🦈 ' + d.arrow + ' +' + res.gain + capTxt;
   var fills = (res.filled && res.filled.length) ? ' · +' + res.filled.length : '';
   return who + ' 🚀 ' + d.arrow + ' +' + res.gain + fills + capTxt;
@@ -3019,7 +3239,19 @@ function guideForTurn(){
   if(over || turn !== ME) return;
   statusEl.classList.remove('missile');
   statusEl.classList.remove('bomb');
+  statusEl.classList.remove('valkyrie');
   statusEl.classList.remove('blocked');
+  if(activeItem === 'valkyrie'){
+    statusEl.classList.add('valkyrie');
+    if(valkCell && (bd[valkCell.r][valkCell.c] === 0 || bd[valkCell.r][valkCell.c] === NEUT)){
+      var voG = valkyrieOutcome(bd, ME, valkCell.r, valkCell.c);
+      var nv = voG.flips.length + voG.captured.length;
+      setStatus('⚔️ ' + (nv > 0 ? '+' + nv + '칸 변환' : '착수') + ' · 다시 탭!', false, true);
+    }else{
+      setStatus('⚔️ 강림할 빈 칸 탭', false, false);
+    }
+    return;
+  }
   if(activeItem === 'bomb'){
     statusEl.classList.add('bomb');
     if(bombCell){
@@ -3068,8 +3300,9 @@ function guideForTurn(){
   }
   var bidG = blockedItemId();
   if(bidG){
-    setStatus(bidG === 'missile' ? '🚀 미사일!' : '💣 폭탄!', false, false);
+    setStatus(bidG === 'missile' ? '🚀 미사일!' : (bidG === 'valkyrie' ? '⚔️ 발키리!' : '💣 폭탄!'), false, false);
     statusEl.classList.add('blocked');
+    if(bidG === 'valkyrie') statusEl.classList.add('valkyrie');
     if(!blockedShown){ blockedShown = true; setTimeout(function(){ shakeItemBtn(bidG); }, 80); }
     return;
   }
@@ -3091,7 +3324,7 @@ function fit(){
   var cw = (bw - pad*2 - gap*(COLS-1)) / COLS;
   var ch = (bh - pad*2 - gap*(ROWS-1)) / ROWS;
   board.style.setProperty('--cs', Math.min(cw, ch) + 'px');
-  if(activeItem && (sharkCell || selected || bombCell)) updateClasses();
+  if(activeItem && (sharkCell || selected || bombCell || valkCell)) updateClasses();
   if(mode === 'stage' && bossPos) renderBoss();
 }
 
@@ -3140,6 +3373,12 @@ function showCombo(res, tr, tc){
   }else if(res.kind === 'bomb'){
     big = (total + filled + captured) >= 4 ? 'BOOM!!' : 'Boom!';
     bits.push('💣 폭탄');
+    if(filled) bits.push('+빈칸 ' + filled);
+    if(captured) bits.push('⭐ +' + captured);
+    bits.push('전염 ' + total);
+  }else if(res.kind === 'valkyrie'){
+    big = total >= 4 ? PRAISE[Math.min(PRAISE.length-1, total-3)] : (total >= 2 ? '전염 x' + total + '!' : (total === 1 ? '전염 x1!' : '강림!'));
+    bits.push('⚔️ 발키리');
     if(filled) bits.push('+빈칸 ' + filled);
     if(captured) bits.push('⭐ +' + captured);
     bits.push('전염 ' + total);
@@ -3263,6 +3502,8 @@ function miniPop(r, c, n, who){
 }
 function miniPopXY(x, y, n, who){
   if(!n) return;
+  /* the player's own 2+ capture shows the bigger tier badge (+2! / +3 굿! / 대박!) instead of a duplicate popup */
+  if(who === ME && n >= 2) return;
   var el = document.createElement('div');
   el.className = 'minipop' + (who === AI ? ' ai' : '');
   el.textContent = '+' + n + ' 전염!';
@@ -3595,6 +3836,267 @@ function bombAttack(a, res, who, done){
   }, BOOM_AT + 320);
 }
 
+/*
+  Valkyrie item: the golden winged helm descends from above onto the chosen cell (halo, gold+sky
+  rings, feathers), the player's jelly lands there, then every opponent / golden jelly in the
+  8 cells around it ripples to blue. done() runs when the wave settles (commitMove does the rest).
+*/
+var VK_SPLASH = ['#FFFFFF','#FFF3B0','#FFD34E','#BFE4FF','#7CC8FF'];
+function valkyrieAttack(a, res, who, done){
+  var myToken = gameToken;
+  var p0 = cellCenter(a.r, a.c);
+  var cs = p0.w;
+  var ringCls = who === ME ? 'me' : 'ai';
+  var LAND = REDUCE_MOTION ? 0 : 330;
+  var keys = (res.flipped || []).concat(res.captured || []).filter(function(k){ return k !== a.r*COLS + a.c; });
+
+  /* halo + rings at the landing cell */
+  if(!REDUCE_MOTION){
+    var halo = document.createElement('div');
+    halo.className = 'valkhalo';
+    var hsz = Math.round(cs * 3.4);
+    halo.style.width = hsz + 'px'; halo.style.height = hsz + 'px';
+    halo.style.left = p0.x + 'px'; halo.style.top = p0.y + 'px';
+    board.appendChild(halo);
+    setTimeout(function(){ if(halo.parentNode) halo.remove(); }, 700);
+    for(var ri=0;ri<2;ri++){
+      (function(idx){
+        var rg = document.createElement('div');
+        rg.className = 'valkring' + (idx ? ' sky' : '');
+        var rsz = Math.round(cs * (idx ? 2.5 : 2.1));
+        rg.style.width = rsz + 'px'; rg.style.height = rsz + 'px';
+        rg.style.left = p0.x + 'px'; rg.style.top = p0.y + 'px';
+        board.appendChild(rg);
+        setTimeout(function(){ if(rg.parentNode) rg.remove(); }, 820 + idx * 100);
+      })(ri);
+    }
+    /* white-gold feathers scatter outward from the helm */
+    for(var fi=0;fi<8;fi++){
+      (function(idx){
+        var ft = document.createElement('div');
+        ft.className = 'valkfeather';
+        var ang = (Math.PI * 2 * idx / 8) + (Math.random() - .5) * .5;
+        var dist = cs * (.85 + Math.random() * .8);
+        ft.style.left = p0.x + 'px'; ft.style.top = p0.y + 'px';
+        ft.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+        ft.style.setProperty('--dy', (Math.sin(ang) * dist - cs * .3).toFixed(1) + 'px');
+        ft.style.setProperty('--rot', Math.round((Math.random() * 220 - 110)) + 'deg');
+        ft.style.animationDelay = (60 + idx * 26) + 'ms';
+        board.appendChild(ft);
+        setTimeout(function(){ if(ft.parentNode) ft.remove(); }, 1100);
+      })(fi);
+    }
+  }
+
+  /* the 3D helm drops in from above the cell, squashes on landing, then floats away */
+  var el = document.createElement('div');
+  el.className = 'valkdrop';
+  var sz = Math.round(cs * 1.62);
+  el.style.width = sz + 'px'; el.style.height = sz + 'px';
+  el.style.left = p0.x + 'px'; el.style.top = p0.y + 'px';
+  el.innerHTML = '<img src="' + SPRITES.valkyrie + '" width="128" height="128" alt="" decoding="async" draggable="false">';
+  board.appendChild(el);
+  if(REDUCE_MOTION){
+    el.remove();
+  }else if(el.animate){
+    try{
+      var base = 'translate(-50%,-50%)';
+      el.animate([
+        { opacity: 0, transform: base + ' translateY(' + (-Math.round(cs * 1.8)) + 'px) scale(.5) rotate(-14deg)' },
+        { opacity: 1, offset: .28, transform: base + ' translateY(' + (-Math.round(cs * .55)) + 'px) scale(1.1) rotate(-4deg)' },
+        { opacity: 1, offset: .74, transform: base + ' translateY(0) scale(1.24,.8) rotate(2deg)' },
+        { opacity: 1, offset: .86, transform: base + ' translateY(-3%) scale(.96,1.08) rotate(-1deg)' },
+        { opacity: 1, offset: 1, transform: base + ' translateY(0) scale(1) rotate(0)' }
+      ], { duration: LAND + 60, easing: 'cubic-bezier(.3,1.12,.45,1)', fill: 'both' });
+      el.animate([
+        { opacity: 1, transform: base + ' translateY(0) scale(1)' },
+        { opacity: 0, transform: base + ' translateY(' + (-Math.round(cs * .55)) + 'px) scale(1.22)' }
+      ], { duration: 300, delay: LAND + 260, easing: 'ease-out', fill: 'both' });
+    }catch(err){}
+  }
+  sfx.copy();
+
+  setTimeout(function(){
+    if(myToken !== gameToken){ if(el.parentNode) el.remove(); return; }
+    if(el.parentNode) el.remove();
+    /* landing: the placed jelly + gold halo pop */
+    var wasGold = (bd[a.r][a.c] === NEUT);
+    placeCellVisual(who, a.r, a.c);
+    bd[a.r][a.c] = who;
+    burst(a.r, a.c, true);
+    if(wasGold) sfx.capture();
+    if(!REDUCE_MOTION) boardShakeTier(2);
+    var baseDelay = REDUCE_MOTION ? 0 : 70;
+    var stepMs = REDUCE_MOTION ? 0 : 46;
+    for(var q=0;q<keys.length;q++){
+      (function(k, idx){
+        var rr = (k/COLS)|0, cc = k%COLS;
+        setTimeout(function(){
+          if(myToken !== gameToken) return;
+          var g = (bd[rr][cc] === NEUT);
+          biteRing(rr, cc, 'vk');
+          splash(rr, cc, true, VK_SPLASH);
+          flipCellVisual(rr, cc, who);
+          bd[rr][cc] = who;
+          burst(rr, cc, false);
+          if(g) sfx.capture(); else sfx.flip(1);
+        }, baseDelay + idx * stepMs);
+      })(keys[q], q);
+    }
+    setTimeout(function(){
+      if(myToken !== gameToken) return;
+      done();
+    }, baseDelay + keys.length * stepMs + (REDUCE_MOTION ? 0 : 150));
+  }, LAND);
+}
+
+/* ── capture size tiers: how many opponent jellies one move flipped → 4 distinct feel steps ──
+   1: 톡! (thin pop) · 2: 팡팡! (sky ring + 7 droplets + "+2!") · 3: 쾅! (2 rings + sparks + shake-sm + "+3 굿!")
+   4+: 대박 폭발! (center "+N 대박! / 초대박!" banner + strong shake-lg + radial gold sparks/confetti + chord) */
+var GAIN_FX_COLORS = ['#FFE066','#FFD34E','#FFC02E','#FFF6C8','#7CC8FF','#BFE4FF','#FFFFFF','#FF8FB0'];
+function boardShakeTier(tier){
+  if(!board || REDUCE_MOTION) return;
+  var cls = tier >= 4 ? 'shake-lg' : (tier === 3 ? 'shake-sm' : '');
+  if(!cls) return;
+  board.classList.remove('shake-sm', 'shake-lg');
+  void board.offsetWidth;
+  board.classList.add(cls);
+  if(board._shakeT2) clearTimeout(board._shakeT2);
+  board._shakeT2 = setTimeout(function(){ board.classList.remove('shake-sm', 'shake-lg'); }, tier >= 4 ? 620 : 340);
+}
+function gainAnchorOf(res){
+  if(res.kind === 'bomb'){
+    var p1 = cellCenter(res.r, res.c), p2 = cellCenter(Math.min(ROWS-1, res.r+1), Math.min(COLS-1, res.c+1));
+    return {x:(p1.x + p2.x)/2, y:(p1.y + p2.y)/2, w:p1.w, h:p1.h};
+  }
+  var p = cellCenter(res.r, res.c);
+  return {x:p.x, y:p.y, w:p.w, h:p.h};
+}
+function playGainTierFx(res, who){
+  if(who !== ME || !res || !board || !(res.gain > 0)) return;
+  var n = res.gain;
+  var tier = n >= 4 ? 4 : n;
+  var token = gameToken;
+  var a = gainAnchorOf(res);
+  var cs = a.w;
+  var bR = board.getBoundingClientRect();
+  var cx = board.clientWidth / 2, cy = board.clientHeight / 2;
+  var badgeCols = ['#FFD34E','#7CC8FF','#FF8FB0','#FFFFFF','#FFE98A','#65D6B2'];
+
+  function ring(x, y, cls, size, delay){
+    var el = document.createElement('div');
+    el.className = 'gfx-ring ' + cls;
+    el.style.left = x + 'px'; el.style.top = y + 'px';
+    el.style.width = size + 'px'; el.style.height = size + 'px';
+    if(delay) el.style.animationDelay = delay + 'ms';
+    board.appendChild(el);
+    setTimeout(function(){ if(el.parentNode) el.remove(); }, 960 + (delay || 0));
+  }
+  function droplets(x, y, cnt, spread){
+    for(var i=0;i<cnt;i++){
+      (function(idx){
+        var d = document.createElement('div');
+        d.className = 'gfx-drop';
+        var ang = (Math.PI * 2 * idx / cnt) + (Math.random() - .5) * .5;
+        var dist = (cs * .62 + Math.random() * cs * .55) * spread;
+        var sz = 4 + Math.random() * 4;
+        d.style.width = sz + 'px'; d.style.height = sz + 'px';
+        d.style.left = (x - sz/2) + 'px'; d.style.top = (y - sz/2) + 'px';
+        d.style.background = ['#FFFFFF','#BFE4FF','#7CC8FF','#FFE066','#FFF3B0'][idx % 5];
+        d.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+        d.style.setProperty('--dy', (Math.sin(ang) * dist).toFixed(1) + 'px');
+        board.appendChild(d);
+        setTimeout(function(){ if(d.parentNode) d.remove(); }, 560);
+      })(i);
+    }
+  }
+  function sparks(x, y, cnt, spread, speed){
+    for(var i=0;i<cnt;i++){
+      (function(idx){
+        var s = document.createElement('div');
+        s.className = 'gfx-spark';
+        var ang = (Math.PI * 2 * idx / cnt) + (Math.random() - .5) * .35;
+        var dist = (cs * .9 + Math.random() * cs * 1.0) * spread;
+        var sz = 5 + Math.random() * 5;
+        s.style.width = sz + 'px'; s.style.height = sz + 'px';
+        s.style.left = (x - sz/2) + 'px'; s.style.top = (y - sz/2) + 'px';
+        s.style.background = ['#FFD34E','#FFFFFF','#7CC8FF','#FFF3B0','#FFC02E'][idx % 5];
+        s.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+        s.style.setProperty('--dy', (Math.sin(ang) * dist).toFixed(1) + 'px');
+        s.style.setProperty('--rot', Math.round((Math.random() * 180 + 40)) + 'deg');
+        s.style.animationDuration = (0.56 * (speed || 1)) + 's';
+        board.appendChild(s);
+        setTimeout(function(){ if(s.parentNode) s.remove(); }, 760);
+      })(i);
+    }
+  }
+  function confetti(x, y, cnt){
+    for(var i=0;i<cnt;i++){
+      (function(idx){
+        var c = document.createElement('div');
+        c.className = 'gfx-confetti';
+        var ang = (Math.PI * 2 * idx / cnt) + (Math.random() - .5) * .4;
+        var dist = cs * (1.15 + Math.random() * 1.5);
+        var w = 5 + Math.random() * 4, h = 8 + Math.random() * 6;
+        c.style.width = w + 'px'; c.style.height = h + 'px';
+        c.style.left = x + 'px'; c.style.top = y + 'px';
+        c.style.background = badgeCols[idx % badgeCols.length];
+        c.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+        c.style.setProperty('--dy', (Math.sin(ang) * dist + cs * .35).toFixed(1) + 'px');
+        c.style.setProperty('--rot', Math.round((Math.random() * 520 - 260)) + 'deg');
+        c.style.animationDelay = (Math.random() * 70) + 'ms';
+        board.appendChild(c);
+        setTimeout(function(){ if(c.parentNode) c.remove(); }, 1080);
+      })(i);
+    }
+  }
+  function badge(text, x, y, cls, fallbackMs){
+    var b = document.createElement('div');
+    b.className = 'gfx-badge ' + cls;
+    b.textContent = text;
+    b.style.left = x + 'px'; b.style.top = y + 'px';
+    board.appendChild(b);
+    setTimeout(function(){ if(b.parentNode) b.remove(); }, fallbackMs || 1000);
+  }
+
+  if(tier === 1){
+    if(REDUCE_MOTION) return;
+    ring(a.x, a.y, 't1', Math.round(cs * 0.95), 0);
+  }else if(tier === 2){
+    if(REDUCE_MOTION){ badge('+' + n + '!', a.x, a.y - cs*.5, 'pop', 900); return; }
+    ring(a.x, a.y, 't2', Math.round(cs * 1.5), 0);
+    droplets(a.x, a.y, 7, 1);
+    badge('+' + n + '!', a.x, a.y - cs * 1.12, 'pop');
+  }else if(tier === 3){
+    if(REDUCE_MOTION){ badge('+' + n + ' 굿!', a.x, a.y - cs*1.2, 'good', 1000); return; }
+    ring(a.x, a.y, 't3', Math.round(cs * 1.25), 0);
+    ring(a.x, a.y, 't3b', Math.round(cs * 1.95), 70);
+    sparks(a.x, a.y, 10, 0.9, 1);
+    ring(a.x, a.y, 't3', Math.round(cs * 1.7), 130);
+    boardShakeTier(3);
+    badge('+' + n + ' 굿!', a.x, a.y - cs * 1.28, 'good');
+  }else{
+    /* 4+ : 대박 폭발 — big gold/sky impact banner at the board centre (nudged up so a
+       gauge reward banner popping at the exact centre 0.44s later never covers it) */
+    var jy = cy - board.clientHeight * 0.13;
+    var jp = document.createElement('div');
+    jp.className = 'gfx-jackpot' + (n >= 6 ? ' super' : '');
+    jp.textContent = (n >= 6 ? '+' + n + ' 초대박!' : '+' + n + ' 대박!');
+    jp.style.left = cx + 'px'; jp.style.top = jy + 'px';
+    board.appendChild(jp);
+    setTimeout(function(){ if(jp.parentNode) jp.remove(); }, 1500);
+    if(REDUCE_MOTION) return;
+    ring(cx, cy, 't4', Math.round(cs * 3.1), 0);
+    ring(cx, cy, 't4b', Math.round(cs * 4.1), 110);
+    ring(cx, cy, 't4', Math.round(cs * 2.2), 60);
+    sparks(cx, cy, 20, 1.15, 1.15);
+    sparks(a.x, a.y, 8, 0.8, 1);
+    confetti(cx, cy, 26);
+    droplets(a.x, a.y, 8, 1.1);
+    boardShakeTier(4);
+  }
+}
+
 function toast(txt, gold){
   toastEl.textContent = txt;
   toastEl.classList.toggle('gold', !!gold);
@@ -3843,9 +4345,9 @@ function startAutoFinish(){
 }
 
 function clearBoardVisuals(){
-  var junk = board.querySelectorAll('.rush,.spark,.drop,.bitering,.flamep,.combo,.spray,.shock,.minipop,.bombdrop,.bombflash');
+  var junk = board.querySelectorAll('.rush,.spark,.drop,.bitering,.flamep,.combo,.spray,.shock,.minipop,.bombdrop,.bombflash,.valkdrop,.valkhalo,.valkring,.valkfeather,.gfx-ring,.gfx-drop,.gfx-spark,.gfx-confetti,.gfx-badge,.gfx-jackpot');
   for(var q=0;q<junk.length;q++) junk[q].remove();
-  board.classList.remove('shake-fx');
+  board.classList.remove('shake-fx','shake-sm','shake-lg');
   if(chipsEl){ chipsEl.hidden = true; chipsEl.innerHTML = ''; }
   if(aimSvg) aimSvg.innerHTML = '';
   if(aimTag) aimTag.style.display = 'none';
@@ -3855,7 +4357,7 @@ function clearBoardVisuals(){
     var pg = cell.querySelector('.pjelly'); if(pg) pg.remove();
     var bg = cell.querySelector('.pvbadge'); if(bg) bg.remove();
     var ar = cell.querySelector('.barrow'); if(ar) ar.remove();
-    cell.classList.remove('ai-src','ai-dst','sp-center','pvc','sp-mark','sp-missile','shot-center','shootable','last','tapcopy','tapgold','willflip','aim-sh','aim-mi','aim-bomb','aim-fill','aim-path-sh','aim-path-mi','wall','struck','boom','bombhit');
+    cell.classList.remove('ai-src','ai-dst','sp-center','pvc','sp-mark','sp-missile','shot-center','shootable','last','tapcopy','tapgold','willflip','aim-sh','aim-mi','aim-bomb','aim-fill','aim-path-sh','aim-path-mi','wall','struck','boom','bombhit','vktarget','vk-center','aim-vk');
   }
   if(bossEl && bossEl.parentNode) bossEl.parentNode.removeChild(bossEl);
   bossEl = null;
@@ -3868,18 +4370,19 @@ function newGame(){
   mode = 'vs';
   stageCfg = null; stageNo = 0; stageRule = null; ruleRevealed = true;
   bossPos = null; skillCd = 0; moveLimit = 0; stageLastResult = null;
-  itemsEnabled = {shark:true, missile:true, bomb:false};
+  itemsEnabled = {shark:true, missile:true, bomb:false, valkyrie:false};
   gameToken++;
   resetItems();
   bd = placeStart();                  /* 2 mine + 3 theirs, spread inside d~f / 4~6 */
 
   scMe = 0; scAi = 0; moves = 0;
   turn = ME; over = false; busy = false; lastMove = null;
-  sharkCell = null; selected = null; previewDir = null; activeItem = null; bombCell = null;
+  sharkCell = null; selected = null; previewDir = null; activeItem = null; bombCell = null; valkCell = null;
   blockedShown = false;
-  statusEl.classList.remove('blocked', 'bomb');
+  statusEl.classList.remove('blocked', 'bomb', 'valkyrie');
   if(itemBtn.missile) itemBtn.missile.classList.remove('hintshake');
   if(itemBtn.bomb) itemBtn.bomb.classList.remove('hintshake');
+  if(itemBtn.valkyrie) itemBtn.valkyrie.classList.remove('hintshake');
   closeSheet();
   clearBoardVisuals();
   chargeStart(ME);                    /* my 1st turn (turnNo 1) */
@@ -3911,6 +4414,20 @@ function onCellTap(r,c){
     }
     if(bombCell && bombCell.r === actB.r && bombCell.c === actB.c){ play(actB); return; }
     bombCell = {r:actB.r, c:actB.c};
+    sfx.sel();
+    updateClasses(); guideForTurn();
+    return;
+  }
+
+  /* ⚔️ valkyrie item ON: tap ANY playable empty / golden cell → preview the 8-around wave; tap again → descend */
+  if(activeItem === 'valkyrie'){
+    var actV = valkyrieActionAt(bd, ME, r, c);
+    if(!actV){
+      sfx.nope(); toast('⚔️ 빈 칸 탭');
+      return;
+    }
+    if(valkCell && valkCell.r === actV.r && valkCell.c === actV.c){ play(actV); return; }
+    valkCell = {r:actV.r, c:actV.c};
     sfx.sel();
     updateClasses(); guideForTurn();
     return;
@@ -3967,21 +4484,28 @@ function onCellTap(r,c){
   if(isBlockedNow()){
     var bidNow = blockedItemId();
     if(bidNow === 'missile' && v === ME && hasShootDir(r, c)){
-      activeItem = 'missile'; selected = {r:r, c:c}; previewDir = null; sharkCell = null; bombCell = null;
+      activeItem = 'missile'; selected = {r:r, c:c}; previewDir = null; sharkCell = null; bombCell = null; valkCell = null;
+      sfx.sel(); updateClasses(); guideForTurn();
+      return;
+    }
+    if(bidNow === 'valkyrie'){
+      activeItem = 'valkyrie'; valkCell = null; selected = null; previewDir = null; sharkCell = null; bombCell = null;
+      var actBlkV = valkyrieActionAt(bd, ME, r, c);
+      if(actBlkV) valkCell = {r:actBlkV.r, c:actBlkV.c};
       sfx.sel(); updateClasses(); guideForTurn();
       return;
     }
     if(bidNow === 'bomb'){
-      activeItem = 'bomb'; bombCell = null; selected = null; previewDir = null; sharkCell = null;
+      activeItem = 'bomb'; bombCell = null; selected = null; previewDir = null; sharkCell = null; valkCell = null;
       var actBlk = bombActionAt(bd, ME, r, c);
       if(actBlk) bombCell = {r:actBlk.r, c:actBlk.c};
       sfx.sel(); updateClasses(); guideForTurn();
       return;
     }
     sfx.nope();
-    if(v === ME) toast('🚀 다른 젤리 탭');
-    else toast('🚀 미사일!');
-    shakeMissileBtn();
+    if(bidNow === 'missile'){ if(v === ME) toast('🚀 다른 젤리 탭'); else toast('🚀 미사일!'); shakeMissileBtn(); }
+    else if(bidNow === 'valkyrie'){ toast('⚔️ 발키리! 빈 칸 탭'); shakeItemBtn('valkyrie'); }
+    else { toast('💣 폭탄!'); shakeItemBtn('bomb'); }
     return;
   }
 
@@ -4050,19 +4574,25 @@ function animKeysOf(res){
 function play(a){
   var res = applyAction(bd, a);
   if(!res) return;
-  sharkCell = null; selected = null; previewDir = null; bombCell = null;
+  sharkCell = null; selected = null; previewDir = null; bombCell = null; valkCell = null;
   activeItem = null;
   if(a.kind === 'place'){
     commitMove(a, res, ME);
     return;
   }
-  /* lock input, clear the live preview marks, then launch the shark / missile / bomb */
+  /* lock input, clear the live preview marks, then launch the shark / missile / bomb / valkyrie */
   busy = true;
   updateClasses();
   if(a.kind === 'bomb'){
     setStatus('💣 팡!', false, true);
     statusEl.classList.add('bomb');
     bombAttack(a, res, ME, function(){ commitMove(a, res, ME); });
+    return;
+  }
+  if(a.kind === 'valkyrie'){
+    setStatus('⚔️ 강림!', false, true);
+    statusEl.classList.add('valkyrie');
+    valkyrieAttack(a, res, ME, function(){ commitMove(a, res, ME); });
     return;
   }
   var d = ATK_BY_ID[a.dir];
@@ -4092,10 +4622,15 @@ function commitMove(a, res, who){
     showCombo(res, res.r, res.c);
     playInfectFx(res, who, delays);
   }else{
-    /* shark / missile / bomb: flips were already animated cell by cell during the attack animation */
+    /* shark / missile / bomb / valkyrie: flips were already animated cell by cell during the attack animation */
     render(animKeysOf(res));
     flashHits(res, res.r, res.c);
     showCombo(res, res.r, res.c);
+  }
+  /* capture size feel: 1칸 톡! / 2칸 팡팡! / 3칸 쾅! / 4칸+ 대박! (player moves only) */
+  if(who === ME && res.gain > 0){
+    playGainTierFx(res, ME);
+    if(sfx.gainTier) sfx.gainTier(res.gain);
   }
   setLast(attackLine(who === ME ? '나' : 'AI', res));
   if(sv.revived) reviveNote(sv.revived, who, false);
@@ -4120,7 +4655,7 @@ function commitMove(a, res, who){
 }
 
 function advanceTurn(){
-  activeItem = null; sharkCell = null; selected = null; previewDir = null; bombCell = null;
+  activeItem = null; sharkCell = null; selected = null; previewDir = null; bombCell = null; valkCell = null;
   var next  = other(turn);
   /* count the item charge next receives at the start of its turn: blocked with 0 + cells is fine
      as long as a missile (already held or charged now) can break through — never pass/end it */
@@ -4168,7 +4703,7 @@ function finish(){
   cancelAutoFinish();
   clearResultPresentation();
   over = true; busy = true;
-  sharkCell = null; selected = null; previewDir = null; activeItem = null; bombCell = null;
+  sharkCell = null; selected = null; previewDir = null; activeItem = null; bombCell = null; valkCell = null;
   updateClasses();
   statusEl.classList.remove('pv');
   if(toastEl) toastEl.classList.remove('show');
@@ -4188,7 +4723,7 @@ function showResult(){
              : (why === 'limit' ? MAX_MOVES + '수 종료' : ''));
   var sub = (whyTxt ? whyTxt + ' · ' : '') + moves + '수 · 보드 ' + count(bd,ME) + ':' + count(bd,AI);
 
-  var rr = '<div class="rr"><div class="rr-row">＋ 착수 · 🦈 상어 · 🚀 미사일 · 💣 폭탄</div></div>';
+  var rr = '<div class="rr"><div class="rr-row">＋ 착수 · 🦈 상어 · 🚀 미사일 · 💣 폭탄 · ⚔️ 발키리</div></div>';
 
   openSheet(
     '<div class="res-title ' + cls + '">' + title + '</div>'
@@ -4637,7 +5172,8 @@ function startStage(n){
   itemsEnabled = {
     shark: !!(cfg.items && cfg.items.indexOf('shark') >= 0),
     missile: !!(cfg.items && cfg.items.indexOf('missile') >= 0),
-    bomb: false
+    bomb: false,
+    valkyrie: false
   };
   stageRule = cfg.rule || null;
   ruleRevealed = !stageRule;
@@ -4648,7 +5184,7 @@ function startStage(n){
   }
   scMe = 0; scAi = 0; moves = 0;
   turn = ME; over = false; busy = false; lastMove = null;
-  sharkCell = null; selected = null; previewDir = null; activeItem = null; bombCell = null;
+  sharkCell = null; selected = null; previewDir = null; activeItem = null; bombCell = null; valkCell = null;
   blockedShown = false;
   stageLastResult = null;
   moveLimit = cfg.goal.turns * 2;
@@ -4664,9 +5200,10 @@ function startStage(n){
   if(bs0 && ps.boss){ bossPos = {r: ps.boss[0], c: ps.boss[1]}; bd[bossPos.r][bossPos.c] = BOSS; }
   var nk = ps.neut || [];
   for(var qn=0; qn<nk.length; qn++) bd[nk[qn][0]][nk[qn][1]] = NEUT;     /* ⭐ neutral golden jellies */
-  statusEl.classList.remove('blocked','missile','bomb');
+  statusEl.classList.remove('blocked','missile','bomb','valkyrie');
   if(itemBtn.missile) itemBtn.missile.classList.remove('hintshake');
   if(itemBtn.bomb) itemBtn.bomb.classList.remove('hintshake');
+  if(itemBtn.valkyrie) itemBtn.valkyrie.classList.remove('hintshake');
   clearBoardVisuals();
   closeSheet();
   chargeStart(ME);
@@ -4693,10 +5230,11 @@ function syncModeUI(){
   }
   if(stageBar) stageBar.hidden = !isStage;
   if(diffEl) diffEl.hidden = isStage;
-  /* 상어·미사일·폭탄 버튼은 모든 스테이지·1:1에서 항상 노출 (미보유는 ×0 흐림) */
+  /* 상어·미사일·폭탄·발키리 버튼은 모든 스테이지·1:1에서 항상 노출 (미보유는 ×0 흐림) */
   if(itemBtn.shark) itemBtn.shark.hidden = false;
   if(itemBtn.missile) itemBtn.missile.hidden = false;
   if(itemBtn.bomb) itemBtn.bomb.hidden = false;
+  if(itemBtn.valkyrie) itemBtn.valkyrie.hidden = false;
   if(itemsEl) itemsEl.hidden = false;
   if(subTitle) subTitle.textContent = isStage ? '100스테이지' : '1:1 대전';
   updateBossCard();
@@ -4753,7 +5291,7 @@ function finishStage(){
     r = {win: g.type === 'cells' ? count(bd, ME) >= g.cells : (scMe > scAi), why:'limit'};
   }
   over = true; busy = true;
-  sharkCell = null; selected = null; previewDir = null; activeItem = null; bombCell = null;
+  sharkCell = null; selected = null; previewDir = null; activeItem = null; bombCell = null; valkCell = null;
   var stars = 0;
   if(r.win){ stars = calcStars(stageCfg, r); saveStageClear(stageNo, stars); }
   r.stars = stars;
@@ -4929,6 +5467,7 @@ function openRules(){
     ['🦈', '상어', '3턴 충전 · 2탭 발사'],
     ['🚀', '미사일', '5턴 충전 · 끝까지'],
     ['💣', '폭탄', '2×2 다 내 꺼'],
+    ['⚔️', '발키리', '아무 빈 칸+주위 8칸'],
     ['⚡', '게이지', '5개 뒤집으면 🎁 랜덤 아이템'],
     ['⭐', '황금 젤리', '옆에 놓거나 그 칸에 착수해 흡수'],
     ['👑', '보스', '못 바꿈 · 점수로'],
