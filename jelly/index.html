@@ -159,6 +159,11 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .banner.valkyrie.blocked{background:linear-gradient(180deg,#FFFBE6,#FFE9A6);
   box-shadow:0 2px 0 #E8B74A,0 6px 14px -10px rgba(224,150,20,.65),inset 0 1px 0 #FFF}
 .banner.valkyrie.blocked .dot{background:#F5A91E;box-shadow:0 0 0 2px rgba(245,169,30,.32)}
+/* AI 고립 → 돌파 아이템 지원: 상단 상태 배너가 금빛으로 번쩍인다 */
+.banner.rescue{background:linear-gradient(180deg,#FFFDF2,#FFE9B8);
+  box-shadow:0 2px 0 #E8B74A,0 6px 14px -10px rgba(224,150,20,.65),inset 0 1px 0 #FFF}
+.banner.rescue .dot{background:#F5A91E;box-shadow:0 0 0 2px rgba(245,169,30,.34)}
+.banner.rescue #statusText{color:#8A3B00}
 #lastText{flex:0 1 auto;max-width:46%;font-size:10.5px;font-weight:800;color:#7A6B58;line-height:1.25;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
 #lastText b{color:#5E3A72}
@@ -1985,6 +1990,11 @@ var modeSnapshots = { stage: null, vs: null };
 var pendingModeSwitch = null, pendingModeSwitchTimer = null;
 var titleVisible = false;
 var autoFinish = null;
+/* 🛡️ AI 고립 지원: 빈칸이 남았는데 AI가 둘 곳이 0이면 상대(빨강)에게 돌파 아이템(발키리 우선)을
+   지급해 그 자리에서 쓰게 한다. 한 턴에 한 번, 한 판에 AI_RESCUE_MAX번까지. */
+var aiRescueCount = 0;
+var aiRescueLast = '';
+var AI_RESCUE_MAX = 3;
 var resultTimer = null;
 var resultBannerEl = null;
 var RESULT_BANNER_MS = 1050;
@@ -2112,6 +2122,7 @@ function resetItems(){
   flipGauge = 0; gaugeRewards = 0; lastRewardId = null; gaugeFlashUntil = 0;
   nMe = 0; nAi = 0;
   pendingRewardCount = {shark:0, missile:0, bomb:0, valkyrie:0};
+  aiRescueCount = 0; aiRescueLast = '';
   clearRewardFx();
 }
 function itemCountOf(p, id){ return itemCount[p] ? itemCount[p][id] : 0; }
@@ -3451,6 +3462,8 @@ function updateItemUI(){
     appEl.dataset.skillCd = String(skillCd);
     appEl.dataset.enabledShark = itemsEnabled.shark ? '1' : '0';
     appEl.dataset.enabledMissile = itemsEnabled.missile ? '1' : '0';
+    appEl.dataset.aiRescue = String(aiRescueCount);
+    appEl.dataset.aiRescueItem = aiRescueLast || '';
   }
 }
 
@@ -3863,6 +3876,7 @@ function guideForTurn(){
   statusEl.classList.remove('bomb');
   statusEl.classList.remove('valkyrie');
   statusEl.classList.remove('blocked');
+  statusEl.classList.remove('rescue');
   if(activeItem === 'valkyrie'){
     statusEl.classList.add('valkyrie');
     if(valkCell && (bd[valkCell.r][valkCell.c] === 0 || bd[valkCell.r][valkCell.c] === NEUT)){
@@ -5139,7 +5153,7 @@ function startAutoFinish(opt){
   autoFinish = {token: gameToken, timer: null, steps: 0, ignoreItems: !!(opt && opt.ignoreItems)};
   if(appEl) appEl.dataset.autoFinish = '1';
   updateClasses();
-  statusEl.classList.remove('pv', 'blocked', 'missile', 'bomb');
+  statusEl.classList.remove('pv', 'blocked', 'missile', 'bomb', 'rescue');
   setStatus('✨ 자동 마무리…', true, false);
   autoFinish.timer = setTimeout(autoFinishStep, 110);
 }
@@ -5259,7 +5273,7 @@ function newGame(){
   turn = ME; over = false; busy = false; lastMove = null;
   sharkCell = null; selected = null; previewDir = null; activeItem = null; bombCell = null; valkCell = null;
   blockedShown = false;
-  statusEl.classList.remove('blocked', 'bomb', 'valkyrie');
+  statusEl.classList.remove('blocked', 'bomb', 'valkyrie', 'rescue');
   if(itemBtn.missile) itemBtn.missile.classList.remove('hintshake');
   if(itemBtn.bomb) itemBtn.bomb.classList.remove('hintshake');
   if(itemBtn.valkyrie) itemBtn.valkyrie.classList.remove('hintshake');
@@ -5564,6 +5578,87 @@ function commitMove(a, res, who){
   advanceTurn();
 }
 
+/* ─────────────────────────── 🛡️ AI 고립 지원 (발키리 우선) ─────────────────────────── */
+/* AI가 ＋칸이 하나도 없어(완전 포위) 착수·상어·미사일 어느 것도 못 쓸 때, 보드에 빈칸/황금칸이
+   남아 있고 양쪽 젤리가 살아 있으면 상대(빨강)에게 돌파 아이템을 지급해 그 자리에서 쓰게 한다.
+   대표 구원 아이템은 ⚔️ 발키리 — ＋칸 조건 없이 아무 빈칸/황금칸에나 내려앉아 주위 8칸을 빨강으로
+   바꾸므로 완전 포위를 한 번에 뚫는다. 발키리로 판이 살아나지 않는 예외에서만 💣 폭탄으로 폴백.
+   보드 가득·전멸·수 상한은 endReason/stageCheck가 먼저 끝내므로 여기까지 오지 않는다. */
+function aiBestValkyrieCell(b, p){
+  var best = null, bestS = -1e18;
+  for(var r=0;r<ROWS;r++) for(var c=0;c<COLS;c++){
+    if(b[r][c] !== 0 && b[r][c] !== NEUT) continue;
+    var o = valkyrieOutcome(b, p, r, c);
+    var open = 0;
+    for(var d=0;d<DIRS.length;d++){
+      var rr = r + DIRS[d][0], cc = c + DIRS[d][1];
+      if(inB(rr,cc) && b[rr][cc] === 0) open++;
+    }
+    /* 상대(파랑)를 많이 뒤집을수록, 황금을 먹을수록, 내려앉은 자리 주변에 빈칸(다음 ＋칸)이 많을수록 좋다 */
+    var s = o.flips.length*100 + o.captured.length*45 + open*4 + 6;
+    if(s > bestS){ bestS = s; best = {r:r, c:c, flips:o.flips.length, captured:o.captured.length, open:open}; }
+  }
+  if(!best) return null;
+  /* 실제로 판이 살아나는지: 파랑/황금을 바꾸거나, 새 빨강 젤리 옆에 빈칸(다음 ＋칸)이 생겨야 한다 */
+  return (best.flips + best.captured > 0 || best.open > 0) ? best : null;
+}
+function aiBestBombCell(b, p){
+  var best = null, bestS = 0;
+  for(var r=0; r<=ROWS-2; r++) for(var c=0; c<=COLS-2; c++){
+    var o = bombOutcome(b, p, r, c);
+    if(o.flips.length + o.captured.length + o.fills.length === 0) continue;
+    var s = o.flips.length*100 + o.captured.length*40 + o.fills.length*10;
+    if(s > bestS){ bestS = s; best = {r:r, c:c}; }
+  }
+  return best;
+}
+function pickAiRescueAction(b, p){
+  if(!b || over || p !== AI) return null;
+  if(pvpOn()) return null;                                         /* online PvP untouched */
+  if(tutOn()) return null;                                         /* scripted tutorial untouched */
+  if(aiRescueCount >= AI_RESCUE_MAX) return null;                  /* 안전 상한 → 기존 패스 규칙 */
+  if(mode === 'stage' && !stageCfg) return null;
+  if(count(b, p) <= 0 || count(b, other(p)) <= 0) return null;     /* 전멸 → 정상 종료 */
+  if(isFull(b)) return null;                                       /* 보드 가득 → 정상 종료 */
+  if(legalPlacements(b, p).length > 0) return null;                /* 고립이 아님 */
+  var vc = aiBestValkyrieCell(b, p);
+  if(vc) return {kind:'valkyrie', p:p, r:vc.r, c:vc.c, dir:null};
+  var bc = aiBestBombCell(b, p);
+  if(bc) return {kind:'bomb', p:p, r:bc.r, c:bc.c, dir:null};
+  return null;
+}
+function startAiRescue(a){
+  if(!a || over || !bd) return;
+  var token = gameToken;
+  var kind = a.kind;
+  if(kind !== 'valkyrie' && kind !== 'bomb') return;
+  itemCount[AI][kind] = itemCountOf(AI, kind) + 1;     /* 🛡️ 상대에게 돌파 아이템 지급 */
+  var res = applyAction(bd, a);
+  if(!res){                                            /* safety: nothing changed → 지급 취소하고 평소대로 */
+    if(itemCount[AI][kind] > 0) itemCount[AI][kind]--;
+    busy = false;
+    advanceTurn();
+    return;
+  }
+  aiRescueCount++;
+  aiRescueLast = kind;
+  busy = true;
+  updateClasses();
+  statusEl.classList.remove('missile', 'bomb', 'valkyrie', 'blocked', 'pv');
+  setStatus(kind === 'valkyrie' ? '상대 고립! ⚔️ 발키리 지원' : '상대 고립! 💣 폭탄 지원', true, false);
+  statusEl.classList.add('rescue');
+  if(kind === 'valkyrie') statusEl.classList.add('valkyrie'); else statusEl.classList.add('bomb');
+  sfx.sel();
+  var done = function(){
+    if(token !== gameToken) return;
+    statusEl.classList.remove('rescue', 'valkyrie', 'bomb');
+    toast(kind === 'valkyrie' ? '⚔️ 빨강이 발키리로 돌파!' : '💣 빨강이 폭탄으로 돌파!', true);
+    commitMove(a, res, AI);
+  };
+  if(kind === 'valkyrie') valkyrieAttack(a, res, AI, done);
+  else bombAttack(a, res, AI, done);
+}
+
 function advanceTurn(){
   activeItem = null; sharkCell = null; selected = null; previewDir = null; bombCell = null; valkCell = null;
   if(pvpOn() && !pvp.ai){
@@ -5596,6 +5691,19 @@ function advanceTurn(){
     if(actionsAfterCharge(bd, other(next)).length === 0){
       if(mode === 'stage'){ finishStage(); } else { finish(); }
       return;
+    }
+    /* 🛡️ 상대 고립: AI 차례인데 ＋칸도 미사일도 없어 한 수도 둘 수 없고, 빈칸이 남은 채
+       양쪽 젤리가 모두 살아 있으면 → 상대(빨강)에게 돌파 아이템(발키리 우선)을 지급해
+       바로 쓰게 한다. 발동은 턴당 1회, 한 판 AI_RESCUE_MAX회까지. */
+    if(next === AI){
+      var rescueAct = pickAiRescueAction(bd, AI);
+      if(rescueAct){
+        turn = AI;
+        chargeStart(AI);            /* AI의 자기 턴 카운트 + 턴 충전은 평소대로 */
+        updateClasses();
+        startAiRescue(rescueAct);
+        return;
+      }
     }
     /* Player has no + cell and no immediate/pending missile, while AI can still place:
        cascade the remaining AI + placements quickly instead of passing turn after turn. */
@@ -6156,7 +6264,7 @@ function startStage(n){
   if(bs0 && ps.boss){ bossPos = {r: ps.boss[0], c: ps.boss[1]}; bd[bossPos.r][bossPos.c] = BOSS; }
   var nk = ps.neut || [];
   for(var qn=0; qn<nk.length; qn++) bd[nk[qn][0]][nk[qn][1]] = NEUT;     /* ⭐ neutral golden jellies */
-  statusEl.classList.remove('blocked','missile','bomb','valkyrie');
+  statusEl.classList.remove('blocked','missile','bomb','valkyrie','rescue');
   if(itemBtn.missile) itemBtn.missile.classList.remove('hintshake');
   if(itemBtn.bomb) itemBtn.bomb.classList.remove('hintshake');
   if(itemBtn.valkyrie) itemBtn.valkyrie.classList.remove('hintshake');
@@ -6534,7 +6642,8 @@ function takeModeSnapshot(){
     difficulty: difficulty,
     vsLevel: vsLevel,
     lastText: lastText ? lastText.innerHTML : '', lastWarn: lastText ? lastText.classList.contains('warn') : false,
-    blockedShown: !!blockedShown
+    blockedShown: !!blockedShown,
+    aiRescueCount: aiRescueCount, aiRescueLast: aiRescueLast
   };
 }
 function resetTransientForSwitch(){
@@ -6583,7 +6692,8 @@ function restoreModeSnapshot(snap){
   updateVsLevelUI();
   if(diffEl) Array.prototype.forEach.call(diffEl.children, function(x){ x.classList.toggle('on', x.dataset.d === difficulty); });
   blockedShown = !!snap.blockedShown;
-  statusEl.classList.remove('pv', 'blocked', 'missile', 'bomb', 'valkyrie');
+  aiRescueCount = snap.aiRescueCount || 0; aiRescueLast = snap.aiRescueLast || '';
+  statusEl.classList.remove('pv', 'blocked', 'missile', 'bomb', 'valkyrie', 'rescue');
   for(var k4 in itemBtn){ if(itemBtn[k4]) itemBtn[k4].classList.remove('on', 'hintshake', 'receiving'); }
   clearBoardVisuals();
   syncModeUI();
