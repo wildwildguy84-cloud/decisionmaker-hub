@@ -1464,6 +1464,176 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   background:linear-gradient(180deg,#6BC4FF,#1E7FE8);box-shadow:0 3px 0 #1660B8}
 .pvp-delta.down{background:linear-gradient(180deg,#FF8FAE,#E02355);box-shadow:0 3px 0 #A81B42}
 .pvp-record{margin:5px 0 2px;text-align:center;font-size:10.5px;font-weight:800;color:#7A6B58}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   v0.7 (2026-12-23) — 드림보트 A02Studio 피드백 반영
+   1) 상단 HUD 다이어트: 게임 중 워드마크를 걷어내고 모드 탭을 헤더 한 줄로 통합
+   2) 하단 아이템 바·뒤집기 게이지 존재감 강화
+   3) 탭/미리보기 UI는 바뀌는 칸 바깥에 · 방금 바뀐 젤리 하이라이트/바운스 강화
+   ═══════════════════════════════════════════════════════════════════════ */
+/* 1) ── top HUD diet ─────────────────────────────── */
+.brand{display:none}
+header{height:32px;align-items:center;gap:6px;justify-content:space-between}
+.tools{gap:4px}
+.ico{width:32px;height:32px;border-radius:10px;font-size:14px}
+.ico svg{width:15px;height:15px}
+.modetabs{flex:0 0 auto;display:flex;gap:3px;padding:2px;border-radius:11px;height:32px;
+  background:rgba(255,255,255,.80);box-shadow:0 2px 0 rgba(196,180,158,.5),inset 0 1px 0 #FFF}
+.modetabs button{flex:0 0 auto;height:28px;padding:0 10px;border-radius:9px;font-size:11.5px;letter-spacing:-.2px;white-space:nowrap}
+.modetabs button[data-mode="stage"].on{box-shadow:0 2px 0 #B9560C,0 4px 9px -5px rgba(240,123,29,.9)}
+.modetabs button[data-mode="vs"].on{box-shadow:0 2px 0 #521399,0 4px 9px -5px rgba(109,34,192,.9)}
+.stagebar{gap:4px}
+.stagebar .sbtn{height:26px;padding:0 7px;border-radius:9px;font-size:11px}
+.stagebar .sinfo{padding:4px 8px;border-radius:9px;font-size:11.5px}
+.stagebar .sturn{padding:4px 7px;border-radius:9px;font-size:11px}
+.score{height:22px;gap:7px;padding:0 2px}
+.score .side{flex-direction:row;align-items:baseline;gap:3px;min-width:0}
+.score .side b{font-size:18px}
+.score .side small{font-size:8.5px;margin-top:0}
+.score .gauge{height:8px}
+.banner{min-height:26px;padding:3px 9px;border-radius:10px;gap:6px}
+#statusText{font-size:11.5px}
+#lastText{font-size:10px}
+.tutbar{height:28px}
+.tut-skip{height:24px}
+
+/* 2) ── bolder flip gauge + item bar ─────────────── */
+.flipgauge{height:36px;padding:0 10px 0 9px;gap:7px;box-shadow:0 2px 0 #E7D5A8,inset 0 1px 0 #FFF,0 0 0 2px rgba(255,186,60,.55)}
+.flipgauge .fg-ico{font-size:17px}
+.flipgauge .fg-label{font-size:12.5px}
+.flipgauge .fg-bar{height:18px;position:relative}
+.flipgauge .fg-bar::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0 calc(20% - 1.5px),rgba(92,64,20,.36) calc(20% - 1.5px) calc(20% - .5px),rgba(255,255,255,.45) calc(20% - .5px) 20%)}
+.flipgauge .fg-gift{width:30px;height:30px;font-size:17px}
+.flipgauge .fg-num{font-size:18px;min-width:36px}
+.items{gap:5px}
+.item{height:68px;padding:6px;border-radius:14px;gap:4px}
+.item .itop{gap:4px}
+.item .iemo.im{width:31px;height:31px}
+.item .itop b{font-size:12px}
+.item .isub{gap:4px}
+.item .ibar{height:6px}
+.item .isub small{font-size:9.5px}
+.item .icnt{top:-6px;right:-4px;min-width:28px;padding:2px 6px 0;border-radius:10px;font-size:14px;border-width:2px}
+.item[data-item="shark"]{--itc:#07695A;--itl:#2ED8B6;--itb:#8FDCCB;--itbg:#E9FBF6;--itgl:rgba(46,216,182,.85)}
+.item[data-item="missile"]{--itc:#8E3404;--itl:#FF8A2B;--itb:#F2B185;--itbg:#FFF1E4;--itgl:rgba(255,138,43,.85)}
+.item[data-item="bomb"]{--itc:#9B1C12;--itl:#FF5A36;--itb:#F0A890;--itbg:#FFEDE6;--itgl:rgba(255,90,54,.85)}
+.item[data-item="valkyrie"]{--itc:#6B4300;--itl:#F5B12A;--itb:#E4C57E;--itbg:#FFF7DC;--itgl:rgba(245,177,42,.88)}
+.items.locked .item{filter:saturate(.68);opacity:.84}
+.items.locked .item.receiving{filter:none;opacity:1}
+.item .icnt{}
+.item:last-child .icnt{right:1px}
+.item.off{filter:saturate(.45);opacity:.55}
+.item.empty .iemo.im{filter:grayscale(.72);opacity:.52}
+.item.empty .itop b{color:#8B7899}
+.item.ready{background:linear-gradient(180deg,#FFFFFF,var(--itbg));
+  box-shadow:0 3px 0 var(--itb),0 0 0 1.5px var(--itl),0 8px 14px -10px rgba(74,27,94,.42),inset 0 1px 0 #FFF}
+.item.ready .iemo.im{filter:none;opacity:1}
+.item.ready .itop b{color:#3E1352}
+.item.stalled{filter:saturate(.72);opacity:.86}
+.item.stalled.ready .icnt{background:#EFE9F6;color:#65547A;box-shadow:inset 0 0 0 1.5px #CDBFDF}
+.item.stalled .isub small{color:#7A6B88}
+.item.usable{box-shadow:0 4px 0 var(--itb),0 0 0 2.5px var(--itl),0 0 20px 0 var(--itgl),0 10px 16px -10px rgba(74,27,94,.5),inset 0 1px 0 #FFF;
+  animation:itemUsablePulse 1.35s ease-in-out infinite}
+.item.usable .iemo.im{transform:scale(1.06)}
+@keyframes itemUsablePulse{
+  0%,100%{box-shadow:0 4px 0 var(--itb),0 0 0 2.5px var(--itl),0 0 14px 0 var(--itgl),0 10px 16px -10px rgba(74,27,94,.5),inset 0 1px 0 #FFF}
+  50%{box-shadow:0 4px 0 var(--itb),0 0 0 3.5px var(--itl),0 0 28px 4px var(--itgl),0 10px 16px -10px rgba(74,27,94,.5),inset 0 1px 0 #FFF}
+}
+
+/* 3) ── tap/preview UI outside the changed cells ── */
+.combo{z-index:24}
+.combo.below.show{animation-name:comboPopDown}
+@keyframes comboPopDown{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(5deg)}
+  16%{opacity:1;transform:translate(-50%,-36%) scale(1.18) rotate(3deg)}
+  30%{transform:translate(-50%,-34%) scale(1) rotate(3deg)}
+  100%{opacity:0;transform:translate(-50%,6%) scale(1) rotate(3deg)}
+}
+.gfx-badge.down{animation-name:gfxBadgeDown}
+@keyframes gfxBadgeDown{
+  0%{opacity:0;transform:translate(-50%,-40%) scale(.35)}
+  9%{opacity:1;transform:translate(-50%,-28%) scale(1.22)}
+  18%{transform:translate(-50%,-22%) scale(1)}
+  68%{opacity:1;transform:translate(-50%,-16%) scale(1)}
+  100%{opacity:0;transform:translate(-50%,24%) scale(.94)}
+}
+/* softer, semi-transparent direction chips: the jelly & flip ring stay visible underneath */
+.dirchip{width:calc(var(--cs)*.74);height:calc(var(--cs)*.74);min-width:44px;min-height:44px;border-radius:12px;
+  background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(239,251,247,.70));
+  box-shadow:0 0 0 2px #0C9C82,0 3px 0 rgba(143,220,203,.70),0 5px 10px -4px rgba(12,156,130,.40)}
+.dirchip .arr{font-size:calc(var(--cs)*.34)}
+.dirchip .cnt{font-size:calc(var(--cs)*.24)}
+.dirchip.missile{background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,240,226,.70));
+  box-shadow:0 0 0 2px #E0561C,0 3px 0 rgba(242,177,133,.70),0 5px 10px -4px rgba(224,86,28,.40)}
+.dirchip.zero{opacity:.5}
+.dirchip.sel{opacity:1}
+.aimtag{opacity:.97}
+/* the reward banner docks at the top edge (HUD strip), never across the board */
+.reward-banner{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 6px);transform:translate(-50%,0)}
+.reward-banner.show{animation:rewardBannerTop 1.3s cubic-bezier(.2,1.5,.35,1) both}
+@keyframes rewardBannerTop{
+  0%{opacity:0;transform:translate(-50%,-8px) scale(.3) rotate(-7deg)}
+  13%{opacity:1;transform:translate(-50%,0) scale(1.14) rotate(2.5deg)}
+  23%{transform:translate(-50%,0) scale(.97) rotate(0)}
+  31%{transform:translate(-50%,0) scale(1)}
+  80%{opacity:1;transform:translate(-50%,0) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-10px) scale(.92)}
+}
+/* stronger squish-bounce for a jelly that just flipped */
+@keyframes jFlip{
+  0%{transform:scale(1,1) rotate(0)}
+  18%{transform:scale(1.34,.64) rotate(-8deg)}
+  40%{transform:scale(.74,1.3) rotate(7deg)}
+  62%{transform:scale(1.16,.88) rotate(-4deg)}
+  80%{transform:scale(.95,1.07) rotate(2deg)}
+  100%{transform:scale(1,1) rotate(0)}
+}
+.jelly.flip{animation-duration:.56s}
+/* lingering highlight behind a freshly changed cube + corner twinkle (never over the jelly face) */
+.cell.justflip{z-index:3;animation:justFlipRing 1.05s ease-out both}
+.cell.justflip::after{content:"✦";position:absolute;right:1%;top:1%;width:calc(var(--cs)*.42);height:calc(var(--cs)*.42);
+  display:grid;place-items:center;line-height:1;z-index:9;pointer-events:none;
+  font-family:Jua,Pretendard,sans-serif;font-size:calc(var(--cs)*.34);color:#FFFBE0;
+  text-shadow:0 0 6px #FFD34E,0 0 12px #FF9E2E,0 0 3px #FFFFFF;animation:justFlipStar .9s ease-out both}
+@keyframes justFlipRing{
+  0%{box-shadow:inset 0 0 0 3px #FFF3B0,inset 0 0 0 100px rgba(255,226,110,.52),0 0 18px 2px rgba(255,200,60,.95)}
+  42%{box-shadow:inset 0 0 0 3px #FFE066,inset 0 0 0 100px rgba(255,226,110,.22),0 0 16px 2px rgba(255,200,60,.8)}
+  100%{box-shadow:inset 0 0 0 2px rgba(255,224,120,0),inset 0 0 0 100px rgba(255,226,110,0),0 0 0 0 rgba(255,200,60,0)}
+}
+.cell.justflip.aiwho{animation-name:justFlipRingAi}
+.cell.justflip.aiwho::after{color:#FFE9F0;text-shadow:0 0 6px #FF7FA2,0 0 12px #E02355,0 0 3px #FFFFFF}
+@keyframes justFlipRingAi{
+  0%{box-shadow:inset 0 0 0 3px #FFE1EA,inset 0 0 0 100px rgba(255,120,160,.5),0 0 18px 2px rgba(255,90,140,.95)}
+  42%{box-shadow:inset 0 0 0 3px #FF9BB8,inset 0 0 0 100px rgba(255,120,160,.2),0 0 16px 2px rgba(255,90,140,.8)}
+  100%{box-shadow:inset 0 0 0 2px rgba(255,150,180,0),inset 0 0 0 100px rgba(255,120,160,0),0 0 0 0 rgba(255,90,140,0)}
+}
+.cell.justnew{z-index:3;animation:justNewRing 1s ease-out both}
+.cell.justnew::after{content:"✦";position:absolute;right:1%;top:1%;width:calc(var(--cs)*.44);height:calc(var(--cs)*.44);
+  display:grid;place-items:center;line-height:1;z-index:9;pointer-events:none;
+  font-family:Jua,Pretendard,sans-serif;font-size:calc(var(--cs)*.36);color:#FFFFFF;
+  text-shadow:0 0 6px #7CC8FF,0 0 12px #3AA0FF,0 0 3px #FFFFFF;animation:justFlipStar .85s ease-out both}
+@keyframes justNewRing{
+  0%{box-shadow:inset 0 0 0 3px #FFFFFF,inset 0 0 0 100px rgba(124,200,255,.44),0 0 20px 3px rgba(90,180,255,.95)}
+  45%{box-shadow:inset 0 0 0 3px #9BD8FF,inset 0 0 0 100px rgba(124,200,255,.16),0 0 16px 2px rgba(90,180,255,.75)}
+  100%{box-shadow:inset 0 0 0 2px rgba(124,200,255,0),inset 0 0 0 100px rgba(124,200,255,0),0 0 0 0 rgba(90,180,255,0)}
+}
+.cell.justnew.aiwho{animation-name:justNewRingAi}
+.cell.justnew.aiwho::after{color:#FFE9F0;text-shadow:0 0 6px #FF7FA2,0 0 12px #E02355,0 0 3px #FFFFFF}
+@keyframes justNewRingAi{
+  0%{box-shadow:inset 0 0 0 3px #FFFFFF,inset 0 0 0 100px rgba(255,120,160,.44),0 0 20px 3px rgba(255,90,140,.95)}
+  45%{box-shadow:inset 0 0 0 3px #FF9BB8,inset 0 0 0 100px rgba(255,120,160,.16),0 0 16px 2px rgba(255,90,140,.75)}
+  100%{box-shadow:inset 0 0 0 2px rgba(255,150,180,0),inset 0 0 0 100px rgba(255,120,160,0),0 0 0 0 rgba(255,90,140,0)}
+}
+@keyframes justFlipStar{0%{opacity:0;transform:scale(.2) rotate(-50deg)}20%{opacity:1;transform:scale(1.35) rotate(12deg)}42%{opacity:1;transform:scale(1) rotate(0)}100%{opacity:0;transform:scale(.35) rotate(30deg)}}
+/* toast over the status strip instead of the board's top row */
+.toast{z-index:28}
+@media (prefers-reduced-motion: reduce){
+  .cell.justflip,.cell.justnew,.cell.justflip::after,.cell.justnew::after,.item.usable{animation:none}
+  .cell.justflip{box-shadow:inset 0 0 0 2.5px #FFD34E}
+  .cell.justnew{box-shadow:inset 0 0 0 2.5px #7CC8FF}
+  .cell.justflip::after,.cell.justnew::after{display:none}
+}
 </style>
 </head>
 <body>
@@ -1473,6 +1643,10 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
       <h1><img class="heroThumb" src="assets/jelly-hero.webp" width="60" height="60" alt="" decoding="async" fetchpriority="high"><span class="t">젤리대전</span></h1>
       <p id="subTitle">100스테이지</p>
     </div>
+  <div class="modetabs" id="modeTabs" role="tablist" aria-label="모드 선택">
+    <button type="button" data-mode="stage" role="tab" aria-selected="true">🎯 스테이지</button>
+    <button type="button" data-mode="vs" role="tab" aria-selected="false">⚔️ 1:1 대전</button>
+  </div>
     <div class="tools">
       <button class="ico" id="btnHome" aria-label="타이틀 화면">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -1499,11 +1673,6 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
       </button>
     </div>
   </header>
-
-  <div class="modetabs" id="modeTabs" role="tablist" aria-label="모드 선택">
-    <button type="button" data-mode="stage" role="tab" aria-selected="true">🎯 스테이지</button>
-    <button type="button" data-mode="vs" role="tab" aria-selected="false">⚔️ 1:1 대전</button>
-  </div>
 
   <div class="tutbar" id="tutBar" hidden>
     <span class="tut-pill"><i class="tut-dot" id="tutDot1"></i><i class="tut-dot" id="tutDot2"></i><i class="tut-dot" id="tutDot3"></i><b id="tutStepLabel">튜토리얼 1/3</b></span>
@@ -3459,26 +3628,28 @@ function updateAimLayer(center, mode, selDir){
     board.appendChild(aimTag);
   }
   if(selDir && dirEffect(mode, center, selDir).beam.length){
-    var d2 = ATK_BY_ID[selDir];
     var ef2 = dirEffect(mode, center, selDir);
-    var midIdx = Math.floor((ef2.beam.length - 1) / 2);
-    var midKey = ef2.beam[midIdx];
-    var mp = cellCenter((midKey/COLS)|0, midKey%COLS);
-    /* sit beside the ray, not on it: try the two sides and keep the one inside the board */
-    var off = d2.dc ? ch*1.25 : cw*1.25, ppx = -d2.dr, ppy = d2.dc;
-    var ax = mp.x + ppx*off, ay = mp.y + ppy*off;
-    var bx2 = mp.x - ppx*off, by2 = mp.y - ppy*off;
-    var mgx = 34, mgy = 14;
-    var inA = ax >= mgx && ax <= bw - mgx && ay >= mgy && ay <= bh - mgy;
-    var inB = bx2 >= mgx && bx2 <= bw - mgx && by2 >= mgy && by2 <= bh - mgy;
-    if(inA || !inB){ mp.x = ax; mp.y = ay; } else { mp.x = bx2; mp.y = by2; }
-    mp.x = Math.max(mgx, Math.min(bw - mgx, mp.x));
-    mp.y = Math.max(mgy, Math.min(bh - mgy, mp.y));
-    aimTag.style.display = '';
-    aimTag.className = 'aimtag' + (mode === 'missile' ? ' missile' : '') + (ef2.ok ? '' : ' zero');
-    aimTag.textContent = '+' + ef2.n + '칸 변함';
-    aimTag.style.left = mp.x + 'px';
-    aimTag.style.top  = mp.y + 'px';
+    var tagKeys = [center.r*COLS + center.c].concat(ef2.flips || [], ef2.fills || []);
+    /* keep clear of the 4 direction chips sitting one cell around the centre */
+    for(var rk = 0; rk < 4; rk++){
+      var rrK = center.r + ATK[rk].dr, ccK = center.c + ATK[rk].dc;
+      if(inB(rrK, ccK)) tagKeys.push(rrK*COLS + ccK);
+    }
+    if(mode === 'shark'){
+      var auT = auraCells(bd, ME, center.r, center.c);
+      tagKeys = tagKeys.concat(auT);
+    }
+    /* beside the ray first (mid-beam ± 1 cell perpendicular) so a long ray's pill never lands on the ray itself */
+    var prefPts = [];
+    if(ef2.beam.length){
+      var dR = ATK_BY_ID[selDir];
+      var midK = ef2.beam[Math.floor((ef2.beam.length - 1) / 2)];
+      var mpT = cellCenter((midK / COLS) | 0, midK % COLS);
+      var perpOff = dR.dc ? ch * 1.12 : cw * 1.12, perpX = dR.dc ? 0 : 1, perpY = dR.dc ? 1 : 0;
+      prefPts.push({x: mpT.x + perpX * perpOff, y: mpT.y + perpY * perpOff});
+      prefPts.push({x: mpT.x - perpX * perpOff, y: mpT.y - perpY * perpOff});
+    }
+    aimTagOutsideKeys(tagKeys, '+' + ef2.n + '칸 변함', (mode === 'missile' ? 'missile' : '') + (ef2.ok ? '' : ' zero'), prefPts);
   }else{
     aimTag.style.display = 'none';
   }
@@ -3630,40 +3801,24 @@ function updateClasses(){
 function updateBombAimTag(bc){
   if(!bc || !bd) return;
   if(tutOn()){ if(aimTag) aimTag.style.display = 'none'; return; }
-  if(!aimTag){
-    aimTag = document.createElement('div');
-    aimTag.className = 'aimtag';
-    board.appendChild(aimTag);
+  var keys = [];
+  for(var dr = 0; dr < 2; dr++) for(var dc = 0; dc < 2; dc++){
+    var rr = bc.r + dr, cc = bc.c + dc;
+    if(inB(rr, cc)) keys.push(rr*COLS + cc);
   }
-  var bw = board.clientWidth, bh = board.clientHeight;
-  var p1 = cellCenter(bc.r, bc.c), p2 = cellCenter(bc.r + 1, bc.c + 1);
-  var cx = (p1.x + p2.x) / 2, cy = (p1.y + p2.y) / 2 - p1.h * 0.66;
   var efB = bombOutcome(bd, ME, bc.r, bc.c);
-  aimTag.style.display = '';
-  aimTag.className = 'aimtag bomb';
-  aimTag.textContent = '2×2 +' + efB.n + '칸 · 다시 탭!';
-  aimTag.style.left = Math.max(56, Math.min(bw - 56, cx)) + 'px';
-  aimTag.style.top = Math.max(13, Math.min(bh - 13, cy)) + 'px';
+  /* the pill sits above the 2×2 block (below it when the block is in the top rows), never on the block itself */
+  aimTagOutsideKeys(keys, '2×2 +' + efB.n + '칸 · 다시 탭!', 'bomb');
 }
 
 /* golden preview tag over the valkyrie landing cell */
 function updateValkAimTag(vc){
   if(!vc || !bd) return;
-  if(!aimTag){
-    aimTag = document.createElement('div');
-    aimTag.className = 'aimtag';
-    board.appendChild(aimTag);
-  }
-  var bw = board.clientWidth, bh = board.clientHeight;
-  var p0 = cellCenter(vc.r, vc.c);
   var vo = valkyrieOutcome(bd, ME, vc.r, vc.c);
   var n = vo.flips.length + vo.captured.length;
-  var cx = p0.x, cy = p0.y - p0.h * 0.96;
-  aimTag.style.display = '';
-  aimTag.className = 'aimtag valkyrie';
-  aimTag.textContent = '⚔️ ' + (n > 0 ? '+' + n + '칸 변환' : '착수') + ' · 다시 탭!';
-  aimTag.style.left = Math.max(64, Math.min(bw - 64, cx)) + 'px';
-  aimTag.style.top = Math.max(13, Math.min(bh - 13, cy)) + 'px';
+  var keys = [vc.r*COLS + vc.c].concat(vo.flips, vo.captured);
+  /* above the 3×3 landing wave (or below it near the top edge), so the 8 neighbours it will flip stay visible */
+  aimTagOutsideKeys(keys, '⚔️ ' + (n > 0 ? '+' + n + '칸 변환' : '착수') + ' · 다시 탭!', 'valkyrie');
 }
 
 function updateScore(){
@@ -3864,11 +4019,20 @@ function showCombo(res, tr, tc){
   }
   el.innerHTML = '<b>' + big + '</b>' + (bits.length ? '<span>' + bits.join(' · ') + '</span>' : '');
 
-  var bR = board.getBoundingClientRect();
-  var cR = cells[tr][tc].getBoundingClientRect();
-  el.style.left = (cR.left-bR.left+cR.width/2)+'px';
-  el.style.top  = (cR.top -bR.top +cR.height/2)+'px';
+  /* sit OUTSIDE the cells the move changed (above them, or below when the block touches the top edge)
+     so the freshly flipped cubes stay in full view */
+  var mb = cellBoundsOfKeys(movedKeys(res));
+  var bwC = board.clientWidth, bhC = board.clientHeight;
+  var below = mb ? (mb.top < mb.h * 1.05) : false;
+  var cxC = mb ? mb.cx : (cells[tr][tc].offsetLeft + cells[tr][tc].offsetWidth / 2);
+  var cyC = mb ? (below ? (mb.bottom + mb.h * 0.62) : (mb.top - mb.h * 0.62)) : (cells[tr][tc].offsetTop + cells[tr][tc].offsetHeight / 2);
+  el.classList.toggle('below', below);
   board.appendChild(el);
+  var ewC = el.offsetWidth, ehC = el.offsetHeight;
+  cxC = Math.max(ewC / 2 + 4, Math.min(bwC - ewC / 2 - 4, cxC));
+  cyC = below ? Math.min(bhC - ehC / 2 - 2, cyC) : Math.max(ehC / 2 + 2, cyC);
+  el.style.left = cxC + 'px';
+  el.style.top  = cyC + 'px';
   requestAnimationFrame(function(){ el.classList.add('show'); });
   setTimeout(function(){ el.remove(); }, 1250);
 
@@ -3879,6 +4043,135 @@ function showCombo(res, tr, tc){
 function cellCenter(r, c){
   var cell = cells[r][c];
   return {x: cell.offsetLeft + cell.offsetWidth/2, y: cell.offsetTop + cell.offsetHeight/2, w: cell.offsetWidth, h: cell.offsetHeight};
+}
+
+/* ── v0.7 helpers: bounds of the cells a move touches (so tap UI can stay off them) ── */
+function fxNow(){ return (window.performance && performance.now) ? performance.now() : Date.now(); }
+var moveFxUntil = 0;
+function cellBoundsOfKeys(keys){
+  var r0 = ROWS - 1, r1 = 0, c0 = COLS - 1, c1 = 0, any = false;
+  for(var i = 0; i < keys.length; i++){
+    var k = keys[i];
+    if(typeof k !== 'number' || isNaN(k)) continue;
+    var r = (k / COLS) | 0, c = k % COLS;
+    if(r < 0 || r >= ROWS || c < 0 || c >= COLS) continue;
+    any = true;
+    if(r < r0) r0 = r; if(r > r1) r1 = r;
+    if(c < c0) c0 = c; if(c > c1) c1 = c;
+  }
+  if(!any) return null;
+  var p0 = cellCenter(r0, c0), p1 = cellCenter(r1, c1);
+  return { top: p0.y - p0.h / 2, bottom: p1.y + p1.h / 2, left: p0.x - p0.w / 2, right: p1.x + p1.w / 2,
+           cx: (p0.x + p1.x) / 2, cy: (p0.y + p1.y) / 2, w: p0.w, h: p0.h, r0: r0, r1: r1, c0: c0, c1: c1 };
+}
+function movedKeys(res){
+  var keys = [], seen = {};
+  function add(k){
+    if(typeof k !== 'number' || isNaN(k) || k < 0 || k >= ROWS * COLS || seen[k]) return;
+    seen[k] = 1; keys.push(k);
+  }
+  if(res.kind === 'bomb'){
+    for(var dr = 0; dr < 2; dr++) for(var dc = 0; dc < 2; dc++){
+      var rr = res.r + dr, cc = res.c + dc;
+      if(rr < ROWS && cc < COLS) add(rr * COLS + cc);
+    }
+  }else{
+    add(res.r * COLS + res.c);
+    var i;
+    for(i = 0; i < (res.flipped || []).length; i++) add(res.flipped[i]);
+    for(i = 0; i < (res.captured || []).length; i++) add(res.captured[i]);
+    for(i = 0; i < (res.filled || []).length; i++) add(res.filled[i]);
+  }
+  return keys;
+}
+function maxDelayOf(delays){
+  var mx = 0;
+  for(var k in delays){ if(delays[k] > mx) mx = delays[k]; }
+  return mx;
+}
+/* floating preview tag: never on a cell the preview would change.
+   preferPts = beside-the-ray spots tried first (long missile/shark rays); otherwise above the block
+   (below it when the block touches the top edge). */
+function aimTagOutsideKeys(keys, text, cls, preferPts){
+  var b = cellBoundsOfKeys(keys);
+  if(!b) return;
+  if(!aimTag){ aimTag = document.createElement('div'); aimTag.className = 'aimtag'; board.appendChild(aimTag); }
+  var bw = board.clientWidth, bh = board.clientHeight, ch = b.h;
+  aimTag.style.visibility = 'hidden';
+  aimTag.style.display = '';
+  aimTag.className = 'aimtag' + (cls ? ' ' + cls : '');
+  aimTag.textContent = text;
+  var w = aimTag.offsetWidth, h = aimTag.offsetHeight || 20;
+  var boxes = [];
+  for(var i = 0; i < keys.length; i++){
+    var rr = (keys[i] / COLS) | 0, cc = keys[i] % COLS;
+    var ce = cells[rr] && cells[rr][cc];
+    if(ce) boxes.push({l: ce.offsetLeft, t: ce.offsetTop, r: ce.offsetLeft + ce.offsetWidth, b: ce.offsetTop + ce.offsetHeight});
+  }
+  function hits(x, y){
+    for(var q = 0; q < boxes.length; q++){
+      var bx = boxes[q];
+      if(x + w/2 > bx.l && x - w/2 < bx.r && y + h/2 > bx.t && y - h/2 < bx.b) return true;
+    }
+    return false;
+  }
+  function fits(x, y){
+    return x - w/2 >= 3 && x + w/2 <= bw - 3 && y - h/2 >= 3 && y + h/2 <= bh - 3 && !hits(x, y);
+  }
+  var pick = null;
+  if(preferPts){
+    for(var p = 0; p < preferPts.length; p++){
+      if(fits(preferPts[p].x, preferPts[p].y)){ pick = preferPts[p]; break; }
+    }
+  }
+  if(!pick){
+    var below = (b.top < ch * 1.05);
+    var x1 = Math.max(w/2 + 5, Math.min(bw - w/2 - 5, b.cx));
+    var y1 = below ? Math.min(bh - h/2 - 3, b.bottom + ch * 0.58) : Math.max(h/2 + 3, b.top - ch * 0.58);
+    pick = {x: x1, y: y1};
+    if(!fits(x1, y1)){
+      var y2 = below ? Math.max(h/2 + 3, b.top - ch * 0.58) : Math.min(bh - h/2 - 3, b.bottom + ch * 0.58);
+      if(fits(x1, y2)) pick = {x: x1, y: y2};
+    }
+  }
+  aimTag.style.left = pick.x + 'px';
+  aimTag.style.top = pick.y + 'px';
+  aimTag.style.visibility = '';
+}
+/* just-changed cells: gold highlight ring behind the cube + corner twinkle, staggered with the flips */
+function markChangedCells(res, who, delays){
+  var token = gameToken;
+  var baseKey = res.r * COLS + res.c;
+  var marks = [], seen = {};
+  function add(k, cls){
+    if(typeof k !== 'number' || isNaN(k) || seen[k]) return;
+    seen[k] = 1; marks.push({k: k, cls: cls});
+  }
+  var i;
+  if(res.kind === 'place' || res.kind === 'shark' || res.kind === 'valkyrie') add(baseKey, 'justnew');
+  for(i = 0; i < (res.flipped || []).length; i++) add(res.flipped[i], res.flipped[i] === baseKey ? 'justnew' : 'justflip');
+  for(i = 0; i < (res.captured || []).length; i++) add(res.captured[i], res.captured[i] === baseKey ? 'justnew' : 'justflip');
+  for(i = 0; i < (res.filled || []).length; i++) add(res.filled[i], 'justnew');
+  for(var q = 0; q < marks.length; q++){
+    (function(m, idx){
+      var rr = (m.k / COLS) | 0, cc = m.k % COLS;
+      var cell = cells[rr] && cells[rr][cc];
+      if(!cell) return;
+      var t = (delays && typeof delays[m.k] === 'number') ? delays[m.k] : Math.min(220, idx * 36);
+      setTimeout(function(){
+        if(token !== gameToken) return;
+        if(cell._justT){ clearTimeout(cell._justT); cell._justT = null; }
+        cell.classList.remove('justflip', 'justnew', 'aiwho');
+        void cell.offsetWidth;
+        cell.classList.add(m.cls);
+        if(who === AI) cell.classList.add('aiwho');
+        cell._justT = setTimeout(function(){
+          cell.classList.remove('justflip', 'justnew', 'aiwho');
+          cell._justT = null;
+        }, 1200);
+      }, t);
+    })(marks[q], q);
+  }
 }
 /* 3D jelly sprites live in .jelly > img.jimg (128x128 WebP) */
 function placeCellVisual(who, r, c){
@@ -4006,7 +4299,7 @@ function animDelaysFor(res){
   for(var k=0;k<keys.length;k++){
     var rr=(keys[k]/COLS)|0, cc=keys[k]%COLS;
     var d=Math.max(Math.abs(rr-cx), Math.abs(cc-cy));
-    delays[keys[k]] = Math.max(0, d-1)*200 + k*46;
+    delays[keys[k]] = 80 + Math.max(0, d-1)*170 + k*42;
   }
   return delays;
 }
@@ -4044,18 +4337,7 @@ function playInfectFx(res, who, delays){
       }, t + 30);
     })(keys[i]);
   }
-  var n = (res.flipped || []).length + (res.captured || []).length;
-  if(n > 0){
-    /* popup floats beside the farthest flipped jelly so it clears the combo popup over the centre */
-    var a = infectAnchor(res);
-    var p0 = cellCenter(a.r, a.c);
-    var px = p0.x + (a.c - res.c) * p0.w * 0.30;
-    var py = p0.y + (a.r - res.r) * p0.h * 0.30 - p0.h * 0.05;
-    setTimeout(function(){
-      if(token !== gameToken) return;
-      miniPopXY(px, py, n, who);
-    }, Math.min(300, tMax) + 80);
-  }
+  /* (the old "+N 전염!" popup sat on a flipped jelly; the count now lives in the relocated .combo caption) */
 }
 
 /*
@@ -4214,11 +4496,6 @@ function rushAttack(a, res, who, done){
       burst(last.r, last.c, true);
       if(!REDUCE_MOTION) boardShake();
       tone(110, .16, 'sine', 0, .16);
-      if(res.flipped && res.flipped.length) miniPop(last.r, last.c, res.flipped.length, who);
-    }else if(res.flipped && res.flipped.length){
-      var sa = infectAnchor(res);
-      var sp = cellCenter(sa.r, sa.c);
-      miniPopXY(sp.x + (sa.c - res.c) * sp.w * 0.30, sp.y + (sa.r - res.r) * sp.h * 0.30 - sp.h * 0.05, res.flipped.length, who);
     }
     if(el.parentNode) el.remove();
     done();
@@ -4527,35 +4804,73 @@ function playGainTierFx(res, who){
     /* keep the floating badge fully inside the board even on edge cells */
     var bw2 = board.clientWidth, bwid = b.offsetWidth;
     b.style.left = Math.max(bwid/2 + 4, Math.min(bw2 - bwid/2 - 4, x)) + 'px';
-    b.style.top = Math.max(24, y) + 'px';
+    b.style.top = Math.max(24, Math.min(board.clientHeight - 24, y)) + 'px';
     setTimeout(function(){ if(b.parentNode) b.remove(); }, fallbackMs || 1000);
   }
 
+  /* the count badge never sits on a freshly flipped jelly either: normally it drops BELOW the changed block
+     (the combo caption sits above), under the caption when the block touches the top rows, and above the
+     caption when the block sits on the bottom rows */
+  var mbT = cellBoundsOfKeys(movedKeys(res));
+  var comboBelowT = mbT ? (mbT.top < mbT.h * 1.05) : false;
+  var bx = mbT ? mbT.cx : a.x;
+  var by = a.y - cs * 1.15, bSuf = '';
+  if(mbT){
+    var bhT = board.clientHeight;
+    if(comboBelowT){
+      by = Math.min(bhT - 26, mbT.bottom + mbT.h * 0.66 + 84); bSuf = ' down';
+    }else if(mbT.bottom + mbT.h * 0.66 + 26 <= bhT){
+      by = mbT.bottom + mbT.h * 0.66; bSuf = ' down';
+    }else{
+      by = Math.max(26, mbT.top - mbT.h * 0.66 - 84); bSuf = '';
+    }
+  }
   if(tier === 1){
     if(REDUCE_MOTION) return;
     ring(a.x, a.y, 't1', Math.round(cs * 0.95), 0);
   }else if(tier === 2){
-    if(REDUCE_MOTION){ badge('+' + n + '!', a.x, a.y - cs*.5, 'pop', 900); return; }
+    if(REDUCE_MOTION){ badge('+' + n + '!', bx, by, 'pop' + bSuf, 900); return; }
     ring(a.x, a.y, 't2', Math.round(cs * 1.5), 0);
     droplets(a.x, a.y, 7, 1);
-    badge('+' + n + '!', a.x, a.y - cs * 1.12, 'pop');
+    badge('+' + n + '!', bx, by, 'pop' + bSuf);
   }else if(tier === 3){
-    if(REDUCE_MOTION){ badge('+' + n + ' 굿!', a.x, a.y - cs*1.2, 'good', 1000); return; }
+    if(REDUCE_MOTION){ badge('+' + n + ' 굿!', bx, by, 'good' + bSuf, 1000); return; }
     ring(a.x, a.y, 't3', Math.round(cs * 1.25), 0);
     ring(a.x, a.y, 't3b', Math.round(cs * 1.95), 70);
     sparks(a.x, a.y, 10, 0.9, 1);
     ring(a.x, a.y, 't3', Math.round(cs * 1.7), 130);
     boardShakeTier(3);
-    badge('+' + n + ' 굿!', a.x, a.y - cs * 1.28, 'good');
+    badge('+' + n + ' 굿!', bx, by, 'good' + bSuf);
   }else{
-    /* 4+ : 대박 폭발 — big gold/sky impact banner at the board centre (nudged up so a
-       gauge reward banner popping at the exact centre 0.44s later never covers it) */
-    var jy = cy - board.clientHeight * 0.13;
+    /* 4+ : 대박 폭발 — the headline is anchored just OUTSIDE the changed block (below it, or above it
+       when the block sits on the bottom rows, or under the combo when the block touches the top rows),
+       so every freshly flipped cube stays visible while the rings / sparks / confetti play */
     var jp = document.createElement('div');
     jp.className = 'gfx-jackpot' + (n >= 6 ? ' super' : '');
     jp.textContent = (n >= 6 ? '+' + n + ' 초대박!' : '+' + n + ' 대박!');
-    jp.style.left = cx + 'px'; jp.style.top = jy + 'px';
     board.appendChild(jp);
+    var mbJ = cellBoundsOfKeys(movedKeys(res));
+    var bwJ = board.clientWidth, bhJ = board.clientHeight;
+    var jw = jp.offsetWidth || 200, jh = jp.offsetHeight || 60;
+    var jx = mbJ ? mbJ.cx : cx, jy = mbJ ? (mbJ.bottom + 8 + jh / 2) : cy;
+    if(mbJ){
+      var roomBelowJ = bhJ - mbJ.bottom, roomAboveJ = mbJ.top;
+      if(mbJ.top < mbJ.h * 1.05){
+        /* combo pop-down caption sits right below the block → headline goes under it */
+        jy = (roomBelowJ >= jh + 100) ? (mbJ.bottom + 92 + jh / 2) : (mbJ.top - 8 - jh / 2);
+      }else if(roomBelowJ >= jh + 16){
+        jy = mbJ.bottom + 8 + jh / 2;
+      }else if(roomAboveJ >= jh + 16){
+        jy = mbJ.top - 8 - jh / 2;
+      }else if(roomBelowJ >= roomAboveJ){
+        jy = Math.min(bhJ - jh / 2 - 3, mbJ.bottom + 8 + jh / 2);
+      }else{
+        jy = Math.max(jh / 2 + 3, mbJ.top - 8 - jh / 2);
+      }
+    }
+    jx = Math.max(jw / 2 + 5, Math.min(bwJ - jw / 2 - 5, jx));
+    jp.style.left = jx + 'px';
+    jp.style.top = jy + 'px';
     setTimeout(function(){ if(jp.parentNode) jp.remove(); }, 1500);
     if(REDUCE_MOTION) return;
     ring(cx, cy, 't4', Math.round(cs * 3.1), 0);
@@ -4572,6 +4887,12 @@ function playGainTierFx(res, who){
 function toast(txt, gold){
   toastEl.textContent = txt;
   toastEl.classList.toggle('gold', !!gold);
+  /* sit over the status strip instead of the board's top row, so no jelly gets covered */
+  try{
+    var srT = statusEl.getBoundingClientRect(), brT = bwrap.getBoundingClientRect();
+    var thT = toastEl.offsetHeight || 28;
+    toastEl.style.top = Math.round(srT.top - brT.top + srT.height / 2 - thT / 2) + 'px';
+  }catch(e){}
   toastEl.classList.remove('show');
   void toastEl.offsetWidth;
   toastEl.classList.add('show');
@@ -4911,7 +5232,8 @@ function clearBoardVisuals(){
     var pg = cell.querySelector('.pjelly'); if(pg) pg.remove();
     var bg = cell.querySelector('.pvbadge'); if(bg) bg.remove();
     var ar = cell.querySelector('.barrow'); if(ar) ar.remove();
-    cell.classList.remove('ai-src','ai-dst','sp-center','pvc','sp-mark','sp-missile','shot-center','shootable','last','tapcopy','tapgold','willflip','aim-sh','aim-mi','aim-bomb','aim-fill','aim-path-sh','aim-path-mi','wall','struck','boom','bombhit','vktarget','vk-center','aim-vk');
+    cell.classList.remove('ai-src','ai-dst','sp-center','pvc','sp-mark','sp-missile','shot-center','shootable','last','tapcopy','tapgold','willflip','aim-sh','aim-mi','aim-bomb','aim-fill','aim-path-sh','aim-path-mi','wall','struck','boom','bombhit','vktarget','vk-center','aim-vk','justflip','justnew','aiwho');
+    if(cell._justT){ clearTimeout(cell._justT); cell._justT = null; }
   }
   if(bossEl && bossEl.parentNode) bossEl.parentNode.removeChild(bossEl);
   bossEl = null;
@@ -5187,19 +5509,24 @@ function commitMove(a, res, who){
   pvpLastRevive = sv.revived ? [sv.revived[0], sv.revived[1]] : null;
   if(sv.bonus){ if(who === ME) scMe += sv.bonus; else scAi += sv.bonus; }
   if(mode === 'stage' && stageRule && !ruleRevealed && a.kind === 'place') revealRule();
+  var fxMs = 560;
   if(res.kind === 'place'){
-    /* infection wave: jellies flip one after another + splash/ring trail + "+N 전염!" popup */
+    /* infection wave: the placed cube lands first, then each neighbour bounces in (short stagger)
+       with a gold highlight ring + corner twinkle that lingers so the change reads at a glance */
     var delays = animDelaysFor(res);
     render(animKeysOf(res), delays);
-    flashHits(res, res.r, res.c);
+    markChangedCells(res, who, delays);
     showCombo(res, res.r, res.c);
     playInfectFx(res, who, delays);
+    fxMs = maxDelayOf(delays) + 740;   /* last flip starts at max delay and bounces for .56s (+ class linger) */
   }else{
     /* shark / missile / bomb / valkyrie: flips were already animated cell by cell during the attack animation */
     render(animKeysOf(res));
-    flashHits(res, res.r, res.c);
+    markChangedCells(res, who, null);
     showCombo(res, res.r, res.c);
   }
+  /* the opponent's aim overlay waits for the player's flip wave to finish, so the result is readable */
+  if(who === ME) moveFxUntil = fxNow() + fxMs;
   /* capture size feel: 1칸 톡! / 2칸 팡팡! / 3칸 쾅! / 4칸+ 대박! (player moves only) */
   if(who === ME && res.gain > 0){
     playGainTierFx(res, ME);
@@ -6103,6 +6430,10 @@ function aiTurn(){
   var a = pickAIAction(bd, AI, currentAIDiff());
   if(!a){ busy = false; advanceTurn(); return; }
   var token = gameToken;
+  /* don't paint the AI's aim rings over the player's flip wave: wait for it to land (cap 900ms) */
+  var waitAi = 300;
+  var nwAi = fxNow();
+  if(moveFxUntil > nwAi + waitAi) waitAi = Math.min(1080, moveFxUntil - nwAi);
   setTimeout(function(){
     if(token !== gameToken || over) return;
     markAiAim(a);
@@ -6112,7 +6443,7 @@ function aiTurn(){
       clearAiAim();
       execAI(a);
     }, 640);
-  }, 300);
+  }, waitAi);
 }
 
 function execAI(a){
