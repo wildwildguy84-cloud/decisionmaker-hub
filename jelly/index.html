@@ -1752,16 +1752,19 @@ header{height:32px;align-items:center;gap:6px;justify-content:space-between}
 .gimmick{position:absolute;z-index:8;pointer-events:none;transform:translate(-50%,-50%) scale(.25);opacity:0;will-change:transform,opacity;
   filter:drop-shadow(0 6px 8px rgba(60,30,10,.42))}
 .gimmick img{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
-.gimmick.sand.on{animation:gimSand 1.25s cubic-bezier(.2,1.3,.35,1) both}
+.gimmick.sand.on{animation:gimSand 1.18s cubic-bezier(.22,.9,.3,1) both}
 .gimmick.lava.on{animation:gimLava 1.25s cubic-bezier(.2,1.3,.35,1) both}
+/* 모래구덩이: 솟아남(0~10%) → 천천히 회전하며 흡입(10~88%) → 닫히며 사라짐(88~100%) */
 @keyframes gimSand{
-  0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-90deg)}
-  18%{opacity:1;transform:translate(-50%,-50%) scale(1.12) rotate(10deg)}
-  34%{opacity:1;transform:translate(-50%,-50%) scale(1.02) rotate(-4deg)}
-  48%{opacity:1;transform:translate(-50%,-50%) scale(1.14) rotate(6deg)}
-  64%{opacity:1;transform:translate(-50%,-50%) scale(.96) rotate(0)}
-  80%{opacity:1;transform:translate(-50%,-50%) scale(1.05) rotate(-6deg)}
-  100%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(200deg)}
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.18) rotate(-60deg)}
+  10%{opacity:1;transform:translate(-50%,-50%) scale(1.14) rotate(0deg)}
+  16%{transform:translate(-50%,-50%) scale(1.02) rotate(24deg)}
+  30%{transform:translate(-50%,-50%) scale(1.08) rotate(95deg)}
+  45%{transform:translate(-50%,-50%) scale(1.0) rotate(180deg)}
+  60%{transform:translate(-50%,-50%) scale(1.09) rotate(270deg)}
+  75%{transform:translate(-50%,-50%) scale(1.0) rotate(355deg)}
+  88%{opacity:1;transform:translate(-50%,-50%) scale(1.04) rotate(425deg)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(.22) rotate(470deg)}
 }
 @keyframes gimLava{
   0%{opacity:0;transform:translate(-50%,-50%) scale(.15)}
@@ -1771,11 +1774,41 @@ header{height:32px;align-items:center;gap:6px;justify-content:space-between}
   82%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}
   100%{opacity:0;transform:translate(-50%,-50%) scale(.7)}
 }
-.jelly.suck{animation:jellySuck .56s cubic-bezier(.5,0,.8,.4) forwards}
-@keyframes jellySuck{0%{transform:scale(1) rotate(0);opacity:1}55%{transform:scale(.5) rotate(120deg);filter:brightness(.8)}100%{transform:scale(0) rotate(320deg);opacity:0}}
+/* 모래구덩이 흡입: 중심 젤리는 제자리 소용돌이(540deg→scale .04), 주변 십자 칸은 구덩이 중심 좌표로
+   끌려 들어간다(--sx/--sy 이동 · 480deg 회전 · scale .05, 가속 이징). 두 애니메이션 모두 forwards로
+   끝 상태(opacity:0, scale≈0)를 붙잡아 두고 restartAnim(..., hold=true)가 클래스를 유지한 채
+   정산 렌더에서 DOM을 제거한다 → 애니메이션 종료 뒤 젤리가 다시 보이는 깜빡임 0프레임. */
+.jelly.suck,.jelly.suckp{transform-origin:50% 50%}
+.jelly.suck{animation:jellySuck .72s cubic-bezier(.42,.04,.72,.42) forwards}
+@keyframes jellySuck{
+  0%{transform:scale(1) rotate(0deg);opacity:1}
+  18%{transform:scale(.93) rotate(-18deg)}
+  56%{transform:scale(.52) rotate(235deg);filter:brightness(.84)}
+  84%{opacity:1;transform:scale(.22) rotate(430deg);filter:brightness(.7)}
+  100%{transform:scale(.04) rotate(540deg);opacity:0;filter:brightness(.55)}
+}
+.jelly.suckp{animation:jellySuckP .72s cubic-bezier(.55,.02,.85,.35) forwards}
+@keyframes jellySuckP{
+  0%{transform:translate(0,0) rotate(0deg) scale(1);opacity:1;filter:brightness(1)}
+  86%{opacity:1}
+  100%{transform:translate(var(--sx), var(--sy)) rotate(480deg) scale(.05);opacity:0;filter:brightness(.62)}
+}
 .jelly.burn{animation:jellyBurn .56s ease-out forwards}
-@keyframes jellyBurn{0%{transform:scale(1);filter:brightness(1)}35%{transform:scale(1.18) rotate(6deg);filter:brightness(1.9) saturate(1.4)}100%{transform:scale(.1) rotate(-16deg);opacity:0;filter:brightness(2.4)}}
+@keyframes jellyBurn{0%{transform:scale(1);filter:brightness(1)}35%{transform:scale(1.18) rotate(6deg);filter:brightness(1.9) saturate(1.4)}84%{opacity:1}100%{transform:scale(.1) rotate(-16deg);opacity:0;filter:brightness(2.4)}}
 .cell.firehit{z-index:3;animation:fireHit .75s ease-out both}
+/* 구덩이 위를 지나며 중심으로 빨려 들어가는 '보이는' 젤리(오버레이). 보드(z-index 10)에 띄워
+   모래구덩이(z8) 위에서 회전·축소하며 구멍 속으로 사라지고, 칸 안의 원본(.jelly.suck)은
+   같은 애니메이션을 뒤에서 돈다(칸 바탕은 그대로 유지). */
+.jelly.suckfly{position:absolute;inset:auto;z-index:10;pointer-events:none}
+/* 구덩이가 닫히며 남기는 모래가루·링 (살짝) */
+.sandring{position:absolute;z-index:9;pointer-events:none;border-radius:50%;
+  transform:translate(-50%,-50%) scale(.35);opacity:1;border:3px solid rgba(242,208,146,.95);
+  box-shadow:0 0 14px rgba(235,190,110,.85),inset 0 0 10px rgba(235,190,110,.5);
+  animation:sandRingOut .44s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes sandRingOut{0%{transform:translate(-50%,-50%) scale(.35);opacity:.95}100%{transform:translate(-50%,-50%) scale(1.15);opacity:0}}
+.sandp{position:absolute;z-index:9;pointer-events:none;border-radius:50%;
+  animation:sandpFade .52s ease-out forwards}
+@keyframes sandpFade{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.25)}}
 @keyframes fireHit{
   0%{box-shadow:inset 0 0 0 3px #FFE066,inset 0 0 0 100px rgba(255,140,40,.62),0 0 20px 3px rgba(255,110,30,.95)}
   100%{box-shadow:inset 0 0 0 2px rgba(255,180,80,0),inset 0 0 0 100px rgba(255,140,40,0),0 0 0 0 rgba(255,110,30,0)}
@@ -1798,7 +1831,8 @@ header{height:32px;align-items:center;gap:6px;justify-content:space-between}
 .stile.th-mix.cleared:not(.boss){background:linear-gradient(120deg,#D5EFFB 0%,#EAD5F6 50%,#FFD2B8 100%);box-shadow:0 2px 0 #B89AC9,inset 0 0 0 1.5px #A47BC0}
 .slegend{display:flex;flex-wrap:wrap;gap:4px 8px;margin:0 4px 8px;font-size:9.5px;font-weight:800;color:#7A6B58;line-height:1.2}
 @media (prefers-reduced-motion: reduce){
-  .jelly.ice,.jelly.icecrack,.cell.icehit,.cell.firehit,.jelly.suck,.jelly.burn{animation:none}
+  .jelly.ice,.jelly.icecrack,.cell.icehit,.cell.firehit,.jelly.suck,.jelly.suckp,.jelly.burn{animation:none}
+  .jelly.suck,.jelly.suckp,.jelly.burn{opacity:0}
 }
 </style>
 </head>
@@ -3343,6 +3377,7 @@ function tryStartThemeEvent(){
 function startThemeEvent(kind, ev){
   var token = gameToken;
   var sand = (kind === 'sand');
+  var flies = [];   /* 모래구덩이 위에서 빨려 들어가는 보이는 오버레이 젤리들 */
   evInFlight = true;
   lastEv = {kind:kind, r:ev.r, c:ev.c, changed:ev.changed.slice(), cracked:ev.cracked.slice(), freed:ev.freed.slice(), moves:moves};
   busy = true;
@@ -3365,6 +3400,13 @@ function startThemeEvent(kind, ev){
   board.appendChild(g);
   var HIT_AT = REDUCE_MOTION ? 0 : 360;
   var SETTLE = REDUCE_MOTION ? 60 : 860;
+  /* 구덩이가 닫히기 시작하는 순간(흡입 후반) 모래가루·링을 살짝 터뜨린다 */
+  if(sand && !REDUCE_MOTION){
+    setTimeout(function(){
+      if(token !== gameToken) return;
+      sandBurst(centerP.x, centerP.y, centerP.w);
+    }, HIT_AT + 600);
+  }
   setTimeout(function(){
     if(token !== gameToken){ if(g.parentNode) g.remove(); return; }
     var i, k, rr, cc;
@@ -3379,8 +3421,36 @@ function startThemeEvent(kind, ev){
     }
     for(i=0;i<ev.changed.length;i++){
       k = ev.changed[i]; rr = (k/COLS)|0; cc = k%COLS;
-      var j = cells[rr][cc].querySelector('.jelly');
-      if(j) restartAnim(j, sand ? 'suck' : 'burn', 0);
+      var cellC = cells[rr][cc];
+      var j = cellC.querySelector('.jelly');
+      if(!j) continue;
+      j.classList.remove('suckp', 'burn');
+      if(sand){
+        /* 구덩이 중심(centerP)까지의 실제 픽셀 벡터를 --sx/--sy로 심는다: 위쪽 젤리는 +y(아래로),
+           왼쪽 젤리는 +x(오른쪽으로) — 약 1칸(셀 간격) 거리. 중심 칸은 제자리 소용돌이. */
+        var cp = cellCenter(rr, cc);
+        var mvx = (centerP.x - cp.x).toFixed(1) + 'px', mvy = (centerP.y - cp.y).toFixed(1) + 'px';
+        var periph = (rr !== ev.r || cc !== ev.c);
+        j.style.setProperty('--sx', mvx); j.style.setProperty('--sy', mvy);
+        if(periph) j.classList.add('suckp');
+        restartAnim(j, 'suck', 0, true);    /* hold: 클래스를 정산 렌더까지 유지 → 재출현 0프레임 */
+        if(!REDUCE_MOTION){
+          /* 모래구덩이 위를 지나가는 모습이 보이도록 같은 젤리를 보드 레이어에 하나 더 띄운다 */
+          var fly = j.cloneNode(true);
+          fly.className = 'jelly' + (j.classList.contains('gold') ? ' gold' : '') + (j.classList.contains('ice') ? ' ice' : '') + ' suckfly';
+          fly.style.left = (cellC.offsetLeft + cellC.offsetWidth * 0.04) + 'px';
+          fly.style.top = (cellC.offsetTop + cellC.offsetHeight * 0.04) + 'px';
+          fly.style.width = (cellC.offsetWidth * 0.92) + 'px';
+          fly.style.height = (cellC.offsetHeight * 0.92) + 'px';
+          fly.style.setProperty('--sx', mvx); fly.style.setProperty('--sy', mvy);
+          fly.dataset.k = String(k);
+          if(periph) fly.classList.add('suckp');
+          board.appendChild(fly); flies.push(fly);
+          restartAnim(fly, 'suck', 0, true);
+        }
+      }else{
+        restartAnim(j, 'burn', 0, true);    /* 용암도 같은 깜빡임 수정: 종료 상태(투명)를 렌더까지 유지 */
+      }
     }
     for(i=0;i<ev.cracked.length;i++){
       k = ev.cracked[i]; rr = (k/COLS)|0; cc = k%COLS;
@@ -3391,13 +3461,25 @@ function startThemeEvent(kind, ev){
   }, HIT_AT);
   setTimeout(function(){
     if(g && g.parentNode) g.remove();
-    if(token !== gameToken){ evInFlight = false; return; }
+    var i, k;
+    for(i=0;i<flies.length;i++){ if(flies[i].parentNode) flies[i].remove(); }
+    if(token !== gameToken){
+      /* 판이 바뀌어 이벤트가 중단된 경우: 보류해 둔 흡입/연소 클래스를 되돌린다 */
+      for(i=0;i<ev.cells.length;i++){
+        k = ev.cells[i];
+        var ce = cells[(k/COLS)|0] && cells[(k/COLS)|0][k%COLS];
+        if(!ce) continue;
+        var jj = ce.querySelector('.jelly');
+        if(jj) jj.classList.remove('suck', 'suckp', 'burn');
+      }
+      evInFlight = false; return;
+    }
     bd = cloneBoard(ev.nb);
     evInFlight = false;
     busy = false;
     statusEl.classList.remove('theme-ev', 'lava', 'ai-t');
     if(appEl) appEl.dataset.themeEv = '';
-    render();
+    render();   /* 바뀐 칸은 EMPTY → 여기서 투명 상태인 젤리 DOM이 그대로 제거된다 */
     if(mode === 'stage'){
       updateStageBar();
       if(stageEndCheck()){ finishStage(); return; }
@@ -3462,7 +3544,10 @@ function render(animKeys, animDelay){
     var key = r*COLS + c;
     var dly = (animDelay && animDelay[key]) || 0;
     for(var x=1;x<jells.length;x++) jells[x].remove();   /* never keep duplicate jellies in one cell */
-    if(v === 0 || v === WALL || v === BOSS){ if(j) j.remove(); continue; }
+    if(v === 0 || v === WALL || v === BOSS){
+      if(j){ if(j._animT){ clearTimeout(j._animT); j._animT = null; } j.remove(); }
+      continue;
+    }
     if(!j){
       j = document.createElement('div');
       j.className = 'jelly' + (isGold(v) ? ' gold' : '') + (isIce(v) ? ' ice' : '');
@@ -3473,7 +3558,9 @@ function render(animKeys, animDelay){
       restartAnim(j,'fresh', dly);
     }else{
       j.style.opacity = '';
-      j.classList.remove('willflip');
+      j.style.removeProperty('--sx'); j.style.removeProperty('--sy');
+      j.classList.remove('willflip', 'suck', 'suckp', 'burn');
+      if(j._animT){ clearTimeout(j._animT); j._animT = null; }
       if(+j.dataset.p !== v){
         setJellySprite(j, v);
         if(animKeys && animKeys[key]) restartAnim(j,'flip', dly);
@@ -3485,12 +3572,13 @@ function render(animKeys, animDelay){
   if(mode === 'stage') renderBoss();
 }
 
-function restartAnim(el, cls, delayMs){
+function restartAnim(el, cls, delayMs, hold){
   el.classList.remove(cls);
   void el.offsetWidth;
   if(delayMs > 0) el.style.animationDelay = delayMs + 'ms'; else el.style.animationDelay = '';
   el.classList.add(cls);
-  if(el._animT) clearTimeout(el._animT);
+  if(el._animT){ clearTimeout(el._animT); el._animT = null; }
+  if(hold) return;   /* 종료 상태(forwards)를 붙잡아 두고 호출한 쪽이 DOM을 제거할 때까지 클래스 유지 */
   el._animT = setTimeout(function(){ el.classList.remove(cls); el.style.animationDelay = ''; el._animT = null; }, 700 + (delayMs > 0 ? delayMs : 0));
 }
 
@@ -4675,6 +4763,32 @@ function flamePuff(x, y){
   board.appendChild(d);
   setTimeout(function(){ d.remove(); }, 440);
 }
+/* 모래구덩이 닫힘 연출: 부드러운 모래빛 링 + 모래가루 몇 알 */
+var SAND_COLORS = ['#F6E0B0','#E7C27E','#D4A45E','#FFF3D6','#C48F48'];
+function sandPuff(x, y){
+  var d = document.createElement('div');
+  d.className = 'sandp';
+  var sz = 4 + Math.random()*5;
+  var ang = Math.random()*Math.PI*2, dist = 12 + Math.random()*24;
+  d.style.width = sz+'px'; d.style.height = sz+'px';
+  d.style.left = (x - sz/2)+'px'; d.style.top = (y - sz/2)+'px';
+  d.style.background = SAND_COLORS[(Math.random()*SAND_COLORS.length)|0];
+  d.style.setProperty('--dx', (Math.cos(ang)*dist)+'px');
+  d.style.setProperty('--dy', (Math.sin(ang)*dist)+'px');
+  board.appendChild(d);
+  setTimeout(function(){ d.remove(); }, 560);
+}
+function sandBurst(x, y, cs){
+  if(!board) return;
+  var ring = document.createElement('div');
+  ring.className = 'sandring';
+  var sz = Math.round((cs || 48) * 2.0);
+  ring.style.width = sz+'px'; ring.style.height = sz+'px';
+  ring.style.left = x+'px'; ring.style.top = y+'px';
+  board.appendChild(ring);
+  setTimeout(function(){ ring.remove(); }, 480);
+  for(var i=0;i<9;i++) sandPuff(x, y);
+}
 
 /* ── infection & item FX helpers ── */
 var SPLASH_ME = ['#FFFFFF','#BFE4FF','#7CC8FF','#3AA0FF','#D8F2FF'];
@@ -5710,7 +5824,7 @@ function skipBlockedFinish(){
 
 function clearBoardVisuals(){
   swipe = null;
-  var junk = board.querySelectorAll('.rush,.spark,.drop,.bitering,.flamep,.combo,.spray,.shock,.minipop,.bombdrop,.bombflash,.valkdrop,.valkhalo,.valkring,.valkfeather,.gfx-ring,.gfx-drop,.gfx-spark,.gfx-confetti,.gfx-badge,.gfx-jackpot,.gimmick');
+  var junk = board.querySelectorAll('.rush,.spark,.drop,.bitering,.flamep,.combo,.spray,.shock,.minipop,.bombdrop,.bombflash,.valkdrop,.valkhalo,.valkring,.valkfeather,.gfx-ring,.gfx-drop,.gfx-spark,.gfx-confetti,.gfx-badge,.gfx-jackpot,.gimmick,.sandring,.sandp,.suckfly');
   for(var q=0;q<junk.length;q++) junk[q].remove();
   board.classList.remove('shake-fx','shake-sm','shake-lg');
   if(chipsEl){ chipsEl.hidden = true; chipsEl.innerHTML = ''; }
