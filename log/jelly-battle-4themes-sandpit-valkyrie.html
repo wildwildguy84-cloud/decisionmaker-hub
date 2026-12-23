@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>젤리대전 v0.7, 4테마와 발키리 구출</title>
+<meta name="description" content="「젤리대전」이 상단 UI를 55px 줄이고 크림·얼음·사막·불 4테마와 미사일 스와이프, 고립된 AI를 돕는 발키리, 80~100판 하드코어를 얹었다. 모래구덩이 160ms 깜빡임을 잡고 소용돌이 흡입까지 넣은 v0.7 기록.">
+<meta name="author" content="엉뚱한 개발자">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://decisionmaker.kr/log/jelly-battle-4themes-sandpit-valkyrie.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DecisionMaker">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="젤리대전 — 얼음·모래·불의 밤, 고립된 발키리가 판을 뒤집기까지">
+<meta property="og:description" content="「젤리대전」이 상단 UI를 55px 줄이고 크림·얼음·사막·불 4테마와 미사일 스와이프, 고립된 AI를 돕는 발키리, 80~100판 하드코어를 얹었다. 모래구덩이 160ms 깜빡임을 잡고 소용돌이 흡입까지 넣은 v0.7 기록.">
+<meta property="og:url" content="https://decisionmaker.kr/log/jelly-battle-4themes-sandpit-valkyrie.html">
+<meta property="og:image" content="https://decisionmaker.kr/log/img/jelly4-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="「젤리대전」 사막 테마 스테이지 45 — 모래구덩이 소용돌이에 젤리가 빨려 들어가는 장면">
+<meta property="article:published_time" content="2026-12-24T06:40:00+09:00">
+<meta property="article:modified_time" content="2026-12-24T06:40:00+09:00">
+<meta property="article:section" content="개발일지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="젤리대전 — 얼음·모래·불의 밤, 고립된 발키리가 판을 뒤집기까지">
+<meta name="twitter:description" content="「젤리대전」이 상단 UI를 55px 줄이고 크림·얼음·사막·불 4테마와 미사일 스와이프, 고립된 AI를 돕는 발키리, 80~100판 하드코어를 얹었다. 모래구덩이 160ms 깜빡임을 잡고 소용돌이 흡입까지 넣은 v0.7 기록.">
+<meta name="twitter:image" content="https://decisionmaker.kr/log/img/jelly4-og.jpg">
+
+<link rel="alternate" type="application/rss+xml" title="엉뚱한 개발자의 작업일지 RSS" href="https://decisionmaker.kr/rss.xml">
+<link rel="sitemap" type="application/xml" href="https://decisionmaker.kr/sitemap.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f8f9fb'/%3E%3Cpath d='M16 5l3.2 7.5 8.1.7-6.1 5.4 1.8 7.9-7-4.2-7 4.2 1.8-7.9-6.1-5.4 8.1-.7z' fill='%230f172a'/%3E%3C/svg%3E">
+
+<!-- 애드센스 사이트 코드 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6250048545024645" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "젤리대전 — 얼음·모래·불의 밤, 고립된 발키리가 판을 뒤집기까지",
+  "description": "「젤리대전」이 상단 UI를 55px 줄이고 크림·얼음·사막·불 4테마와 미사일 스와이프, 고립된 AI를 돕는 발키리, 80~100판 하드코어를 얹었다. 모래구덩이 160ms 깜빡임을 잡고 소용돌이 흡입까지 넣은 v0.7 기록.",
+  "datePublished": "2026-12-24T06:40:00+09:00",
+  "dateModified": "2026-12-24T06:40:00+09:00",
+  "inLanguage": "ko-KR",
+  "articleSection": "개발일지",
+  "keywords": "젤리대전, v0.7, 4테마, 발키리 구출, 미사일 스와이프, 모래구덩이, 소용돌이, 하드코어, 웹게임, 캐주얼 게임, 1인 개발, decisionmaker",
+  "author": {
+    "@type": "Person",
+    "name": "엉뚱한 개발자",
+    "url": "https://decisionmaker.kr/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DecisionMaker",
+    "url": "https://decisionmaker.kr/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://decisionmaker.kr/log/jelly-battle-4themes-sandpit-valkyrie.html"
+  },
+  "image": "https://decisionmaker.kr/log/img/jelly4-og.jpg"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "decisionmaker.kr", "item": "https://decisionmaker.kr/" },
+    { "@type": "ListItem", "position": 2, "name": "엉뚱한 개발자의 작업일지", "item": "https://decisionmaker.kr/log.html" },
+    { "@type": "ListItem", "position": 3, "name": "젤리대전 — 얼음·모래·불의 밤, 고립된 발키리가 판을 뒤집기까지", "item": "https://decisionmaker.kr/log/jelly-battle-4themes-sandpit-valkyrie.html" }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="https://decisionmaker.kr/"><span class="mark" aria-hidden="true">&#10022;</span>DecisionMaker</a>
+</header>
+
+<nav class="gnb" aria-label="주요 메뉴">
+  <div class="gnb-in">
+    <a href="https://decisionmaker.kr/">Home</a>
+    <a href="https://decisionmaker.kr/apps.html">Apps &amp; Games</a>
+    <a href="https://decisionmaker.kr/log.html" aria-current="page">Devlog</a>
+    <a href="https://decisionmaker.kr/about.html">About</a>
+    <a href="https://decisionmaker.kr/faq.html">FAQ</a>
+  </div>
+</nav>
+
+<div class="wrap wrap-article">
+
+<main>
+<article class="detail">
+  <div class="d-head">
+    <span class="badge">개발일지</span>
+    <h1>젤리대전 — 얼음·모래·불의 밤, 고립된 발키리가 판을 뒤집기까지</h1>
+    <div class="d-meta">2026.12.24 · 엉뚱한 개발자의 작업일지</div>
+  </div>
+
+  <div class="article">
+    <p>21편 끝에 '다음은 판 뒤 배경과 앱 출시'라고 적었는데, 하루 만에 v0.7이 됐다. 12월 23일 저녁부터 24일 새벽까지 「젤리대전」에 4테마와 미사일 스와이프, 발키리 구출, 모래구덩이가 차례로 들어갔다.</p>
+
+    <hr>
+
+    <h2>상단 178px을 123px로 — 드림보트 피드백과 UI 다이어트</h2>
+
+    <p>먼저 드림보트에 새 댓글이 달렸다. 플레이 화면에 불필요한 게 보여 아이템이 눈에 잘 안 띄고, 클릭한 자리에 UI가 생겨 젤리가 어떻게 바뀌었는지 바로 안 보인다는 말이었다. 둘 다 맞는 말이라 바로 손댔다.</p>
+
+    <p>게임 중 화면의 워드마크와 '100스테이지/1:1 대전' 부제를 지우고 모드 탭을 헤더 한 줄에 합쳤다. 상단 크롬은 178px에서 123px로 55px(−30.9%) 줄었고, 그만큼 보드가 382×559에서 382×600으로 41px 커졌다. 아이템 바는 58px에서 68px로, 스프라이트는 23px에서 31px로 약 35% 키웠다.</p>
+
+    <p>착수 문구와 '+3 굿!', '+N 대박!' 배지도 탭한 칸 위가 아니라 바뀐 칸 바깥으로 옮겼다. 방향 칩은 반투명으로, 아이템 획득 배너는 화면 맨 위로 올렸다. 바뀐 칸을 가리는 경우는 0건이다. 커밋은 642887cf다.</p>
+
+    <hr>
+
+    <h2>상대가 발이 묶이면 — AI 고립에 발키리 한 대</h2>
+
+    <p>다음은 1:1 대전 Lv.1에서였다. 빨간 젤리 6개가 파랑 30개에 둘러싸여 ＋칸도, 상어를 쏠 자리도 없었다. AI 차례가 되면 'AI 패스' 한 줄만 뜨고 턴이 돌아왔다. 판이 멈춘 것처럼 보였다. 그 화면을 보고 온 말은 짧았다.</p>
+
+    <blockquote>"이러면 그냥 멈추지말고 아이템 상대한테 줘 발키리라던지"</blockquote>
+
+    <p>그래서 AI가 완전히 막히면 한 턴에 한 번, 판당 최대 3회(AI_RESCUE_MAX = 3) 발키리를 내려 준다. ＋칸 조건 없이 빈칸이나 황금칸에 내려앉아 주변 8칸을 빨강으로 바꾼다. 발키리로도 못 바꾸는 예외에선 폭탄이 대신한다. 상단 배너에는 '상대 고립! ⚔️ 발키리 지원'이 뜬다. 온라인 PvP와 튜토리얼에서는 나오지 않는다.</p>
+
+    <figure style="width:100%;max-width:340px;margin:0 auto 12px">
+    <img src="https://decisionmaker.kr/log/img/jelly4-01-ai-rescue.jpg" alt="'상대 고립! ⚔️ 발키리 지원' 배너와 발키리 강림 장면 — 1:1 대전 Lv.1" width="780" height="1688" style="width:100%;max-width:340px;height:auto;display:block;margin:0 auto 8px">
+    <figcaption>1:1 대전 Lv.1 — '상대 고립! ⚔️ 발키리 지원' 배너와 발키리 강림 장면</figcaption>
+    </figure>
+
+    <p>그 판을 그대로 재현하니 37:21이 37:28이 됐다. 막혀 있던 AI는 ＋칸 4개를 얻고 다음 수를 정상적으로 두기 시작했다. 커밋은 a58dffd3다.</p>
+
+    <hr>
+
+    <h2>미사일은 스와이프로, 판은 네 가지 테마로</h2>
+
+    <p>미사일은 이제 내 젤리 칸에서 상·하·좌·우로 밀면 바로 날아간다. 18px만 움직여도 조준 광선과 '+4칸 변함' 미리보기가 뜨고, 36px를 넘기면 발사된다. 버튼으로 방향을 고르는 예전 길도 남겼다.</p>
+
+    <div class="tip">
+      <span class="tip-t">💡 잠깐! touch-action: none이 뭐야?</span>
+      모바일 브라우저가 그 영역의 손가락 움직임을 스크롤이나 당겨서 새로고침에 넘기지 말라는 CSS다. 보드에 걸어 두면 미사일을 위로 밀 때 화면이 따라 내려가지 않는다.
+    </div>
+
+    <p>1~19는 크림, 20~39는 얼음, 40~59는 사막, 60~79는 불, 80~100은 복합 하드코어다. 얼음 테마에선 황금 젤리가 얼음에 갇혀 두 번 전염해야 깨진다. 한 번엔 금이 가고, 두 번째엔 얼음이 깨지며 황금이 내 것이 된다. 사막은 8수마다 십자 5칸에 모래구덩이가 솟아 젤리를 삼키고, 불은 8수마다 용암이 분출해 젤리를 태운다.</p>
+
+    <figure style="width:100%;max-width:340px;margin:0 auto 12px">
+    <img src="https://decisionmaker.kr/log/img/jelly4-02-lava-fire.jpg" alt="불 테마 스테이지 65 — '용암 분출!'로 가운데 젤리가 타는 장면" width="780" height="1688" style="width:100%;max-width:340px;height:auto;display:block;margin:0 auto 8px">
+    <figcaption>불 테마 스테이지 65 — '용암 분출!'이 터진 라이브 화면</figcaption>
+    </figure>
+
+    <p>80~100판은 진짜 어렵게 해 달라는 말대로 AI를 brutal로 올리고 수 제한을 조였다. 100판은 최종 보스 '킹 오브 젤리'에 얼음 5개, 4수마다 모래구덩이와 용암이 번갈아 온다. 1:1 AI 대전도 시작할 때마다 네 테마 중 하나가 무작위로 걸린다. 새 테마 그림 4종은 WebP로 합쳐 약 33KB다. 커밋은 122fdda3과 34e1ca4a다.</p>
+
+    <hr>
+
+    <h2>모래구덩이에 젤리가 한 번 더 보이던 160ms</h2>
+
+    <p>폰으로 직접 돌려 보니 모래구덩이에서 버그가 나왔다.</p>
+
+    <blockquote>"모래구덩이 빠진다음에 다시.젤리 한번 보이고 없어짐 이상함 그리고 젤리가 모래구덩이에 빨려가는 느낌을넣어줘"</blockquote>
+
+    <p>원인은 정리 순서였다. restartAnim()이 애니메이션이 끝나기 전에 클래스를 먼저 지워, 빠진 젤리가 약 160ms 동안 한 번 되살아났다. 애니메이션 종료 상태를 붙잡아 두는 hold 옵션으로 재출현 프레임을 0으로 만들었다.</p>
+
+    <div class="tip">
+      <span class="tip-t">💡 잠깐! animation-fill-mode: forwards가 뭐야?</span>
+      CSS 애니메이션이 끝난 뒤에도 마지막 장면을 그대로 남겨 두라는 값이다. 이게 없으면 애니메이션이 끝나는 순간 젤리가 원래 크기로 되돌아와 다시 튀어나온다.
+    </div>
+
+    <p>빨려 들어가는 느낌은 소용돌이로 바꿨다. 십자 모양 다섯 젤리가 구덩이 위 레이어에서 중심을 향해 480°~540° 돌고, 크기가 0.04~0.05까지 줄며 사라진다. 커밋은 7fd95ec8이다.</p>
+
+    <figure style="width:100%;max-width:340px;margin:0 auto 12px">
+    <img src="https://decisionmaker.kr/log/img/jelly4-03-sandpit-swirl.jpg" alt="사막 테마 스테이지 45 — 모래구덩이 소용돌이에 젤리들이 빨려 들어가는 장면" width="780" height="1688" style="width:100%;max-width:340px;height:auto;display:block;margin:0 auto 8px">
+    <figcaption>사막 테마 스테이지 45 — 모래구덩이 소용돌이에 젤리들이 빨려 들어가는 장면</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2>발키리는 재밌고, 비슷한 판은 아직 많다</h2>
+
+    <p>세 마디로 요약해 달라고 했더니 답이 이랬다.</p>
+
+    <blockquote>"발키리가 재밌다 비슷한판 다수존재 ㅠㅠ 젤리스킨?"</blockquote>
+
+    <p>가장 재밌었던 장면은 발키리였다. 상대가 완전히 포위돼 멈추려는 순간 발키리가 내려앉아 판을 뒤집는 장면이 손맛의 핵심이었다. 반면 폰으로 돌려 본 소감은 솔직했다. 100스테이지에 테마를 넷 깔았는데도 비슷한 판이 꽤 많다는 자성이다. 다음에 붙여 보고 싶은 건 젤리 스킨이라고 한다.</p>
+
+    <p>21편에서 예고한 판 뒤 배경은 네 가지 테마가 됐고, 앱 출시는 아직 남아 있다.</p>
+
+    <hr>
+
+    <div class="link-box"><p>👉 「젤리대전」 — <a href="https://decisionmaker.kr/jelly/" target="_blank" rel="noopener">decisionmaker.kr/jelly/</a> · 작업일지 — <a href="https://decisionmaker.kr/log.html" target="_blank" rel="noopener">decisionmaker.kr/log.html</a></p></div>
+
+    <p>젤리는 선악이 없고 색깔만 있다. 이제 그 판에는 얼음도, 모래구덩이도, 용암도 생겼다.</p>
+  </div>
+
+  <div class="back">
+    <a class="btn-line" href="https://decisionmaker.kr/log.html">← 작업일지 목록으로</a>
+    <a class="btn-ghost" href="https://decisionmaker.kr/">메인으로</a>
+  </div>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-in">
+    <nav class="foot-nav" aria-label="사이트 정보">
+      <a href="/">홈</a>
+      <a href="/log.html">작업일지</a>
+      <a href="/about.html">About</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="https://pastlife.decisionmaker.kr/">나의 전생은?</a>
+      <a href="https://career.decisionmaker.kr/">나의 직업은?</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="mailto:sk@decisionmaker.kr">문의 sk@decisionmaker.kr</a>
+      <a class="support" href="https://buymeacoffee.com/beingwell" target="_blank" rel="noopener noreferrer">☕ 후원하기</a>
+    </nav>
+    <p class="foot-copy">© 2026 DecisionMaker · 엉뚱한 개발자의 작업일지</p>
+  </div>
+</footer>
+</div>
+<script defer src="/site-track.js"></script>
+</body>
+</html>
