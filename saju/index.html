@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Cinzel+Decorative:wght@700&amp;family=Noto+Serif+KR:wght@400..700&amp;family=Song+Myung&amp;display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=20261224-sq">
+<link rel="stylesheet" href="style.css?v=20261224-pub">
 
 <script type="application/ld+json">
 {
@@ -66,7 +66,7 @@
     { "@type": "Question", "name": "입춘(2월 4일) 전에 태어나면 띠가 달라지나요?",
       "acceptedAnswer": { "@type": "Answer", "text": "네. 입춘 전에 태어난 분은 전년도의 간지와 띠로 계산됩니다. 예를 들어 1990년 2월 2일생은 뱀띠(기사년), 1990년 2월 5일생은 말띠(경오년)입니다. 이 서비스는 양력 2월 4일을 입춘 기준으로 삼아 그날부터 새해 간지로 봅니다." } },
     { "@type": "Question", "name": "입력한 생년월일이 저장되거나 전송되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 생년월일과 이름은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 쿠키·localStorage·sessionStorage 어디에도 저장하지 않으며, 공유 링크에도 생년월일을 담지 않습니다." } },
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 생년월일과 이름은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 생년월일과 이름은 쿠키·localStorage·sessionStorage 어디에도 저장하지 않으며, 공유 링크에도 담지 않습니다. 페이지 방문·공유 같은 익명 통계만 개인을 특정하지 않는 임시 세션 번호로 셉니다." } },
     { "@type": "Question", "name": "운세는 어떻게 계산되나요? 같은 날짜면 같은 결과가 나오나요?",
       "acceptedAnswer": { "@type": "Answer", "text": "양력 생일의 연·월·일로 입춘 기준 연주와 일진을 구하고, 일간 오행과 2027년의 화·토 기운이 맺는 십성 관계(비겁·식상·재성·관성·인성), 띠와 해(未)의 합·충·해·파를 함께 살펴 점수와 해설을 만듭니다. 계산은 결정적이라 같은 생년월일을 넣으면 언제나 같은 예언서가 나옵니다." } },
     { "@type": "Question", "name": "운세 결과를 믿어도 되나요?",
@@ -345,7 +345,7 @@
       </details>
       <details>
         <summary>입력한 생년월일이 저장되거나 전송되나요?</summary>
-        <p>아니요. 생년월일과 이름은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 쿠키·localStorage·sessionStorage 어디에도 저장하지 않으며, 공유 링크에도 생년월일을 담지 않습니다.</p>
+        <p>아니요. 생년월일과 이름은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 생년월일과 이름은 쿠키·localStorage·sessionStorage 어디에도 저장하지 않으며, 공유 링크에도 담지 않습니다. 페이지 방문·공유 같은 익명 통계만 개인을 특정하지 않는 임시 세션 번호로 셉니다.</p>
       </details>
       <details>
         <summary>운세는 어떻게 계산되나요? 같은 날짜면 같은 결과가 나오나요?</summary>
@@ -375,7 +375,8 @@
 </footer>
 
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js" async crossorigin="anonymous"></script>
-<script src="saju-data.js" defer></script>
-<script src="app.js?v=20261224-sq" defer></script>
+<script src="saju-data.js?v=20261224-pub" defer></script>
+<script src="app.js?v=20261224-pub" defer></script>
+<script defer src="/site-track.js"></script>
 </body>
 </html>

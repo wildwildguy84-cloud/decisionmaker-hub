@@ -1,13 +1,95 @@
 /* ────────────────────────────────────────────────────────────────────────
    2027 정미년 예언서 — 계산·화면·공유 카드
-   100% 브라우저 안에서만 계산합니다. 생년월일은 어디에도 저장·전송하지 않습니다.
-   (localStorage · sessionStorage · cookie · fetch · XHR · URL 파라미터 없음)
+   100% 브라우저 안에서만 계산합니다. 생년월일·이름은 어디에도 저장·전송하지 않습니다.
+   (URL 파라미터에 생년월일 없음 · 생년월일을 담은 요청 없음)
+   익명 통계(game_events · game_id saju_2027)만 페이지뷰·봉인 열기·예언 열람·
+   공유 채널 클릭·다시 점치기의 횟수를 셉니다. 생년월일·띠·일주·이름·생년·점수는
+   어떤 이벤트에도 넣지 않습니다. (?notrack · dm_track_off · 봇은 기록하지 않음)
    ──────────────────────────────────────────────────────────────────────── */
 (function () {
   "use strict";
 
   var D = window.SAJU_DATA;
   var SHARE_URL = "https://decisionmaker.kr/saju/";
+
+  /* ── 익명 트래킹 (site-track.js 와 같은 Supabase 표·anon 키) ─────────
+     POST /rest/v1/game_events · game_id = saju_2027
+     보내는 것: game_id · 익명 세션 id · event_type · result_key(공유 채널/등급 키) · meta
+     절대 넣지 않는 것: 생년월일(연·월·일) · 띠 · 일주 · 이름 · 점수 · 생년 */
+  var TRACK_URL = "https://bszikuqbrelwjmwcpkgd.supabase.co/rest/v1/game_events";
+  var TRACK_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJzemlrdXFicmVsd2ptd2Nwa2dkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMTc0MDYsImV4cCI6MjExMTg5MzQwNn0.ng1OTlHEHbM9tDNJp3mkXK6qupdC8J3cjzs4gjrTtuA";
+  var TRACK_GAME = "saju_2027";
+  var TRACK_SID_KEY = "dm_track_sid";
+  var TRACK_OFF_KEY = "dm_track_off";
+  var trackMemSid = "";
+
+  function trackSkip() {
+    try { if (localStorage.getItem(TRACK_OFF_KEY) === "1") return true; } catch (e) { /* 계속 */ }
+    try { if (location.search.indexOf("notrack") >= 0) return true; } catch (e) { /* 계속 */ }
+    if (typeof navigator === "undefined") return true;
+    if (navigator.onLine === false) return true;
+    if (navigator.webdriver) return true;
+    var ua = navigator.userAgent || "";
+    if (/bot|crawler|spider|crawling|preview|headless|phantomjs|prerender|lighthouse|pagespeed|monitor/i.test(ua)) return true;
+    if (document.visibilityState === "prerender") return true;
+    return false;
+  }
+  function trackSid() {
+    try {
+      var v = sessionStorage.getItem(TRACK_SID_KEY);
+      if (v) return v;
+      v = "s-" + ((window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+        : Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10));
+      sessionStorage.setItem(TRACK_SID_KEY, v);
+      return v;
+    } catch (e) {
+      if (!trackMemSid) trackMemSid = "s-" + Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10);
+      return trackMemSid;
+    }
+  }
+  function nowIso() { try { return new Date().toISOString(); } catch (e) { return ""; } }
+
+  /* eventType: start | result | share | retry
+     resultKey: result → daegil|sanggil|gil · share → kakao|link|card|copy
+     meta: start → { has_name: Boolean(nick) } · 그 외 → { ts } */
+  function track(eventType, resultKey, meta) {
+    if (trackSkip()) return;
+    try {
+      var m = meta && typeof meta === "object" ? meta : {};
+      if (!m.ts) m.ts = nowIso();
+      var body = JSON.stringify({
+        game_id: TRACK_GAME,
+        session_id: trackSid(),
+        event_type: eventType,
+        question_id: null,
+        question_text: null,
+        choice_text: null,
+        result_key: resultKey || null,
+        meta: m
+      });
+      var r = fetch(TRACK_URL, {
+        method: "POST",
+        headers: {
+          "apikey": TRACK_ANON,
+          "Authorization": "Bearer " + TRACK_ANON,
+          "Content-Type": "application/json",
+          "Prefer": "return=minimal"
+        },
+        body: body,
+        keepalive: body.length < 60000,
+        mode: "cors",
+        credentials: "omit",
+        cache: "no-store"
+      });
+      if (r && r.catch) r.catch(function () { /* 통계 실패는 화면에 알리지 않는다 */ });
+    } catch (e) { /* 조용히 넘어간다 */ }
+  }
+  /* 총운 등급 키 — 대길(95+) daegil · 상길(90+) sanggil · 길 gil */
+  function gradeKey(total) {
+    if (total >= 95) return "daegil";
+    if (total >= 90) return "sanggil";
+    return "gil";
+  }
 
   /* 공유 카드 QR — "https://decisionmaker.kr/saju/" (QR version 2 · ECC L · byte mode · mask 4)
      네트워크·CDN 없이 캔버스에 그대로 그리는 정적 행렬. 다시 만들 때:
@@ -178,6 +260,11 @@
       if (mo.score < caution.score) caution = mo;
     });
 
+    /* 한 줄 예언 — 생년월일 전체의 결정적 해시로 72편 풀에서 고른다.
+       같은 생일 → 같은 한 줄, 같은 띠라도 생일이 다르면 다른 한 줄. */
+    var pool = (D.PROPHECIES && D.PROPHECIES.length) ? D.PROPHECIES : [yBranch.prophecy];
+    var prophecy = pool[Math.floor(unit(seed, "prophecy") * pool.length) % pool.length];
+
     var info = D.ELEMENTS[dayEl];
     var lucky = {
       color: info.colors[unit(seed, "kc") >= 0.5 ? 1 : 0],
@@ -200,6 +287,7 @@
       dayEl: dayEl,
       primary: primary, secondary: secondary,
       score: score,
+      prophecy: prophecy,
       months: months, peak: peak, caution: caution,
       lucky: lucky,
       seed: seed
@@ -296,7 +384,7 @@
       (r.ipchunShift ? " · 입춘 전 출생이라 " + r.effYear + "년 간지 적용" : "");
     $("resPillar").textContent = "일주 " + r.dayGanji + "(" + r.dayGanjiKo + ") · 일간 " + ds.hanja + ds.ko +
       D.ELEMENTS[r.dayEl].short + " — " + ds.image;
-    $("resProphecy").textContent = yb.prophecy;
+    $("resProphecy").textContent = r.prophecy;
     $("resMood").textContent = "2027년의 키워드 — " + yb.motto + " · " + yb.keywords.join(" · ");
 
     $("resFlow").textContent = "2027년 丁(음화)은 나에게 " + r.primary + "(" + D.RELATIONS[r.primary].alias +
@@ -331,6 +419,7 @@
     $("keyCaution").textContent = r.caution.m + "월 (" + r.caution.theme + ")";
 
     renderShareCard();
+    track("result", gradeKey(r.score.total));
   }
 
   /* ── 월별 흐름 SVG ──────────────────────────────────────────────── */
@@ -398,7 +487,7 @@
       "관계 인연 표현 거리 두기 컨디션 넘치는 활기 휴식 규칙 회복의 흐름"
     ];
     if (state) {
-      parts.push(currentNick || "당신", state.yBranch.prophecy);
+      parts.push(currentNick || "당신", state.prophecy);
       parts.push(state.lucky.color, String(state.lucky.number), state.lucky.dir);
     }
     return parts.join(" ");
@@ -641,7 +730,7 @@
 
     ctx.fillStyle = "#f8efd9";
     ctx.font = "400 51px " + DISPLAY;
-    var plines = wrapLines(ctx, "“" + r.yBranch.prophecy + "”", 880);
+    var plines = wrapLines(ctx, "“" + r.prophecy + "”", 880);
     if (plines.length > 3) plines = plines.slice(0, 3);
     plines.forEach(function (ln, i) { ctx.fillText(ln, 540, y0 + 64 + i * 60); });
     var afterProphecy = y0 + 64 + (plines.length - 1) * 60 + 28;
@@ -770,6 +859,7 @@
 
   /* 🖼️ 카드 저장 — PNG(1080×1350, QR 포함) 다운로드 + 링크 클립보드 자동 복사 */
   function downloadCard() {
+    track("share", "card");
     return canvasToBlob().then(function (blob) {
       if (!blob) { setNote("카드 이미지를 만들지 못했어요. 다시 시도해 주세요."); return false; }
       return saveCardBlob(blob).then(function (saved) {
@@ -785,7 +875,7 @@
 
   /* 링크 공유 문구 — 이름·생년월일은 넣지 않는다 */
   function shareText() {
-    return "2027 정미년, 나의 한 줄 예언 — " + state.yBranch.prophecy;
+    return "2027 정미년, 나의 한 줄 예언 — " + state.prophecy;
   }
 
   /* ── 카카오톡 공유 (Kakao JS SDK v2) ───────────────────────────────
@@ -810,7 +900,7 @@
       objectType: "feed",
       content: {
         title: "2027 정미년 예언서 — 총운 " + total + "점 (" + g.ko + ")",
-        description: state.yBranch.prophecy,
+        description: state.prophecy,
         imageUrl: KAKAO_IMAGE,
         imageWidth: 800,
         imageHeight: 800,
@@ -828,6 +918,7 @@
     }
     try {
       window.Kakao.Share.sendDefault(kakaoPayload());
+      track("share", "kakao");
       setNote("카카오톡으로 예언서를 보낼 준비가 됐어요!");
     } catch (err) {
       setNote("카카오톡 공유가 막혀 링크 공유로 넘어가요.");
@@ -839,6 +930,7 @@
      안드로이드·카톡은 files가 붙으면 text·url을 버리고 이미지만 받기 때문에
      링크 공유와 카드 저장을 버튼부터 분리했다. */
   function shareLink() {
+    track("share", "link");
     var payload = { title: "2027 정미년 예언서", text: shareText(), url: SHARE_URL };
     if (navigator.share) {
       navigator.share(payload).then(function () {
@@ -868,6 +960,7 @@
 
   /* 📋 링크 복사 */
   function copyLink() {
+    track("share", "copy");
     copyShareUrl().then(function (ok) {
       if (ok) setNote("링크가 복사됐어요 — " + SHARE_URL);
       else setNote("링크를 복사하지 못했어요. 주소창의 주소를 복사해 주세요.");
@@ -893,6 +986,7 @@
   function openSeal(reading, nick) {
     var seal = $("sealBtn");
     seal.disabled = true;
+    track("start", null, { has_name: Boolean(nick) });
     ritual.classList.add("opening");
     var delay = reduceMotion ? 60 : 980;
     setTimeout(function () {
@@ -944,7 +1038,7 @@
   $("btnDownload").addEventListener("click", downloadCard);
   $("btnShareLink").addEventListener("click", shareLink);
   $("btnCopy").addEventListener("click", copyLink);
-  $("btnAgain").addEventListener("click", backToInput);
+  $("btnAgain").addEventListener("click", function () { track("retry"); backToInput(); });
 
   function fillBars() {
     ["total", "money", "love", "health"].forEach(function (c) {
