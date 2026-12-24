@@ -163,6 +163,7 @@ h1,h2,h3,p,figure,ol,ul{margin:0}
 .rest .txt .it:last-child::after{content:""}
 .rest .go{font-size:13.5px;font-weight:700;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:2px;white-space:nowrap}
 .rest .go:hover{color:var(--accent);border-color:var(--accent)}
+.rest .gos{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
 
 /* ── 작업일지 (에디토리얼 카드) ───────────────────────── */
 .posts{display:grid;grid-template-columns:1fr 1fr;gap:22px}
@@ -361,8 +362,11 @@ h1,h2,h3,p,figure,ol,ul{margin:0}
     </div>
 
     <div class="rest">
-      <p class="txt"><b>나머지 1종</b><span class="it">나의 운세는?</span></p>
-      <a class="go" href="https://fortune.decisionmaker.kr/">나의 운세는? 해보기 &#8594;</a>
+      <p class="txt"><b>나머지 2종</b><span class="it">2027 정미년 예언서</span><span class="it">나의 운세는?</span></p>
+      <span class="gos">
+        <a class="go" href="https://decisionmaker.kr/saju/">2027 정미년 예언서 보기 &#8594;</a>
+        <a class="go" href="https://fortune.decisionmaker.kr/">나의 운세는? 해보기 &#8594;</a>
+      </span>
     </div>
   </section>
 
