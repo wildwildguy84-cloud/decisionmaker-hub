@@ -169,7 +169,7 @@
   var state = null;        /* 메모리에만 둠 */
   var shareCanvas = null;
   var shareFile = null;
-  var currentNick = "여행자";
+  var currentNick = "";   /* 이름 미입력 시 빈 문자열 → 화면·카드에서 ‘당신’ */
 
   /* ── 선택 칸 채우기 ─────────────────────────────────────────────── */
   (function fillSelects() {
@@ -220,7 +220,7 @@
 
   function cleanNick(v) {
     var s = (v || "").replace(/[\u0000-\u001f\u007f<>]/g, "").trim().slice(0, 12);
-    return s || "여행자";
+    return s;
   }
 
   /* ── 결과 렌더 ──────────────────────────────────────────────────── */
@@ -236,7 +236,7 @@
 
     $("medHanja").textContent = yb.hanja;
     $("medKo").textContent = yb.ko + " · " + yb.animal;
-    $("resName").textContent = nick + "님의 예언서";
+    $("resName").textContent = nick ? nick + "님의 2027 예언서" : "당신의 2027 예언서";
     $("resMeta").textContent = fmtDate(r) + " · " + r.yearGanjiKo + "(" + r.yearGanji + ")년 " + yb.name +
       (r.ipchunShift ? " · 입춘 전 출생이라 " + r.effYear + "년 간지 적용" : "");
     $("resPillar").textContent = "일주 " + r.dayGanji + "(" + r.dayGanjiKo + ") · 일간 " + ds.hanja + ds.ko +
@@ -335,7 +335,7 @@
   function cardFontText() {
     var parts = [
       "2027 정미년 예언서 신년 일간 행운의 열쇠 색 숫자 방위 조심할 달",
-      "총운 사업 재물운 애정운 건강운 점 님께",
+      "총운 사업 재물운 애정운 건강운 점 님께 당신",
       "갑을병정무기경신임계 목화토금수",
       "0123456789 · — . /",
       "재미와 참고용으로만 즐겨 주세요 DecisionMaker",
@@ -343,7 +343,7 @@
       "관계 인연 표현 거리 두기 컨디션 넘치는 활기 휴식 규칙 회복의 흐름"
     ];
     if (state) {
-      parts.push(currentNick, state.yBranch.prophecy);
+      parts.push(currentNick || "당신", state.yBranch.prophecy);
       parts.push(state.lucky.color, String(state.lucky.number), state.lucky.dir);
     }
     return parts.join(" ");
@@ -568,11 +568,11 @@
       ctx.textBaseline = "alphabetic";
     }
 
-    /* 호칭 + 한 줄 예언 */
+    /* 이름 + 한 줄 예언 */
     var y0 = showZodiac ? 556 : 536;
     ctx.fillStyle = "#d3ba86";
     ctx.font = "500 30px " + SERIF;
-    ctx.fillText(currentNick + "님께 —", 540, y0);
+    ctx.fillText(currentNick ? currentNick + "님께 —" : "당신께 —", 540, y0);
 
     ctx.fillStyle = "#f8efd9";
     ctx.font = "400 51px " + DISPLAY;
@@ -668,9 +668,9 @@
     });
   }
 
-  function downloadCard() {
-    canvasToBlob().then(function (blob) {
-      if (!blob) return;
+  function saveCardBlob(blob) {
+    return new Promise(function (resolve) {
+      if (!blob) return resolve(false);
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
       a.href = url;
@@ -679,49 +679,87 @@
       a.click();
       a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-      setNote("예언서 카드 이미지를 저장했어요. (1080×1350 PNG)");
+      resolve(true);
     });
+  }
+
+  function downloadCard() {
+    return canvasToBlob().then(function (blob) {
+      return saveCardBlob(blob).then(function (saved) {
+        if (saved) setNote("예언서 카드 이미지를 저장했어요. (1080×1350 PNG)");
+        else setNote("카드 이미지를 만들지 못했어요. 다시 시도해 주세요.");
+        return saved;
+      });
+    });
+  }
+
+  /* 공유 문구 — 이름·생년월일은 넣지 않고 서비스 링크만 함께 보낸다 */
+  function shareText() {
+    return "2027 정미년, 나의 한 줄 예언 — " + state.yBranch.prophecy + "\n" + SHARE_URL;
   }
 
   function shareCard() {
     canvasToBlob().then(function (blob) {
-      if (!blob) return;
+      if (!blob) { setNote("공유할 카드 이미지를 만들지 못했어요. 다시 시도해 주세요."); return; }
       var file = new File([blob], "2027-정미년-예언서.png", { type: "image/png" });
       shareFile = file;
       var payload = {
         files: [file],
         title: "2027 정미년 예언서",
-        text: "2027 정미년, 나의 한 줄 예언 — " + state.yBranch.prophecy
+        text: shareText(),
+        url: SHARE_URL
       };
       if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
         navigator.share(payload).then(function () {
-          setNote("공유 창이 열렸어요.");
+          setNote("이미지와 함께 링크도 보냈어요 — " + SHARE_URL);
         }).catch(function (err) {
           if (err && err.name === "AbortError") return;
-          downloadCard();
+          /* 공유 창을 못 열면 카드 저장 + 링크 복사로 대신한다 */
+          downloadAndCopy(blob);
         });
       } else {
-        downloadCard();
-        setNote("이 브라우저는 이미지 공유를 지원하지 않아 카드 이미지를 저장했어요.");
+        downloadAndCopy(blob);
       }
     });
   }
 
-  function copyLink() {
-    var done = function () { setNote("링크가 복사됐어요 — " + SHARE_URL); };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(SHARE_URL).then(done).catch(function () { fallbackCopy(done); });
-    } else { fallbackCopy(done); }
+  /* 이미지 공유를 지원하지 않는 브라우저: 카드 저장 + 링크 자동 복사 */
+  function downloadAndCopy(preBlob) {
+    return (preBlob ? Promise.resolve(preBlob) : canvasToBlob()).then(function (blob) {
+      return saveCardBlob(blob).then(function (saved) {
+        return copyShareUrl().then(function (copied) {
+          if (saved && copied) setNote("카드 이미지를 저장하고 링크도 복사했어요!");
+          else if (saved) setNote("카드 이미지를 저장했어요. 링크는 주소창에서 복사해 주세요 — " + SHARE_URL);
+          else setNote("카드 이미지를 만들지 못했어요. 다시 시도해 주세요.");
+        });
+      });
+    });
   }
-  function fallbackCopy(done) {
+
+  function copyShareUrl() {
+    return new Promise(function (resolve) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(SHARE_URL).then(function () { resolve(true); }, function () { resolve(fallbackCopy()); });
+      } else { resolve(fallbackCopy()); }
+    });
+  }
+
+  function copyLink() {
+    copyShareUrl().then(function (ok) {
+      if (ok) setNote("링크가 복사됐어요 — " + SHARE_URL);
+      else setNote("링크를 복사하지 못했어요. 주소창의 주소를 복사해 주세요.");
+    });
+  }
+  function fallbackCopy() {
     var ta = document.createElement("textarea");
     ta.value = SHARE_URL;
     ta.setAttribute("readonly", "");
     ta.style.position = "fixed"; ta.style.opacity = "0";
     document.body.appendChild(ta); ta.select();
-    try { document.execCommand("copy"); done(); }
-    catch (e) { setNote("링크를 복사하지 못했어요. 주소창의 주소를 복사해 주세요."); }
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
     ta.remove();
+    return ok;
   }
 
   function setNote(msg) { $("shareNote").textContent = msg; }
