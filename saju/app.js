@@ -310,8 +310,90 @@
   }
 
   /* ── 공유 카드 (Canvas 2D · 1080×1350) ─────────────────────────── */
-  var SERIF = '"Gowun Batang","Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",serif';
-  var SANS = '"Pretendard Variable",Pretendard,"Noto Sans CJK KR","Malgun Gothic",sans-serif';
+  /* 고서 표제 Song Myung · 로마 숫자 Cinzel/Cinzel Decorative · 본문 Noto Serif KR */
+  var DISPLAY = '"Song Myung","Noto Serif KR","Noto Serif CJK KR",serif';
+  var ROMAN = '"Cinzel","Noto Serif KR",serif';
+  var ROMAN_DECO = '"Cinzel Decorative","Cinzel",serif';
+  var SERIF = '"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",serif';
+  var NUM = '"Cinzel","Noto Serif KR",serif';
+  var NUM_DISPLAY = '"Cinzel","Song Myung","Noto Serif KR",serif';
+
+  /* 카드에 쓰는 폰트 얼굴들 — 그리기 전에 반드시 로드한다 */
+  var CARD_FONT_SPECS = [
+    '400 96px "Song Myung"',
+    '400 24px "Noto Serif KR"',
+    '500 24px "Noto Serif KR"',
+    '600 24px "Noto Serif KR"',
+    '700 24px "Noto Serif KR"',
+    '500 26px "Cinzel"',
+    '600 26px "Cinzel"',
+    '700 26px "Cinzel"',
+    '700 78px "Cinzel Decorative"'
+  ];
+
+  /* 카드에 그려질 글자 표본 — 이 글자의 음절 조각만 받아 오도록 (생년월일 등은 넣지 않음) */
+  function cardFontText() {
+    var parts = [
+      "2027 정미년 예언서 신년 일간 행운의 열쇠 색 숫자 방위 조심할 달",
+      "총운 사업 재물운 애정운 건강운 점 님께",
+      "갑을병정무기경신임계 목화토금수",
+      "0123456789 · — . /",
+      "재미와 참고용으로만 즐겨 주세요 DecisionMaker",
+      "올해의 기운 대길 길 무난 주의 확장 성장 결실 저축 수입 지출 균형 점검",
+      "관계 인연 표현 거리 두기 컨디션 넘치는 활기 휴식 규칙 회복의 흐름"
+    ];
+    if (state) {
+      parts.push(currentNick, state.yBranch.prophecy);
+      parts.push(state.lucky.color, String(state.lucky.number), state.lucky.dir);
+    }
+    return parts.join(" ");
+  }
+
+  /* 카드 운세 칸별 부제 — 등급·점수에 따라 칸마다 다른 문구 */
+  var CARD_SUBLABEL = {
+    money: [
+      { min: 86, text: "확장 · 결실의 흐름" },
+      { min: 76, text: "성장 · 저축의 흐름" },
+      { min: 66, text: "수입 · 지출의 균형" },
+      { min: 0,  text: "지출 · 점검의 흐름" }
+    ],
+    love: [
+      { min: 86, text: "관계 · 인연의 결실" },
+      { min: 76, text: "관계 · 인연의 흐름" },
+      { min: 66, text: "관계 · 표현의 흐름" },
+      { min: 0,  text: "관계 · 거리 두기" }
+    ],
+    health: [
+      { min: 86, text: "컨디션 · 넘치는 활기" },
+      { min: 76, text: "컨디션 · 휴식의 흐름" },
+      { min: 66, text: "컨디션 · 규칙의 흐름" },
+      { min: 0,  text: "컨디션 · 회복의 흐름" }
+    ]
+  };
+  function cardSubLabel(cat, score) {
+    if (cat === "total") return "올해의 기운 · " + gradeOf(score).ko;
+    var rows = CARD_SUBLABEL[cat];
+    for (var i = 0; i < rows.length; i++) if (score >= rows[i].min) return rows[i].text;
+    return rows[rows.length - 1].text;
+  }
+
+  function drawRuns(ctx, runs, cx, y) {
+    /* 폰트가 다른 여러 조각을 한 줄에 이어 가운데 정렬 */
+    ctx.save();
+    var widths = runs.map(function (r) { ctx.font = r.font; return ctx.measureText(r.text).width; });
+    var total = widths.reduce(function (a, b) { return a + b; }, 0);
+    runs.forEach(function (r) { total += r.gap || 0; });
+    var x = cx - total / 2;
+    ctx.textAlign = "left";
+    runs.forEach(function (r, i) {
+      ctx.font = r.font;
+      ctx.fillStyle = r.color;
+      ctx.fillText(r.text, x, y);
+      x += widths[i] + (r.gap || 0);
+    });
+    ctx.restore();
+    return total;
+  }
 
   function roundRect(ctx, x, y, w, h, r) {
     ctx.beginPath();
@@ -370,12 +452,42 @@
     ctx.beginPath(); ctx.arc(cx, cy, r - 12, 0, Math.PI * 2);
     ctx.lineWidth = 2; ctx.strokeStyle = "rgba(255,214,150,.35)"; ctx.stroke();
     ctx.fillStyle = "#f4e3bb";
-    ctx.font = "700 " + Math.round(r * 0.86) + "px " + SERIF;
+    ctx.font = "400 " + Math.round(r * 0.94) + "px " + DISPLAY;
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.fillText(text, cx, cy + r * 0.04);
   }
 
+  /* 폰트가 준비된 뒤에 카드를 그린다 (늦게 도착하면 한 번 더) */
+  var cardToken = 0;
   function renderShareCard() {
+    if (!state) return;
+    var token = ++cardToken;
+    var draw = function () { if (token === cardToken) drawShareCard(); };
+    if (!document.fonts || !document.fonts.load) { draw(); return; }
+    var text = cardFontText();
+    var loads = [];
+    var failed = false;
+    CARD_FONT_SPECS.forEach(function (spec) {
+      try {
+        loads.push(document.fonts.load(spec, text).catch(function () { failed = true; }));
+      } catch (e) { failed = true; }
+    });
+    var all = Promise.all(loads).then(function () {
+      return document.fonts.ready;
+    }).catch(function () { failed = true; });
+    var watchdog = new Promise(function (resolve) { setTimeout(resolve, 3500); });
+    Promise.race([all, watchdog]).then(function () {
+      draw();
+      /* 3.5초 감시가 먼저 끝났더라도, 폰트가 뒤늦게 도착하면 다시 그린다 */
+      if (!failed && document.fonts.status !== "loaded") {
+        all.then(function () {
+          if (token === cardToken) { cardToken++; drawShareCard(); }
+        });
+      }
+    });
+  }
+
+  function drawShareCard() {
     if (!state) return;
     var r = state;
     var showZodiac = $("optZodiac").checked;
@@ -409,26 +521,43 @@
 
     ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
 
-    /* 상단 라벨 */
-    ctx.fillStyle = "#c9a24b";
-    ctx.font = "500 28px " + SANS;
-    ctx.fillText("2027 丁未年  ·  신 년  예 언 서", 540, 106);
+    /* 상단 라벨 — 숫자 Cinzel · 한글 Song Myung */
+    drawRuns(ctx, [
+      { text: "2027", font: "600 30px " + ROMAN, color: "#e0bb68", gap: 14 },
+      { text: "丁未年", font: "400 31px " + DISPLAY, color: "#c9a24b", gap: 14 },
+      { text: "·", font: "400 31px " + DISPLAY, color: "#c9a24b", gap: 14 },
+      { text: "신 년 예 언 서", font: "400 30px " + DISPLAY, color: "#c9a24b" }
+    ], 540, 108);
 
-    /* 타이틀 */
-    ctx.fillStyle = "#f4e8c9";
-    ctx.font = "700 90px " + SERIF;
-    ctx.fillText("2027 정미년 예언서", 540, 212);
+    /* 타이틀 — 2027(Cinzel Decorative 금박) + 정미년 예언서(Song Myung) */
+    var numFont = "700 79px " + ROMAN_DECO;
+    var koFont = "400 95px " + DISPLAY;
+    ctx.font = numFont; var numW = ctx.measureText("2027").width;
+    ctx.font = koFont; var koW = ctx.measureText("정미년 예언서").width;
+    var tgap = 24, tx0 = 540 - (numW + tgap + koW) / 2;
+    ctx.textAlign = "left";
+    ctx.font = numFont;
+    var tgold = ctx.createLinearGradient(0, 140, 0, 222);
+    tgold.addColorStop(0, "#fff5d4"); tgold.addColorStop(0.45, "#f1d08a"); tgold.addColorStop(1, "#c0903c");
+    ctx.fillStyle = tgold;
+    ctx.fillText("2027", tx0, 218);
+    ctx.font = koFont;
+    ctx.fillStyle = "#f6ead0";
+    ctx.shadowColor = "rgba(0,0,0,.6)"; ctx.shadowBlur = 12; ctx.shadowOffsetY = 5;
+    ctx.fillText("정미년 예언서", tx0 + numW + tgap, 218);
+    ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    ctx.textAlign = "center";
 
     /* 봉인 문양 */
-    sealStamp(ctx, 540, 330, 66, r.dStem.hanja);
+    sealStamp(ctx, 540, 332, 67, r.dStem.hanja);
     ctx.fillStyle = "#d9b877";
-    ctx.font = "500 24px " + SANS;
-    ctx.fillText("일간 " + r.dStem.hanja + r.dStem.ko + D.ELEMENTS[r.dayEl].short + " · " + r.yBranch.ko + "의 해", 540, 440);
+    ctx.font = "500 26px " + NUM;
+    ctx.fillText("일간 " + r.dStem.hanja + r.dStem.ko + D.ELEMENTS[r.dayEl].short + "  ·  2027 정미년", 540, 443);
 
     /* 띠 표시(선택) */
     if (showZodiac) {
       var zt = r.input.y + "년생 · " + r.yBranch.name + " · " + r.yearGanji + "년";
-      ctx.font = "600 30px " + SANS;
+      ctx.font = "600 30px " + NUM;
       var zw = ctx.measureText(zt).width + 64;
       roundRect(ctx, 540 - zw / 2, 462, zw, 52, 26);
       ctx.fillStyle = "rgba(201,162,75,.16)"; ctx.fill();
@@ -441,13 +570,13 @@
 
     /* 호칭 + 한 줄 예언 */
     var y0 = showZodiac ? 556 : 536;
-    ctx.fillStyle = "#cdb583";
-    ctx.font = "500 30px " + SANS;
+    ctx.fillStyle = "#d3ba86";
+    ctx.font = "500 30px " + SERIF;
     ctx.fillText(currentNick + "님께 —", 540, y0);
 
-    ctx.fillStyle = "#f7eed6";
-    ctx.font = "700 50px " + SERIF;
-    var plines = wrapLines(ctx, "“" + r.yBranch.prophecy + "”", 860);
+    ctx.fillStyle = "#f8efd9";
+    ctx.font = "400 51px " + DISPLAY;
+    var plines = wrapLines(ctx, "“" + r.yBranch.prophecy + "”", 880);
     if (plines.length > 3) plines = plines.slice(0, 3);
     plines.forEach(function (ln, i) { ctx.fillText(ln, 540, y0 + 64 + i * 64); });
     var afterProphecy = y0 + 64 + (plines.length - 1) * 64 + 34;
@@ -465,13 +594,13 @@
       ctx.fillStyle = "rgba(244,232,201,.055)"; ctx.fill();
       ctx.strokeStyle = "rgba(201,162,75,.34)"; ctx.lineWidth = 1.5; ctx.stroke();
       ctx.textAlign = "left";
-      ctx.fillStyle = "#e8d7ae";
-      ctx.font = "600 26px " + SANS;
-      ctx.fillText(c.ko, x + 24, y + 38);
+      ctx.fillStyle = "#ecd9ae";
+      ctx.font = "600 27px " + SERIF;
+      ctx.fillText(c.ko, x + 24, y + 39);
       ctx.textAlign = "right";
       ctx.fillStyle = "#ffe6a8";
-      ctx.font = "700 34px " + SERIF;
-      ctx.fillText(r.score[c.k] + "점", x + gw - 24, y + 40);
+      ctx.font = "700 35px " + NUM;
+      ctx.fillText(r.score[c.k] + "점", x + gw - 24, y + 41);
       /* 게이지 */
       var tx = x + 24, ty = y + 60, tw = gw - 48, th = 13;
       roundRect(ctx, tx, ty, tw, th, 6.5); ctx.fillStyle = "rgba(201,162,75,.16)"; ctx.fill();
@@ -480,16 +609,16 @@
       lg.addColorStop(0, "#a8762c"); lg.addColorStop(0.6, "#e2bd68"); lg.addColorStop(1, "#ffe9ae");
       roundRect(ctx, tx, ty, fw, th, 6.5); ctx.fillStyle = lg; ctx.fill();
       ctx.textAlign = "left";
-      ctx.fillStyle = "#b8a275";
-      ctx.font = "500 21px " + SANS;
-      ctx.fillText(D.RELATIONS[r.primary].ko + " · " + D.RELATIONS[r.secondary].ko + "의 기운", x + 24, y + 98);
+      ctx.fillStyle = "#c2ab7a";
+      ctx.font = "500 22px " + SERIF;
+      ctx.fillText(cardSubLabel(c.k, r.score[c.k]), x + 24, y + 100);
     });
 
     /* 행운의 열쇠 */
     var ky = gy + gh * 2 + 14 + 42;
     ctx.textAlign = "center";
     ctx.fillStyle = "#c9a24b";
-    ctx.font = "600 24px " + SANS;
+    ctx.font = "400 27px " + DISPLAY;
     ctx.fillText("—  행운의 열쇠  —", 540, ky);
     var keys = [
       ["행운의 색", r.lucky.color], ["행운의 숫자", String(r.lucky.number)],
@@ -501,9 +630,9 @@
       roundRect(ctx, x, kyy, kw, 86, 14);
       ctx.fillStyle = "rgba(20,14,9,.55)"; ctx.fill();
       ctx.strokeStyle = "rgba(201,162,75,.35)"; ctx.lineWidth = 1.4; ctx.stroke();
-      ctx.fillStyle = "#b8a275"; ctx.font = "500 20px " + SANS;
+      ctx.fillStyle = "#b8a275"; ctx.font = "500 20px " + SERIF;
       ctx.fillText(k[0], x + kw / 2, kyy + 32);
-      ctx.fillStyle = "#f4e8c9"; ctx.font = "700 29px " + SERIF;
+      ctx.fillStyle = "#f4e8c9"; ctx.font = "400 30px " + NUM_DISPLAY;
       if (i === 0) {
         var tw2 = ctx.measureText(k[1]).width;
         ctx.beginPath(); ctx.arc(x + kw / 2 - tw2 / 2 - 12, kyy + 61, 8, 0, Math.PI * 2);
@@ -517,12 +646,12 @@
     });
 
     /* 하단 워터마크 */
-    ctx.fillStyle = "rgba(201,162,75,.9)";
-    ctx.font = "600 28px " + SANS;
+    ctx.fillStyle = "rgba(201,162,75,.92)";
+    ctx.font = "600 29px " + ROMAN;
     ctx.fillText("decisionmaker.kr/saju", 540, 1236);
-    ctx.fillStyle = "rgba(184,162,117,.75)";
-    ctx.font = "400 20px " + SANS;
-    ctx.fillText("재미와 참고용으로만 즐겨 주세요 · DecisionMaker", 540, 1272);
+    ctx.fillStyle = "rgba(184,162,117,.78)";
+    ctx.font = "400 21px " + SERIF;
+    ctx.fillText("재미와 참고용으로만 즐겨 주세요 · DecisionMaker", 540, 1273);
 
     shareCanvas = cv;
     var img = $("cardPreview");
@@ -671,4 +800,5 @@
 
   /* 디버그·검증용 읽기 전용 노출 (저장·전송 없음) */
   window.__sajuCalc = compute;
+  window.__sajuCardSubLabel = cardSubLabel;
 })();
