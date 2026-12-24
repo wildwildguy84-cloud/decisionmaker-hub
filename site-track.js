@@ -12,7 +12,7 @@
  *
  * 기록 형식
  *   페이지뷰  game_id=site_view , event_type=pageview
- *             result_key = 페이지 키(home/apps/log/log_post/about/faq/privacy/terms/other)
+ *             result_key = 페이지 키(home/apps/saju/log/log_post/about/faq/privacy/terms/other)
  *             question_id = 작업일지 글 slug(있을 때) , question_text = 문서 제목
  *             meta = { path, page, slug, ref, vw, vh }
  *   클릭      game_id=site_click , event_type=click
@@ -113,6 +113,7 @@
     if (p === "/" || p === "/index.html") page = "home";
     else if (p === "/apps.html") page = "apps";
     else if (p === "/log.html" || p === "/log/") page = "log";
+    else if (p === "/saju" || p.indexOf("/saju/") === 0) page = "saju";
     else if (p === "/about.html") page = "about";
     else if (p === "/faq.html") page = "faq";
     else if (p === "/privacy.html") page = "privacy";
