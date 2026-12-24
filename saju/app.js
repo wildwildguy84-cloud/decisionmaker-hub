@@ -110,11 +110,26 @@
   }
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
+  /* ── 점수 리프트 ──────────────────────────────────────────────────
+     십성·오행·띠 관계로 낸 원점수의 순서와 차이는 그대로 두고,
+     누구나 기분 좋게 공유할 수 있는 점수대로 옮긴다.
+     총운 90~98 · 사업·재물 / 애정 / 건강 82~97 (같은 생일 → 같은 점수). */
+  var SCORE_LIFT = {
+    total:  { inLo: 72.35, inHi: 92.90, outLo: 90, outHi: 98 },
+    money:  { inLo: 62.70, inHi: 92.10, outLo: 82, outHi: 97 },
+    love:   { inLo: 61.05, inHi: 86.25, outLo: 82, outHi: 97 },
+    health: { inLo: 55.65, inHi: 87.60, outLo: 82, outHi: 97 }
+  };
+  function liftScore(raw, cat) {
+    var b = SCORE_LIFT[cat];
+    var t = clamp((raw - b.inLo) / (b.inHi - b.inLo), 0, 1);
+    return Math.round(b.outLo + t * (b.outHi - b.outLo));
+  }
+
   function gradeOf(score) {
-    if (score >= 86) return { ko: "대길", hanja: "大吉" };
-    if (score >= 76) return { ko: "길", hanja: "吉" };
-    if (score >= 66) return { ko: "무난", hanja: "平" };
-    return { ko: "주의", hanja: "慎" };
+    if (score >= 95) return { ko: "대길", hanja: "大吉", cls: "top" };
+    if (score >= 90) return { ko: "상길", hanja: "上吉", cls: "good" };
+    return { ko: "길", hanja: "吉", cls: "good" };
   }
 
   /* ── 핵심 계산 ──────────────────────────────────────────────────── */
@@ -138,14 +153,24 @@
     cats.forEach(function (c) {
       var raw = 70 + EL_BASE[dayEl] + REL_W[primary][c] + REL_W[secondary][c] * 0.55 +
         yBranch.tie.delta * 0.9 + noise(seed, "n-" + c, 3);
-      score[c] = clamp(Math.round(raw), 55, 97);
+      score[c] = liftScore(raw, c);
     });
 
-    var months = D.MONTHS.map(function (mo) {
+    /* 월별 흐름 — 가장 좋은 달(90~98)과 조심할 달(66~78)을 밝히고,
+       그 사이 달들은 두 끝 사이에 고르게 편다. */
+    var monthRaw = D.MONTHS.map(function (mo) {
       var rel = relationOf(dayEl, mo.el);
-      var raw = 60 + MONTH_W[rel] + yBranch.tie.delta * 0.4 + noise(seed, "mo-" + mo.m, 4);
-      return { m: mo.m, theme: mo.theme, advice: mo.advice, el: mo.el, branch: mo.branch, rel: rel,
-        score: clamp(Math.round(raw), 48, 96) };
+      return { mo: mo, rel: rel,
+        raw: 60 + MONTH_W[rel] + yBranch.tie.delta * 0.4 + noise(seed, "mo-" + mo.m, 4) };
+    });
+    var rawPeak = Math.max.apply(null, monthRaw.map(function (x) { return x.raw; }));
+    var rawLow = Math.min.apply(null, monthRaw.map(function (x) { return x.raw; }));
+    var peakScore = Math.round(90 + clamp((rawPeak - 68.80) / (80.00 - 68.80), 0, 1) * 8);
+    var lowScore = Math.round(66 + clamp((rawLow - 55.40) / (67.00 - 55.40), 0, 1) * 12);
+    var months = monthRaw.map(function (x) {
+      var t = rawPeak > rawLow ? (x.raw - rawLow) / (rawPeak - rawLow) : 0;
+      return { m: x.mo.m, theme: x.mo.theme, advice: x.mo.advice, el: x.mo.el, branch: x.mo.branch, rel: x.rel,
+        score: Math.round(lowScore + t * (peakScore - lowScore)) };
     });
     var peak = months[0], caution = months[0];
     months.forEach(function (mo) {
@@ -284,7 +309,7 @@
       var g = gradeOf(sc);
       $("score-" + c).textContent = sc + "점";
       $("grade-" + c).textContent = g.ko + " · " + g.hanja;
-      $("grade-" + c).className = "grade grade-" + (sc >= 76 ? "good" : sc >= 66 ? "mid" : "low");
+      $("grade-" + c).className = "grade grade-" + g.cls;
       $("bar-" + c).dataset.target = pct(sc);
       $("bar-" + c).style.width = "0%";
       $("bar-" + c).parentNode.setAttribute("aria-valuenow", String(sc));
@@ -382,21 +407,21 @@
   /* 카드 운세 칸별 부제 — 등급·점수에 따라 칸마다 다른 문구 */
   var CARD_SUBLABEL = {
     money: [
-      { min: 86, text: "확장 · 결실의 흐름" },
-      { min: 76, text: "성장 · 저축의 흐름" },
-      { min: 66, text: "수입 · 지출의 균형" },
+      { min: 95, text: "확장 · 결실의 흐름" },
+      { min: 90, text: "성장 · 저축의 흐름" },
+      { min: 86, text: "수입 · 지출의 균형" },
       { min: 0,  text: "지출 · 점검의 흐름" }
     ],
     love: [
-      { min: 86, text: "관계 · 인연의 결실" },
-      { min: 76, text: "관계 · 인연의 흐름" },
-      { min: 66, text: "관계 · 표현의 흐름" },
+      { min: 95, text: "관계 · 인연의 결실" },
+      { min: 90, text: "관계 · 인연의 흐름" },
+      { min: 86, text: "관계 · 표현의 흐름" },
       { min: 0,  text: "관계 · 거리 두기" }
     ],
     health: [
-      { min: 86, text: "컨디션 · 넘치는 활기" },
-      { min: 76, text: "컨디션 · 휴식의 흐름" },
-      { min: 66, text: "컨디션 · 규칙의 흐름" },
+      { min: 95, text: "컨디션 · 넘치는 활기" },
+      { min: 90, text: "컨디션 · 휴식의 흐름" },
+      { min: 86, text: "컨디션 · 규칙의 흐름" },
       { min: 0,  text: "컨디션 · 회복의 흐름" }
     ]
   };
@@ -763,6 +788,49 @@
     return "2027 정미년, 나의 한 줄 예언 — " + state.yBranch.prophecy;
   }
 
+  /* ── 카카오톡 공유 (Kakao JS SDK v2) ───────────────────────────────
+     SDK가 없거나 막힌 환경에서는 기존 링크 공유(파일 없는 navigator.share →
+     클립보드 복사)로 조용히 넘어간다. */
+  var KAKAO_JS_KEY = "9aad009685e2d4042e41670a139945c2";
+  var KAKAO_IMAGE = "https://decisionmaker.kr/saju/og-saju.jpg";
+  function initKakao() {
+    try {
+      if (window.Kakao && typeof window.Kakao.init === "function" && !window.Kakao.isInitialized()) {
+        window.Kakao.init(KAKAO_JS_KEY);
+      }
+    } catch (e) { /* SDK 없음·초기화 실패 → 링크 공유 폴백 */ }
+  }
+  function kakaoPayload() {
+    var total = state.score.total;
+    var g = gradeOf(total);
+    var link = { mobileWebUrl: SHARE_URL, webUrl: SHARE_URL };
+    return {
+      objectType: "feed",
+      content: {
+        title: "2027 정미년 예언서 — 총운 " + total + "점 (" + g.ko + ")",
+        description: state.yBranch.prophecy,
+        imageUrl: KAKAO_IMAGE,
+        link: link
+      },
+      buttons: [{ title: "나도 예언서 열기", link: link }]
+    };
+  }
+  function shareKakao() {
+    initKakao();
+    if (!window.Kakao || !window.Kakao.Share || typeof window.Kakao.Share.sendDefault !== "function") {
+      setNote("카카오톡 SDK를 불러오지 못해 링크 공유로 넘어가요.");
+      shareLink();
+      return;
+    }
+    try {
+      window.Kakao.Share.sendDefault(kakaoPayload());
+      setNote("카카오톡으로 예언서를 보낼 준비가 됐어요!");
+    } catch (err) {
+      setNote("카카오톡 공유가 막혀 링크 공유로 넘어가요.");
+      shareLink();
+    }
+  }
+
   /* 🔗 링크 공유 — files 없이 title·text·url만 넘긴다.
      안드로이드·카톡은 files가 붙으면 text·url을 버리고 이미지만 받기 때문에
      링크 공유와 카드 저장을 버튼부터 분리했다. */
@@ -868,6 +936,7 @@
     el.addEventListener("change", clearError);
   });
   $("optZodiac").addEventListener("change", function () { renderShareCard(); });
+  $("btnKakao").addEventListener("click", shareKakao);
   $("btnDownload").addEventListener("click", downloadCard);
   $("btnShareLink").addEventListener("click", shareLink);
   $("btnCopy").addEventListener("click", copyLink);
@@ -887,7 +956,12 @@
     });
   }
 
+  /* 카카오 SDK는 async로 따로 받아 오므로 이미 왔거나 페이지가 다 불려 온 뒤 초기화 */
+  initKakao();
+  window.addEventListener("load", initKakao);
+
   /* 디버그·검증용 읽기 전용 노출 (저장·전송 없음) */
   window.__sajuCalc = compute;
   window.__sajuCardSubLabel = cardSubLabel;
+  window.__sajuKakaoPayload = kakaoPayload;
 })();
