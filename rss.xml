@@ -8,10 +8,18 @@
     <copyright>© 2026 DecisionMaker</copyright>
     <managingEditor>sk@decisionmaker.kr (엉뚱한 개발자)</managingEditor>
     <generator>DecisionMaker 작업일지</generator>
-    <lastBuildDate>Thu, 24 Dec 2026 10:43:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 07:45:00 +0900</lastBuildDate>
     <atom:link href="https://decisionmaker.kr/rss.xml" rel="self" type="application/rss+xml" />
     <!-- 새 글은 최신 글이 위로 오도록 아래 형식의 <item> 을 추가합니다.
          (제목·설명의 &, <, > 는 &amp; &lt; &gt; 로 바꿔 주세요.) -->
+    <item>
+      <title>아무거나 (WHATEVER) — '순두부 먹을래?' 지옥을 끝낸 64종 HD·32강·투표방 제작기</title>
+      <link>https://decisionmaker.kr/log/whatever-dinner-64-hd-vote.html</link>
+      <guid isPermaLink="true">https://decisionmaker.kr/log/whatever-dinner-64-hd-vote.html</guid>
+      <description>2027 정미년 예언서 배포가 끝나기가 무섭게 '저녁 메뉴 랜덤 뽑기' 한마디로 시작했다. 24종 룰렛이 64종 HD·32강 월드컵, 점심/저녁 필터, 단톡방 투표방까지 하루 만에 완주한 「아무거나 (WHATEVER)」 제작기.</description>
+      <category>개발일지</category>
+      <pubDate>Fri, 25 Dec 2026 07:45:00 +0900</pubDate>
+    </item>
     <item>
       <title>직업 테스트를 32종으로 늘린 날 — 4,096가지 답변을 전부 계산해 보기</title>
       <link>https://decisionmaker.kr/log/career-32-types-4096-combinations.html</link>
