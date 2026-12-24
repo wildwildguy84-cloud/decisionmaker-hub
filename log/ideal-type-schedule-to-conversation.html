@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이상형 게임, 스케줄을 버리고 대화를 택한 이유 | 엉뚱한 개발자의 작업일지</title>
+<meta name="description" content="선택해도 숫자만 오르는 스케줄 방식을 버리고, 대화하다 사건이 일어나는 구조로 갈아엎은 이유. 돈과 라이벌까지 현실 썸처럼 만든 기록.">
+<meta name="author" content="얼렁뚱땅개발자">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://decisionmaker.kr/log/ideal-type-schedule-to-conversation.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DecisionMaker">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="이상형 게임, 스케줄을 버리고 대화를 택한 이유 | 엉뚱한 개발자의 작업일지">
+<meta property="og:description" content="선택해도 숫자만 오르는 스케줄 방식을 버리고, 대화하다 사건이 일어나는 구조로 갈아엎은 이유. 돈과 라이벌까지 현실 썸처럼 만든 기록.">
+<meta property="og:url" content="https://decisionmaker.kr/log/ideal-type-schedule-to-conversation.html">
+<meta property="og:image" content="https://decisionmaker.kr/idealtype-cover-v3.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="이상형 게임, 스케줄을 버리고 대화를 택한 이유 | 엉뚱한 개발자의 작업일지">
+<meta name="twitter:description" content="선택해도 숫자만 오르는 스케줄 방식을 버리고, 대화하다 사건이 일어나는 구조로 갈아엎은 이유. 돈과 라이벌까지 현실 썸처럼 만든 기록.">
+<meta name="twitter:image" content="https://decisionmaker.kr/idealtype-cover-v3.webp">
+<link rel="alternate" type="application/rss+xml" title="엉뚱한 개발자의 작업일지 RSS" href="https://decisionmaker.kr/rss.xml">
+<link rel="sitemap" type="application/xml" href="https://decisionmaker.kr/sitemap.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f8f9fb'/%3E%3Cpath d='M16 5l3.2 7.5 8.1.7-6.1 5.4 1.8 7.9-7-4.2-7 4.2 1.8-7.9-6.1-5.4 8.1-.7z' fill='%230f172a'/%3E%3C/svg%3E">
+<!-- 애드센스 사이트 코드 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6250048545024645" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "이상형 게임, 스케줄을 버리고 대화를 택한 이유",
+  "description": "선택해도 숫자만 오르는 스케줄 방식을 버리고, 대화하다 사건이 일어나는 구조로 갈아엎은 이유. 돈과 라이벌까지 현실 썸처럼 만든 기록.",
+  "datePublished": "2026-12-24T10:42:00+09:00",
+  "dateModified": "2026-12-24T10:42:00+09:00",
+  "inLanguage": "ko-KR",
+  "articleSection": "개발일지",
+  "keywords": "나의 이상형은, 연애 시뮬레이션, 육성 게임, 1인 개발, 웹게임, decisionmaker",
+  "author": {
+    "@type": "Person",
+    "name": "엉뚱한 개발자",
+    "url": "https://decisionmaker.kr/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DecisionMaker",
+    "url": "https://decisionmaker.kr/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://decisionmaker.kr/log/ideal-type-schedule-to-conversation.html"
+  },
+  "image": "https://decisionmaker.kr/idealtype-cover-v3.webp"
+}
+</script>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="https://decisionmaker.kr/"><span class="mark" aria-hidden="true">&#10022;</span>DecisionMaker</a>
+</header>
+
+<nav class="gnb" aria-label="주요 메뉴">
+  <div class="gnb-in">
+    <a href="https://decisionmaker.kr/">Home</a>
+    <a href="https://decisionmaker.kr/apps.html" aria-current="page">Apps &amp; Games</a>
+    <a href="https://decisionmaker.kr/log.html">Devlog</a>
+    <a href="https://decisionmaker.kr/about.html">About</a>
+    <a href="https://decisionmaker.kr/faq.html">FAQ</a>
+  </div>
+</nav>
+
+<main class="wrap wrap-article">
+  <article class="detail">
+    <div class="d-head">
+      <span class="badge">개발일지</span>
+      <h1>이상형 게임, 스케줄을 버리고 대화를 택한 이유</h1>
+      <p class="d-sum" style="margin-top:10px;color:#6B7280;line-height:1.75;word-break:keep-all">선택해도 숫자만 오르는 스케줄 방식을 버리고, 대화하다 사건이 일어나는 구조로 갈아엎은 이유. 돈과 라이벌까지 현실 썸처럼 만든 기록.</p>
+      <div class="d-meta" style="margin-top:10px">2026.12.24 · 엉뚱한 개발자의 작업일지</div>
+    </div>
+    <div class="article">
+      <p>「나의 이상형은?」 첫 버전은 스케줄 등록 게임이었다. 취미와 알바를 골라 한 해를 채우면 스탯이 오르고, 인연을 만나면 호감도가 올랐다. 그런데 직접 해 보니 재미가 없었다. 선택을 해도 숫자만 오르고, 그 숫자가 오르는 과정에 이야기가 없었다.</p>
+      <hr>
+      <h2>대화하다 사건이 일어나는 구조로</h2>
+      <p>그래서 구조를 갈아엎었다. 이제는 캐릭터와 대화하다가 사건이 일어난다. 카페에서 주문 실수가 나고, 갑자기 비가 오고, 라이벌이 선물 상자를 들고 나타난다. 답을 고르면 캐릭터 반응이 먼저 나오고, 그다음에 호감도와 스탯이 바가 차오르며 변한다.</p>
+      <hr>
+      <h2>돈과 라이벌도 장식이 아니게</h2>
+      <p>돈의 개념도 손봤다. 쓰는 곳만 있고 버는 곳이 없으면 긴장이 없다. 캐릭터와 연결된 일거리 장면을 넣어 돈을 벌게 했고, 돈이 없어 저렴한 데이트를 하면 이해해 주는 캐릭터와 서운해하는 캐릭터가 갈리게 했다. 현실 썸처럼 밀당이 생기니 같은 장면도 다르게 느껴졌다.</p>
+      <p>라이벌도 장식이 아니게 만들었다. 라이벌은 실제로 특정 인연에게 접근하고, 소문으로 그 동향을 들을 수 있다. 끼어들면 무조건 성공하는 것도 아니다. 관련 스탯이 라이벌보다 낮으면 어색하게 실패할 수 있다.</p>
+      <div class="tip"><span class="tip-t">💡 오늘의 배운 것</span>배운 것: 숫자가 오르는 것 자체는 재미가 아니다. 숫자가 오르는 과정에 장면과 반응이 있어야 한다.</div>
+      <hr>
+      <div class="link-box"><p>👉 <a href="/apps/idealtype.html">「나의 이상형은?」 자세히 보기</a> · 작업일지 — <a href="https://decisionmaker.kr/log.html">decisionmaker.kr/log.html</a></p></div>
+    </div>
+  </article>
+
+  <div class="back" style="margin-top:34px;display:flex;flex-wrap:wrap;gap:10px">
+    <a class="btn-line" href="/log.html">← 작업일지 목록으로</a>
+    <a class="btn-ghost" href="https://decisionmaker.kr/">메인으로</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-in">
+    <nav class="foot-nav" aria-label="사이트 정보">
+      <a href="/">홈</a>
+      <a href="/about.html">소개</a>
+      <a href="/apps.html">작품 목록</a>
+      <a href="/log.html">작업일지</a>
+      <a href="/faq.html">자주 묻는 질문</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="mailto:sk@decisionmaker.kr">문의 sk@decisionmaker.kr</a>
+      <a class="support" href="https://buymeacoffee.com/beingwell" target="_blank" rel="noopener noreferrer">☕ 후원하기</a>
+    </nav>
+    <p class="foot-copy"><b>DecisionMaker · 1인 개발자 작업실</b><br>
+    모든 작품은 회원가입·결제 없이 무료로 이용할 수 있습니다.<br>
+    © 2026 DecisionMaker. All rights reserved.</p>
+  </div>
+</footer>
+<script defer src="/site-track.js"></script>
+</body>
+</html>

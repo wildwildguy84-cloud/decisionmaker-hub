@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>직업 테스트를 32종으로 늘린 날 — 4,096가지 답변을 전부 계산해 보기 | 엉뚱한 개발자의 작업일지</title>
+<meta name="description" content="결과가 겹치면 공유할 이유가 사라진다. 직업을 32종으로 늘리고 문항은 12개로 줄인 뒤, 모든 답변 조합 4,096가지를 계산해 32종 전부에 실제로 닿는지 검증한 기록.">
+<meta name="author" content="얼렁뚱땅개발자">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://decisionmaker.kr/log/career-32-types-4096-combinations.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DecisionMaker">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="직업 테스트를 32종으로 늘린 날 — 4,096가지 답변을 전부 계산해 보기 | 엉뚱한 개발자의 작업일지">
+<meta property="og:description" content="결과가 겹치면 공유할 이유가 사라진다. 직업을 32종으로 늘리고 문항은 12개로 줄인 뒤, 모든 답변 조합 4,096가지를 계산해 32종 전부에 실제로 닿는지 검증한 기록.">
+<meta property="og:url" content="https://decisionmaker.kr/log/career-32-types-4096-combinations.html">
+<meta property="og:image" content="https://decisionmaker.kr/career-cover-v2.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="직업 테스트를 32종으로 늘린 날 — 4,096가지 답변을 전부 계산해 보기 | 엉뚱한 개발자의 작업일지">
+<meta name="twitter:description" content="결과가 겹치면 공유할 이유가 사라진다. 직업을 32종으로 늘리고 문항은 12개로 줄인 뒤, 모든 답변 조합 4,096가지를 계산해 32종 전부에 실제로 닿는지 검증한 기록.">
+<meta name="twitter:image" content="https://decisionmaker.kr/career-cover-v2.webp">
+<link rel="alternate" type="application/rss+xml" title="엉뚱한 개발자의 작업일지 RSS" href="https://decisionmaker.kr/rss.xml">
+<link rel="sitemap" type="application/xml" href="https://decisionmaker.kr/sitemap.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f8f9fb'/%3E%3Cpath d='M16 5l3.2 7.5 8.1.7-6.1 5.4 1.8 7.9-7-4.2-7 4.2 1.8-7.9-6.1-5.4 8.1-.7z' fill='%230f172a'/%3E%3C/svg%3E">
+<!-- 애드센스 사이트 코드 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6250048545024645" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "직업 테스트를 32종으로 늘린 날 — 4,096가지 답변을 전부 계산해 보기",
+  "description": "결과가 겹치면 공유할 이유가 사라진다. 직업을 32종으로 늘리고 문항은 12개로 줄인 뒤, 모든 답변 조합 4,096가지를 계산해 32종 전부에 실제로 닿는지 검증한 기록.",
+  "datePublished": "2026-12-24T10:43:00+09:00",
+  "dateModified": "2026-12-24T10:43:00+09:00",
+  "inLanguage": "ko-KR",
+  "articleSection": "개발일지",
+  "keywords": "나의 직업은, 직업 테스트, AI 대체율, 1인 개발, 웹게임, decisionmaker",
+  "author": {
+    "@type": "Person",
+    "name": "엉뚱한 개발자",
+    "url": "https://decisionmaker.kr/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DecisionMaker",
+    "url": "https://decisionmaker.kr/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://decisionmaker.kr/log/career-32-types-4096-combinations.html"
+  },
+  "image": "https://decisionmaker.kr/career-cover-v2.webp"
+}
+</script>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="https://decisionmaker.kr/"><span class="mark" aria-hidden="true">&#10022;</span>DecisionMaker</a>
+</header>
+
+<nav class="gnb" aria-label="주요 메뉴">
+  <div class="gnb-in">
+    <a href="https://decisionmaker.kr/">Home</a>
+    <a href="https://decisionmaker.kr/apps.html" aria-current="page">Apps &amp; Games</a>
+    <a href="https://decisionmaker.kr/log.html">Devlog</a>
+    <a href="https://decisionmaker.kr/about.html">About</a>
+    <a href="https://decisionmaker.kr/faq.html">FAQ</a>
+  </div>
+</nav>
+
+<main class="wrap wrap-article">
+  <article class="detail">
+    <div class="d-head">
+      <span class="badge">개발일지</span>
+      <h1>직업 테스트를 32종으로 늘린 날 — 4,096가지 답변을 전부 계산해 보기</h1>
+      <p class="d-sum" style="margin-top:10px;color:#6B7280;line-height:1.75;word-break:keep-all">결과가 겹치면 공유할 이유가 사라진다. 직업을 32종으로 늘리고 문항은 12개로 줄인 뒤, 모든 답변 조합 4,096가지를 계산해 32종 전부에 실제로 닿는지 검증한 기록.</p>
+      <div class="d-meta" style="margin-top:10px">2026.12.24 · 엉뚱한 개발자의 작업일지</div>
+    </div>
+    <div class="article">
+      <p>「나의 직업은?」은 처음에 직업 12종으로 시작했다. 그런데 결과를 공유한 사람들 반응이 비슷했다. 나올 수 있는 직업이 적으니 친구와 결과가 겹치고, 겹치면 공유할 이유가 사라진다.</p>
+      <hr>
+      <h2>직업은 늘리고, 문항은 줄이고</h2>
+      <p>그래서 직업을 32종으로 늘리기로 했다. 문제는 문항이었다. 문항을 늘리면 중간에 그만두는 사람이 늘어난다. 결국 성향 축이 겹치는 문항을 걷어 내 12문항으로 줄이고, 축의 조합으로 32종을 가르는 방식을 택했다.</p>
+      <hr>
+      <h2>4,096가지를 전부 계산해 보기</h2>
+      <p>여기서 한 가지가 걸렸다. 32종을 만들어 놓고 정작 어떤 답변으로도 나오지 않는 직업이 있으면 안 된다. 그래서 12문항의 모든 답변 조합 4,096가지를 프로그램으로 전부 계산했다. 결과는 32종 전부 도달 가능했고, 각 직업의 성향대로 답하면 그 직업이 나오는 것도 확인했다.</p>
+      <p>일러스트도 32종을 같은 톤으로 새로 그렸다. 크림 바탕에 남색과 탁한 금색, 그림책 같은 평면 스타일로 통일하니 결과 카드를 나란히 놓아도 한 세트로 보였다.</p>
+      <div class="tip"><span class="tip-t">💡 오늘의 배운 것</span>배운 것: 테스트의 재미는 문항 수가 아니라 결과의 다양성에서 온다. 그리고 “나올 수 있는 결과”는 감으로 만들면 안 되고 전부 계산해 봐야 한다.</div>
+      <hr>
+      <div class="link-box"><p>👉 <a href="/apps/career.html">「나의 직업은?」 자세히 보기</a> · 작업일지 — <a href="https://decisionmaker.kr/log.html">decisionmaker.kr/log.html</a></p></div>
+    </div>
+  </article>
+
+  <div class="back" style="margin-top:34px;display:flex;flex-wrap:wrap;gap:10px">
+    <a class="btn-line" href="/log.html">← 작업일지 목록으로</a>
+    <a class="btn-ghost" href="https://decisionmaker.kr/">메인으로</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-in">
+    <nav class="foot-nav" aria-label="사이트 정보">
+      <a href="/">홈</a>
+      <a href="/about.html">소개</a>
+      <a href="/apps.html">작품 목록</a>
+      <a href="/log.html">작업일지</a>
+      <a href="/faq.html">자주 묻는 질문</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="mailto:sk@decisionmaker.kr">문의 sk@decisionmaker.kr</a>
+      <a class="support" href="https://buymeacoffee.com/beingwell" target="_blank" rel="noopener noreferrer">☕ 후원하기</a>
+    </nav>
+    <p class="foot-copy"><b>DecisionMaker · 1인 개발자 작업실</b><br>
+    모든 작품은 회원가입·결제 없이 무료로 이용할 수 있습니다.<br>
+    © 2026 DecisionMaker. All rights reserved.</p>
+  </div>
+</footer>
+<script defer src="/site-track.js"></script>
+</body>
+</html>

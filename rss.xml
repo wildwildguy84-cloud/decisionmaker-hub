@@ -8,10 +8,42 @@
     <copyright>© 2026 DecisionMaker</copyright>
     <managingEditor>sk@decisionmaker.kr (엉뚱한 개발자)</managingEditor>
     <generator>DecisionMaker 작업일지</generator>
-    <lastBuildDate>Thu, 24 Dec 2026 06:40:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 10:43:00 +0900</lastBuildDate>
     <atom:link href="https://decisionmaker.kr/rss.xml" rel="self" type="application/rss+xml" />
     <!-- 새 글은 최신 글이 위로 오도록 아래 형식의 <item> 을 추가합니다.
          (제목·설명의 &, <, > 는 &amp; &lt; &gt; 로 바꿔 주세요.) -->
+    <item>
+      <title>직업 테스트를 32종으로 늘린 날 — 4,096가지 답변을 전부 계산해 보기</title>
+      <link>https://decisionmaker.kr/log/career-32-types-4096-combinations.html</link>
+      <guid isPermaLink="true">https://decisionmaker.kr/log/career-32-types-4096-combinations.html</guid>
+      <description>결과가 겹치면 공유할 이유가 사라진다. 직업을 32종으로 늘리고 문항은 12개로 줄인 뒤, 모든 답변 조합 4,096가지를 계산해 32종 전부에 실제로 닿는지 검증한 기록.</description>
+      <category>개발일지</category>
+      <pubDate>Thu, 24 Dec 2026 10:43:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>이상형 게임, 스케줄을 버리고 대화를 택한 이유</title>
+      <link>https://decisionmaker.kr/log/ideal-type-schedule-to-conversation.html</link>
+      <guid isPermaLink="true">https://decisionmaker.kr/log/ideal-type-schedule-to-conversation.html</guid>
+      <description>선택해도 숫자만 오르는 스케줄 방식을 버리고, 대화하다 사건이 일어나는 구조로 갈아엎은 이유. 돈과 라이벌까지 현실 썸처럼 만든 기록.</description>
+      <category>개발일지</category>
+      <pubDate>Thu, 24 Dec 2026 10:42:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>젤리대전, 토스 미니앱 출시를 준비하며 배운 것들</title>
+      <link>https://decisionmaker.kr/log/jelly-battle-toss-miniapp-preparation.html</link>
+      <guid isPermaLink="true">https://decisionmaker.kr/log/jelly-battle-toss-miniapp-preparation.html</guid>
+      <description>게임을 만드는 것과 플랫폼에 출시하는 것은 다른 일이었다. 등급분류부터 광고 조건, 번들 업로드까지 토스 미니앱 출시를 준비하며 배운 것들.</description>
+      <category>개발일지</category>
+      <pubDate>Thu, 24 Dec 2026 10:41:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>화면이 계속 깨져서 레이아웃 프레임워크를 만든 날</title>
+      <link>https://decisionmaker.kr/log/layout-framework-five-templates.html</link>
+      <guid isPermaLink="true">https://decisionmaker.kr/log/layout-framework-five-templates.html</guid>
+      <description>이미지를 키우면 대사가 잘리고 버튼 아래 빈 공간이 남았다. 장면마다 고치는 대신 레이아웃 다섯 가지 템플릿으로 고정하고, 숫자로 검증하게 된 기록.</description>
+      <category>개발일지</category>
+      <pubDate>Thu, 24 Dec 2026 10:40:00 +0900</pubDate>
+    </item>
     <item>
       <title>젤리대전 — 얼음·모래·불의 밤, 고립된 발키리가 판을 뒤집기까지</title>
       <link>https://decisionmaker.kr/log/jelly-battle-4themes-sandpit-valkyrie.html</link>

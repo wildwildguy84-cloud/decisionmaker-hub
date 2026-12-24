@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>젤리대전, 토스 미니앱 출시를 준비하며 배운 것들 | 엉뚱한 개발자의 작업일지</title>
+<meta name="description" content="게임을 만드는 것과 플랫폼에 출시하는 것은 다른 일이었다. 등급분류부터 광고 조건, 번들 업로드까지 토스 미니앱 출시를 준비하며 배운 것들.">
+<meta name="author" content="얼렁뚱땅개발자">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://decisionmaker.kr/log/jelly-battle-toss-miniapp-preparation.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DecisionMaker">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="젤리대전, 토스 미니앱 출시를 준비하며 배운 것들 | 엉뚱한 개발자의 작업일지">
+<meta property="og:description" content="게임을 만드는 것과 플랫폼에 출시하는 것은 다른 일이었다. 등급분류부터 광고 조건, 번들 업로드까지 토스 미니앱 출시를 준비하며 배운 것들.">
+<meta property="og:url" content="https://decisionmaker.kr/log/jelly-battle-toss-miniapp-preparation.html">
+<meta property="og:image" content="https://decisionmaker.kr/jelly-cover-v3.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="젤리대전, 토스 미니앱 출시를 준비하며 배운 것들 | 엉뚱한 개발자의 작업일지">
+<meta name="twitter:description" content="게임을 만드는 것과 플랫폼에 출시하는 것은 다른 일이었다. 등급분류부터 광고 조건, 번들 업로드까지 토스 미니앱 출시를 준비하며 배운 것들.">
+<meta name="twitter:image" content="https://decisionmaker.kr/jelly-cover-v3.webp">
+<link rel="alternate" type="application/rss+xml" title="엉뚱한 개발자의 작업일지 RSS" href="https://decisionmaker.kr/rss.xml">
+<link rel="sitemap" type="application/xml" href="https://decisionmaker.kr/sitemap.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f8f9fb'/%3E%3Cpath d='M16 5l3.2 7.5 8.1.7-6.1 5.4 1.8 7.9-7-4.2-7 4.2 1.8-7.9-6.1-5.4 8.1-.7z' fill='%230f172a'/%3E%3C/svg%3E">
+<!-- 애드센스 사이트 코드 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6250048545024645" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "젤리대전, 토스 미니앱 출시를 준비하며 배운 것들",
+  "description": "게임을 만드는 것과 플랫폼에 출시하는 것은 다른 일이었다. 등급분류부터 광고 조건, 번들 업로드까지 토스 미니앱 출시를 준비하며 배운 것들.",
+  "datePublished": "2026-12-24T10:41:00+09:00",
+  "dateModified": "2026-12-24T10:41:00+09:00",
+  "inLanguage": "ko-KR",
+  "articleSection": "개발일지",
+  "keywords": "젤리대전, 토스 미니앱, 앱인토스, 등급분류, 1인 개발, 퍼즐 게임, decisionmaker",
+  "author": {
+    "@type": "Person",
+    "name": "엉뚱한 개발자",
+    "url": "https://decisionmaker.kr/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DecisionMaker",
+    "url": "https://decisionmaker.kr/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://decisionmaker.kr/log/jelly-battle-toss-miniapp-preparation.html"
+  },
+  "image": "https://decisionmaker.kr/jelly-cover-v3.webp"
+}
+</script>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="https://decisionmaker.kr/"><span class="mark" aria-hidden="true">&#10022;</span>DecisionMaker</a>
+</header>
+
+<nav class="gnb" aria-label="주요 메뉴">
+  <div class="gnb-in">
+    <a href="https://decisionmaker.kr/">Home</a>
+    <a href="https://decisionmaker.kr/apps.html" aria-current="page">Apps &amp; Games</a>
+    <a href="https://decisionmaker.kr/log.html">Devlog</a>
+    <a href="https://decisionmaker.kr/about.html">About</a>
+    <a href="https://decisionmaker.kr/faq.html">FAQ</a>
+  </div>
+</nav>
+
+<main class="wrap wrap-article">
+  <article class="detail">
+    <div class="d-head">
+      <span class="badge">개발일지</span>
+      <h1>젤리대전, 토스 미니앱 출시를 준비하며 배운 것들</h1>
+      <p class="d-sum" style="margin-top:10px;color:#6B7280;line-height:1.75;word-break:keep-all">게임을 만드는 것과 플랫폼에 출시하는 것은 다른 일이었다. 등급분류부터 광고 조건, 번들 업로드까지 토스 미니앱 출시를 준비하며 배운 것들.</p>
+      <div class="d-meta" style="margin-top:10px">2026.12.24 · 엉뚱한 개발자의 작업일지</div>
+    </div>
+    <div class="article">
+      <p>「젤리대전」은 6×8 보드에서 젤리를 뒤집어 판을 내 색으로 물들이는 퍼즐이다. 웹에서 먼저 만들고, 토스 미니앱으로 출시를 준비하고 있다.</p>
+      <hr>
+      <h2>등급분류부터 사업자 등록까지</h2>
+      <p>준비하면서 알게 된 것이 많다. 게임은 등급분류가 필요하고, 그 경로가 여러 가지다. 게임물관리위원회 심의, 스토어 자체심의 등 방법마다 비용과 기간, 필요한 서류가 다르다. 사업자 명의로 출시하려면 게임물제작업 등록부터 챙겨야 하고, 광고를 붙이려면 누적 방문자 조건도 확인해야 한다.</p>
+      <hr>
+      <h2>기술 준비도 따로 있다</h2>
+      <p>기술 쪽 준비도 따로 있다. 앱 이름과 코드 설정이 문자 단위로 맞아야 하고, 로고와 스크린샷 규격, 광고 ID 발급, 번들 업로드와 실기기 테스트까지 순서가 정해져 있다. 웹에서 잘 돌아가는 게임도 플랫폼 셸 안에서는 화면 높이가 달라져 다시 확인해야 한다.</p>
+      <p>아직 출시 전이라 결론은 없다. 다만 “게임을 만드는 것”과 “플랫폼에 출시하는 것”은 다른 일이라는 걸 확실히 배웠다. 다음 작품은 처음부터 출시 경로를 정해 놓고 만들 생각이다.</p>
+      <div class="tip"><span class="tip-t">💡 오늘의 배운 것</span>배운 것: 플랫폼 출시는 개발의 연장이 아니라 행정과 검수의 영역이다. 일정을 잡을 때 이 시간을 따로 떼어 둬야 한다.</div>
+      <hr>
+      <div class="link-box"><p>👉 <a href="/jelly/">「젤리대전」 웹에서 플레이하기</a> · 작업일지 — <a href="https://decisionmaker.kr/log.html">decisionmaker.kr/log.html</a></p></div>
+    </div>
+  </article>
+
+  <div class="back" style="margin-top:34px;display:flex;flex-wrap:wrap;gap:10px">
+    <a class="btn-line" href="/log.html">← 작업일지 목록으로</a>
+    <a class="btn-ghost" href="https://decisionmaker.kr/">메인으로</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-in">
+    <nav class="foot-nav" aria-label="사이트 정보">
+      <a href="/">홈</a>
+      <a href="/about.html">소개</a>
+      <a href="/apps.html">작품 목록</a>
+      <a href="/log.html">작업일지</a>
+      <a href="/faq.html">자주 묻는 질문</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="mailto:sk@decisionmaker.kr">문의 sk@decisionmaker.kr</a>
+      <a class="support" href="https://buymeacoffee.com/beingwell" target="_blank" rel="noopener noreferrer">☕ 후원하기</a>
+    </nav>
+    <p class="foot-copy"><b>DecisionMaker · 1인 개발자 작업실</b><br>
+    모든 작품은 회원가입·결제 없이 무료로 이용할 수 있습니다.<br>
+    © 2026 DecisionMaker. All rights reserved.</p>
+  </div>
+</footer>
+<script defer src="/site-track.js"></script>
+</body>
+</html>
