@@ -41,6 +41,12 @@
 <link rel="preload" as="image" type="image/webp" href="assets/sprites/ice-cracked.webp">
 <link rel="preload" as="image" type="image/webp" href="assets/sprites/sandpit.webp">
 <link rel="preload" as="image" type="image/webp" href="assets/sprites/fire-lava.webp">
+<!-- 3D UI 에셋 preload (v0.8 하이브리드: 9-slice 패널·게이지·버튼 껍데기·보드 프레임) -->
+<link rel="preload" as="image" type="image/webp" href="assets/ui/panel-cream.webp?v=20261225-ui">
+<link rel="preload" as="image" type="image/webp" href="assets/ui/panel-gold.webp?v=20261225-ui">
+<link rel="preload" as="image" type="image/webp" href="assets/ui/gauge-track.webp?v=20261225-ui">
+<link rel="preload" as="image" type="image/webp" href="assets/ui/btn-shell.webp?v=20261225-ui">
+<link rel="preload" as="image" type="image/webp" href="assets/ui/frame-cream.webp?v=20261225-ui">
 <!-- GA4 · Clarity (?notrack · dm_track_off 이면 전송하지 않음) -->
 <script>
   (function () {
@@ -1834,6 +1840,139 @@ header{height:32px;align-items:center;gap:6px;justify-content:space-between}
   .jelly.ice,.jelly.icecrack,.cell.icehit,.cell.firehit,.jelly.suck,.jelly.suckp,.jelly.burn{animation:none}
   .jelly.suck,.jelly.suckp,.jelly.burn{opacity:0}
 }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   v0.8 (2026-12-25) — 3D WebP UI × CSS 하이브리드 리뉴얼
+   · 이미지(텍스트 없는 3D WebP) = 9-slice border-image / 배경 레이어로만
+   · 폭·높이·정렬·한글 텍스트·text-shadow·애니메이션·동적 게이지 % 는 전부 CSS
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* 1) 상단 HUD — 크림 젤리 쿠션 스코어 바 */
+.score{
+  height:26px;padding:0 14px;gap:8px;border-radius:14px;
+  background:transparent;border:0 solid transparent;
+  border-image:url(assets/ui/panel-cream.webp?v=20261225-ui) 64 fill / 10px 13px / 0 stretch;
+  box-shadow:0 6px 11px -7px rgba(92,68,40,.55);
+}
+.score .side b{text-shadow:0 1px 0 #FFF,0 2px 0 rgba(255,255,255,.55)}
+.score .side small{text-shadow:0 1px 0 rgba(255,255,255,.85)}
+.score .gauge{height:12px;padding:3px 10px;background:transparent;border:0 solid transparent;
+  border-image:url(assets/ui/gauge-track.webp?v=20261225-ui) 22 fill / 5px 10px / 0 stretch;
+  box-shadow:none;align-items:center}
+.score .gauge i{height:100%;border-radius:99px}
+.score .gauge .me{box-shadow:inset 0 1px 0 rgba(255,255,255,.65)}
+.score .gauge .ai{box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+
+/* 2) 상태 배너 — 같은 크림 쿠션 패널을 ::before 레이어 + 상태별 CSS 필터 틴트 */
+.banner{position:relative;isolation:isolate;min-height:28px;padding:3px 14px;border-radius:14px;gap:7px;background:transparent;box-shadow:none}
+.banner::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border:0 solid transparent;
+  border-image:url(assets/ui/panel-cream.webp?v=20261225-ui) 64 fill / 10px 13px / 0 stretch;
+  box-shadow:0 6px 11px -7px rgba(92,68,40,.55)}
+.banner > *{position:relative;z-index:1}
+.banner.ai-t::before{filter:hue-rotate(-32deg) saturate(1.15)}
+.banner.pv::before{filter:hue-rotate(168deg) saturate(1.05)}
+.banner.missile::before,.banner.blocked::before{filter:hue-rotate(-16deg) saturate(1.3)}
+.banner.valkyrie::before,.banner.rescue::before,.banner.theme-ev::before{filter:saturate(1.35) brightness(1.02)}
+.banner.theme-ev.lava::before{filter:hue-rotate(-20deg) saturate(1.4)}
+.banner.valkyrie.blocked::before{filter:saturate(1.4) brightness(1.03)}
+
+/* 3) 뒤집기 게이지 — 골드 캔디 필 + 유리광 트랙 + 캔디 필 텍스처 */
+.flipgauge{
+  height:38px;padding:0 12px 0 11px;gap:7px;border-radius:19px;
+  background:transparent;border:0 solid transparent;
+  border-image:url(assets/ui/panel-gold.webp?v=20261225-ui) 38 fill / 17px 24px / 0 stretch;
+  box-shadow:0 6px 13px -8px rgba(140,80,0,.62);
+}
+.flipgauge.near{box-shadow:0 0 0 2px #FFB020,0 0 18px -2px rgba(255,166,30,.85),0 6px 13px -8px rgba(140,80,0,.62)}
+.flipgauge .fg-ico{text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.flipgauge .fg-label{color:#6E3E00;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+.flipgauge .fg-num{color:#5E3A04;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+.flipgauge.near .fg-num{color:#9E1F08}
+.flipgauge .fg-bar{height:20px;padding:4px 14px;border-radius:0;overflow:visible;
+  background:transparent;border:0 solid transparent;
+  border-image:url(assets/ui/gauge-track.webp?v=20261225-ui) 22 fill / 10px 14px / 0 stretch;
+  box-shadow:none}
+.flipgauge .fg-bar i{height:100%;border-radius:99px;
+  background:url(assets/ui/gauge-fill.webp?v=20261225-ui) 0 0/100% 100% no-repeat,
+             linear-gradient(90deg,#FFE066 0%,#FFB020 52%,#FF5C7A 100%);
+  box-shadow:0 0 8px rgba(255,170,40,.6)}
+.flipgauge .fg-bar::after{inset:4px 14px;border-radius:99px}
+
+/* 4) 아이템 4종 버튼 — CSS 색 상태 + 유리 껍데기(btn-shell) 하이브리드 */
+.item{height:68px;border-radius:15px;isolation:isolate}
+.item::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border:0 solid transparent;
+  border-image:url(assets/ui/btn-shell.webp?v=20261225-ui) 30 fill / 10px / 0 stretch}
+.item .itop,.item .isub{position:relative;z-index:1}
+.item:active{filter:brightness(1.07) saturate(1.05)}
+@media (hover:hover){.item:hover,.btn:hover,.tc-btn:hover,.ico:hover,.stagebar .sbtn:hover{filter:brightness(1.05)}}
+.item:active,.btn:active,.tc-btn:active{filter:brightness(1.08) saturate(1.05)}
+
+/* 5) 버튼 껍데기(btn-shell) — .btn / .tc-btn / .ico / .sbtn / .lvbtn / PvP 시트 버튼 */
+.btn,.tc-btn,.ico,.stagebar .sbtn,.lvbar .lvbtn,.pvp-quickbtn,.pvp-joinbtn,.pvp-copybtn,.pp-reroll,.bh-skip{
+  position:relative;isolation:isolate;overflow:hidden}
+.btn::before,.tc-btn::before,.ico::before,.stagebar .sbtn::before,.lvbar .lvbtn::before,
+.pvp-quickbtn::before,.pvp-joinbtn::before,.pvp-copybtn::before,.pp-reroll::before,.bh-skip::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border:0 solid transparent;
+  border-image:url(assets/ui/btn-shell.webp?v=20261225-ui) 30 fill / 11px / 0 stretch}
+.ico::before,.stagebar .sbtn::before,.lvbar .lvbtn::before,.pp-reroll::before,.bh-skip::before{border-image-width:8px}
+.tc-btn{text-shadow:0 1px 0 rgba(120,40,0,.35)}
+
+/* 6) 모달·팝업 — 도톰한 팝업 판(panel-popup 9-slice) */
+.overlay{padding:14px}
+.sheet{
+  max-width:360px;padding:2px 2px 6px;
+  background:transparent;border-radius:0;
+  border:24px solid transparent;
+  border-image:url(assets/ui/panel-popup.webp?v=20261225-ui) 104 fill / 24px / 0 stretch;
+  box-shadow:0 22px 44px -16px rgba(60,30,10,.55);
+}
+.sheet.wide{max-width:364px;padding:2px 2px 4px;border-width:20px;border-image-width:20px}
+.sheet h2{text-shadow:0 1px 0 rgba(255,255,255,.85)}
+.sheet .btn:first-of-type{margin-top:12px}
+.tc-card{
+  max-width:342px;padding:4px 2px 4px;border-radius:0;
+  background:transparent;border:24px solid transparent;
+  border-image:url(assets/ui/panel-popup.webp?v=20261225-ui) 104 fill / 24px / 0 stretch;
+  box-shadow:0 24px 46px -16px rgba(60,30,10,.55);
+}
+
+/* 7) 승리/패배/무승부 리본 배너 (ribbon 9-slice + CSS hue 필터) */
+.result-banner .rb-card{
+  padding:12px 34px 10px;border-radius:0;max-width:calc(100% - 34px);gap:2px;
+  background:transparent;box-shadow:none;
+  filter:drop-shadow(0 12px 14px rgba(80,45,20,.34));
+}
+.result-banner.win .rb-card,.result-banner.lose .rb-card,.result-banner.draw .rb-card{box-shadow:none}
+.result-banner .rb-card::before{content:"";position:absolute;inset:-14px -26px;z-index:0;pointer-events:none;border:0 solid transparent;
+  border-image:url(assets/ui/ribbon.webp?v=20261225-ui) 30 64 fill / 20px 44px / 0 stretch}
+.result-banner .rb-card > *{position:relative;z-index:1}
+.result-banner .rb-card > .rb-spark{position:absolute;z-index:2}
+.result-banner.lose .rb-card::before{filter:hue-rotate(-55deg) saturate(.8)}
+.result-banner.draw .rb-card::before{filter:hue-rotate(168deg) saturate(.72)}
+.result-banner .rb-stars{margin-top:-2px}
+.result-banner .rb-sub{color:#7A3E1A;font-size:12px;line-height:1.15;padding:2px 12px 3px;border-radius:99px;
+  background:rgba(255,252,242,.72);box-shadow:0 1px 2px rgba(120,70,30,.18),inset 0 1px 0 rgba(255,255,255,.8);
+  margin-top:-2px;margin-bottom:-3px;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+
+/* 8) 4테마 보드 프레임 (9-slice, 중앙 투명 → 6×8 젤리 가독성 유지) */
+#bwrap{margin:8px 9px}
+.board{border-radius:30px}
+.board::after{content:"";position:absolute;inset:-11px;z-index:4;pointer-events:none;
+  border:0 solid transparent;
+  border-image:var(--bd-frame,url(assets/ui/frame-cream.webp?v=20261225-ui)) var(--bd-slice,104) fill / var(--bd-w,28px) / 0 stretch}
+#app{--bd-frame:url(assets/ui/frame-cream.webp?v=20261225-ui);--bd-slice:104;--bd-w:28px}
+#app[data-theme="ice"]{--bd-frame:url(assets/ui/frame-ice.webp?v=20261225-ui);--bd-slice:80;--bd-w:30px}
+#app[data-theme="desert"]{--bd-frame:url(assets/ui/frame-desert.webp?v=20261225-ui);--bd-slice:96;--bd-w:30px}
+#app[data-theme="fire"]{--bd-frame:url(assets/ui/frame-fire.webp?v=20261225-ui);--bd-slice:84;--bd-w:30px}
+#app[data-theme="mix"]{--bd-frame:url(assets/ui/frame-mix.webp?v=20261225-ui);--bd-slice:110;--bd-w:32px}
+
+@media (prefers-reduced-motion: reduce){
+  .item:hover,.btn:hover,.tc-btn:hover{filter:none}
+}
+@media (max-height:720px){
+  #bwrap{margin:6px 9px}
+}
+
 </style>
 </head>
 <body>
