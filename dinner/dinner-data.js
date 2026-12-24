@@ -69,5 +69,27 @@ window.DINNER_DATA = {
     { id: "pad_thai", name: "팟타이", quote: "새콤달콤한 팟타이 한 접시, 땅콩은 넉넉히.", img: "assets/pad_thai.webp" },
     { id: "tomyum", name: "똠얌꿍", quote: "새콤 매콤한 똠얌꿍, 첫 숟가락부터 기분 좋아집니다.", img: "assets/tomyum.webp" },
     { id: "okonomiyaki", name: "오코노미야키", quote: "가쓰오부시가 춤추는 오코노미야키, 식욕이 살아납니다.", img: "assets/okonomiyaki.webp" },
-  ]
+  ],
+
+  /* ── v1.1a: 날씨 버프(위치 권한 0 · 1-tap 칩) — 해당 메뉴는 가중치 ×2.0 ── */
+  weatherBuffs: {
+    rain: ["kalguksu", "kimchi_jjigae", "budae_jjigae", "gamjatang", "jjamppong", "gukbap", "sundubu", "shabu", "dakdoritang", "malatang", "agujjim", "udon"],
+    cold: ["gukbap", "galbitang", "seolleongtang", "haejangguk", "yukgaejang", "samgyetang", "sundubu", "gamjatang", "shabu", "kimchi_jjigae", "budae_jjigae"],
+    hot: ["naengmyeon", "soba", "salad_poke", "sushi", "sashimi", "pho", "taco", "sandwich"]
+  },
+  /* ── v1.1a: 월별 제철 8종(monthly-menus-64.json) 중 64종 풀에 맞는 id — 가중치 ×1.3 · 🌱 제철 배지 ── */
+  seasonal: {
+    "01": ["sashimi", "agujjim", "shabu", "budae_jjigae"],
+    "02": ["sundubu", "kalguksu", "shabu", "gopchang"],
+    "03": ["kalguksu", "samgyeopsal", "bibimbap", "curry", "bun_cha"],
+    "04": ["samgyeopsal", "sandwich", "pad_thai", "gimbap", "soba"],
+    "05": ["hanwoo", "naengmyeon", "steak", "shabu", "dimsum"],
+    "06": ["naengmyeon", "salad_poke", "pad_thai"],
+    "07": ["samgyetang", "udon", "tomyum", "naengmyeon"],
+    "08": ["naengmyeon", "samgyetang", "soba", "taco"],
+    "09": ["kalguksu", "curry", "bun_cha"],
+    "10": ["dakgalbi", "gyudon", "okonomiyaki"],
+    "11": ["bossam", "kalguksu", "shabu", "gamjatang"],
+    "12": ["sashimi", "steak", "pasta", "shabu"]
+  }
 };

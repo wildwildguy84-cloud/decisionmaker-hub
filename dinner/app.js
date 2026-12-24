@@ -15,6 +15,29 @@
   var KAKAO_IMAGE = "https://decisionmaker.kr/dinner/kakao-card.jpg";
   var MAP_BASE = "https://map.naver.com/p/search/";
 
+  /* ── v1.1a : 날씨 버프 · 제철 · 실시간 TOP 5 ─────────────────────────
+     · 날씨 버프 : 위치 권한 없이 1-tap 토글 칩(기본 / ☔ 비·눈 / 🥶 추움 / 🥵 더움).
+       고른 날씨의 메뉴는 가중치 ×2.0 (랜덤 뽑기 결과 + 월드컵 32강 대진 뽑기).
+     · 제철 : 이번 달 제철 메뉴(월별 8종 중 64종 풀에 맞는 id)에 🌱 배지 + 가중치 ×1.3.
+     · TOP 5 : 익명 result 이벤트(game_id=dinner_roulette, result_key=메뉴 id)를
+       읽기만 해 집계(개인 정보 0, custom 제외). 읽기가 막돼 있으면 안내 문구로 폴백. */
+  var WEATHER_KEY = "dinner_weather";
+  var WEATHER_BASE = (DATA.weatherBuffs && typeof DATA.weatherBuffs === "object") ? DATA.weatherBuffs : {};
+  var SEASONAL_MAP = (DATA.seasonal && typeof DATA.seasonal === "object") ? DATA.seasonal : {};
+  var WEATHER_BOOST = 2.0, SEASON_BOOST = 1.3;
+  var WEATHER_HINTS = {
+    rain: "☔ 비·눈 오는 날 — 국물·칼국수·찌개가 2배 자주 나와요 (랜덤 뽑기·32강 대진)",
+    cold: "🥶 추운 날 — 뜨끈한 국밥·탕·찌개가 2배 자주 나와요 (랜덤 뽑기·32강 대진)",
+    hot: "🥵 더운 날 — 시원한 냉면·소바·초밥·샐러드가 2배 자주 나와요 (랜덤 뽑기·32강 대진)"
+  };
+  var WEATHER_TOASTS = {
+    rain: "☔ 비·눈 버프 ON! 국물 메뉴가 2배 자주 나와요.",
+    cold: "🥶 추움 버프 ON! 뜨끈한 국밥·탕이 2배 자주 나와요.",
+    hot: "🥵 더움 버프 ON! 시원한 메뉴가 2배 자주 나와요."
+  };
+  var TOP5_DAYS = 7, TOP5_MIN_EVENTS = 3, TOP5_REFRESH_MS = 20000, TOP5_LIMIT = 1000;
+  var TOP5_EMPTY_MSG = "첫 번째 주인공이 되어 보세요! 결과가 쌓이면 실시간 TOP 5가 떠요.";
+
   /* ── 익명 트래킹 (site-track.js 와 같은 Supabase 표·anon 키) ─────────
      POST /rest/v1/game_events · game_id = dinner_roulette
      event_type : start | result | share | retry | click
@@ -116,6 +139,12 @@
   var shareNote = $("shareNote");
   var mdGrid = $("mdGrid"), mdCount = $("mdCount"), btnClearExcl = $("btnClearExcl");
   var confCanvas = $("confetti"), toastEl = $("toast");
+  var wbChips = $("wbChips"), weatherHint = $("weatherHint"), seasonHint = $("seasonHint");
+  var reelSeason = $("reelSeason");
+  var wcSeasonA = $("wcSeasonA"), wcSeasonB = $("wcSeasonB");
+  var btnWcUndo = $("btnWcUndo");
+  var winnerSeason = $("winnerSeason");
+  var top5Empty = $("top5Empty"), top5List = $("top5List");
 
   /* ── 데이터 ─────────────────────────────────────────────────────── */
   var BASE = (DATA.menus || []).map(function (m) {
@@ -137,12 +166,18 @@
     loadCount: 0,
     bootAt: Date.now(),
     muted: false,
+    weather: "none",        // none | rain | cold | hot
+    month: new Date().getMonth() + 1,
     wc: null,
     wcPair: null,
     wcBusy: false,
     wcChampion: null
   };
   try { S.muted = localStorage.getItem("dinner_mute") === "1"; } catch (e) { /* 계속 */ }
+  try {
+    var wSaved = localStorage.getItem(WEATHER_KEY);
+    if (wSaved && WEATHER_BASE[wSaved] && WEATHER_BASE[wSaved].length) S.weather = wSaved;
+  } catch (e) { /* 계속 */ }
 
   function allMenus() { return BASE.concat(S.custom); }
   function findMenu(id) {
@@ -184,6 +219,45 @@
     return a;
   }
   function pickRandom(arr) { return arr[Math.floor(rnd() * arr.length)]; }
+
+  /* ── v1.1a 가중치 선택 : 날씨 ×2.0 · 제철 ×1.3 (둘 다면 곱) ───────── */
+  function seasonKey() { return (S.month < 10 ? "0" : "") + S.month; }
+  function seasonalIds() {
+    var a = SEASONAL_MAP[seasonKey()];
+    return Array.isArray(a) ? a : [];
+  }
+  function isSeasonalId(id) { return !!id && seasonalIds().indexOf(id) >= 0; }
+  function menuWeight(id, weatherOverride) {
+    var w = weatherOverride === undefined ? S.weather : weatherOverride;
+    var wt = 1;
+    if (w && w !== "none") {
+      var list = WEATHER_BASE[w];
+      if (list && list.indexOf(id) >= 0) wt *= WEATHER_BOOST;
+    }
+    if (isSeasonalId(id)) wt *= SEASON_BOOST;
+    return wt;
+  }
+  function weightedPick(arr, weatherOverride) {
+    if (!arr || !arr.length) return null;
+    var total = 0, i;
+    for (i = 0; i < arr.length; i++) total += menuWeight(arr[i].id, weatherOverride);
+    var r = rnd() * total;
+    for (i = 0; i < arr.length; i++) {
+      r -= menuWeight(arr[i].id, weatherOverride);
+      if (r < 0) return arr[i];
+    }
+    return arr[arr.length - 1];
+  }
+  function weightedSample(arr, k, weatherOverride) {
+    var rest = arr.slice(), out = [];
+    k = Math.max(0, Math.min(k, rest.length));
+    while (out.length < k) {
+      var picked = weightedPick(rest, weatherOverride);
+      out.push(picked);
+      rest.splice(rest.indexOf(picked), 1);
+    }
+    return out;
+  }
 
   /* ── Toast ──────────────────────────────────────────────────────── */
   var toastTimer = null;
@@ -316,6 +390,7 @@
     if (!menu) return;
     S.reelMenu = menu;
     menuChipName.textContent = menu.name;
+    if (reelSeason) reelSeason.hidden = !isSeasonalId(menu.id);
     if (menu.isCustom) {
       reelImg.hidden = true;
       reelCustom.hidden = false;
@@ -387,7 +462,7 @@
     setMainButton("slowing");
 
     var p = spinPool();
-    var target = pickRandom(p);
+    var target = weightedPick(p);
     S.pendingResult = target;
     var idx = 0;
     function nextTick() {
@@ -427,6 +502,7 @@
     chime();
     vibrate([30, 60, 30]);
     track("result", resultKeyOf(menu), { mode: "spin", has_custom: hasCustomActive() });
+    loadTop5(false);
   }
 
   /* ── Preload: 64장을 메모리 캐시에 올리고 준비되면 자동 시작 ─────── */
@@ -480,6 +556,10 @@
     winnerTitle.appendChild(document.createTextNode(mode === "worldcup" ? "🏆 오늘 저녁 우승: " : "🎉 짠! 오늘 저녁은 "));
     var b = document.createElement("b"); b.textContent = menu.name; winnerTitle.appendChild(b);
     winnerTitle.appendChild(document.createTextNode("!"));
+    if (winnerSeason) {
+      winnerSeason.hidden = !isSeasonalId(menu.id);
+      winnerSeason.textContent = "🌱 " + S.month + "월 제철 메뉴";
+    }
     winnerQuote.textContent = menu.quote;
     btnRetry.textContent = mode === "worldcup" ? "🔄 다시 하기" : "🔄 다시 뽑기";
     btnMap.textContent = "🗺️ 주변 " + menu.name + " 찾기";
@@ -528,7 +608,7 @@
     if (!N) { toast("남은 메뉴가 2개보다 적어요. 메뉴 목록에서 제외를 풀어 주세요."); return; }
     var useCustom = shuffle(ac).slice(0, Math.min(ac.length, N));
     var needBase = N - useCustom.length;
-    var useBase = shuffle(ab).slice(0, needBase);
+    var useBase = weightedSample(ab, needBase);   // v1.1a: 날씨 ×2.0 · 제철 ×1.3 가중 샘플링
     var players = shuffle(useCustom.concat(useBase));
 
     S.wc = {
@@ -542,7 +622,8 @@
       hasCustom: useCustom.length > 0,
       customCount: useCustom.length,
       baseCount: needBase,
-      seedIds: players.map(function (m) { return m.id; })
+      seedIds: players.map(function (m) { return m.id; }),
+      history: []                                   // v1.1a: 1-step 되돌리기 스택 (선택 직전 스냅샷)
     };
     S.wcBusy = false; S.wcChampion = null; S.wcPair = null;
     S.result = null;
@@ -554,12 +635,43 @@
     renderMatch(false);
   }
 
+  /* ── v1.1a: 월드컵 1-step 되돌리기 ─────────────────────────────── */
+  function wcSnapshot(wc) {
+    return {
+      roundPlayers: wc.roundPlayers, pairs: wc.pairs, pairIdx: wc.pairIdx,
+      winners: wc.winners, played: wc.played
+    };
+  }
+  function updateWcUndo() {
+    if (!btnWcUndo) return;
+    var can = !!(S.wc && S.wc.history && S.wc.history.length && !S.wcChampion && !wcArena.hidden);
+    btnWcUndo.hidden = !can;
+    btnWcUndo.disabled = !can || S.wcBusy;
+  }
+  function undoWcPick() {
+    var wc = S.wc;
+    if (!wc || S.wcBusy || S.wcChampion || !wc.history || !wc.history.length) return;
+    var snap = wc.history.pop();
+    wc.roundPlayers = snap.roundPlayers;
+    wc.pairs = snap.pairs;
+    wc.pairIdx = snap.pairIdx;
+    wc.winners = snap.winners;
+    wc.played = snap.played;
+    S.wcPair = null;
+    ensureAudio();
+    beep(420, 0.07, "triangle", 0.06);
+    vibrate(14);
+    renderMatch(true);
+    toast("↩️ 한 수 되돌렸어요");
+  }
+
   function setWcCard(side, menu) {
     var refs = side === "A"
-      ? { card: wcCardA, img: wcImgA, cust: wcCustA, name: wcNameA }
-      : { card: wcCardB, img: wcImgB, cust: wcCustB, name: wcNameB };
+      ? { card: wcCardA, img: wcImgA, cust: wcCustA, name: wcNameA, season: wcSeasonA }
+      : { card: wcCardB, img: wcImgB, cust: wcCustB, name: wcNameB, season: wcSeasonB };
     refs.name.textContent = menu.name;
     refs.card.dataset.menuId = menu.id;
+    if (refs.season) refs.season.hidden = !isSeasonalId(menu.id);
     if (menu.isCustom) refs.card.setAttribute("data-track-skip", "");
     else refs.card.removeAttribute("data-track-skip");
     if (menu.isCustom) {
@@ -595,13 +707,16 @@
         card.classList.add("is-enter");
       }
     });
+    updateWcUndo();
   }
 
   function pickSide(side) {
     if (!S.wc || S.wcBusy || !S.wcPair) return;
     var win = side === "A" ? S.wcPair[0] : S.wcPair[1];
     var wc = S.wc;
+    wc.history.push(wcSnapshot(wc));          // v1.1a: 되돌리기용 스냅샷 (변경 전 배열 참조)
     S.wcBusy = true;
+    updateWcUndo();
     ensureAudio();
     beep(660, 0.07, "triangle", 0.07);
     vibrate(18);
@@ -611,7 +726,7 @@
     else { wcCardB.classList.add("is-win"); wcCardA.classList.add("is-lose"); }
 
     setTimeout(function () {
-      wc.winners.push(win); wc.played++; wc.pairIdx++;
+      wc.winners = wc.winners.concat([win]); wc.played++; wc.pairIdx++;
       if (wc.pairIdx >= wc.pairs.length) {
         if (wc.winners.length === 1) {
           S.wcBusy = false;
@@ -633,11 +748,13 @@
     S.wcChampion = menu;
     wcArena.hidden = true;
     document.body.dataset.wc = "champion";
+    updateWcUndo();
     showWinner(menu, "worldcup");
     confettiBurst();
     chime();
     vibrate([30, 60, 30]);
     track("result", resultKeyOf(menu), { mode: "worldcup", has_custom: !!(S.wc && S.wc.hasCustom) });
+    loadTop5(false);
   }
 
   function showWcStart() {
@@ -645,6 +762,7 @@
     S.wc = null; S.wcChampion = null; S.wcBusy = false; S.wcPair = null;
     wcArena.hidden = true; wcStart.hidden = false;
     document.body.dataset.wc = "idle";
+    updateWcUndo();
     syncMenuUI();
   }
 
@@ -717,6 +835,11 @@
         b.appendChild(img);
       }
       var nm = document.createElement("span"); nm.className = "md-name"; nm.textContent = m.name; b.appendChild(nm);
+      if (isSeasonalId(m.id)) {
+        var se = document.createElement("span"); se.className = "md-season";
+        se.title = S.month + "월 제철"; se.setAttribute("aria-label", "제철 메뉴"); se.textContent = "🌱";
+        b.appendChild(se);
+      }
       if (m.isCustom) { var em = document.createElement("em"); em.textContent = "내 메뉴"; b.appendChild(em); }
       b.addEventListener("click", function () { toggleExclude(m.id); });
       mdGrid.appendChild(b);
@@ -886,15 +1009,146 @@
     toast(S.muted ? "소리를 껐어요." : "소리를 켰어요.");
   }
 
+  /* ══════════ ☔ 날씨 버프 · 🌱 제철 안내 UI ══════════ */
+  function updateSeasonHint() {
+    if (!seasonHint) return;
+    var ids = seasonalIds(), names = [];
+    for (var i = 0; i < ids.length; i++) { var m = findMenu(ids[i]); if (m) names.push(m.name); }
+    seasonHint.innerHTML = "";
+    if (!names.length) { seasonHint.hidden = true; return; }
+    seasonHint.hidden = false;
+    seasonHint.appendChild(document.createTextNode("🌱 " + S.month + "월 제철: "));
+    var b = document.createElement("b"); b.textContent = names.join(" · ");
+    seasonHint.appendChild(b);
+    seasonHint.appendChild(document.createTextNode(" 메뉴는 조금 더 자주 나와요"));
+  }
+  function updateWeatherUI() {
+    if (wbChips) {
+      var chips = wbChips.querySelectorAll(".wb-chip");
+      for (var i = 0; i < chips.length; i++) {
+        var on = chips[i].getAttribute("data-weather") === S.weather;
+        chips[i].classList.toggle("is-active", on);
+        chips[i].setAttribute("aria-pressed", on ? "true" : "false");
+      }
+    }
+    if (weatherHint) {
+      var h = WEATHER_HINTS[S.weather];
+      if (h) { weatherHint.textContent = h; weatherHint.hidden = false; }
+      else { weatherHint.textContent = ""; weatherHint.hidden = true; }
+    }
+    updateSeasonHint();
+  }
+  function setWeather(w) {
+    if (w !== "none" && !(WEATHER_BASE[w] && WEATHER_BASE[w].length)) w = "none";
+    if (w === S.weather) return;
+    S.weather = w;
+    try { if (w === "none") localStorage.removeItem(WEATHER_KEY); else localStorage.setItem(WEATHER_KEY, w); } catch (e) { /* 무시 */ }
+    updateWeatherUI();
+    if (w !== "none") {
+      ensureAudio(); beep(740, 0.07, "triangle", 0.06); vibrate(14);
+      toast(WEATHER_TOASTS[w] || "날씨 버프 ON!");
+    } else {
+      toast("기본 랜덤으로 돌아왔어요.");
+    }
+  }
+
+  /* ══════════ 🔥 실시간 인기 TOP 5 (익명 result 읽기 전용 집계) ══════════ */
+  var top5 = { status: "loading", total: 0, rows: [], error: null, fetchedAt: 0 };
+  function isBaseMenuId(id) {
+    for (var i = 0; i < BASE.length; i++) if (BASE[i].id === id) return true;
+    return false;
+  }
+  function renderTop5Fallback() {
+    if (top5Empty) { top5Empty.textContent = TOP5_EMPTY_MSG; top5Empty.hidden = false; }
+    if (top5List) { top5List.hidden = true; top5List.innerHTML = ""; }
+  }
+  function renderTop5Rows(rows, total) {
+    if (!rows || !rows.length || total < TOP5_MIN_EVENTS) { renderTop5Fallback(); return; }
+    if (!top5List || !top5Empty) return;
+    top5Empty.hidden = true;
+    top5List.innerHTML = "";
+    var max = rows[0].count || 1;
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      var li = document.createElement("li");
+      li.className = "top5-row" + (i === 0 ? " is-first" : "");
+      li.setAttribute("data-menu-id", r.id);
+      li.setAttribute("aria-label", (i + 1) + "위 " + r.name + " " + r.pct + "%");
+      var rk = document.createElement("span"); rk.className = "t5-rank"; rk.textContent = (i + 1) + "위"; li.appendChild(rk);
+      var nm = document.createElement("span"); nm.className = "t5-name"; nm.textContent = r.name; li.appendChild(nm);
+      var mt = document.createElement("span"); mt.className = "t5-meter"; mt.setAttribute("aria-hidden", "true");
+      var bar = document.createElement("i"); bar.style.width = Math.max(8, Math.round(r.count / max * 100)) + "%"; mt.appendChild(bar); li.appendChild(mt);
+      var pc = document.createElement("b"); pc.className = "t5-pct"; pc.textContent = r.pct + "%"; li.appendChild(pc);
+      top5List.appendChild(li);
+    }
+    top5List.hidden = false;
+  }
+  function rankTop5(rows) {
+    var counts = {}, total = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var k = rows[i] && rows[i].result_key;
+      if (!k || k === "custom" || !isBaseMenuId(k)) continue;   // 직접 추가 메뉴('custom')·모르는 키는 제외
+      counts[k] = (counts[k] || 0) + 1; total++;
+    }
+    var items = Object.keys(counts).map(function (id) { return { id: id, count: counts[id] }; });
+    items.sort(function (a, b) { return b.count - a.count || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); });
+    var out = items.slice(0, 5).map(function (it) {
+      var m = findMenu(it.id);
+      return { id: it.id, name: m ? m.name : it.id, count: it.count, pct: total ? Math.round(it.count / total * 100) : 0 };
+    });
+    return { rows: out, total: total };
+  }
+  function loadTop5(force) {
+    if (trackSkip()) { top5.status = "skipped"; top5.total = 0; top5.rows = []; renderTop5Fallback(); return; }
+    var now = Date.now();
+    if (!force && top5.fetchedAt && now - top5.fetchedAt < TOP5_REFRESH_MS) return;
+    top5.fetchedAt = now;
+    try {
+      var since = new Date(now - TOP5_DAYS * 86400000).toISOString();
+      var url = TRACK_URL + "?select=result_key&game_id=eq." + TRACK_GAME +
+        "&event_type=eq.result&created_at=gte." + encodeURIComponent(since) +
+        "&order=created_at.desc&limit=" + TOP5_LIMIT;
+      fetch(url, {
+        method: "GET",
+        headers: { "apikey": TRACK_ANON, "Authorization": "Bearer " + TRACK_ANON },
+        mode: "cors", credentials: "omit", cache: "no-store"
+      }).then(function (res) {
+        if (!res || !res.ok) throw new Error("top5 http " + (res ? res.status : 0));
+        return res.json();
+      }).then(function (rows) {
+        if (!Array.isArray(rows)) throw new Error("top5 payload");
+        var ranked = rankTop5(rows);
+        top5.status = "ok"; top5.total = ranked.total; top5.rows = ranked.rows; top5.error = null;
+        renderTop5Rows(ranked.rows, ranked.total);
+      }).catch(function (e) {
+        top5.status = "error"; top5.error = String((e && e.message) || e); top5.total = 0; top5.rows = [];
+        renderTop5Fallback();
+      });
+    } catch (e) {
+      top5.status = "error"; top5.error = String(e); top5.total = 0; top5.rows = [];
+      renderTop5Fallback();
+    }
+  }
+
   /* ── 초기화 ─────────────────────────────────────────────────────── */
   function init() {
     updateMuteUI();
+    updateWeatherUI();
     renderMenuGrid();
     renderCustomChips();
     updateCounts();
+    loadTop5(true);
 
     tabSpin.addEventListener("click", function () { setTab("spin"); });
     tabWorldcup.addEventListener("click", function () { setTab("worldcup"); });
+
+    if (wbChips) wbChips.addEventListener("click", function (e) {
+      var t = e.target && e.target.closest ? e.target.closest(".wb-chip") : null;
+      if (!t) return;
+      var w = t.getAttribute("data-weather") || "none";
+      setWeather(w === S.weather ? "none" : w);
+    });
+    if (btnWcUndo) btnWcUndo.addEventListener("click", undoWcPick);
 
     btnMain.addEventListener("click", function () {
       if (S.spin === "loading" || S.spin === "idle") startSpin();
@@ -941,6 +1195,12 @@
       excludedIds: Object.keys(S.excluded).filter(function (k) { return S.excluded[k]; }),
       customCount: S.custom.length,
       customNames: S.custom.map(function (m) { return m.name; }),
+      weather: S.weather,
+      month: S.month,
+      seasonalIds: seasonalIds(),
+      undoHidden: btnWcUndo ? btnWcUndo.hidden : true,
+      undoDisabled: btnWcUndo ? btnWcUndo.disabled : true,
+      top5: { status: top5.status, total: top5.total, rows: top5.rows, error: top5.error },
       wc: S.wc ? {
         size: S.wc.size,
         roundLabel: wcRoundLabel.textContent,
@@ -951,6 +1211,7 @@
         total: S.wc.total,
         hasCustom: !!S.wc.hasCustom,
         customCount: S.wc.customCount,
+        historyLen: S.wc.history ? S.wc.history.length : 0,
         players: S.wc.roundPlayers.map(function (m) { return m.id; }),
         pair: S.wcPair ? [S.wcPair[0].id, S.wcPair[1].id] : null
       } : null,
@@ -965,6 +1226,14 @@
     return kakaoPayload(menu || S.result, mode || S.resultMode);
   };
   window.__dinnerTrackMeta = trackMeta;
+  window.__dinnerProbe = {
+    weight: menuWeight,
+    pick: weightedPick,
+    sample: weightedSample,
+    seasonalIds: seasonalIds,
+    baseIds: function () { return BASE.map(function (m) { return m.id; }); }
+  };
+  window.__dinnerRefreshTop5 = function () { top5.fetchedAt = 0; loadTop5(true); };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

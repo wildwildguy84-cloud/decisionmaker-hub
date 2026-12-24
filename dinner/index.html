@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>아무거나 (WHATEVER) — 오늘 저녁 뭐 먹지? | 64종 랜덤 뽑기 &amp; 32강 월드컵</title>
 <meta name="description" content="아무거나(WHATEVER) — 오늘 저녁 뭐 먹지? 저녁 메뉴 추천 고민 끝! 삼겹살부터 치킨·짜장면·초밥·마라탕까지 인기 외식·배달 메뉴 64종을 룰렛처럼 돌리는 메뉴 랜덤 뽑기와 32강 음식 이상형 월드컵. 원하는 메뉴 추가, 주변 식당 찾기, 카카오톡 공유까지 무료·회원가입 없음.">
-<meta name="keywords" content="아무거나, WHATEVER, 오늘 저녁 뭐 먹지, 저녁 메뉴 추천, 랜덤 메뉴 뽑기, 메뉴 룰렛, 음식 월드컵, 음식 이상형 월드컵, 32강 월드컵, 32강 음식 월드컵, 점심 메뉴 추천, 배달 메뉴, 외식 메뉴 고르기">
+<meta name="keywords" content="아무거나, WHATEVER, 오늘 저녁 뭐 먹지, 저녁 메뉴 추천, 랜덤 메뉴 뽑기, 메뉴 룰렛, 음식 월드컵, 음식 이상형 월드컵, 32강 월드컵, 32강 음식 월드컵, 점심 메뉴 추천, 배달 메뉴, 외식 메뉴 고르기, 비 오는 날 메뉴, 추운 날 메뉴, 제철 메뉴, 인기 메뉴 순위">
 <meta name="author" content="얼렁뚱땅개발자">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#1a120d">
@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preload" as="image" href="assets/samgyeopsal.webp">
-<link rel="stylesheet" href="style.css?v=20261224">
+<link rel="stylesheet" href="style.css?v=20261224-v11a">
 
 <script type="application/ld+json">
 {
@@ -52,7 +52,7 @@
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
   "author": { "@type": "Person", "name": "얼렁뚱땅개발자", "url": "https://decisionmaker.kr/about.html" },
   "publisher": { "@type": "Organization", "name": "DecisionMaker", "url": "https://decisionmaker.kr/" },
-  "featureList": ["64종 인기 메뉴 사진 랜덤 뽑기", "32강 음식 이상형 월드컵(매번 새로 뽑기)", "원하는 메뉴 직접 추가", "주변 식당 네이버 지도 검색", "카카오톡 공유·링크 복사"]
+  "featureList": ["64종 인기 메뉴 사진 랜덤 뽑기", "32강 음식 이상형 월드컵(매번 새로 뽑기)", "월드컵 1스텝 되돌리기", "☔ 날씨 버프(비·눈 / 추움 / 더움 가중치)", "🌱 이번 달 제철 메뉴 배지", "다들 지금 뭐 뽑았지? 인기 TOP 5", "원하는 메뉴 직접 추가", "주변 식당 네이버 지도 검색", "카카오톡 공유·링크 복사"]
 }
 </script>
 <script type="application/ld+json">
@@ -71,7 +71,13 @@
     { "@type": "Question", "name": "입력한 내용이나 개인정보가 저장·전송되나요?",
       "acceptedAnswer": { "@type": "Answer", "text": "아니요. 직접 추가한 메뉴 이름을 포함해 어떤 입력값도 서버로 보내지 않습니다. 페이지 방문·뽑기 시작·결과·공유 같은 익명 통계만 개인을 특정하지 않는 임시 세션 번호로 셉니다. 회원가입도 결제도 없습니다." } },
     { "@type": "Question", "name": "주변 식당 찾기와 카카오톡 공유는 어떻게 되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "결과 화면의 ‘주변 ○○ 찾기’를 누르면 네이버 지도에서 해당 메뉴를 검색한 결과가 새 탭으로 열립니다. ‘카카오톡 공유’를 누르면 오늘의 결과를 카카오톡 피드로 보낼 수 있습니다." } }
+      "acceptedAnswer": { "@type": "Answer", "text": "결과 화면의 ‘주변 ○○ 찾기’를 누르면 네이버 지도에서 해당 메뉴를 검색한 결과가 새 탭으로 열립니다. ‘카카오톡 공유’를 누르면 오늘의 결과를 카카오톡 피드로 보낼 수 있습니다." } },
+    { "@type": "Question", "name": "날씨 버프와 제철 메뉴는 무엇인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "상단의 날씨 버프 칩에서 ☔ 비·눈, 🥶 추움, 🥵 더움 중 하나를 고르면 그날 어울리는 메뉴가 다른 메뉴보다 2배 자주 나옵니다. 랜덤 뽑기와 32강 월드컵 대진 뽑기에 모두 적용되고, 위치 권한은 묻지 않습니다. 🌱 제철 배지가 붙은 이번 달 제철 메뉴는 조금 더 자주 등장합니다." } },
+    { "@type": "Question", "name": "32강 월드컵에서 잘못 골랐을 때 되돌릴 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 월드컵 진행 중 라운드 표시 옆의 ‘↩️ 되돌리기’를 누르면 직전 경기 선택이 취소되고 바로 그 대진으로 돌아갑니다. 16강 1경기에서 되돌리면 32강 마지막 경기로 거슬러 올라가는 식으로 라운드 경계를 넘어서도 되돌아갑니다." } },
+    { "@type": "Question", "name": "다들 지금 뭐 뽑았지? 인기 TOP 5는 어떻게 정해지나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "결과 화면 아래 ‘다들 지금 뭐 뽑았지?’는 최근 7일 동안의 익명 뽑기 결과를 메뉴별로 센 뒤 인기 메뉴 1~5위와 비율을 보여 줍니다. 직접 추가한 메뉴는 집계에서 빠지며, 어떤 개인 정보도 저장하거나 보내지 않습니다. 집계가 준비되지 않았거나 결과가 3개 미만이면 ‘첫 번째 주인공이 되어 보세요!’ 안내가 대신 뜹니다." } }
   ]
 }
 </script>
@@ -96,6 +102,18 @@
     <button class="tab" id="tabWorldcup" type="button" role="tab" aria-selected="false" aria-controls="panelWorldcup">🏆 32강 월드컵</button>
   </div>
 
+  <!-- ══════════ ☔ 날씨 버프 (위치 권한 0 · 1-tap 토글 칩) ══════════ -->
+  <div class="weather-bar" id="weatherBar" role="group" aria-label="오늘 날씨 버프">
+    <div class="wb-chips" id="wbChips">
+      <button class="wb-chip is-active" type="button" data-weather="none" aria-pressed="true">기본</button>
+      <button class="wb-chip" type="button" data-weather="rain" aria-pressed="false">☔ 비·눈</button>
+      <button class="wb-chip" type="button" data-weather="cold" aria-pressed="false">🥶 추움</button>
+      <button class="wb-chip" type="button" data-weather="hot" aria-pressed="false">🥵 더움</button>
+    </div>
+    <p class="wb-hint" id="weatherHint" hidden></p>
+    <p class="wb-season" id="seasonHint" hidden></p>
+  </div>
+
   <!-- ══════════ 🎰 랜덤 뽑기 ══════════ -->
   <section class="panel panel-spin" id="panelSpin" role="tabpanel" aria-labelledby="tabSpin">
     <div class="spin-col">
@@ -107,6 +125,7 @@
             <span class="cust-name" id="reelCustomName"></span>
           </div>
           <div class="reel-badge" id="reelBadge">메뉴 고르는 중…</div>
+          <div class="reel-season season-badge" id="reelSeason" hidden>🌱 제철</div>
           <div class="hb-badge" id="heartbeat" hidden>💓 두근두근…</div>
         </div>
         <div class="menu-chip" id="menuChip"><span class="chip-dot" aria-hidden="true"></span><span id="menuChipName">–</span></div>
@@ -146,12 +165,14 @@
     <div class="wc-arena" id="wcArena" hidden>
       <div class="wc-head">
         <span class="wc-round" id="wcRoundLabel">32강 · 1 / 16</span>
+        <button class="wc-undo" id="btnWcUndo" type="button" hidden>↩️ 되돌리기</button>
         <div class="wc-bar" aria-hidden="true"><i id="wcBarFill"></i></div>
       </div>
       <div class="wc-match" id="wcMatch">
         <button class="wc-card" id="wcCardA" type="button" data-side="A">
           <span class="wc-photo">
             <img id="wcImgA" width="480" height="480" alt="" decoding="async">
+            <span class="wc-season season-badge" id="wcSeasonA" hidden>🌱 제철</span>
             <span class="cust-card wc-custom" id="wcCustA" hidden><i aria-hidden="true">🍽️</i><b></b></span>
           </span>
           <span class="wc-name" id="wcNameA">–</span>
@@ -160,6 +181,7 @@
         <button class="wc-card" id="wcCardB" type="button" data-side="B">
           <span class="wc-photo">
             <img id="wcImgB" width="480" height="480" alt="" decoding="async">
+            <span class="wc-season season-badge" id="wcSeasonB" hidden>🌱 제철</span>
             <span class="cust-card wc-custom" id="wcCustB" hidden><i aria-hidden="true">🍽️</i><b></b></span>
           </span>
           <span class="wc-name" id="wcNameB">–</span>
@@ -176,6 +198,7 @@
       <div class="cust-card" id="winnerCustom" hidden><span class="cust-icon" aria-hidden="true">🍽️</span><span class="cust-name" id="winnerCustomName"></span></div>
     </div>
     <h2 class="winner-title" id="winnerTitle"></h2>
+    <p class="winner-season" id="winnerSeason" hidden></p>
     <p class="winner-quote" id="winnerQuote"></p>
     <div class="actions">
       <button class="act act-primary" id="btnRetry" type="button">🔄 다시 뽑기</button>
@@ -189,6 +212,16 @@
     <button class="link-btn" id="btnResetExcl" type="button" hidden>제외 초기화</button>
     <button class="link-btn" id="btnBackSetup" type="button" hidden>⚙️ 메뉴 추가해서 다시 하기</button>
     <p class="note" id="shareNote" aria-live="polite"></p>
+  </section>
+
+  <!-- ══════════ 🔥 실시간 인기 TOP 5 (익명 result 집계) ══════════ -->
+  <section class="top5" id="top5Card" aria-labelledby="top5Title">
+    <div class="top5-head">
+      <h2 class="top5-title" id="top5Title">🔥 다들 지금 뭐 뽑았지?</h2>
+      <span class="top5-tag" id="top5Tag">최근 7일</span>
+    </div>
+    <p class="top5-empty" id="top5Empty">인기 메뉴를 불러오는 중…</p>
+    <ol class="top5-list" id="top5List" hidden></ol>
   </section>
 
   <!-- ══════════ 📋 메뉴 목록 (접기/펼치기) ══════════ -->
@@ -234,8 +267,8 @@
 
   <h3>이렇게 즐겨 보세요</h3>
   <ol class="guide-steps">
-    <li><b>랜덤 뽑기</b> — 64종 사진이 빠르게 돌다가 <b>STOP!</b> 버튼을 누르면 점점 느려지며 오늘의 메뉴를 골라 줍니다. 결과 화면에서 <b>주변 식당 찾기</b>, <b>카카오톡 공유</b>, <b>링크 복사</b>까지 한 번에.</li>
-    <li><b>32강 음식 월드컵</b> — 시작할 때마다 64종 중 무작위 32개가 새로 뽑힙니다. 원하는 메뉴가 있으면 직접 추가해 보세요. 추가한 수만큼 기존 메뉴가 빠져 항상 32강으로 열립니다.</li>
+    <li><b>랜덤 뽑기</b> — 64종 사진이 빠르게 돌다가 <b>STOP!</b> 버튼을 누르면 점점 느려지며 오늘의 메뉴를 골라 줍니다. 결과 화면에서 <b>주변 식당 찾기</b>, <b>카카오톡 공유</b>, <b>링크 복사</b>까지 한 번에. 위의 <b>날씨 버프</b> 칩(☔ 비·눈 · 🥶 추움 · 🥵 더움)을 누르면 어울리는 메뉴가 2배 자주 나오고, 🌱 <b>제철</b> 배지가 붙은 이번 달 제철 메뉴는 조금 더 자주 등장합니다.</li>
+    <li><b>32강 음식 월드컵</b> — 시작할 때마다 64종 중 무작위 32개가 새로 뽑힙니다. 원하는 메뉴가 있으면 직접 추가해 보세요. 추가한 수만큼 기존 메뉴가 빠져 항상 32강으로 열립니다. 잘못 골랐으면 라운드 표시 옆 <b>↩️ 되돌리기</b>로 직전 선택을 취소할 수 있어요.</li>
     <li><b>메뉴 목록</b> — 싫어하는 메뉴(예: 오늘 회는 패스!)는 아래 ‘메뉴 목록 보기’에서 꺼 두면 뽑기와 월드컵에서 모두 빠집니다.</li>
   </ol>
 
@@ -247,6 +280,9 @@
     <details><summary>마음에 안 드는 메뉴는 뺄 수 있나요? 메뉴가 32개보다 적으면 어떻게 되나요?</summary><p>아래 ‘메뉴 목록 보기’에서 빼고 싶은 메뉴를 눌러 끌 수 있고, 랜덤 뽑기와 월드컵 모두에 적용됩니다. 제외하고 남은 메뉴가 32개보다 적으면 남은 수에 맞춰 16강·8강·4강으로 자동으로 바뀝니다.</p></details>
     <details><summary>입력한 내용이나 개인정보가 저장·전송되나요?</summary><p>아니요. 직접 추가한 메뉴 이름을 포함해 어떤 입력값도 서버로 보내지 않습니다. 페이지 방문·뽑기 시작·결과·공유 같은 익명 통계만 개인을 특정하지 않는 임시 세션 번호로 셉니다. 회원가입도 결제도 없습니다.</p></details>
     <details><summary>주변 식당 찾기와 카카오톡 공유는 어떻게 되나요?</summary><p>결과 화면의 ‘주변 ○○ 찾기’를 누르면 네이버 지도에서 해당 메뉴를 검색한 결과가 새 탭으로 열립니다. ‘카카오톡 공유’를 누르면 오늘의 결과를 카카오톡 피드로 보낼 수 있습니다.</p></details>
+    <details><summary>날씨 버프와 제철 메뉴는 무엇인가요?</summary><p>상단의 날씨 버프 칩에서 ☔ 비·눈, 🥶 추움, 🥵 더움 중 하나를 고르면 그날 어울리는 메뉴가 다른 메뉴보다 2배 자주 나옵니다. 랜덤 뽑기와 32강 월드컵 대진 뽑기에 모두 적용되고, 위치 권한은 묻지 않습니다. 🌱 제철 배지가 붙은 이번 달 제철 메뉴는 조금 더 자주 등장합니다.</p></details>
+    <details><summary>32강 월드컵에서 잘못 골랐을 때 되돌릴 수 있나요?</summary><p>네. 월드컵 진행 중 라운드 표시 옆의 ‘↩️ 되돌리기’를 누르면 직전 경기 선택이 취소되고 바로 그 대진으로 돌아갑니다. 16강 1경기에서 되돌리면 32강 마지막 경기로 거슬러 올라가는 식으로 라운드 경계를 넘어서도 되돌아갑니다.</p></details>
+    <details><summary>다들 지금 뭐 뽑았지? 인기 TOP 5는 어떻게 정해지나요?</summary><p>결과 화면 아래 ‘다들 지금 뭐 뽑았지?’는 최근 7일 동안의 익명 뽑기 결과를 메뉴별로 센 뒤 인기 메뉴 1~5위와 비율을 보여 줍니다. 직접 추가한 메뉴는 집계에서 빠지며, 어떤 개인 정보도 저장하거나 보내지 않습니다. 집계가 준비되지 않았거나 결과가 3개 미만이면 ‘첫 번째 주인공이 되어 보세요!’ 안내가 대신 뜹니다.</p></details>
   </div>
 </section>
 
@@ -261,8 +297,8 @@
 </footer>
 
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js" async crossorigin="anonymous"></script>
-<script src="dinner-data.js?v=20261224" defer></script>
-<script src="app.js?v=20261224" defer></script>
+<script src="dinner-data.js?v=20261224-v11a" defer></script>
+<script src="app.js?v=20261224-v11a" defer></script>
 <script defer src="/site-track.js"></script>
 </body>
 </html>
