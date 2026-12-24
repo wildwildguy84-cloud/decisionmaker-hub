@@ -51,7 +51,7 @@
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
   "author": { "@type": "Person", "name": "얼렁뚱땅개발자", "url": "https://decisionmaker.kr/about.html" },
   "publisher": { "@type": "Organization", "name": "DecisionMaker", "url": "https://decisionmaker.kr/" },
-  "featureList": ["2027 정미년 띠별 신년운세", "총운·사업·재물·애정·건강운", "1~12월 월별 흐름", "행운의 열쇠", "예언서 카드 이미지 저장·공유"]
+  "featureList": ["2027 정미년 띠별 신년운세", "총운·사업·재물·애정·건강운", "1~12월 월별 흐름", "행운의 열쇠", "예언서 카드 이미지 저장(QR)·링크 공유"]
 }
 </script>
 <script type="application/ld+json">
@@ -216,10 +216,10 @@
         <img id="cardPreview" alt="2027 정미년 예언서 공유 카드 미리보기" width="1080" height="1350" hidden>
         <label class="show-zodiac"><input type="checkbox" id="optZodiac"><span>공유 카드에 띠 표시하기 (예: 말띠 · 1990년생)</span></label>
         <div class="share-btns">
-          <button type="button" id="btnDownload" class="btn-gold">카드 이미지 저장</button>
-          <button type="button" id="btnShare" class="btn-gold">이미지·링크 공유</button>
-          <button type="button" id="btnCopy" class="btn-line">링크 복사</button>
-          <button type="button" id="btnAgain" class="btn-line">다시 점치기</button>
+          <button type="button" id="btnShareLink" class="btn-gold wide">🔗 링크 공유</button>
+          <button type="button" id="btnDownload" class="btn-gold">🖼️ 카드 저장</button>
+          <button type="button" id="btnCopy" class="btn-line">📋 링크 복사</button>
+          <button type="button" id="btnAgain" class="btn-line wide">다시 점치기</button>
         </div>
         <p class="share-note" id="shareNote" role="status" aria-live="polite"></p>
         <p class="privacy-badge small"><span aria-hidden="true">&#128274;</span><span>공유 카드에는 생년월일이 기본으로 숨겨져요. 위 띠 표시를 직접 켰을 때만 띠가 들어갑니다.</span></p>

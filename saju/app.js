@@ -9,6 +9,37 @@
   var D = window.SAJU_DATA;
   var SHARE_URL = "https://decisionmaker.kr/saju/";
 
+  /* 공유 카드 QR — "https://decisionmaker.kr/saju/" (QR version 2 · ECC L · byte mode · mask 4)
+     네트워크·CDN 없이 캔버스에 그대로 그리는 정적 행렬. 다시 만들 때:
+     python3 -c "import segno; q=segno.make('https://decisionmaker.kr/saju/', version=2, error='l', mode='byte', boost_error=False); [print(''.join('1' if c else '0' for c in r)) for r in q.matrix]" */
+  var QR_MATRIX = [
+    "1111111011011111101111111",
+    "1000001011100110101000001",
+    "1011101011011011001011101",
+    "1011101011111110101011101",
+    "1011101000010011101011101",
+    "1000001010001010001000001",
+    "1111111010101010101111111",
+    "0000000001100010000000000",
+    "1100111000011001000101111",
+    "0100010001010111100011010",
+    "0100001000011011000001100",
+    "0001110110110010000100110",
+    "1110001010101001011101111",
+    "1111010101010101100010010",
+    "0010011010111101010111100",
+    "0010010110100001101110110",
+    "1101101111100011111111100",
+    "0000000011010010100010000",
+    "1111111000011110101010000",
+    "1000001011001000100011111",
+    "1011101011111000111111110",
+    "1011101000011011111100111",
+    "1011101001010101111001010",
+    "1000001011000010011111110",
+    "1111111011000001011000111"
+  ];
+
   /* ── 오행 상생·상극 ─────────────────────────────────────────────── */
   var GEN = { wood: "fire", fire: "earth", earth: "metal", metal: "water", water: "wood" };
   var CTRL = { wood: "earth", earth: "water", water: "fire", fire: "metal", metal: "wood" };
@@ -168,7 +199,6 @@
   var ritual = $("ritual"), resultSec = $("result"), hero = $("hero");
   var state = null;        /* 메모리에만 둠 */
   var shareCanvas = null;
-  var shareFile = null;
   var currentNick = "";   /* 이름 미입력 시 빈 문자열 → 화면·카드에서 ‘당신’ */
 
   /* ── 선택 칸 채우기 ─────────────────────────────────────────────── */
@@ -415,6 +445,16 @@
     if (cur) lines.push(cur);
     return lines;
   }
+  /* 정적 QR 행렬을 캔버스에 그대로 칠한다 — 모서리 고정(선명한 5px 모듈) */
+  function drawQR(ctx, matrix, x, y, module, color) {
+    ctx.fillStyle = color;
+    for (var r = 0; r < matrix.length; r++) {
+      var row = matrix[r];
+      for (var c = 0; c < row.length; c++) {
+        if (row.charAt(c) === "1") ctx.fillRect(x + c * module, y + r * module, module, module);
+      }
+    }
+  }
   function drawConstellation(ctx, seed) {
     var pts = [];
     for (var i = 0; i < 46; i++) {
@@ -578,31 +618,31 @@
     ctx.font = "400 51px " + DISPLAY;
     var plines = wrapLines(ctx, "“" + r.yBranch.prophecy + "”", 880);
     if (plines.length > 3) plines = plines.slice(0, 3);
-    plines.forEach(function (ln, i) { ctx.fillText(ln, 540, y0 + 64 + i * 64); });
-    var afterProphecy = y0 + 64 + (plines.length - 1) * 64 + 34;
+    plines.forEach(function (ln, i) { ctx.fillText(ln, 540, y0 + 64 + i * 60); });
+    var afterProphecy = y0 + 64 + (plines.length - 1) * 60 + 28;
 
     /* 4개 운세 게이지 */
     var cats = [
       { k: "total", ko: "총운" }, { k: "money", ko: "사업 · 재물운" },
       { k: "love", ko: "애정운" }, { k: "health", ko: "건강운" }
     ];
-    var gx = 118, gy = afterProphecy, gw = 402, gh = 112, gap = 40;
+    var gx = 118, gy = afterProphecy, gw = 402, gh = 104, gap = 40;
     cats.forEach(function (c, i) {
       var col = i % 2, row = Math.floor(i / 2);
-      var x = gx + col * (gw + gap), y = gy + row * (gh + 14);
+      var x = gx + col * (gw + gap), y = gy + row * (gh + 12);
       roundRect(ctx, x, y, gw, gh, 16);
       ctx.fillStyle = "rgba(244,232,201,.055)"; ctx.fill();
       ctx.strokeStyle = "rgba(201,162,75,.34)"; ctx.lineWidth = 1.5; ctx.stroke();
       ctx.textAlign = "left";
       ctx.fillStyle = "#ecd9ae";
       ctx.font = "600 27px " + SERIF;
-      ctx.fillText(c.ko, x + 24, y + 39);
+      ctx.fillText(c.ko, x + 24, y + 37);
       ctx.textAlign = "right";
       ctx.fillStyle = "#ffe6a8";
       ctx.font = "700 35px " + NUM;
-      ctx.fillText(r.score[c.k] + "점", x + gw - 24, y + 41);
+      ctx.fillText(r.score[c.k] + "점", x + gw - 24, y + 39);
       /* 게이지 */
-      var tx = x + 24, ty = y + 60, tw = gw - 48, th = 13;
+      var tx = x + 24, ty = y + 56, tw = gw - 48, th = 13;
       roundRect(ctx, tx, ty, tw, th, 6.5); ctx.fillStyle = "rgba(201,162,75,.16)"; ctx.fill();
       var fw = Math.max(12, tw * r.score[c.k] / 100);
       var lg = ctx.createLinearGradient(tx, 0, tx + tw, 0);
@@ -611,11 +651,11 @@
       ctx.textAlign = "left";
       ctx.fillStyle = "#c2ab7a";
       ctx.font = "500 22px " + SERIF;
-      ctx.fillText(cardSubLabel(c.k, r.score[c.k]), x + 24, y + 100);
+      ctx.fillText(cardSubLabel(c.k, r.score[c.k]), x + 24, y + 91);
     });
 
     /* 행운의 열쇠 */
-    var ky = gy + gh * 2 + 14 + 42;
+    var ky = gy + gh * 2 + 12 + 36;
     ctx.textAlign = "center";
     ctx.fillStyle = "#c9a24b";
     ctx.font = "400 27px " + DISPLAY;
@@ -624,40 +664,60 @@
       ["행운의 색", r.lucky.color], ["행운의 숫자", String(r.lucky.number)],
       ["행운의 방위", r.lucky.dir], ["조심할 달", r.caution.m + "월"]
     ];
-    var kw = 216, kx0 = 108, kyy = ky + 22;
+    var kw = 216, kx0 = 108, kyy = ky + 18;
     keys.forEach(function (k, i) {
       var x = kx0 + i * (kw + 14);
-      roundRect(ctx, x, kyy, kw, 86, 14);
+      roundRect(ctx, x, kyy, kw, 80, 14);
       ctx.fillStyle = "rgba(20,14,9,.55)"; ctx.fill();
       ctx.strokeStyle = "rgba(201,162,75,.35)"; ctx.lineWidth = 1.4; ctx.stroke();
       ctx.fillStyle = "#b8a275"; ctx.font = "500 20px " + SERIF;
-      ctx.fillText(k[0], x + kw / 2, kyy + 32);
+      ctx.fillText(k[0], x + kw / 2, kyy + 29);
       ctx.fillStyle = "#f4e8c9"; ctx.font = "400 30px " + NUM_DISPLAY;
       if (i === 0) {
         var tw2 = ctx.measureText(k[1]).width;
-        ctx.beginPath(); ctx.arc(x + kw / 2 - tw2 / 2 - 12, kyy + 61, 8, 0, Math.PI * 2);
+        ctx.beginPath(); ctx.arc(x + kw / 2 - tw2 / 2 - 12, kyy + 55, 8, 0, Math.PI * 2);
         ctx.fillStyle = r.lucky.swatch; ctx.fill();
         ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 1.5; ctx.stroke();
         ctx.fillStyle = "#f4e8c9";
-        ctx.fillText(k[1], x + kw / 2 + 8, kyy + 70);
+        ctx.fillText(k[1], x + kw / 2 + 8, kyy + 64);
       } else {
-        ctx.fillText(k[1], x + kw / 2, kyy + 70);
+        ctx.fillText(k[1], x + kw / 2, kyy + 64);
       }
     });
 
-    /* 하단 워터마크 */
+    /* 하단 워터마크(왼쪽) + 스캔용 QR(오른쪽 아래) */
+    ctx.textAlign = "left";
     ctx.fillStyle = "rgba(201,162,75,.92)";
     ctx.font = "600 29px " + ROMAN;
-    ctx.fillText("decisionmaker.kr/saju", 540, 1236);
+    var footerW1 = ctx.measureText("decisionmaker.kr/saju").width;
+    ctx.fillText("decisionmaker.kr/saju", 108, 1198);
     ctx.fillStyle = "rgba(184,162,117,.78)";
     ctx.font = "400 21px " + SERIF;
-    ctx.fillText("재미와 참고용으로만 즐겨 주세요 · DecisionMaker", 540, 1273);
+    var footerW2 = ctx.measureText("재미와 참고용으로만 즐겨 주세요 · DecisionMaker").width;
+    ctx.fillText("재미와 참고용으로만 즐겨 주세요 · DecisionMaker", 108, 1238);
+
+    var qrMod = 5, qrN = QR_MATRIX.length;
+    var qrPad = 20; /* 4모듈 여백(quiet zone) */
+    var qrPlate = qrN * qrMod + qrPad * 2; /* 25×5 + 40 = 165px */
+    var qrX = 1016 - qrPlate, qrY = 1294 - qrPlate;
+    roundRect(ctx, qrX, qrY, qrPlate, qrPlate, 16);
+    ctx.fillStyle = "#f3e8cd"; ctx.fill();
+    ctx.strokeStyle = "rgba(201,162,75,.8)"; ctx.lineWidth = 2; ctx.stroke();
+    drawQR(ctx, QR_MATRIX, qrX + qrPad, qrY + qrPad, qrMod, "#241811");
+    ctx.textAlign = "center";
+
+    /* 검증용 읽기 전용 레이아웃 수치 (저장·전송 없음) */
+    window.__sajuCardMetrics = {
+      lines: plines.length, y0: y0, prophecyEnd: afterProphecy, keysTop: kyy, keysBottom: kyy + 80,
+      keysRight: kx0 + 3 * (kw + 14) + kw, footerRight: 108 + Math.max(footerW1, footerW2),
+      qr: { x: qrX, y: qrY, w: qrPlate, h: qrPlate, module: qrMod },
+      qrClearanceY: qrY - (kyy + 80), qrClearanceX: qrX - (108 + Math.max(footerW1, footerW2))
+    };
 
     shareCanvas = cv;
     var img = $("cardPreview");
     img.src = cv.toDataURL("image/png");
     img.hidden = false;
-    shareFile = null;
   }
 
   function canvasToBlob() {
@@ -683,57 +743,47 @@
     });
   }
 
+  /* 🖼️ 카드 저장 — PNG(1080×1350, QR 포함) 다운로드 + 링크 클립보드 자동 복사 */
   function downloadCard() {
     return canvasToBlob().then(function (blob) {
+      if (!blob) { setNote("카드 이미지를 만들지 못했어요. 다시 시도해 주세요."); return false; }
       return saveCardBlob(blob).then(function (saved) {
-        if (saved) setNote("예언서 카드 이미지를 저장했어요. (1080×1350 PNG)");
-        else setNote("카드 이미지를 만들지 못했어요. 다시 시도해 주세요.");
-        return saved;
-      });
-    });
-  }
-
-  /* 공유 문구 — 이름·생년월일은 넣지 않고 서비스 링크만 함께 보낸다 */
-  function shareText() {
-    return "2027 정미년, 나의 한 줄 예언 — " + state.yBranch.prophecy + "\n" + SHARE_URL;
-  }
-
-  function shareCard() {
-    canvasToBlob().then(function (blob) {
-      if (!blob) { setNote("공유할 카드 이미지를 만들지 못했어요. 다시 시도해 주세요."); return; }
-      var file = new File([blob], "2027-정미년-예언서.png", { type: "image/png" });
-      shareFile = file;
-      var payload = {
-        files: [file],
-        title: "2027 정미년 예언서",
-        text: shareText(),
-        url: SHARE_URL
-      };
-      if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
-        navigator.share(payload).then(function () {
-          setNote("이미지와 함께 링크도 보냈어요 — " + SHARE_URL);
-        }).catch(function (err) {
-          if (err && err.name === "AbortError") return;
-          /* 공유 창을 못 열면 카드 저장 + 링크 복사로 대신한다 */
-          downloadAndCopy(blob);
-        });
-      } else {
-        downloadAndCopy(blob);
-      }
-    });
-  }
-
-  /* 이미지 공유를 지원하지 않는 브라우저: 카드 저장 + 링크 자동 복사 */
-  function downloadAndCopy(preBlob) {
-    return (preBlob ? Promise.resolve(preBlob) : canvasToBlob()).then(function (blob) {
-      return saveCardBlob(blob).then(function (saved) {
+        if (!saved) { setNote("카드 이미지를 만들지 못했어요. 다시 시도해 주세요."); return false; }
         return copyShareUrl().then(function (copied) {
-          if (saved && copied) setNote("카드 이미지를 저장하고 링크도 복사했어요!");
-          else if (saved) setNote("카드 이미지를 저장했어요. 링크는 주소창에서 복사해 주세요 — " + SHARE_URL);
-          else setNote("카드 이미지를 만들지 못했어요. 다시 시도해 주세요.");
+          if (copied) setNote("카드 이미지를 저장하고 링크도 복사했어요!");
+          else setNote("카드 이미지를 저장했어요. 링크는 주소창에서 복사해 주세요 — " + SHARE_URL);
+          return saved;
         });
       });
     });
+  }
+
+  /* 링크 공유 문구 — 이름·생년월일은 넣지 않는다 */
+  function shareText() {
+    return "2027 정미년, 나의 한 줄 예언 — " + state.yBranch.prophecy;
+  }
+
+  /* 🔗 링크 공유 — files 없이 title·text·url만 넘긴다.
+     안드로이드·카톡은 files가 붙으면 text·url을 버리고 이미지만 받기 때문에
+     링크 공유와 카드 저장을 버튼부터 분리했다. */
+  function shareLink() {
+    var payload = { title: "2027 정미년 예언서", text: shareText(), url: SHARE_URL };
+    if (navigator.share) {
+      navigator.share(payload).then(function () {
+        setNote("링크를 보냈어요 — " + SHARE_URL);
+      }).catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        copyShareUrl().then(function (ok) {
+          if (ok) setNote("링크가 복사됐어요 — 카톡에 붙여넣어 보내 주세요!");
+          else setNote("공유 창을 열지 못했어요. 주소창의 주소를 복사해 주세요 — " + SHARE_URL);
+        });
+      });
+    } else {
+      copyShareUrl().then(function (ok) {
+        if (ok) setNote("링크가 복사됐어요 — 카톡에 붙여넣어 보내 주세요!");
+        else setNote("링크를 복사하지 못했어요. 주소창의 주소를 복사해 주세요 — " + SHARE_URL);
+      });
+    }
   }
 
   function copyShareUrl() {
@@ -744,6 +794,7 @@
     });
   }
 
+  /* 📋 링크 복사 */
   function copyLink() {
     copyShareUrl().then(function (ok) {
       if (ok) setNote("링크가 복사됐어요 — " + SHARE_URL);
@@ -818,7 +869,7 @@
   });
   $("optZodiac").addEventListener("change", function () { renderShareCard(); });
   $("btnDownload").addEventListener("click", downloadCard);
-  $("btnShare").addEventListener("click", shareCard);
+  $("btnShareLink").addEventListener("click", shareLink);
   $("btnCopy").addEventListener("click", copyLink);
   $("btnAgain").addEventListener("click", backToInput);
 
