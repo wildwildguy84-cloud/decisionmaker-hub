@@ -12,7 +12,7 @@
  *
  * 기록 형식
  *   페이지뷰  game_id=site_view , event_type=pageview
- *             result_key = 페이지 키(home/apps/saju/log/log_post/about/faq/privacy/terms/other)
+ *             result_key = 페이지 키(home/apps/saju/dinner/log/log_post/about/faq/privacy/terms/other)
  *             question_id = 작업일지 글 slug(있을 때) , question_text = 문서 제목
  *             meta = { path, page, slug, ref, vw, vh }
  *   클릭      game_id=site_click , event_type=click
@@ -114,6 +114,7 @@
     else if (p === "/apps.html") page = "apps";
     else if (p === "/log.html" || p === "/log/") page = "log";
     else if (p === "/saju" || p.indexOf("/saju/") === 0) page = "saju";
+    else if (p === "/dinner" || p.indexOf("/dinner/") === 0) page = "dinner";
     else if (p === "/about.html") page = "about";
     else if (p === "/faq.html") page = "faq";
     else if (p === "/privacy.html") page = "privacy";
@@ -255,6 +256,8 @@
       if (!ev.target) return;
       var el = closestEl(ev.target, "a,button,[role='button'],summary");
       if (!el) return;
+      // 직접 입력한 글(예: 사용자가 추가한 메뉴 이름)을 품은 요소는 기록하지 않는다
+      if (el.hasAttribute("data-track-skip") || closestEl(ev.target, "[data-track-skip]")) return;
 
       // 화면에 보이는 '누를 수 있는 것'이 맞는지: 링크는 href, 버튼은 언제나
       var tag = (el.tagName || "").toLowerCase();
