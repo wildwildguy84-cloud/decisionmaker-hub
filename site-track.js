@@ -101,6 +101,22 @@
     return "s-" + r.slice(0, 32);
   }
 
+  /* ── 투표방 링크는 분석에 포함하지 않는다. 생성 후 주소도 바뀔 수 있다. ── */
+  function dinnerPath(path) {
+    return /^\/dinner(?:\/|$)/i.test(String(path || ""));
+  }
+  function dinnerLink(raw) {
+    if (!raw) return null;
+    try {
+      var u = new URL(raw, location.href);
+      return u.origin === location.origin && dinnerPath(u.pathname) ? u : null;
+    } catch (e) { return null; }
+  }
+  function safeRef(raw) {
+    var u = dinnerLink(raw);
+    return u ? u.origin + u.pathname : raw;
+  }
+
   /* ── 지금 페이지가 어디인지 ───────────────────────── */
   function pageInfo() {
     var path = location.pathname || "/";
@@ -125,10 +141,10 @@
     }
 
     // 작업일지 상세는 목록 위에서 열린다(?post=slug / ?slug=slug)
-    if (q) { page = "log_post"; slug = q; }
+    if (q && !dinnerPath(path)) { page = "log_post"; slug = q; }
 
     return {
-      path: path + (location.search || ""),
+      path: path + (dinnerPath(path) ? "" : (location.search || "")),
       page: page,
       slug: clip(slug, 120).replace(/^\/+|\/+$/g, "")
     };
@@ -150,7 +166,8 @@
         keepalive: body.length < 60000,
         mode: "cors",
         credentials: "omit",
-        cache: "no-store"
+        cache: "no-store",
+        referrerPolicy: dinnerPath(location.pathname) ? "no-referrer" : undefined
       };
       var r = fetch(ENDPOINT, opt);
       if (r && r.catch) r.catch(function () { /* 통계 실패는 화면에 알리지 않는다 */ });
@@ -186,7 +203,7 @@
         path: info.path,
         page: info.page,
         slug: info.slug || "",
-        ref: clip(document.referrer || "", 300),
+        ref: clip(safeRef(document.referrer || ""), 300),
         vw: vp.vw,
         vh: vp.vh,
         ts: nowIso()
@@ -253,7 +270,9 @@
   var lastClickKey = "", lastClickAt = 0;
   function onClick(ev) {
     try {
-      if (!ev.target) return;
+      // 투표방 화면의 버튼 라벨·링크·입력값은 일반 클릭 분석에서 제외한다.
+      // dinner 앱 자체의 제한된 start/result/share 통계는 그대로 유지된다.
+      if (dinnerPath(location.pathname) || !ev.target) return;
       var el = closestEl(ev.target, "a,button,[role='button'],summary");
       if (!el) return;
       // 직접 입력한 글(예: 사용자가 추가한 메뉴 이름)을 품은 요소는 기록하지 않는다
@@ -263,6 +282,8 @@
       var tag = (el.tagName || "").toLowerCase();
       var rawHref = el.getAttribute ? (el.getAttribute("href") || "") : "";
       if (tag === "a" && !rawHref) return;
+      var roomLink = dinnerLink(rawHref);
+      if (roomLink && (roomLink.search || roomLink.hash)) return;
       if (el.disabled) return;
 
       var label = labelOf(el);
@@ -304,7 +325,10 @@
   var vendorsOn = false;
 
   function loadVendors() {
-    if (vendorsOn || shouldSkip()) return;
+    // GA4 자동 페이지뷰·SPA 이동 및 Clarity 화면 기록이 방 정보에 접근하지 않도록
+    // dinner 진입 전체에서 제외한다(방이 나중에 만들어지는 경우 포함).
+    var fromDinner = dinnerLink(document.referrer || "");
+    if (vendorsOn || shouldSkip() || dinnerPath(location.pathname) || (fromDinner && (fromDinner.search || fromDinner.hash))) return;
     vendorsOn = true;
     try { loadGA4(); } catch (e) { /* 광고 차단기 등으로 실패해도 화면은 그대로 */ }
     try { loadClarity(); } catch (e) { /* 위와 같음 */ }
