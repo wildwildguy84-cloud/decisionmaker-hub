@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>아무거나 (WHATEVER) — 오늘 뭐 먹지? | 64종 랜덤 뽑기 · 32강 월드컵 · 단톡방 투표</title>
 <meta name="description" content="아무거나(WHATEVER) — 오늘 점심·저녁 뭐 먹지? 메뉴 추천 고민 끝! 삼겹살부터 치킨·짜장면·초밥·마라탕까지 인기 외식·배달 메뉴 64종을 룰렛처럼 돌리는 메뉴 랜덤 뽑기와 32강 음식 이상형 월드컵, 친구들과 6자리 코드로 같이 고르는 단톡방 투표방. 원하는 메뉴 추가, 주변 식당 찾기, 카카오톡 공유까지 무료·회원가입 없음.">
@@ -69,7 +70,7 @@
     { "@type": "Question", "name": "마음에 안 드는 메뉴는 뺄 수 있나요? 메뉴가 32개보다 적으면 어떻게 되나요?",
       "acceptedAnswer": { "@type": "Answer", "text": "아래 ‘메뉴 목록 보기’에서 빼고 싶은 메뉴를 눌러 끌 수 있고, 랜덤 뽑기와 월드컵 모두에 적용됩니다. 제외하고 남은 메뉴가 32개보다 적으면 남은 수에 맞춰 16강·8강·4강으로 자동으로 바뀝니다." } },
     { "@type": "Question", "name": "입력한 내용이나 개인정보가 저장·전송되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 직접 추가한 메뉴 이름을 포함해 어떤 입력값도 서버로 보내지 않습니다. 페이지 방문·뽑기 시작·결과·공유 같은 익명 통계만 개인을 특정하지 않는 임시 세션 번호로 셉니다. 회원가입도 결제도 없습니다." } },
+      "acceptedAnswer": { "@type": "Answer", "text": "혼자 고르기에서 직접 추가한 메뉴 이름은 이용 통계로 보내지 않습니다. 같이 고르기 투표방은 방 이름·후보 메뉴·투표와 무작위 참여 ID를 방 운영을 위해 서버에 저장합니다. 링크나 코드로 참여할 수 있으며, 카카오톡으로 공유할 때 후보 메뉴와 링크가 미리보기에 포함됩니다. 방은 7일 뒤 만료됩니다(데이터 삭제와는 별개). 이름·전화번호 등 개인정보는 입력하지 마세요. 회원가입과 결제는 없습니다." } },
     { "@type": "Question", "name": "주변 식당 찾기와 카카오톡 공유는 어떻게 되나요?",
       "acceptedAnswer": { "@type": "Answer", "text": "결과 화면의 ‘주변 ○○ 찾기’를 누르면 네이버 지도에서 해당 메뉴를 검색한 결과가 새 탭으로 열립니다. ‘카카오톡 공유’를 누르면 오늘의 결과를 카카오톡 피드로 보낼 수 있습니다." } },
     { "@type": "Question", "name": "날씨 버프와 제철 메뉴는 무엇인가요?",
@@ -235,6 +236,7 @@
         <input id="voteTitleInput" type="text" maxlength="40" placeholder="오늘 저녁 투표" autocomplete="off" enterkeyhint="done">
       </div>
 
+      <p class="note">방 이름·후보 메뉴·투표는 방 운영을 위해 서버에 저장돼요. 링크로 참여할 수 있고 7일 뒤 만료됩니다. 이름·전화번호 등 개인정보는 넣지 마세요.</p>
       <button class="main-btn vote-create" id="btnVoteCreate" type="button">
         <span class="mb-emoji" aria-hidden="true">🗳️</span><span class="mb-text">투표방 만들기</span>
       </button>
@@ -377,7 +379,7 @@
     <details><summary>32강 음식 월드컵은 어떻게 진행되나요?</summary><p>64종 기본 메뉴 중 무작위로 32개를 뽑아 32강 → 16강 → 8강 → 4강 → 결승전 순서로 진행되는 음식 이상형 월드컵입니다. 두 메뉴의 사진 중 더 끌리는 쪽을 탭하면 우승 메뉴가 정해지고, 우승 메뉴는 카카오톡으로 공유하거나 주변 식당을 바로 찾아볼 수 있습니다. 토너먼트 대진은 시작할 때마다 새로 뽑힙니다.</p></details>
     <details><summary>원하는 메뉴를 직접 추가할 수 있나요?</summary><p>네. 32강 월드컵 시작 화면의 ‘원하는 메뉴 추가하기’에 메뉴 이름을 넣으면 기존 메뉴에서 같은 수만큼 무작위로 빠지고, 월드컵은 항상 32강으로 열립니다. 추가한 메뉴는 메뉴 랜덤 뽑기(‘🎰 랜덤 뽑기’)에서도 함께 나옵니다.</p></details>
     <details><summary>마음에 안 드는 메뉴는 뺄 수 있나요? 메뉴가 32개보다 적으면 어떻게 되나요?</summary><p>아래 ‘메뉴 목록 보기’에서 빼고 싶은 메뉴를 눌러 끌 수 있고, 랜덤 뽑기와 월드컵 모두에 적용됩니다. 제외하고 남은 메뉴가 32개보다 적으면 남은 수에 맞춰 16강·8강·4강으로 자동으로 바뀝니다.</p></details>
-    <details><summary>입력한 내용이나 개인정보가 저장·전송되나요?</summary><p>아니요. 직접 추가한 메뉴 이름을 포함해 어떤 입력값도 서버로 보내지 않습니다. 페이지 방문·뽑기 시작·결과·공유 같은 익명 통계만 개인을 특정하지 않는 임시 세션 번호로 셉니다. 회원가입도 결제도 없습니다.</p></details>
+    <details><summary>입력한 내용이나 개인정보가 저장·전송되나요?</summary><p>혼자 고르기에서 직접 추가한 메뉴 이름은 이용 통계로 보내지 않습니다. 같이 고르기 투표방은 방 이름·후보 메뉴·투표와 무작위 참여 ID를 방 운영을 위해 서버에 저장합니다. 링크나 코드로 참여할 수 있으며, 카카오톡으로 공유할 때 후보 메뉴와 링크가 미리보기에 포함됩니다. 방은 7일 뒤 만료됩니다(데이터 삭제와는 별개). 이름·전화번호 등 개인정보는 입력하지 마세요. 회원가입과 결제는 없습니다.</p></details>
     <details><summary>주변 식당 찾기와 카카오톡 공유는 어떻게 되나요?</summary><p>결과 화면의 ‘주변 ○○ 찾기’를 누르면 네이버 지도에서 해당 메뉴를 검색한 결과가 새 탭으로 열립니다. ‘카카오톡 공유’를 누르면 오늘의 결과를 카카오톡 피드로 보낼 수 있습니다.</p></details>
     <details><summary>날씨 버프와 제철 메뉴는 무엇인가요?</summary><p>상단의 날씨 버프 칩에서 ☔ 비·눈, 🥶 추움, 🥵 더움 중 하나를 고르면 그날 어울리는 메뉴가 다른 메뉴보다 2배 자주 나옵니다. 랜덤 뽑기와 32강 월드컵 대진 뽑기에 모두 적용되고, 위치 권한은 묻지 않습니다. 🌱 제철 배지가 붙은 이번 달 제철 메뉴는 조금 더 자주 등장합니다.</p></details>
     <details><summary>32강 월드컵에서 잘못 골랐을 때 되돌릴 수 있나요?</summary><p>네. 월드컵 진행 중 라운드 표시 옆의 ‘↩️ 되돌리기’를 누르면 직전 경기 선택이 취소되고 바로 그 대진으로 돌아갑니다. 16강 1경기에서 되돌리면 32강 마지막 경기로 거슬러 올라가는 식으로 라운드 경계를 넘어서도 되돌아갑니다.</p></details>
@@ -400,6 +402,6 @@
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js" async crossorigin="anonymous"></script>
 <script src="dinner-data.js?v=20261224-v11b" defer></script>
 <script src="app.js?v=20261224-v11b" defer></script>
-<script defer src="/site-track.js"></script>
+<script defer src="/site-track.js?v=20261224-dinner-privacy"></script>
 </body>
 </html>
