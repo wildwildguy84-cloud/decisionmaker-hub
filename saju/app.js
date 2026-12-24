@@ -792,7 +792,9 @@
      SDK가 없거나 막힌 환경에서는 기존 링크 공유(파일 없는 navigator.share →
      클립보드 복사)로 조용히 넘어간다. */
   var KAKAO_JS_KEY = "9aad009685e2d4042e41670a139945c2";
-  var KAKAO_IMAGE = "https://decisionmaker.kr/saju/og-saju.jpg";
+  /* 카톡 피드는 1:1로 가운데를 잘라 보여 주므로 정사각형 전용 이미지를 따로 쓴다.
+     (og:image 1200×630 og-saju.jpg는 일반 링크 미리보기용으로 그대로 둔다.) */
+  var KAKAO_IMAGE = "https://decisionmaker.kr/saju/kakao-card.jpg?v=2";
   function initKakao() {
     try {
       if (window.Kakao && typeof window.Kakao.init === "function" && !window.Kakao.isInitialized()) {
@@ -810,6 +812,8 @@
         title: "2027 정미년 예언서 — 총운 " + total + "점 (" + g.ko + ")",
         description: state.yBranch.prophecy,
         imageUrl: KAKAO_IMAGE,
+        imageWidth: 800,
+        imageHeight: 800,
         link: link
       },
       buttons: [{ title: "나도 예언서 열기", link: link }]
