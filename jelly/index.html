@@ -25,26 +25,26 @@
 <meta name="twitter:image" content="https://decisionmaker.kr/jelly/assets/jelly-og.jpg">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/jelly-icon-192.png">
 <!-- 3D 스프라이트 preload (128x128 WebP) -->
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/jelly-blue.webp?v=20261225-v091">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/jelly-red.webp?v=20261225-v091">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-shark.webp?v=20261225-v091">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-missile.webp?v=20261225-v091">
-<link rel="preload" as="image" type="image/webp" href="assets/item-bomb.webp?v=20261225-v091">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-valkyrie.webp?v=20261225-v091">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-king.webp?v=20261225-v091">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-lightning.webp?v=20261225-v091">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-shark.webp?v=20261225-v091">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-bomber.webp?v=20261225-v091">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-final-king.webp?v=20261225-v091">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/jelly-blue.webp?v=20261225-v092">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/jelly-red.webp?v=20261225-v092">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-shark.webp?v=20261225-v092">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-missile.webp?v=20261225-v092">
+<link rel="preload" as="image" type="image/webp" href="assets/item-bomb.webp?v=20261225-v092">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-valkyrie.webp?v=20261225-v092">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-king.webp?v=20261225-v092">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-lightning.webp?v=20261225-v092">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-shark.webp?v=20261225-v092">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-bomber.webp?v=20261225-v092">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-final-king.webp?v=20261225-v092">
 <!-- 테마 기믹 스프라이트 (얼음 2단계 · 모래구덩이 · 용암) -->
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/ice-intact.webp?v=20261225-v091">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/ice-cracked.webp?v=20261225-v091">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/sandpit.webp?v=20261225-v091">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/fire-lava.webp?v=20261225-v091">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/ice-intact.webp?v=20261225-v092">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/ice-cracked.webp?v=20261225-v092">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/sandpit.webp?v=20261225-v092">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/fire-lava.webp?v=20261225-v092">
 <!-- v0.9.1 뒤집기 게이지 3D 에셋 preload (panel-gold · gauge-track · gauge-fill) -->
-<link rel="preload" as="image" type="image/webp" href="assets/ui/panel-gold.webp?v=20261225-v091">
-<link rel="preload" as="image" type="image/webp" href="assets/ui/gauge-track.webp?v=20261225-v091">
-<link rel="preload" as="image" type="image/webp" href="assets/ui/gauge-fill.webp?v=20261225-v091">
+<link rel="preload" as="image" type="image/webp" href="assets/ui/panel-gold.webp?v=20261225-v092">
+<link rel="preload" as="image" type="image/webp" href="assets/ui/gauge-track.webp?v=20261225-v092">
+<link rel="preload" as="image" type="image/webp" href="assets/ui/gauge-fill.webp?v=20261225-v092">
 <!-- GA4 · Clarity (?notrack · dm_track_off 이면 전송하지 않음) -->
 <script>
   (function () {
@@ -223,10 +223,9 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   position:absolute;inset:0;display:grid;place-items:center;line-height:1;pointer-events:none;
   font-family:Jua,Pretendard,sans-serif;font-weight:400;
   text-shadow:0 1px 0 rgba(255,255,255,.75);
-  content:"+";font-size:calc(var(--cs)*.46);color:rgba(30,139,230,.55)}
-.cell.tapcopy::before{
-  content:"";position:absolute;left:50%;bottom:9%;width:4px;height:4px;margin-left:-2px;border-radius:50%;pointer-events:none;
-  background:rgba(30,139,230,.65)}
+  content:attr(data-hint);font-size:calc(var(--cs)*.46);color:rgba(30,139,230,.55)}
+/* v0.9.2: 뒤집기 2칸 이상이면 + 대신 +2/+3 — 같은 톤, 살짝 볼드 + 숫자 폭에 맞춘 크기 (점 없음) */
+.cell.tapcopy.hintmulti::after{font-size:calc(var(--cs)*.35);font-weight:700;letter-spacing:-.03em;color:rgba(24,124,214,.78)}
 /* a golden jelly cell next to my jelly: tap it directly → place on top and absorb the gold */
 .cell.tapcopy.tapgold{animation:tapGoldPulse 1.7s ease-in-out infinite}
 @keyframes tapGoldPulse{
@@ -240,12 +239,23 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 @keyframes tapGoldRing{0%,100%{border-color:rgba(30,139,230,.90)}50%{border-color:rgba(150,214,255,.95)}}
 .cell.tapcopy.tapgold::after{
   inset:auto;right:2%;top:2%;width:calc(var(--cs)*.38);height:calc(var(--cs)*.38);
-  display:grid;place-items:center;content:"+";font-size:calc(var(--cs)*.30);line-height:1;padding-bottom:calc(var(--cs)*.02);
+  display:grid;place-items:center;content:attr(data-hint);font-size:calc(var(--cs)*.30);line-height:1;padding-bottom:calc(var(--cs)*.02);
   color:#FFFFFF;text-shadow:none;border-radius:50%;
   background:linear-gradient(180deg,#63B8FF 0%,#1E7FE8 100%);
   border:1.5px solid #FFFFFF;box-shadow:0 0 0 1px rgba(30,127,232,.5),0 2px 5px rgba(16,74,150,.45);
   animation:tapGoldBadge 1.7s ease-in-out infinite}
 @keyframes tapGoldBadge{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.cell.tapcopy.tapgold.hintmulti::after{font-size:calc(var(--cs)*.21);letter-spacing:-.04em;padding-bottom:0}
+/* v0.9.2: 👆 추천 칸 — 가장 많이 뒤집히는 + 칸 1개만 부드러운 펄스 글로우 + 통통 튀는 손가락 (글자 없음) */
+.cell.tapcopy.hintbest,.cell.tapcopy.tapgold.hintbest{animation:hintBestPulse 1.05s ease-in-out infinite;z-index:4}
+@keyframes hintBestPulse{
+  0%,100%{box-shadow:inset 0 0 0 2.5px rgba(47,143,232,.72),0 0 5px 0 rgba(47,143,232,.22)}
+  50%{box-shadow:inset 0 0 0 3.5px rgba(30,127,232,.98),0 0 16px 3px rgba(47,143,232,.62),0 0 0 3px rgba(255,255,255,.78)}
+}
+.cell .hint-hand{position:absolute;right:2%;bottom:1%;z-index:8;pointer-events:none;
+  font-size:calc(var(--cs)*.42);line-height:1;transform-origin:50% 100%;
+  filter:drop-shadow(0 2px 2px rgba(20,40,90,.35));animation:hintHandBob .68s ease-in-out infinite}
+@keyframes hintHandBob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-34%) rotate(4deg)}}
 .cell.last::before{
   content:"";position:absolute;top:4px;right:4px;width:5px;height:5px;border-radius:50%;
   background:#FFD34E;box-shadow:0 0 6px #FFB020;z-index:6;
@@ -1840,6 +1850,8 @@ header{height:32px;align-items:center;gap:6px;justify-content:space-between}
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
+   v0.9.2 (2026-12-25) — 어머님도 쉽게(난이도 하향) + 글자 0줄 직관 UX (v0.9.1 레이아웃 그대로)
+   · baby AI 대폭 하향·1~15턴 +2 · + 칸에 +2/+3 미리보기(점 제거) · 👆 추천 칸 힌트 · 스코어 바 나/미니 젤리 · 🔒
    v0.9.1 (2026-12-25) — v0.9 CLEAN 레이아웃 유지 + 뒤집기 게이지만 v0.8 3D 골드 바로 복원
    · 게이지: panel-gold 캔디 바 · gauge-track 5칸 눈금 · gauge-fill 유리광 · 🎁 · 0/5 (설명 문구 없음)
    · 그 밖의 v0.9 CLEAN(2줄 HUD·보더리스 보드·플랫 화이트 아이템/모달)은 그대로
@@ -1878,7 +1890,9 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
 .stagebar .sbtn.pvp-open{height:22px;padding:0 7px;background:rgba(255,255,255,.72);color:#2F7DF6;box-shadow:none;font-size:11px}
 .stagebar .sbtn.pvp-open:active{background:rgba(255,255,255,.96);box-shadow:none}
 .hudrow .score{flex:1 1 auto;min-width:0;height:26px;padding:0;gap:8px;border-radius:0;background:none;box-shadow:none}
-.hudrow .score .side{flex:0 0 auto;flex-direction:row;align-items:center;justify-content:center;min-width:20px;gap:0}
+.hudrow .score .side{flex:0 0 auto;flex-direction:row;align-items:center;justify-content:center;min-width:0;gap:3px}
+.hudrow .score .side .sico{width:15px;height:15px;object-fit:contain;flex:0 0 auto;display:block}
+.hudrow .score .side .sme{font-style:normal;flex:0 0 auto;padding:2px 4px 2px 5px;border-radius:6px;background:#2F7DF6;color:#FFFFFF;font-size:10px;font-weight:800;line-height:1;letter-spacing:-.2px}
 .hudrow .score .side small{display:none}
 .hudrow .score .side b{font-size:17px;line-height:1;font-weight:800;text-shadow:none}
 .hudrow .score .side b.mine{color:#2F7DF6}
@@ -1916,7 +1930,7 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
 .flipgauge{
   height:38px;padding:0 12px 0 11px;gap:7px;border-radius:19px;
   background:transparent;border:0 solid transparent;
-  border-image:url(assets/ui/panel-gold.webp?v=20261225-v091) 38 fill / 17px 24px / 0 stretch;
+  border-image:url(assets/ui/panel-gold.webp?v=20261225-v092) 38 fill / 17px 24px / 0 stretch;
   box-shadow:0 6px 13px -8px rgba(140,80,0,.62);
 }
 .flipgauge.near{box-shadow:0 0 0 2px #FFB020,0 0 18px -2px rgba(255,166,30,.85),0 6px 13px -8px rgba(140,80,0,.62)}
@@ -1928,13 +1942,13 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
 .flipgauge .fg-bar{
   flex:1;min-width:0;height:20px;padding:4px 14px;border-radius:0;overflow:visible;
   background:transparent;border:0 solid transparent;
-  border-image:url(assets/ui/gauge-track.webp?v=20261225-v091) 22 fill / 10px 14px / 0 stretch;
+  border-image:url(assets/ui/gauge-track.webp?v=20261225-v092) 22 fill / 10px 14px / 0 stretch;
   box-shadow:none;
 }
 .flipgauge .fg-bar::after{content:"";position:absolute;inset:4px 14px;border-radius:99px;pointer-events:none;
   background:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0 calc(20% - 1.5px),rgba(92,64,20,.36) calc(20% - 1.5px) calc(20% - .5px),rgba(255,255,255,.45) calc(20% - .5px) 20%)}
 .flipgauge .fg-bar i{display:block;height:100%;width:0;border-radius:99px;position:relative;transition:width .36s cubic-bezier(.2,.9,.3,1);
-  background:url(assets/ui/gauge-fill.webp?v=20261225-v091) 0 0/100% 100% no-repeat,
+  background:url(assets/ui/gauge-fill.webp?v=20261225-v092) 0 0/100% 100% no-repeat,
              linear-gradient(90deg,#FFE066 0%,#FFB020 52%,#FF5C7A 100%);
   box-shadow:0 0 8px rgba(255,170,40,.6)}
 .flipgauge .fg-bar i::after{content:"";position:absolute;inset:0;border-radius:inherit;
@@ -1968,7 +1982,9 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
 .item[data-item="valkyrie"]{--itd:#D99A0E}
 .item.off,.item.empty{background:rgba(255,255,255,.46);box-shadow:0 0 0 1px rgba(25,22,40,.04);filter:none;opacity:1}
 .item:last-child .icnt{right:5px}
-.item.off .iemo.im,.item.empty .iemo.im{filter:grayscale(1);opacity:.42}
+.item.empty .iemo.im{filter:grayscale(1);opacity:.42}
+.item.off .iemo.im{filter:grayscale(1);opacity:.24}
+.item.off .isub small{font-size:11px;line-height:1;letter-spacing:0}
 .item.off .itop b,.item.empty .itop b{color:#9692A2}
 .item.off .isub small,.item.empty .isub small{color:#B4B0BE}
 .item.off .ibar,.item.empty .ibar{background:rgba(25,22,40,.05)}
@@ -2109,7 +2125,7 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
 <div id="app">
   <header>
     <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="타이틀 화면으로">
-      <h1><img class="heroThumb" src="assets/jelly-hero.webp?v=20261225-v091" width="60" height="60" alt="" decoding="async" fetchpriority="high"><span class="t">젤리대전</span></h1>
+      <h1><img class="heroThumb" src="assets/jelly-hero.webp?v=20261225-v092" width="60" height="60" alt="" decoding="async" fetchpriority="high"><span class="t">젤리대전</span></h1>
       <p id="subTitle">100스테이지</p>
     </div>
   <div class="modetabs" id="modeTabs" role="tablist" aria-label="모드 선택">
@@ -2161,7 +2177,7 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
   </div>
 
   <div class="bosscard" id="bossCard" hidden>
-    <span class="bemoji" id="bossEmoji" aria-hidden="true"><img class="bemojiImg" src="assets/sprites/boss-king.webp?v=20261225-v091" width="128" height="128" alt="" decoding="async" draggable="false"></span>
+    <span class="bemoji" id="bossEmoji" aria-hidden="true"><img class="bemojiImg" src="assets/sprites/boss-king.webp?v=20261225-v092" width="128" height="128" alt="" decoding="async" draggable="false"></span>
     <div class="btxt"><b id="bossName">먹보 젤리킹</b><small id="bossTaunt"></small></div>
     <span class="bskill" id="bossSkill"></span>
   </div>
@@ -2180,9 +2196,9 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
     <span class="sturn" id="vsTurn">48수</span>
   </div>
   <div class="score">
-    <div class="side"><b class="mine" id="scoreMe">0</b><small id="boardMe">젤리 2개</small></div>
+    <div class="side me"><img class="sico" src="assets/sprites/jelly-blue.webp?v=20261225-v092" width="32" height="32" alt="" decoding="async" draggable="false"><em class="sme">나</em><b class="mine" id="scoreMe">0</b><small id="boardMe">젤리 2개</small></div>
     <div class="gauge"><i class="me" id="gaugeMe" style="width:50%"></i><i class="ai"></i></div>
-    <div class="side"><b class="ai" id="scoreAi">0</b><small id="boardAi">젤리 3개</small></div>
+    <div class="side ai"><b class="ai" id="scoreAi">0</b><img class="sico" src="assets/sprites/jelly-red.webp?v=20261225-v092" width="32" height="32" alt="" decoding="async" draggable="false"><small id="boardAi">젤리 3개</small></div>
   </div>
   </div>
 
@@ -2195,7 +2211,7 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
     <div class="board" id="board"></div>
     <div class="toast" id="toast"></div>
     <div class="reward-banner" id="rewardBanner" hidden>
-      <span class="rb-imgwrap"><img class="rb-img" id="rewardBannerImg" src="assets/sprites/item-shark.webp?v=20261225-v091" width="128" height="128" alt="" decoding="async" draggable="false"></span>
+      <span class="rb-imgwrap"><img class="rb-img" id="rewardBannerImg" src="assets/sprites/item-shark.webp?v=20261225-v092" width="128" height="128" alt="" decoding="async" draggable="false"></span>
       <span class="rb-text"><b class="rb-title" id="rewardBannerTitle">🎁 상어 획득!</b><small class="rb-hint" id="rewardBannerHint">주위 8칸+직진 3칸</small></span>
       <span class="rb-multi" id="rewardBannerMulti" hidden></span>
     </div>
@@ -2216,22 +2232,22 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
 
   <div class="items" id="items" role="group" aria-label="아이템">
     <button class="item" id="itemShark" data-item="shark" type="button" aria-pressed="false">
-      <span class="itop"><img class="iemo im" src="assets/sprites/item-shark.webp?v=20261225-v091" width="128" height="128" alt="" decoding="async" draggable="false"><b>상어</b><span class="icnt" id="cntShark">×0</span></span>
+      <span class="itop"><img class="iemo im" src="assets/sprites/item-shark.webp?v=20261225-v092" width="128" height="128" alt="" decoding="async" draggable="false"><b>상어</b><span class="icnt" id="cntShark">×0</span></span>
       <span class="isub"><span class="ibar"><i id="barShark"></i></span><small id="subShark">2턴</small></span>
     </button>
     <button class="item" id="itemMissile" data-item="missile" type="button" aria-pressed="false">
       <span class="ibubble" id="bubbleMissile" aria-hidden="true">🚀 미사일!</span>
-      <span class="itop"><img class="iemo im" src="assets/sprites/item-missile.webp?v=20261225-v091" width="128" height="128" alt="" decoding="async" draggable="false"><b>미사일</b><span class="icnt" id="cntMissile">×0</span></span>
+      <span class="itop"><img class="iemo im" src="assets/sprites/item-missile.webp?v=20261225-v092" width="128" height="128" alt="" decoding="async" draggable="false"><b>미사일</b><span class="icnt" id="cntMissile">×0</span></span>
       <span class="isub"><span class="ibar"><i id="barMissile"></i></span><small id="subMissile">4턴</small></span>
     </button>
     <button class="item" id="itemBomb" data-item="bomb" type="button" aria-pressed="false">
       <span class="ibubble" id="bubbleBomb" aria-hidden="true">💣 폭탄!</span>
-      <span class="itop"><img class="iemo im" src="assets/item-bomb.webp?v=20261225-v091" width="128" height="128" alt="" decoding="async" draggable="false"><b>폭탄</b><span class="icnt" id="cntBomb">×0</span></span>
+      <span class="itop"><img class="iemo im" src="assets/item-bomb.webp?v=20261225-v092" width="128" height="128" alt="" decoding="async" draggable="false"><b>폭탄</b><span class="icnt" id="cntBomb">×0</span></span>
       <span class="isub"><span class="ibar"><i id="barBomb"></i></span><small id="subBomb">게이지</small></span>
     </button>
     <button class="item" id="itemValkyrie" data-item="valkyrie" type="button" aria-pressed="false">
       <span class="ibubble" id="bubbleValkyrie" aria-hidden="true">⚔️ 발키리!</span>
-      <span class="itop"><img class="iemo im" src="assets/sprites/item-valkyrie.webp?v=20261225-v091" width="128" height="128" alt="" decoding="async" draggable="false"><b>발키리</b><span class="icnt" id="cntValkyrie">×0</span></span>
+      <span class="itop"><img class="iemo im" src="assets/sprites/item-valkyrie.webp?v=20261225-v092" width="128" height="128" alt="" decoding="async" draggable="false"><b>발키리</b><span class="icnt" id="cntValkyrie">×0</span></span>
       <span class="isub"><span class="ibar"><i id="barValkyrie"></i></span><small id="subValkyrie">게이지</small></span>
     </button>
   </div>
@@ -2265,7 +2281,7 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
       </filter>
     </defs></svg>
     <div class="ts-hero" aria-hidden="true">
-      <img src="assets/jelly-hero.webp?v=20261225-v091" width="512" height="512" alt="젤리대전 키 비주얼" decoding="async" fetchpriority="high" draggable="false">
+      <img src="assets/jelly-hero.webp?v=20261225-v092" width="512" height="512" alt="젤리대전 키 비주얼" decoding="async" fetchpriority="high" draggable="false">
     </div>
     <div class="ts-content">
       <div class="ts-kicker">JELLY BATTLE</div>
@@ -2379,23 +2395,23 @@ var GAUGE_POOL = ['shark', 'missile', 'bomb', 'valkyrie'];
 
 /* 3D 스프라이트 (128x128 WebP). 미니앱 빌드는 이 경로들을 data URI로 치환한다. */
 var SPRITES = {
-  blue:    'assets/sprites/jelly-blue.webp?v=20261225-v091',
-  red:     'assets/sprites/jelly-red.webp?v=20261225-v091',
-  shark:   'assets/sprites/item-shark.webp?v=20261225-v091',
-  missile: 'assets/sprites/item-missile.webp?v=20261225-v091',
-  bomb:    'assets/item-bomb.webp?v=20261225-v091',
-  valkyrie:'assets/sprites/item-valkyrie.webp?v=20261225-v091',
-  iceIntact: 'assets/sprites/ice-intact.webp?v=20261225-v091',
-  iceCracked:'assets/sprites/ice-cracked.webp?v=20261225-v091',
-  sandpit:  'assets/sprites/sandpit.webp?v=20261225-v091',
-  lava:     'assets/sprites/fire-lava.webp?v=20261225-v091'
+  blue:    'assets/sprites/jelly-blue.webp?v=20261225-v092',
+  red:     'assets/sprites/jelly-red.webp?v=20261225-v092',
+  shark:   'assets/sprites/item-shark.webp?v=20261225-v092',
+  missile: 'assets/sprites/item-missile.webp?v=20261225-v092',
+  bomb:    'assets/item-bomb.webp?v=20261225-v092',
+  valkyrie:'assets/sprites/item-valkyrie.webp?v=20261225-v092',
+  iceIntact: 'assets/sprites/ice-intact.webp?v=20261225-v092',
+  iceCracked:'assets/sprites/ice-cracked.webp?v=20261225-v092',
+  sandpit:  'assets/sprites/sandpit.webp?v=20261225-v092',
+  lava:     'assets/sprites/fire-lava.webp?v=20261225-v092'
 };
 var BOSS_SPRITES = {
-  king:      'assets/sprites/boss-king.webp?v=20261225-v091',
-  bolt:      'assets/sprites/boss-lightning.webp?v=20261225-v091',
-  sharkking: 'assets/sprites/boss-shark.webp?v=20261225-v091',
-  bomber:    'assets/sprites/boss-bomber.webp?v=20261225-v091',
-  final:     'assets/sprites/boss-final-king.webp?v=20261225-v091'
+  king:      'assets/sprites/boss-king.webp?v=20261225-v092',
+  bolt:      'assets/sprites/boss-lightning.webp?v=20261225-v092',
+  sharkking: 'assets/sprites/boss-shark.webp?v=20261225-v092',
+  bomber:    'assets/sprites/boss-bomber.webp?v=20261225-v092',
+  final:     'assets/sprites/boss-final-king.webp?v=20261225-v092'
 };
 var RUSH_BASE = { shark: 180, missile: -64 };   /* 스프라이트 이미지가 가리키는 방향(도, 화면 좌표 기준) */
 function goldCubeHTML(){
@@ -3231,23 +3247,44 @@ function pickAIAction(b, p, diff){
   }
   if(!scored.length) return null;
 
-  /* baby (stage 1~15): huge random handicap — the AI still picks a legal move but often
-     passes over the best combo, so anyone can clear the first stages comfortably */
+  /* baby (stage 1~15): v0.9.2 — 아기 AI는 0~1칸 뒤집기(약한 수) 하위 절반 위주로 둔다.
+     3칸 이상 콤보는 피하고, 80%는 최약체 후보 랜덤 / 20%는 전체 랜덤 (후보 없으면 최소 gain 수). */
   if(diff === 'baby'){
-    /* a toddler boss: often just taps any legal move, otherwise a very noisy pick */
-    if(Math.random() < .4) return acts[(Math.random()*acts.length)|0];
-    var pickB = scored[0].a, pickVB = -1e18;
+    var babyWeak = [], babyMinG = 1e9, babyMin = scored[0];
     for(var eb=0; eb<scored.length; eb++){
-      var vb = scored[eb].s + Math.random()*BABY_NOISE;
-      if(vb > pickVB){ pickVB = vb; pickB = scored[eb].a; }
+      var eg = (scored[eb].res && typeof scored[eb].res.gain === 'number') ? scored[eb].res.gain : 0;
+      if(scored[eb].s < babyMin.s) babyMin = scored[eb];
+      if(eg < babyMinG) babyMinG = eg;
+      if(eg <= 1) babyWeak.push(scored[eb]);
     }
-    return pickB;
+    if(Math.random() < .8){
+      if(!babyWeak.length){
+        /* 0~1칸 수가 아예 없으면 가장 약한 gain 쪽(후보 없으면 최소 점수 수) */
+        for(var eb2=0; eb2<scored.length; eb2++){
+          var eg2 = (scored[eb2].res && typeof scored[eb2].res.gain === 'number') ? scored[eb2].res.gain : 0;
+          if(eg2 === babyMinG) babyWeak.push(scored[eb2]);
+        }
+        if(!babyWeak.length || babyMinG >= 3) return babyMin.a;
+      }
+      babyWeak.sort(function(x,y){ return x.s - y.s; });
+      return babyWeak[(Math.random() * Math.max(1, Math.ceil(babyWeak.length / 2))) | 0].a;
+    }
+    return acts[(Math.random()*acts.length)|0];
   }
 
   /* easy: same one-ply look as normal, with a random handicap on every score — the AI still
      goes for good moves but often settles for a lesser one, so easy is no longer a pushover
      and the step up to normal stays gentle */
   if(diff === 'easy'){
+    /* v0.9.2: 초반(16~30) 완화 — 35% 확률로 0~1칸 뒤집기(약한 수) 하위 절반에서 고른다 */
+    if(Math.random() < .35){
+      var easyWeak = [];
+      for(var ew=0; ew<scored.length; ew++) if(scored[ew].res && scored[ew].res.gain <= 1) easyWeak.push(scored[ew]);
+      if(easyWeak.length){
+        easyWeak.sort(function(x,y){ return x.s - y.s; });
+        return easyWeak[(Math.random() * Math.max(1, Math.ceil(easyWeak.length / 2))) | 0].a;
+      }
+    }
     var pick = scored[0].a, pickV = -1e18;
     for(var e=0;e<scored.length;e++){
       var v = scored[e].s + Math.random()*EASY_NOISE;
@@ -3460,14 +3497,14 @@ var BOSSES = {
 };
 
 var STAGES = [
-{n:1,map:'heart',goal:{type:'score',turns:10},ai:'baby'},{n:2,map:'heart',goal:{type:'score',turns:10},ai:'baby'},
-{n:3,map:'mini5',goal:{type:'score',turns:8},ai:'baby'},{n:4,map:'heart',goal:{type:'score',turns:8},ai:'baby'},
-{n:5,map:'diamond',goal:{type:'score',turns:9},ai:'baby'},{n:6,map:'heart',goal:{type:'score',turns:9},ai:'baby'},
-{n:7,map:'mini6',goal:{type:'score',turns:9},ai:'baby'},{n:8,map:'diamond',goal:{type:'score',turns:9},ai:'baby'},
-{n:9,map:'mini5',goal:{type:'score',turns:9},ai:'baby'},{n:10,map:'mini6',goal:{type:'score',turns:10},ai:'baby'},
-{n:11,map:'heart',goal:{type:'score',turns:10},ai:'baby'},{n:12,map:'diamond',goal:{type:'neutral',turns:10,need:3},neutral:5,ai:'baby'},
-{n:13,map:'mini5',goal:{type:'score',turns:9},ai:'baby'},{n:14,map:'mini6',goal:{type:'score',turns:10},ai:'baby'},
-{n:15,map:'heart',goal:{type:'score',turns:10},ai:'baby'},{n:16,map:'star',goal:{type:'score',turns:12},ai:'easy'},
+{n:1,map:'heart',goal:{type:'score',turns:12},ai:'baby'},{n:2,map:'heart',goal:{type:'score',turns:12},ai:'baby'},
+{n:3,map:'mini5',goal:{type:'score',turns:10},ai:'baby'},{n:4,map:'heart',goal:{type:'score',turns:10},ai:'baby'},
+{n:5,map:'diamond',goal:{type:'score',turns:11},ai:'baby'},{n:6,map:'heart',goal:{type:'score',turns:11},ai:'baby'},
+{n:7,map:'mini6',goal:{type:'score',turns:11},ai:'baby'},{n:8,map:'diamond',goal:{type:'score',turns:11},ai:'baby'},
+{n:9,map:'mini5',goal:{type:'score',turns:11},ai:'baby'},{n:10,map:'mini6',goal:{type:'score',turns:12},ai:'baby'},
+{n:11,map:'heart',goal:{type:'score',turns:12},ai:'baby'},{n:12,map:'diamond',goal:{type:'neutral',turns:12,need:3},neutral:5,ai:'baby'},
+{n:13,map:'mini5',goal:{type:'score',turns:11},ai:'baby'},{n:14,map:'mini6',goal:{type:'score',turns:12},ai:'baby'},
+{n:15,map:'heart',goal:{type:'score',turns:12},ai:'baby'},{n:16,map:'star',goal:{type:'score',turns:12},ai:'easy'},
 {n:17,map:'cross',goal:{type:'neutral',turns:11,need:3},neutral:5,ai:'easy'},{n:18,map:'donut',goal:{type:'score',turns:10},ai:'easy'},
 {n:19,map:'stepping',goal:{type:'score',turns:10},ai:'easy'},{n:20,map:'donut',goal:{type:'score',turns:14},ai:'normal',boss:'king'},
 {n:21,map:'hourglass',goal:{type:'score',turns:10},ai:'easy'},{n:22,map:'star',goal:{type:'cells',turns:12,cells:12},ai:'easy'},
@@ -4155,7 +4192,7 @@ function updateItemUI(){
       btn.setAttribute('aria-pressed','false');
       if(itemCntEl[id]) itemCntEl[id].textContent = '×0';
       if(itemBarEl[id]) itemBarEl[id].style.width = '0%';
-      if(itemSubEl[id]) itemSubEl[id].textContent = '';
+      if(itemSubEl[id]) itemSubEl[id].textContent = '🔒';   /* v0.9.2: 잠김/미보유 = 작은 자물쇠만 */
       continue;
     }
     btn.classList.remove('off');
@@ -4237,9 +4274,10 @@ function toggleItem(id){
   var it = ITEMS[id];
   if(!it) return;
   hideBlockedHelp();
+  hintClear();
   if(activeItem === id){
     activeItem = null; sharkCell = null; selected = null; previewDir = null; bombCell = null; valkCell = null;
-    sfx.sel(); updateClasses(); guideForTurn(); return;
+    sfx.sel(); updateClasses(); guideForTurn(); hintArm(HINT_IDLE_MS); return;
   }
   if(itemCountOf(ME, id) <= 0){
     sfx.nope();
@@ -4457,6 +4495,75 @@ function updateLegend(){
   }
 }
 
+/* ─────────────────────────── v0.9.2: 👆 추천 칸 힌트 ─────────────────────────── */
+/* 내 턴 첫 번째 턴(스테이지 시작) 또는 4초 동안 입력이 없으면 가장 많이 뒤집히는 + 칸
+   단 1개에만 부드러운 펄스 글로우 + 통통 튀는 👆 를 띄운다. 한 수 착수/입력 즉시 사라짐. 글자 없음. */
+var HINT_IDLE_MS = 4000;
+var hintTimer = null;
+var hintBestKey = -1;
+
+/* + 칸 (r,c)에 착수했을 때 내 편이 되는 칸 수: 뒤집는 상대 젤리(gain) + 먹는 황금(captured) */
+function hintValueAt(b, r, c){
+  var a = placeAction(b, ME, r, c);
+  if(!a) return 0;
+  var res = applyAction(b, a);
+  if(!res) return 0;
+  return res.gain + ((res.captured && res.captured.length) || 0);
+}
+function bestHintCell(){
+  if(!bd || over || busy || turn !== ME || tutOn() || pvpOn()) return -1;
+  if(activeItem || swipe) return -1;
+  if(mode !== 'stage' && mode !== 'vs') return -1;
+  var bk = -1, bs = -1;
+  for(var r=0;r<ROWS;r++) for(var c=0;c<COLS;c++){
+    if(!isPlusCell(bd, ME, r, c)) continue;
+    var n = hintValueAt(bd, r, c);
+    var s = n * 2 + (bd[r][c] === 0 ? 1 : 0);   /* 같은 수면 빈 칸을 먼저 */
+    if(s > bs){ bs = s; bk = r*COLS + c; }
+  }
+  return bk;
+}
+function hintApplyDom(){
+  if(appEl) appEl.dataset.hintBest = (hintBestKey >= 0) ? String(hintBestKey) : '';
+  if(!cells || !cells.length) return;
+  for(var r=0;r<ROWS;r++) for(var c=0;c<COLS;c++){
+    var cell = cells[r][c]; if(!cell) continue;
+    var on = (hintBestKey === r*COLS + c);
+    var h = cell.querySelector('.hint-hand');
+    if(on){
+      cell.classList.add('hintbest');
+      if(!h){ h = document.createElement('span'); h.className = 'hint-hand'; h.setAttribute('aria-hidden','true'); h.textContent = '👆'; cell.appendChild(h); }
+    }else{
+      if(h) h.remove();
+      cell.classList.remove('hintbest');
+    }
+  }
+}
+function hintClear(){
+  if(hintTimer){ clearTimeout(hintTimer); hintTimer = null; }
+  if(hintBestKey !== -1){ hintBestKey = -1; hintApplyDom(); }
+  else if(appEl && appEl.dataset.hintBest) appEl.dataset.hintBest = '';
+}
+function hintArm(ms){
+  hintClear();
+  if(!bd || over || tutOn() || pvpOn() || turn !== ME || activeItem) return;
+  var tok = gameToken;
+  hintTimer = setTimeout(function(){
+    hintTimer = null;
+    if(tok !== gameToken || over || busy || turn !== ME || activeItem || tutOn() || pvpOn() || !bd) return;
+    var k = bestHintCell();
+    if(k < 0) return;
+    hintBestKey = k;
+    hintApplyDom();
+  }, Math.max(0, ms || 0));
+}
+/* player input: the hint vanishes right away and the 4s idle timer restarts */
+function hintTouch(){
+  hintClear();
+  if(!bd || over || tutOn() || pvpOn() || turn !== ME || activeItem || busy) return;
+  hintArm(HINT_IDLE_MS);
+}
+
 function updateClasses(){
   var myTurn = !over && !busy && turn === ME && !!bd;
   var mode = myTurn ? (activeItem || 'place') : null;
@@ -4465,6 +4572,7 @@ function updateClasses(){
   /* 🚀 미사일 스와이프 조준 중: 기존 미사일 미리보기(광선·+N칸 태그)를 그대로 재사용한다 */
   var swCenter = (myTurn && swipe && swipe.dir && bd[swipe.r][swipe.c] === ME) ? swipe : null;
   if(myTurn && !swCenter && (mode === 'place' || mode === 'shark')) hints = placeHints(bd, ME);
+  var hintNumOn = myTurn && !swCenter && mode === 'place' && !tutOn();   /* 내 턴 기본 착수: +2/+3 미리보기 */
   var vkTargets = {};
   if(myTurn && mode === 'valkyrie'){
     for(var vr=0;vr<ROWS;vr++)for(var vc=0;vc<COLS;vc++){
@@ -4527,6 +4635,16 @@ function updateClasses(){
 
     cell.classList.toggle('tapcopy', !!hints[key] && !isCenter);
     cell.classList.toggle('tapgold', !!hints[key] && !isCenter && v === NEUT);
+    var hOn = !!hints[key] && !isCenter;
+    var hv = (hOn && hintNumOn) ? hintValueAt(bd, r, c) : 0;
+    var hTxt = (hv >= 2) ? ('+' + hv) : '+';
+    if(hOn){
+      if(cell.dataset.hint !== hTxt) cell.dataset.hint = hTxt;
+      cell.classList.toggle('hintmulti', hv >= 2);
+    }else{
+      if(cell.dataset && cell.dataset.hint) cell.removeAttribute('data-hint');
+      cell.classList.remove('hintmulti');
+    }
     cell.classList.toggle('vktarget', !!vkTargets[key] && !isVkCenter);
     cell.classList.toggle('vk-center', isVkCenter);
     cell.classList.toggle('sp-center', isSh);
@@ -4574,6 +4692,7 @@ function updateClasses(){
   updateValkAimTag(vkCenter);
   updateLegend();
   updateItemUI();
+  hintApplyDom();
 }
 
 /* warm 2x2 preview tag over the bomb target block */
@@ -6007,6 +6126,7 @@ function autoFinishStep(){
 }
 function startAutoFinish(opt){
   if(autoFinish || over || !bd) return;
+  hintClear();
   if(mode === 'stage' && !stageCfg) return;
   hideBlockedHelp();
   busy = true;
@@ -6152,6 +6272,7 @@ function newGame(){
   setLast('＋ 빈 칸 탭 = 착수');
   render();
   guideForTurn();
+  hintArm(450);
   fit();
   sfx.start();
 }
@@ -6159,6 +6280,7 @@ function newGame(){
 function onCellTap(r,c){
   if(over || busy || turn !== ME || !bd) return;
   if(tutOn()){ tutTap(r, c); return; }
+  hintTouch();
   var v = bd[r][c];
   if(v === WALL){ sfx.nope(); toast('🧱 벽!'); return; }
   if(v === BOSS){
@@ -6419,6 +6541,7 @@ function animKeysOf(res){
 function play(a){
   var res = applyAction(bd, a);
   if(!res) return;
+  hintClear();
   hideBlockedHelp();
   if(pvpOn()){ pvpStopMyTimer(); pvpStopClock(); }
   sharkCell = null; selected = null; previewDir = null; bombCell = null; valkCell = null;
@@ -6449,6 +6572,7 @@ function play(a){
 }
 
 function commitMove(a, res, who){
+  if(who === ME) hintClear();
   bd = res.board;
   lastMove = {r: res.r, c: res.c};
   if(res.item) spendItem(who, res.item);
@@ -6612,6 +6736,7 @@ function advanceTurn(){
   advanceTurnCore();
 }
 function advanceTurnCore(){
+  hintClear();
   if(pvpOn() && !pvp.ai){
     /* online PvP: no local AI, no auto pass — the side whose turn it is decides (and broadcasts) */
     turn = other(turn);
@@ -6683,6 +6808,7 @@ function advanceTurnCore(){
     }
     guideForTurn();
     offerBlockedBreakthrough();
+    hintArm(HINT_IDLE_MS);
     if(pvpOn()){ pvpStopClock(); pvpBeginMyTurn(); }
   }else{
     setStatus('AI 차례…', true);
@@ -6696,6 +6822,7 @@ function advanceTurnCore(){
 
 function finish(){
   if(over) return;
+  hintClear();
   if(pvpOn()){ pvpFinishBoard('stuck'); return; }
   cancelAutoFinish();
   clearResultPresentation();
@@ -7236,6 +7363,7 @@ function startStage(n){
   if(bs0) gline = bs0.emoji + ' ' + bs0.name;
   setLast(gline);
   guideForTurn();
+  hintArm(450);   /* v0.9.2: 스테이지 첫 턴 = 👆 추천 칸 힌트 */
   updateStageBar();
   updateBossCard();
   fit();
@@ -7351,6 +7479,7 @@ function updateBossCard(){
 
 function finishStage(){
   if(over) return;
+  hintClear();
   cancelAutoFinish();
   clearResultPresentation();
   var r = stageEndCheck();
@@ -7678,6 +7807,7 @@ function restoreModeSnapshot(snap){
     else updateVsTurn();
     guideForTurn();
     offerBlockedBreakthrough();
+    hintArm(HINT_IDLE_MS);
   }
   fit();
   return true;
