@@ -25,26 +25,26 @@
 <meta name="twitter:image" content="https://decisionmaker.kr/jelly/assets/jelly-og.jpg">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/jelly-icon-192.png">
 <!-- 3D 스프라이트 preload (128x128 WebP) -->
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/jelly-blue.webp?v=20261225-v10">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/jelly-red.webp?v=20261225-v10">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-shark.webp?v=20261225-v10">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-missile.webp?v=20261225-v10">
-<link rel="preload" as="image" type="image/webp" href="assets/item-bomb.webp?v=20261225-v10">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-valkyrie.webp?v=20261225-v10">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-king.webp?v=20261225-v10">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-lightning.webp?v=20261225-v10">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-shark.webp?v=20261225-v10">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-bomber.webp?v=20261225-v10">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-final-king.webp?v=20261225-v10">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/jelly-blue.webp?v=20261225-v101">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/jelly-red.webp?v=20261225-v101">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-shark.webp?v=20261225-v101">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-missile.webp?v=20261225-v101">
+<link rel="preload" as="image" type="image/webp" href="assets/item-bomb.webp?v=20261225-v101">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-valkyrie.webp?v=20261225-v101">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-king.webp?v=20261225-v101">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-lightning.webp?v=20261225-v101">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-shark.webp?v=20261225-v101">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-bomber.webp?v=20261225-v101">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-final-king.webp?v=20261225-v101">
 <!-- 테마 기믹 스프라이트 (얼음 2단계 · 모래구덩이 · 용암) -->
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/ice-intact.webp?v=20261225-v10">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/ice-cracked.webp?v=20261225-v10">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/sandpit.webp?v=20261225-v10">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/fire-lava.webp?v=20261225-v10">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/ice-intact.webp?v=20261225-v101">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/ice-cracked.webp?v=20261225-v101">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/sandpit.webp?v=20261225-v101">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/fire-lava.webp?v=20261225-v101">
 <!-- v0.9.1 뒤집기 게이지 3D 에셋 preload (panel-gold · gauge-track · gauge-fill) -->
-<link rel="preload" as="image" type="image/webp" href="assets/ui/panel-gold.webp?v=20261225-v10">
-<link rel="preload" as="image" type="image/webp" href="assets/ui/gauge-track.webp?v=20261225-v10">
-<link rel="preload" as="image" type="image/webp" href="assets/ui/gauge-fill.webp?v=20261225-v10">
+<link rel="preload" as="image" type="image/webp" href="assets/ui/panel-gold.webp?v=20261225-v101">
+<link rel="preload" as="image" type="image/webp" href="assets/ui/gauge-track.webp?v=20261225-v101">
+<link rel="preload" as="image" type="image/webp" href="assets/ui/gauge-fill.webp?v=20261225-v101">
 <!-- GA4 · Clarity (?notrack · dm_track_off 이면 전송하지 않음) -->
 <script>
   (function () {
@@ -1687,6 +1687,7 @@ header{height:32px;align-items:center;gap:6px;justify-content:space-between}
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
+   v1.0.1 (2026-12-25) — 🐞 ⚡ 빠른 매칭 카운트다운을 네트워크와 분리(미니앱·오프라인에서 5에서 멈추던 버그 수정) + 취소·연결 정리
    v1.0 (2026-12-25) — BELL BANG!풍 깔끔 로비 + 슬림 인게임 탑바 + 차례 강조 + 팝 피드백 + 😄 이모지 + 2인 대결
    v0.9.3 (2026-12-25) — 보드의 +2/+3 숫자 미리보기 제거: 착수 가능 칸은 깔끔한 + 만, 황금 젤리 원형 숫자 배지 없음(점선 테두리만)
    v0.9.2 (2026-12-25) — 어머님도 쉽게(난이도 하향) + 글자 0줄 직관 UX (v0.9.1 레이아웃 그대로)
@@ -1769,7 +1770,7 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
 .flipgauge{
   height:38px;padding:0 12px 0 11px;gap:7px;border-radius:19px;
   background:transparent;border:0 solid transparent;
-  border-image:url(assets/ui/panel-gold.webp?v=20261225-v10) 38 fill / 17px 24px / 0 stretch;
+  border-image:url(assets/ui/panel-gold.webp?v=20261225-v101) 38 fill / 17px 24px / 0 stretch;
   box-shadow:0 6px 13px -8px rgba(140,80,0,.62);
 }
 .flipgauge.near{box-shadow:0 0 0 2px #FFB020,0 0 18px -2px rgba(255,166,30,.85),0 6px 13px -8px rgba(140,80,0,.62)}
@@ -1781,13 +1782,13 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
 .flipgauge .fg-bar{
   flex:1;min-width:0;height:20px;padding:4px 14px;border-radius:0;overflow:visible;
   background:transparent;border:0 solid transparent;
-  border-image:url(assets/ui/gauge-track.webp?v=20261225-v10) 22 fill / 10px 14px / 0 stretch;
+  border-image:url(assets/ui/gauge-track.webp?v=20261225-v101) 22 fill / 10px 14px / 0 stretch;
   box-shadow:none;
 }
 .flipgauge .fg-bar::after{content:"";position:absolute;inset:4px 14px;border-radius:99px;pointer-events:none;
   background:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0 calc(20% - 1.5px),rgba(92,64,20,.36) calc(20% - 1.5px) calc(20% - .5px),rgba(255,255,255,.45) calc(20% - .5px) 20%)}
 .flipgauge .fg-bar i{display:block;height:100%;width:0;border-radius:99px;position:relative;transition:width .36s cubic-bezier(.2,.9,.3,1);
-  background:url(assets/ui/gauge-fill.webp?v=20261225-v10) 0 0/100% 100% no-repeat,
+  background:url(assets/ui/gauge-fill.webp?v=20261225-v101) 0 0/100% 100% no-repeat,
              linear-gradient(90deg,#FFE066 0%,#FFB020 52%,#FF5C7A 100%);
   box-shadow:0 0 8px rgba(255,170,40,.6)}
 .flipgauge .fg-bar i::after{content:"";position:absolute;inset:0;border-radius:inherit;
@@ -2165,16 +2166,16 @@ header .ico:active{transform:scale(.94);background:#fff;box-shadow:0 0 0 1px rgb
   </div>
 
   <div class="bosscard" id="bossCard" hidden>
-    <span class="bemoji" id="bossEmoji" aria-hidden="true"><img class="bemojiImg" src="assets/sprites/boss-king.webp?v=20261225-v10" width="128" height="128" alt="" decoding="async" draggable="false"></span>
+    <span class="bemoji" id="bossEmoji" aria-hidden="true"><img class="bemojiImg" src="assets/sprites/boss-king.webp?v=20261225-v101" width="128" height="128" alt="" decoding="async" draggable="false"></span>
     <div class="btxt"><b id="bossName">먹보 젤리킹</b><small id="bossTaunt"></small></div>
     <span class="bskill" id="bossSkill"></span>
   </div>
 
   <div class="hudrow">
   <div class="score">
-    <div class="side me" id="sideMe"><img class="sico" src="assets/sprites/jelly-blue.webp?v=20261225-v10" width="32" height="32" alt="" decoding="async" draggable="false"><em class="sme me" id="meTag">● 나</em><span class="turnpill" id="turnPillMe">내 차례</span><b class="mine" id="scoreMe">0</b><small id="boardMe">젤리 2개</small></div>
+    <div class="side me" id="sideMe"><img class="sico" src="assets/sprites/jelly-blue.webp?v=20261225-v101" width="32" height="32" alt="" decoding="async" draggable="false"><em class="sme me" id="meTag">● 나</em><span class="turnpill" id="turnPillMe">내 차례</span><b class="mine" id="scoreMe">0</b><small id="boardMe">젤리 2개</small></div>
     <div class="gauge"><i class="me" id="gaugeMe" style="width:50%"></i><i class="ai"></i></div>
-    <div class="side ai" id="sideAi"><b class="ai" id="scoreAi">0</b><em class="sme ai" id="aiTag">● 다람이</em><span class="turnpill" id="turnPillAi">다람이 차례</span><img class="sico" src="assets/sprites/jelly-red.webp?v=20261225-v10" width="32" height="32" alt="" decoding="async" draggable="false"><small id="boardAi">젤리 3개</small></div>
+    <div class="side ai" id="sideAi"><b class="ai" id="scoreAi">0</b><em class="sme ai" id="aiTag">● 다람이</em><span class="turnpill" id="turnPillAi">다람이 차례</span><img class="sico" src="assets/sprites/jelly-red.webp?v=20261225-v101" width="32" height="32" alt="" decoding="async" draggable="false"><small id="boardAi">젤리 3개</small></div>
   </div>
   </div>
 
@@ -2187,7 +2188,7 @@ header .ico:active{transform:scale(.94);background:#fff;box-shadow:0 0 0 1px rgb
     <div class="board" id="board"></div>
     <div class="toast" id="toast"></div>
     <div class="reward-banner" id="rewardBanner" hidden>
-      <span class="rb-imgwrap"><img class="rb-img" id="rewardBannerImg" src="assets/sprites/item-shark.webp?v=20261225-v10" width="128" height="128" alt="" decoding="async" draggable="false"></span>
+      <span class="rb-imgwrap"><img class="rb-img" id="rewardBannerImg" src="assets/sprites/item-shark.webp?v=20261225-v101" width="128" height="128" alt="" decoding="async" draggable="false"></span>
       <span class="rb-text"><b class="rb-title" id="rewardBannerTitle">🎁 상어 획득!</b><small class="rb-hint" id="rewardBannerHint">주위 8칸+직진 3칸</small></span>
       <span class="rb-multi" id="rewardBannerMulti" hidden></span>
     </div>
@@ -2208,22 +2209,22 @@ header .ico:active{transform:scale(.94);background:#fff;box-shadow:0 0 0 1px rgb
 
   <div class="items" id="items" role="group" aria-label="아이템">
     <button class="item" id="itemShark" data-item="shark" type="button" aria-pressed="false">
-      <span class="itop"><img class="iemo im" src="assets/sprites/item-shark.webp?v=20261225-v10" width="128" height="128" alt="" decoding="async" draggable="false"><b>상어</b><span class="icnt" id="cntShark">×0</span></span>
+      <span class="itop"><img class="iemo im" src="assets/sprites/item-shark.webp?v=20261225-v101" width="128" height="128" alt="" decoding="async" draggable="false"><b>상어</b><span class="icnt" id="cntShark">×0</span></span>
       <span class="isub"><span class="ibar"><i id="barShark"></i></span><small id="subShark">2턴</small></span>
     </button>
     <button class="item" id="itemMissile" data-item="missile" type="button" aria-pressed="false">
       <span class="ibubble" id="bubbleMissile" aria-hidden="true">🚀 미사일!</span>
-      <span class="itop"><img class="iemo im" src="assets/sprites/item-missile.webp?v=20261225-v10" width="128" height="128" alt="" decoding="async" draggable="false"><b>미사일</b><span class="icnt" id="cntMissile">×0</span></span>
+      <span class="itop"><img class="iemo im" src="assets/sprites/item-missile.webp?v=20261225-v101" width="128" height="128" alt="" decoding="async" draggable="false"><b>미사일</b><span class="icnt" id="cntMissile">×0</span></span>
       <span class="isub"><span class="ibar"><i id="barMissile"></i></span><small id="subMissile">4턴</small></span>
     </button>
     <button class="item" id="itemBomb" data-item="bomb" type="button" aria-pressed="false">
       <span class="ibubble" id="bubbleBomb" aria-hidden="true">💣 폭탄!</span>
-      <span class="itop"><img class="iemo im" src="assets/item-bomb.webp?v=20261225-v10" width="128" height="128" alt="" decoding="async" draggable="false"><b>폭탄</b><span class="icnt" id="cntBomb">×0</span></span>
+      <span class="itop"><img class="iemo im" src="assets/item-bomb.webp?v=20261225-v101" width="128" height="128" alt="" decoding="async" draggable="false"><b>폭탄</b><span class="icnt" id="cntBomb">×0</span></span>
       <span class="isub"><span class="ibar"><i id="barBomb"></i></span><small id="subBomb">게이지</small></span>
     </button>
     <button class="item" id="itemValkyrie" data-item="valkyrie" type="button" aria-pressed="false">
       <span class="ibubble" id="bubbleValkyrie" aria-hidden="true">⚔️ 발키리!</span>
-      <span class="itop"><img class="iemo im" src="assets/sprites/item-valkyrie.webp?v=20261225-v10" width="128" height="128" alt="" decoding="async" draggable="false"><b>발키리</b><span class="icnt" id="cntValkyrie">×0</span></span>
+      <span class="itop"><img class="iemo im" src="assets/sprites/item-valkyrie.webp?v=20261225-v101" width="128" height="128" alt="" decoding="async" draggable="false"><b>발키리</b><span class="icnt" id="cntValkyrie">×0</span></span>
       <span class="isub"><span class="ibar"><i id="barValkyrie"></i></span><small id="subValkyrie">게이지</small></span>
     </button>
   </div>
@@ -2263,7 +2264,7 @@ header .ico:active{transform:scale(.94);background:#fff;box-shadow:0 0 0 1px rgb
 <div id="titleScreen" class="title-screen" hidden>
   <div class="lobby">
     <div class="lobby-hero">
-      <img src="assets/jelly-hero.webp?v=20261225-v10" width="512" height="512" alt="" decoding="async" fetchpriority="high" draggable="false">
+      <img src="assets/jelly-hero.webp?v=20261225-v101" width="512" height="512" alt="" decoding="async" fetchpriority="high" draggable="false">
       <div class="lobby-head">
         <h1 class="lobby-logo" aria-label="젤리대전"><span class="l1">젤리</span><span class="l2">대전</span></h1>
         <p class="lobby-rule">젤리 놓아서 더 많이 뒤집으면 승리!</p>
@@ -2342,23 +2343,23 @@ var GAUGE_POOL = ['shark', 'missile', 'bomb', 'valkyrie'];
 
 /* 3D 스프라이트 (128x128 WebP). 미니앱 빌드는 이 경로들을 data URI로 치환한다. */
 var SPRITES = {
-  blue:    'assets/sprites/jelly-blue.webp?v=20261225-v10',
-  red:     'assets/sprites/jelly-red.webp?v=20261225-v10',
-  shark:   'assets/sprites/item-shark.webp?v=20261225-v10',
-  missile: 'assets/sprites/item-missile.webp?v=20261225-v10',
-  bomb:    'assets/item-bomb.webp?v=20261225-v10',
-  valkyrie:'assets/sprites/item-valkyrie.webp?v=20261225-v10',
-  iceIntact: 'assets/sprites/ice-intact.webp?v=20261225-v10',
-  iceCracked:'assets/sprites/ice-cracked.webp?v=20261225-v10',
-  sandpit:  'assets/sprites/sandpit.webp?v=20261225-v10',
-  lava:     'assets/sprites/fire-lava.webp?v=20261225-v10'
+  blue:    'assets/sprites/jelly-blue.webp?v=20261225-v101',
+  red:     'assets/sprites/jelly-red.webp?v=20261225-v101',
+  shark:   'assets/sprites/item-shark.webp?v=20261225-v101',
+  missile: 'assets/sprites/item-missile.webp?v=20261225-v101',
+  bomb:    'assets/item-bomb.webp?v=20261225-v101',
+  valkyrie:'assets/sprites/item-valkyrie.webp?v=20261225-v101',
+  iceIntact: 'assets/sprites/ice-intact.webp?v=20261225-v101',
+  iceCracked:'assets/sprites/ice-cracked.webp?v=20261225-v101',
+  sandpit:  'assets/sprites/sandpit.webp?v=20261225-v101',
+  lava:     'assets/sprites/fire-lava.webp?v=20261225-v101'
 };
 var BOSS_SPRITES = {
-  king:      'assets/sprites/boss-king.webp?v=20261225-v10',
-  bolt:      'assets/sprites/boss-lightning.webp?v=20261225-v10',
-  sharkking: 'assets/sprites/boss-shark.webp?v=20261225-v10',
-  bomber:    'assets/sprites/boss-bomber.webp?v=20261225-v10',
-  final:     'assets/sprites/boss-final-king.webp?v=20261225-v10'
+  king:      'assets/sprites/boss-king.webp?v=20261225-v101',
+  bolt:      'assets/sprites/boss-lightning.webp?v=20261225-v101',
+  sharkking: 'assets/sprites/boss-shark.webp?v=20261225-v101',
+  bomber:    'assets/sprites/boss-bomber.webp?v=20261225-v101',
+  final:     'assets/sprites/boss-final-king.webp?v=20261225-v101'
 };
 var RUSH_BASE = { shark: 180, missile: -64 };   /* 스프라이트 이미지가 가리키는 방향(도, 화면 좌표 기준) */
 function goldCubeHTML(){
@@ -8310,7 +8311,7 @@ function pvpInGame(){ return !!(pvp && (pvp.phase === 'playing' || pvp.phase ===
 
 /* ── Supabase Realtime (Phoenix WebSocket) client ── */
 var pvpNet = {
-  ws: null, connecting: false, waiters: [], ref: 0, chans: {}, hb: null,
+  ws: null, connecting: false, _connTimer: null, waiters: [], ref: 0, chans: {}, hb: null,
   raw: function(o){
     if(!this.ws || this.ws.readyState !== 1) return false;
     try{ this.ws.send(JSON.stringify(o)); return true; }catch(e){ return false; }
@@ -8324,9 +8325,9 @@ var pvpNet = {
   connect: function(cb){
     var self = this;
     if(this.ws && this.ws.readyState === 1){ cb(true); return; }
-    this.waiters.push(cb);
-    if(this.connecting) return;
+    if(this.connecting){ this.waiters.push(cb); return; }
     if(typeof WebSocket === 'undefined'){ cb(false); return; }
+    this.waiters.push(cb);
     this.connecting = true;
     var ws;
     try{ ws = new WebSocket(PVP_WS_URL); }catch(e){ this.connecting = false; this.flush(false); return; }
@@ -8334,14 +8335,16 @@ var pvpNet = {
     var settled = false;
     var timer = setTimeout(function(){
       if(settled) return; settled = true;
+      self._connTimer = null;
       self.connecting = false;
       try{ ws.close(); }catch(e){}
       if(self.ws === ws) self.ws = null;
       self.flush(false);
     }, 5000);
+    this._connTimer = timer;
     ws.onopen = function(){
       if(settled) return; settled = true;
-      clearTimeout(timer);
+      clearTimeout(timer); self._connTimer = null;
       self.connecting = false;
       if(self.hb) clearInterval(self.hb);
       self.hb = setInterval(function(){ self.raw({ topic: 'phoenix', event: 'heartbeat', payload: {}, ref: String(++self.ref) }); }, 25000);
@@ -8357,9 +8360,19 @@ var pvpNet = {
       if(self.hb){ clearInterval(self.hb); self.hb = null; }
       for(var t in self.chans){ self.chans[t].joined = false; }
       self.connecting = false;
-      if(!settled){ settled = true; clearTimeout(timer); self.flush(false); }
+      if(!settled){ settled = true; clearTimeout(timer); self._connTimer = null; self.flush(false); }
       self.onClosed && self.onClosed();
     };
+  },
+  abortConnect: function(){
+    /* 아직 붙는 중인 WebSocket을 즉시 끊는다 (빠른 매칭 취소·타임아웃·AI 대타 전환용) */
+    if(this._connTimer){ clearTimeout(this._connTimer); this._connTimer = null; }
+    var ws = this.ws; this.ws = null;
+    if(ws){ try{ ws.onopen = null; ws.onmessage = null; ws.onerror = null; ws.onclose = null; ws.close(); }catch(e){} }
+    if(this.hb){ clearInterval(this.hb); this.hb = null; }
+    this.connecting = false;
+    var w = this.waiters; this.waiters = [];
+    for(var i = 0; i < w.length; i++){ try{ w[i](false); }catch(e){} }
   },
   flush: function(ok){
     var w = this.waiters; this.waiters = [];
@@ -8393,6 +8406,7 @@ var pvpNet = {
     for(var t in this.chans){ try{ this.leaveChannel(t); }catch(e){} }
     this.chans = {};
     if(this.hb){ clearInterval(this.hb); this.hb = null; }
+    if(this._connTimer){ clearTimeout(this._connTimer); this._connTimer = null; }
     if(this.ws){ try{ this.ws.onclose = null; this.ws.close(); }catch(e){} this.ws = null; }
     this.connecting = false; this.waiters = [];
   },
@@ -8945,6 +8959,7 @@ function pvpStartMatch(opt){
 function pvpStartAiMatch(){
   pvpEnsureProfile();
   if(pvpConn) pvpLeaveRoom(true, true);
+  else { try{ if(pvpNet.connecting || pvpNet.ws){ pvpNet.closeAll(); } }catch(e){} }
   var lv = Math.max(1, Math.min(99, vsLevel || 1));
   var aiRating = 800 + lv * 8;
   var p1 = pvpInfoOf(pvpProfile, pvpCid);
@@ -8971,9 +8986,16 @@ function pvpConnectRoom(code, role, opts){
     function(ok){
       if(pvpConn !== connRef) return;
       if(!ok){
-        pvpConn = null;
-        if(opts.fromQuick){ pvpStopQuick(true); openPvpSheet('⚠️ 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.'); }
-        else openPvpSheet('⚠️ 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.');
+        if(opts.fromQuick){
+          pvpStopQuick(true);
+          pvpLeaveRoom(true, true);
+          closeSheet();
+          toast('🤖 연결이 안 돼 AI 대타로 시작!', true);
+          pvpStartAiMatch();
+        } else {
+          pvpConn = null;
+          openPvpSheet('⚠️ 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.');
+        }
         return;
       }
       if(role === 'guest') setTimeout(function(){ if(pvpConn === connRef) pvpGuestAnnounce(); }, 180);
@@ -9093,31 +9115,40 @@ function pvpStopQuick(alsoLeaveLobby){
     if(pvpSearch.handshake){ clearTimeout(pvpSearch.handshake); }
     pvpSearch = null;
   }
-  if(alsoLeaveLobby){ try{ pvpNet.leaveChannel(PVP_LOBBY); }catch(e){} }
+  if(alsoLeaveLobby){
+    try{ pvpNet.leaveChannel(PVP_LOBBY); }catch(e){}
+    /* 방 연결이 없는 로비 연결 시도가 아직 붙는 중이면 바로 끊어 다음 시도를 막지 않게 */
+    try{ if(!pvpConn && !pvp && pvpNet.connecting){ pvpNet.abortConnect(); } }catch(e){}
+  }
 }
 function pvpQuickMatch(){
   pvpEnsureProfile();
   sfx.sel();
-  if(!pvpNetAvailable()){ openPvpOfflineSheet(); return; }
   pvpStopQuick(true);
   if(pvp) pvpLeaveRoom(true, true);
   if(pvpConn) pvpLeaveRoom(true, true);
   var s = pvpSearch = { active: true, phase: 'search', t0: Date.now(), timer: null, intv: null, handshake: null };
   openSheet(pvpQuickSheetHTML(PVP_TURN_SEC));
-  pvpNet.joinChannelWithMeta(PVP_LOBBY, 'lobby', { searching: true },
-    { broadcast: pvpLobbyBroadcast, presence: pvpLobbyPresence },
-    function(ok){
-      if(pvpSearch !== s) return;
-      if(!ok){
-        pvpStopQuick(true);
-        openPvpSheet('⚠️ 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.');
-        return;
-      }
-      s.t0 = Date.now();
-      s.intv = setInterval(pvpQuickTick, 100);
-      s.timer = setTimeout(pvpQuickTimeout, PVP_TURN_SEC * 1000);
-      pvpQuickTick();
-    });
+  /* v1.0.1: 카운트다운은 네트워크와 무관하게 클릭 즉시 시작 — 5초 뒤에는 반드시 AI 대타로 이어짐 */
+  s.intv = setInterval(pvpQuickTick, 100);
+  s.timer = setTimeout(pvpQuickTimeout, PVP_TURN_SEC * 1000);
+  pvpQuickTick();
+  /* 온라인 상대 찾기는 뒤에서 시도 — 미니앱 샌드박스처럼 WebSocket이 막혀도 카운트다운에 영향 없음 */
+  if(!pvpNetAvailable()) return;
+  var netFail = function(){
+    if(pvpSearch !== s || s.phase !== 'search') return;
+    try{ pvpNet.leaveChannel(PVP_LOBBY); }catch(e){}
+    var el = document.getElementById('pvpSearchTxt');
+    if(el) el.textContent = '연결이 느려요 · AI 대타로 이어집니다';
+  };
+  try{
+    pvpNet.joinChannelWithMeta(PVP_LOBBY, 'lobby', { searching: true },
+      { broadcast: pvpLobbyBroadcast, presence: pvpLobbyPresence },
+      function(ok){
+        if(ok) return;              /* joined: 상대가 잡히면 pvpQuickInitiate가 pairing으로 전환 */
+        netFail();
+      });
+  }catch(e){ netFail(); }
 }
 function pvpQuickTick(){
   if(!pvpSearch || !pvpSearch.active || pvpSearch.phase !== 'search') return;
@@ -9468,7 +9499,7 @@ overlay.addEventListener('click', function(e){
     else if(act === 'next') startStage(Math.min(100, stageNo + 1));
     else if(act === 'stages') openStageSelect();
     else if(act === 'pvp-quick'){ closeSheet(); pvpQuickMatch(); }
-    else if(act === 'pvp-quick-cancel'){ sfx.sel(); pvpStopQuick(true); openPvpSheet(null); }
+    else if(act === 'pvp-quick-cancel'){ sfx.sel(); pvpStopQuick(true); if(pvpConn && !pvpOn()) pvpLeaveRoom(true, true); openPvpSheet(null); }
     else if(act === 'pvp-create'){ closeSheet(); pvpCreateRoom(); }
     else if(act === 'pvp-join'){ sfx.sel(); pvpJoinFromSheet(); }
     else if(act === 'pvp-copy'){ pvpCopyInvite(); }
