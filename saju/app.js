@@ -1,7 +1,7 @@
 /* ────────────────────────────────────────────────────────────────────────
    2027 정미년 예언서 — 계산·화면·공유 카드 (+ 2027 정미년 궁합)
    100% 브라우저 안에서만 계산합니다. 생년월일·이름은 어디에도 저장·전송하지 않습니다.
-   (URL 파라미터에 생년월일 없음 · 생년월일을 담은 요청 없음; 모드 표시 ?mode=compat 만)
+   (URL 파라미터에 생년월일 없음 · 생년월일을 담은 요청 없음; 모드 및 공유 결과 인덱스만)
    익명 통계(game_events · game_id saju_2027)만 페이지뷰·봉인 열기·예언 열람·
    공유 채널 클릭·다시 점치기의 횟수를 셉니다(궁합은 compat_start·compat_result·
    compat_share·compat_retry·compat_cta). 생년월일·띠·일주·이름·생년·점수는
@@ -27,7 +27,7 @@
 
   function trackSkip() {
     try { if (localStorage.getItem(TRACK_OFF_KEY) === "1") return true; } catch (e) { /* 계속 */ }
-    try { if (location.search.indexOf("notrack") >= 0) return true; } catch (e) { /* 계속 */ }
+    try { if (location.search.indexOf("notrack") >= 0 || /^#cr1=/.test(location.hash)) return true; } catch (e) { /* 계속 */ }
     if (typeof navigator === "undefined") return true;
     if (navigator.onLine === false) return true;
     if (navigator.webdriver) return true;
@@ -1065,7 +1065,7 @@
   /* ═══════════════════════════════════════════════════════════════════
      2027 정미년 궁합 — 두 사람의 띠·오행·2027 기운으로 보는 궁합
      생년월일·이름은 브라우저 안에서만 계산한다.
-     URL(?mode=compat 외)·공유 문구·공유 링크·익명 통계에는 넣지 않는다.
+     URL·공유 문구·공유 링크·익명 통계에는 입력값을 넣지 않는다. 공유 링크는 점수와 풀이 인덱스만 포함한다.
      익명 통계(game_id saju_2027): compat_start · compat_result · compat_share ·
      compat_retry · compat_cta — meta에는 관계 유형(rel)만 쓴다.
      ═══════════════════════════════════════════════════════════════════ */
@@ -1149,8 +1149,8 @@
     b.addEventListener("click", function () { setRel(b.dataset.rel); });
   });
 
-  /* ── 모드 전환 + URL(?mode=compat만) ──────────────────────────────
-     생년월일·이름은 URL에 절대 넣지 않는다. 모드 표시만 바꾼다. */
+  /* ── 모드 전환 + URL ──────────────────────────────
+     생년월일·이름은 URL에 절대 넣지 않는다. 새 입력으로 돌아오면 공유 결과 코드를 제거한다. */
   function syncModeUrl() {
     try {
       if (location.protocol !== "http:" && location.protocol !== "https:") return;
@@ -1179,7 +1179,8 @@
     var q = "";
     try { q = new URLSearchParams(location.search).get("mode") || ""; }
     catch (e) { q = /[?&]mode=compat\b/.test(location.search) ? "compat" : ""; }
-    if (q === "compat" || location.hash === "#compat") setMode("compat");
+    if (/^#cr1=/.test(location.hash)) setMode("compat", true);
+    else if (q === "compat" || location.hash === "#compat") setMode("compat");
     else setMode("solo", true);
   })();
 
@@ -1219,8 +1220,9 @@
 
     $("cMedHanja").textContent = Crel.emblem;
     $("cMedKo").textContent = Crel.medallionKo;
-    $("cResName").textContent = nameA + " · " + nameB + "의 2027 궁합";
-    $("cResMeta").textContent = Crel.ko + " · " + r.a.animal + "띠 × " + r.b.animal + "띠";
+    $("cResName").textContent = r.shared ? "공유받은 2027 궁합" : nameA + " · " + nameB + "의 2027 궁합";
+    $("cResMeta").textContent = r.shared ? Crel.ko + " · 공유된 결과" : Crel.ko + " · " + r.a.animal + "띠 × " + r.b.animal + "띠";
+    $("cBtnAgain").textContent = r.shared ? "내 궁합 보기" : "다시 궁합 보기";
     $("cResTie").textContent = "띠 관계 — " + r.tie.label + " · 오행 — " + r.elem.text;
 
     $("cTotal").textContent = String(r.score.total);
@@ -1291,6 +1293,8 @@
   }
 
   function backToCompatInput() {
+    if (/^#cr1=/.test(location.hash)) syncModeUrl();
+    compatState = null; compatNames = {a:"",b:""}; compatShareCanvas=null;
     compatResult.hidden = true;
     heroCompat.hidden = false;
     compatRitual.hidden = false;
@@ -1546,12 +1550,66 @@
 
   /* ── 궁합 공유: 카카오톡 · 링크 · 카드 저장(QR) · 링크 복사 ──────────
      공유 문구·URL에는 이름·생년월일을 넣지 않는다. */
+  /* 공유 결과 v1 — 공개할 풀이와 점수의 고정 길이 인덱스만 사용.
+     입력값, 이름, 개인 띠, 생년월일 기반 시드, 서버 저장은 없음. v1 인덱스의 순서는 유지할 것. */
+  var SHARE_TIES = ["평합(平和)", "육합(六合)", "삼합(三合)", "방합(方合)", "상충(相沖)", "원진(怨嗔)", "상해(相害)", "상생(相生)", "평온(平穩)"];
+  function shareElements() {
+    var keys = ["wood","fire","earth","metal","water"], out = [];
+    keys.forEach(function(a,i) { keys.slice(i).forEach(function(b) { out.push(a === b ? "같은 " + D.ELEMENTS[a].ko : D.ELEMENTS[a].ko + "과 " + D.ELEMENTS[b].ko); }); });
+    return out;
+  }
+  function encodeCompatResult(r) {
+    if (!r || !C || !CE) return "";
+    var R = C.RELATIONS[r.rel], L = C.LUCKY;
+    if (!R) return "";
+    var ti = SHARE_TIES.indexOf(r.tie.label), ei = shareElements().indexOf(r.elem.text);
+    var fi = R.flows.findIndex(function(s) { return s.replace("{tie}",r.tie.label).replace("{el}",r.elem.text) === r.flow; });
+    var v = [C.ORDER.indexOf(r.rel),r.score.total,r.score.chem,r.score.synergy,r.score.stability,
+      R.headlines.indexOf(r.headline),fi,R.synergies.indexOf(r.synergy[0]),R.synergies.indexOf(r.synergy[1]),
+      R.cautions.indexOf(r.caution),L.place.indexOf(r.lucky.place),L.activity.indexOf(r.lucky.activity),L.time.indexOf(r.lucky.time),ti,ei];
+    if (v.some(function(n) { return !Number.isInteger(n) || n < 0 || n > 255; })) return "";
+    return btoa(String.fromCharCode.apply(null,v)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  }
+  function decodeCompatResult(token) {
+    if (!C || !CE || !/^[A-Za-z0-9_-]{20}$/.test(token)) return null;
+    try {
+      var bytes = atob(token.replace(/-/g,"+").replace(/_/g,"/")), v = Array.from(bytes,function(x){return x.charCodeAt(0);});
+      if (v.length !== 15 || v[0] >= C.ORDER.length || v[1]<80 || v[1]>98 || v.slice(2,5).some(function(n){return n<78 || n>97;})) return null;
+      var rel = C.ORDER[v[0]], R = C.RELATIONS[rel], L = C.LUCKY, E = shareElements();
+      var bounds = [R.headlines.length,R.flows.length,R.synergies.length,R.synergies.length,R.cautions.length,L.place.length,L.activity.length,L.time.length,SHARE_TIES.length,E.length];
+      if (bounds.some(function(n,i){return v[i+5]>=n;}) || v[7]===v[8]) return null;
+      var tie = SHARE_TIES[v[13]], elem = E[v[14]];
+      var result = {shared:true,rel:rel,score:{total:v[1],chem:v[2],synergy:v[3],stability:v[4]},grade:CE.gradeOf(v[1]),
+        headline:R.headlines[v[5]],flow:R.flows[v[6]].replace("{tie}",tie).replace("{el}",elem),
+        synergy:[R.synergies[v[7]],R.synergies[v[8]]],caution:R.cautions[v[9]],
+        lucky:{place:L.place[v[10]],activity:L.activity[v[11]],time:L.time[v[12]]},tie:{label:tie},elem:{text:elem},seed:hashStr(token)};
+      return encodeCompatResult(result)===token ? result : null;
+    } catch(e) { return null; }
+  }
+  function compatResultUrl() {
+    var t = encodeCompatResult(compatState);
+    return t ? COMPAT_URL + "#cr1=" + t : COMPAT_URL;
+  }
+  function openSharedCompat() {
+    var m = /^#cr1=(.*)$/.exec(location.hash);
+    if (!m) return;
+    var r = decodeCompatResult(m[1]);
+    if (!r) { showCompatError("공유 결과를 읽을 수 없어요. 링크를 다시 받거나 새 궁합을 확인해 주세요."); return; }
+    setMode("compat",true);
+    setRel(r.rel);
+    renderCompat(r,"","");
+    compatResult.hidden=false; heroCompat.hidden=true; compatRitual.hidden=true;
+    fillCompatBars();
+    $("cBtnAgain").textContent="내 궁합 보기";
+    window.scrollTo(0,0);
+  }
+
   function compatShareText() {
     return "2027 정미년, 우리 궁합 — " + compatState.headline;
   }
   function compatKakaoPayload() {
     var r = compatState, Crel = C.RELATIONS[r.rel];
-    var link = { mobileWebUrl: COMPAT_URL, webUrl: COMPAT_URL };
+    var link = { mobileWebUrl: compatResultUrl(), webUrl: compatResultUrl() };
     return {
       objectType: "feed",
       content: {
@@ -1588,21 +1646,21 @@
   function shareCompatLink() {
     trackCompatShare("link");
     // Android/Kakao receivers can omit the separate URL field; include the clean URL in message text.
-    var payload = { title: "2027 정미년 궁합", text: compatShareText() + "\n\n" + COMPAT_URL };
+    var payload = { title: "2027 정미년 궁합", text: compatShareText() + "\n\n" + compatResultUrl() };
     if (navigator.share) {
       navigator.share(payload).then(function () {
-        setCompatNote("링크를 보냈어요 — " + COMPAT_URL);
+        setCompatNote("링크를 보냈어요 — " + compatResultUrl());
       }).catch(function (err) {
         if (err && err.name === "AbortError") return;
-        copyUrl(COMPAT_URL).then(function (ok) {
+        copyUrl(compatResultUrl()).then(function (ok) {
           if (ok) setCompatNote("링크가 복사됐어요 — 카톡에 붙여넣어 보내 주세요!");
-          else setCompatNote("공유 창을 열지 못했어요. 주소창의 주소를 복사해 주세요 — " + COMPAT_URL);
+          else setCompatNote("공유 창을 열지 못했어요. 주소창의 주소를 복사해 주세요 — " + compatResultUrl());
         });
       });
     } else {
-      copyUrl(COMPAT_URL).then(function (ok) {
+      copyUrl(compatResultUrl()).then(function (ok) {
         if (ok) setCompatNote("링크가 복사됐어요 — 카톡에 붙여넣어 보내 주세요!");
-        else setCompatNote("링크를 복사하지 못했어요. 주소창의 주소를 복사해 주세요 — " + COMPAT_URL);
+        else setCompatNote("링크를 복사하지 못했어요. 주소창의 주소를 복사해 주세요 — " + compatResultUrl());
       });
     }
   }
@@ -1612,9 +1670,9 @@
       if (!blob) { setCompatNote("카드 이미지를 만들지 못했어요. 다시 시도해 주세요."); return false; }
       return saveCardBlob(blob, "2027-정미년-궁합.png").then(function (saved) {
         if (!saved) { setCompatNote("카드 이미지를 만들지 못했어요. 다시 시도해 주세요."); return false; }
-        return copyUrl(COMPAT_URL).then(function (copied) {
+        return copyUrl(compatResultUrl()).then(function (copied) {
           if (copied) setCompatNote("카드 이미지를 저장하고 링크도 복사했어요!");
-          else setCompatNote("카드 이미지를 저장했어요. 링크는 주소창에서 복사해 주세요 — " + COMPAT_URL);
+          else setCompatNote("카드 이미지를 저장했어요. 링크는 주소창에서 복사해 주세요 — " + compatResultUrl());
           return saved;
         });
       });
@@ -1622,8 +1680,8 @@
   }
   function copyCompatLink() {
     trackCompatShare("copy");
-    copyUrl(COMPAT_URL).then(function (ok) {
-      if (ok) setCompatNote("링크가 복사됐어요 — " + COMPAT_URL);
+    copyUrl(compatResultUrl()).then(function (ok) {
+      if (ok) setCompatNote("링크가 복사됐어요 — " + compatResultUrl());
       else setCompatNote("링크를 복사하지 못했어요. 주소창의 주소를 복사해 주세요.");
     });
   }
@@ -1643,6 +1701,8 @@
       if (compatState && !compatResult.hidden) renderCompatCard();
     });
   }
+
+  openSharedCompat();
 
   /* 디버그·검증용 읽기 전용 노출 (저장·전송 없음) */
   window.__sajuCalc = compute;
