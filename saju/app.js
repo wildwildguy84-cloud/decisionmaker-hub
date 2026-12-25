@@ -1587,7 +1587,8 @@
   }
   function shareCompatLink() {
     trackCompatShare("link");
-    var payload = { title: "2027 정미년 궁합", text: compatShareText(), url: COMPAT_URL };
+    // Android/Kakao receivers can omit the separate URL field; include the clean URL in message text.
+    var payload = { title: "2027 정미년 궁합", text: compatShareText() + "\n\n" + COMPAT_URL };
     if (navigator.share) {
       navigator.share(payload).then(function () {
         setCompatNote("링크를 보냈어요 — " + COMPAT_URL);
