@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preload" as="image" href="assets/samgyeopsal.webp">
-<link rel="stylesheet" href="style.css?v=20261225-vsfix">
+<link rel="stylesheet" href="style.css?v=20261225-wcstack">
 
 <script type="application/ld+json">
 {
@@ -178,10 +178,12 @@
     </div>
 
     <div class="wc-arena" id="wcArena" hidden>
-      <div class="wc-head">
+      <!-- v=20261225-wcstack: 시안 B(위아래 컴팩트) — 진행 중 상단 미니 바 한 줄 -->
+      <div class="wc-head" id="wcHead">
+        <button class="wc-back" id="btnWcBack" type="button">← 돌아가기</button>
         <span class="wc-round" id="wcRoundLabel">32강 · 1 / 16</span>
-        <button class="wc-undo" id="btnWcUndo" type="button" hidden>↩️ 되돌리기</button>
         <div class="wc-bar" aria-hidden="true"><i id="wcBarFill"></i></div>
+        <button class="wc-undo" id="btnWcUndo" type="button" hidden>↩️ 되돌리기</button>
       </div>
       <div class="wc-match" id="wcMatch">
         <button class="wc-card" id="wcCardA" type="button" data-side="A">
@@ -404,7 +406,7 @@
 
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js" async crossorigin="anonymous"></script>
 <script src="dinner-data.js?v=20261224-v11b" defer></script>
-<script src="app.js?v=20261225-vsfix" defer></script>
+<script src="app.js?v=20261225-wcstack" defer></script>
 <script defer src="/site-track.js?v=20261224-dinner-privacy"></script>
 </body>
 </html>

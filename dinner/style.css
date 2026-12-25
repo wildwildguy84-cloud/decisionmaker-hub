@@ -970,6 +970,71 @@ a{ -webkit-tap-highlight-color: transparent; }
   .wb-chip{ padding: 7px 10px; font-size: 12px; }
 }
 
+/* ══════════ v=20261225-wcstack: 시안 B — 위아래 컴팩트 (모바일 전용) ══════════
+   월드컵 '진행 중'(body[data-wc="playing"])일 때만 상단 헤더·필터·TOP 5를 접고,
+   미니 바(← 돌아가기 · 라운드 · 진행 바 · ↩️ 되돌리기) 한 줄만 남긴다.
+   시작 전 / 우승 후 / 다른 탭에서는 data-wc 속성이 없어 기존 화면 그대로.
+   데스크톱(760px+)은 기존 좌우 2열 배치를 그대로 유지한다. */
+.wc-back{ display: none; }
+
+@media (max-width: 759.98px){
+  body[data-wc="playing"] .topbar,
+  body[data-wc="playing"] .head,
+  body[data-wc="playing"] .tabs,
+  body[data-wc="playing"] .meal-bar,
+  body[data-wc="playing"] .weather-bar,
+  body[data-wc="playing"] .top5{ display: none; }
+
+  body[data-wc="playing"] .panel-wc{ padding: 0 14px; }
+  body[data-wc="playing"] .wc-arena{ max-width: 440px; margin: 0 auto; }
+
+  body[data-wc="playing"] .wc-head{
+    display: flex; align-items: center; gap: 10px;
+    max-width: none; margin: 0; padding: calc(11px + env(safe-area-inset-top, 0px)) 2px 10px;
+  }
+  body[data-wc="playing"] .wc-back{
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    padding: 7px 12px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.16);
+    background: rgba(255,255,255,.06);
+    color: #FFE9CC; font-size: 12.5px; font-weight: 800; letter-spacing: -.02em;
+    white-space: nowrap; cursor: pointer;
+    transition: transform .08s ease, background .15s;
+  }
+  body[data-wc="playing"] .wc-back:active{ transform: scale(.94); background: rgba(255,255,255,.12); }
+  body[data-wc="playing"] .wc-round{ font-size: 14px; }
+  body[data-wc="playing"] .wc-undo{ padding: 7px 12px; font-size: 12.5px; }
+  body[data-wc="playing"] .wc-quit{ display: none; }
+
+  body[data-wc="playing"] .wc-match{
+    display: flex; flex-direction: column; gap: 0;
+    max-width: 440px; margin: 0 auto;
+  }
+  body[data-wc="playing"] .wc-card{ border-radius: 24px; }
+  /* 가용 높이에 맞춘 사진 높이: 100svh − (미니 바 52 + 아래 여백 12 + VS 슬롯 64 + 카드 이름·테두리 2×47.3) = 222.6 */
+  body[data-wc="playing"] .wc-photo{
+    aspect-ratio: auto;
+    height: calc((100svh - 222.6px - env(safe-area-inset-top, 0px)) / 2);
+    min-height: 180px;
+    max-height: 430px;
+  }
+  body[data-wc="playing"] .wc-name{ padding: 8px 10px 10px; font-size: 22px; }
+  body[data-wc="playing"] .vs-badge{ margin: 8px auto; }
+}
+
+/* 아주 짧은 화면(높이 620px 이하) 방어: 미니 바·VS·이름을 조금 더 줄여 두 카드가 한 화면에 남게 */
+@media (max-width: 759.98px) and (max-height: 620px){
+  body[data-wc="playing"] .wc-head{ padding-top: calc(6px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+  body[data-wc="playing"] .wc-back,
+  body[data-wc="playing"] .wc-undo{ padding: 5px 10px; font-size: 12px; }
+  body[data-wc="playing"] .vs-badge{ margin: 5px auto; width: 42px; height: 42px; font-size: 14px; }
+  body[data-wc="playing"] .wc-name{ padding: 6px 10px 8px; font-size: 20px; }
+  body[data-wc="playing"] .wc-photo{
+    height: calc((100svh - 186px - env(safe-area-inset-top, 0px)) / 2);
+    min-height: 140px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce){
   .main-btn.is-stop, .reel-frame.is-heartbeat .reel-window, .hb-badge,
   .reel-window.is-spinning .reel-img, .reel-frame.is-winner .reel-window,

@@ -168,7 +168,7 @@
   var wcImgA = $("wcImgA"), wcImgB = $("wcImgB");
   var wcCustA = $("wcCustA"), wcCustB = $("wcCustB");
   var wcNameA = $("wcNameA"), wcNameB = $("wcNameB");
-  var btnWcQuit = $("btnWcQuit");
+  var btnWcQuit = $("btnWcQuit"), btnWcBack = $("btnWcBack");
   var winnerSection = $("winnerSection"), winnerPhotoWrap = $("winnerPhotoWrap");
   var winnerImg = $("winnerImg"), winnerCustom = $("winnerCustom"), winnerCustomName = $("winnerCustomName");
   var winnerTitle = $("winnerTitle"), winnerQuote = $("winnerQuote");
@@ -443,6 +443,11 @@
     panelSpin.hidden = !isSpin;
     panelWorldcup.hidden = !isWc;
     if (panelVote) panelVote.hidden = !isVote;
+
+    // v=20261225-wcstack: 시안 B — 월드컵 '진행 중'이고 월드컵 탭일 때만 상단 헤더·필터·TOP 5를 접는다.
+    // 우승 후 / 다른 탭으로 나가면 data-wc 속성을 깨끗하게 제거해 원래 화면으로 복귀.
+    if (isWc && S.wc && !S.wcChampion) document.body.dataset.wc = "playing";
+    else if (document.body.getAttribute("data-wc") === "playing") document.body.removeAttribute("data-wc");
 
     if (isVote) {
       hideWinner();
@@ -835,7 +840,7 @@
   function worldCupChampion(menu) {
     S.wcChampion = menu;
     wcArena.hidden = true;
-    document.body.dataset.wc = "champion";
+    document.body.removeAttribute("data-wc");   // v=20261225-wcstack: 우승 화면에서는 헤더·필터·TOP 5 복귀
     updateWcUndo();
     showWinner(menu, "worldcup");
     confettiBurst();
@@ -849,7 +854,7 @@
     hideWinner();
     S.wc = null; S.wcChampion = null; S.wcBusy = false; S.wcPair = null;
     wcArena.hidden = true; wcStart.hidden = false;
-    document.body.dataset.wc = "idle";
+    document.body.removeAttribute("data-wc");   // v=20261225-wcstack: 시작 화면으로 돌아가면 헤더·필터·TOP 5 복귀
     updateWcUndo();
     syncMenuUI();
   }
@@ -1833,6 +1838,7 @@
     wcCardA.addEventListener("click", function () { pickSide("A"); });
     wcCardB.addEventListener("click", function () { pickSide("B"); });
     btnWcQuit.addEventListener("click", showWcStart);
+    if (btnWcBack) btnWcBack.addEventListener("click", showWcStart);   // v=20261225-wcstack: 미니 바 '← 돌아가기' = 기존 '처음부터 다시'
     btnBackSetup.addEventListener("click", showWcStart);
 
     btnCustomAdd.addEventListener("click", addCustomFromInput);
@@ -1937,6 +1943,7 @@
       },
       undoHidden: btnWcUndo ? btnWcUndo.hidden : true,
       undoDisabled: btnWcUndo ? btnWcUndo.disabled : true,
+      bodyWc: document.body.getAttribute("data-wc"),
       top5: { status: top5.status, total: top5.total, rows: top5.rows, error: top5.error },
       wc: S.wc ? {
         size: S.wc.size,
