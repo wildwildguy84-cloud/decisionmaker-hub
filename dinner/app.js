@@ -190,7 +190,7 @@
   var votePoolGrid = $("votePoolGrid"), votePickCount = $("votePickCount");
   var btnVoteRandom = $("btnVoteRandom"), btnVoteClear = $("btnVoteClear");
   var voteCustomInput = $("voteCustomInput"), btnVoteCustomAdd = $("btnVoteCustomAdd"), voteCustomChips = $("voteCustomChips");
-  var voteTitleInput = $("voteTitleInput"), btnVoteCreate = $("btnVoteCreate"), voteCreateHint = $("voteCreateHint");
+  var voteTitleInput = $("voteTitleInput"), voteTitleHint = $("voteTitleHint"), btnVoteCreate = $("btnVoteCreate"), voteCreateHint = $("voteCreateHint");
   var vrCode = $("vrCode"), vrTitle = $("vrTitle"), vrMeta = $("vrMeta"), vrCands = $("vrCands");
   var btnVoteRefresh = $("btnVoteRefresh"), vrFinal = $("vrFinal"), vrFinalLine = $("vrFinalLine"), vrFinalMap = $("vrFinalMap");
   var btnVoteKakao = $("btnVoteKakao"), btnVoteCopy = $("btnVoteCopy"), btnVoteTiebreak = $("btnVoteTiebreak"), vrTieNote = $("vrTieNote");
@@ -264,6 +264,15 @@
   function excludedCount() { return Object.keys(S.excluded).filter(function (k) { return S.excluded[k]; }).length; }
   function hasCustomActive() { return activeCustom().length > 0; }
   function resultKeyOf(menu) { return menu && menu.isCustom ? "custom" : (menu ? menu.id : null); }
+  /* ── v1.1c : 끼니별 동적 문구 — 점심/저녁/전체 선택에 맞춰 결과·공유·투표 문구가 바뀐다 ── */
+  function mealNoun() { return S.meal === "lunch" ? "점심" : (S.meal === "dinner" ? "저녁" : "메뉴"); }
+  function mealToday() { return "오늘 " + mealNoun() + (S.meal === "all" ? "는 " : "은 "); }
+  function mealWinLabel() { return "오늘 " + mealNoun() + " 우승: "; }
+  function mealVoteTitle() { return "오늘 " + mealNoun() + " 투표"; }
+  function menuQuote(menu) {
+    if (menu && menu.isCustom) return "직접 고른 메뉴는 못 참죠. " + mealToday() + menu.name + "!";
+    return menu ? menu.quote : "";
+  }
   function trackMeta(mode) {
     var hc;
     if (mode === "worldcup") hc = S.wc ? !!S.wc.hasCustom : hasCustomActive();
@@ -632,14 +641,14 @@
       winnerPhotoWrap.hidden = true;
     }
     winnerTitle.innerHTML = "";
-    winnerTitle.appendChild(document.createTextNode(mode === "worldcup" ? "🏆 오늘 저녁 우승: " : "🎉 짠! 오늘 저녁은 "));
+    winnerTitle.appendChild(document.createTextNode(mode === "worldcup" ? "🏆 " + mealWinLabel() : "🎉 짠! " + mealToday()));
     var b = document.createElement("b"); b.textContent = menu.name; winnerTitle.appendChild(b);
     winnerTitle.appendChild(document.createTextNode("!"));
     if (winnerSeason) {
       winnerSeason.hidden = !isSeasonalId(menu.id);
       winnerSeason.textContent = "🌱 " + S.month + "월 제철 메뉴";
     }
-    winnerQuote.textContent = menu.quote;
+    winnerQuote.textContent = menuQuote(menu);
     btnRetry.textContent = mode === "worldcup" ? "🔄 다시 하기" : "🔄 다시 뽑기";
     btnMap.textContent = "🗺️ 주변 " + menu.name + " 찾기";
     btnMap.href = MAP_BASE + encodeURIComponent(menu.name);
@@ -873,7 +882,7 @@
       var exists = allMenus().some(function (m) { return m.name === name; });
       if (exists) { dup.push(name); return; }
       S.customSeq++;
-      S.custom.push({ id: "custom_" + S.customSeq, name: name, quote: "직접 고른 메뉴는 못 참죠. 오늘 저녁은 " + name + "!", img: null, isCustom: true });
+      S.custom.push({ id: "custom_" + S.customSeq, name: name, quote: "직접 고른 메뉴는 못 참죠. " + mealToday() + name + "!", img: null, isCustom: true });
       added.push(name);
     });
     if (!added.length) {
@@ -998,7 +1007,7 @@
       objectType: "feed",
       content: {
         title: title,
-        description: menu.quote + " 아무거나 말고, 직접 돌려 보세요!",
+        description: menuQuote(menu) + " 아무거나 말고, 직접 돌려 보세요!",
         imageUrl: KAKAO_IMAGE,
         imageWidth: 800,
         imageHeight: 800,
@@ -1230,7 +1239,8 @@
     }
     if (tagline) tagline.textContent = MEAL_TAGLINE[S.meal] || MEAL_TAGLINE.dinner;
     document.body.dataset.meal = S.meal;
-    if (voteTitleInput) voteTitleInput.placeholder = S.meal === "lunch" ? "오늘 점심 투표" : "오늘 저녁 투표";
+    if (voteTitleInput) voteTitleInput.placeholder = mealVoteTitle();
+    if (voteTitleHint) voteTitleHint.textContent = "(선택 · 비워 두면 ‘" + mealVoteTitle() + "’)";
   }
   function setMeal(meal, manual) {
     if (meal !== "lunch" && meal !== "dinner" && meal !== "all") meal = "dinner";
@@ -1483,7 +1493,7 @@
   function renderRoom() {
     var r = vote.room; if (!r) return;
     vrCode.textContent = r.code || vote.code || "------";
-    vrTitle.textContent = r.title || "오늘 저녁 투표";
+    vrTitle.textContent = r.title || mealVoteTitle();
     var days = 7;
     try { days = Math.max(0, Math.ceil((new Date(r.expires_at).getTime() - Date.now()) / 86400000)); } catch (e) { /* 기본 7일 */ }
     vrMeta.textContent = "투표자 " + (r.total_voters || 0) + "명 · 총 " + (r.total_votes || 0) + "표 · " + (days > 0 ? days + "일 뒤 자동 마감" : "곧 자동 마감");
@@ -1634,7 +1644,7 @@
   function createVoteRoom() {
     if (voteSel.length < VOTE_MIN_PICK) { toast("후보를 " + VOTE_MIN_PICK + "개 이상 골라 주세요."); return; }
     if (vote.busy) return;
-    var title = ((voteTitleInput && voteTitleInput.value) || "").trim().slice(0, 40) || (S.meal === "lunch" ? "오늘 점심 투표" : "오늘 저녁 투표");
+    var title = ((voteTitleInput && voteTitleInput.value) || "").trim().slice(0, 40) || mealVoteTitle();
     var candidates = voteSel.map(function (c) { return { id: c.id, name: c.name, is_custom: !!c.is_custom }; });
     vote.busy = true;
     if (btnVoteCreate) { btnVoteCreate.disabled = true; btnVoteCreate.classList.add("is-loading"); }
@@ -1688,7 +1698,7 @@
     var url = voteLink();
     var link = { mobileWebUrl: url, webUrl: url };
     var names = r.candidates.map(function (c) { return c.name; }).join(" · ");
-    var mealWord = S.meal === "lunch" ? "점심" : "저녁";
+    var mealWord = mealNoun();
     return {
       objectType: "feed",
       content: {
