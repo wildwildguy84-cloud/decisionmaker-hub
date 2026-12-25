@@ -25,26 +25,26 @@
 <meta name="twitter:image" content="https://decisionmaker.kr/jelly/assets/jelly-og.jpg">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/jelly-icon-192.png">
 <!-- 3D 스프라이트 preload (128x128 WebP) -->
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/jelly-blue.webp?v=20261225-v093">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/jelly-red.webp?v=20261225-v093">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-shark.webp?v=20261225-v093">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-missile.webp?v=20261225-v093">
-<link rel="preload" as="image" type="image/webp" href="assets/item-bomb.webp?v=20261225-v093">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-valkyrie.webp?v=20261225-v093">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-king.webp?v=20261225-v093">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-lightning.webp?v=20261225-v093">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-shark.webp?v=20261225-v093">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-bomber.webp?v=20261225-v093">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-final-king.webp?v=20261225-v093">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/jelly-blue.webp?v=20261225-v10">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/jelly-red.webp?v=20261225-v10">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-shark.webp?v=20261225-v10">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-missile.webp?v=20261225-v10">
+<link rel="preload" as="image" type="image/webp" href="assets/item-bomb.webp?v=20261225-v10">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-valkyrie.webp?v=20261225-v10">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-king.webp?v=20261225-v10">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-lightning.webp?v=20261225-v10">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-shark.webp?v=20261225-v10">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-bomber.webp?v=20261225-v10">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-final-king.webp?v=20261225-v10">
 <!-- 테마 기믹 스프라이트 (얼음 2단계 · 모래구덩이 · 용암) -->
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/ice-intact.webp?v=20261225-v093">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/ice-cracked.webp?v=20261225-v093">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/sandpit.webp?v=20261225-v093">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/fire-lava.webp?v=20261225-v093">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/ice-intact.webp?v=20261225-v10">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/ice-cracked.webp?v=20261225-v10">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/sandpit.webp?v=20261225-v10">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/fire-lava.webp?v=20261225-v10">
 <!-- v0.9.1 뒤집기 게이지 3D 에셋 preload (panel-gold · gauge-track · gauge-fill) -->
-<link rel="preload" as="image" type="image/webp" href="assets/ui/panel-gold.webp?v=20261225-v093">
-<link rel="preload" as="image" type="image/webp" href="assets/ui/gauge-track.webp?v=20261225-v093">
-<link rel="preload" as="image" type="image/webp" href="assets/ui/gauge-fill.webp?v=20261225-v093">
+<link rel="preload" as="image" type="image/webp" href="assets/ui/panel-gold.webp?v=20261225-v10">
+<link rel="preload" as="image" type="image/webp" href="assets/ui/gauge-track.webp?v=20261225-v10">
+<link rel="preload" as="image" type="image/webp" href="assets/ui/gauge-fill.webp?v=20261225-v10">
 <!-- GA4 · Clarity (?notrack · dm_track_off 이면 전송하지 않음) -->
 <script>
   (function () {
@@ -1117,122 +1117,6 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .res-stars span:nth-child(3){animation-delay:.24s}
 @keyframes starPop{0%{transform:scale(0) rotate(-40deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
 
-/* ── title main screen (premium hero) ─────────────────── */
-.brand{cursor:pointer}
-@font-face{font-family:"TS Logo";src:url(data:font/woff2;base64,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) format("woff2");font-weight:400;font-style:normal;font-display:block}
-@font-face{font-family:"TS UI";src:url(data:font/woff2;base64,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) format("woff2");font-weight:800;font-style:normal;font-display:block}
-.title-screen{
-  position:fixed;inset:0;z-index:48;overflow:hidden;
-  background:
-    radial-gradient(80% 50% at 50% 0%, #2B3C74 0%, rgba(43,60,116,0) 68%),
-    radial-gradient(90% 50% at 50% 100%, #1C1148 0%, rgba(28,17,72,0) 72%),
-    linear-gradient(180deg,#181E42 0%,#15143A 46%,#0E0A28 100%);
-  animation:titleFade .32s ease both;
-}
-.title-screen[hidden]{display:none!important}
-@keyframes titleFade{0%{opacity:0}100%{opacity:1}}
-.ts-stage{position:absolute;left:50%;top:0;bottom:0;transform:translateX(-50%);width:min(100%,480px);overflow:hidden;display:flex;flex-direction:column}
-.ts-stage::before{content:"";position:absolute;left:0;right:0;top:38%;bottom:-12%;pointer-events:none;
-  background:
-    radial-gradient(44% 46% at 22% 58%, rgba(58,176,255,.34) 0%, rgba(58,176,255,0) 72%),
-    radial-gradient(44% 46% at 80% 64%, rgba(255,84,104,.30) 0%, rgba(255,84,104,0) 72%)}
-.ts-hero{position:absolute;left:0;right:0;top:0;height:61%;pointer-events:none}
-.ts-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block;transform:scale(1.045);
-  filter:url(#tsSharpen) saturate(1.2) contrast(1.05) brightness(1.02);
-  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 46%,rgba(0,0,0,.8) 64%,rgba(0,0,0,.36) 82%,rgba(0,0,0,0) 98%);
-  mask-image:linear-gradient(180deg,#000 0%,#000 46%,rgba(0,0,0,.8) 64%,rgba(0,0,0,.36) 82%,rgba(0,0,0,0) 98%);
-  -webkit-user-drag:none;animation:tsHeroIn 1.4s cubic-bezier(.2,.7,.2,1) both}
-@keyframes tsHeroIn{0%{transform:scale(1.12);opacity:.4}100%{transform:scale(1.045);opacity:1}}
-.ts-hero::after{content:"";position:absolute;inset:0;
-  background:
-    linear-gradient(180deg, rgba(18,16,52,.42) 0%, rgba(18,16,52,0) 20%),
-    radial-gradient(96% 80% at 50% 40%, rgba(12,8,36,0) 50%, rgba(14,10,40,.6) 100%);
-  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 56%,rgba(0,0,0,0) 97%);
-  mask-image:linear-gradient(180deg,#000 0%,#000 56%,rgba(0,0,0,0) 97%)}
-.ts-content{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
-  padding:calc(env(safe-area-inset-top) + 10px) 20px calc(env(safe-area-inset-bottom) + 22px)}
-.ts-kicker{display:inline-flex;align-items:center;gap:10px;margin:0 0 4px;padding-left:.42em;
-  font-family:"TS UI",Pretendard,system-ui,sans-serif;font-weight:800;font-size:11px;line-height:1;letter-spacing:.42em;
-  color:rgba(206,228,255,.92);text-shadow:0 1px 8px rgba(6,6,36,.75)}
-.ts-kicker::before,.ts-kicker::after{content:"";width:24px;height:1.5px;border-radius:2px;flex:0 0 auto;
-  background:linear-gradient(90deg,rgba(120,200,255,0) 0%,rgba(150,215,255,.85) 100%)}
-.ts-kicker::after{background:linear-gradient(90deg,rgba(255,150,170,.85) 0%,rgba(255,150,170,0) 100%)}
-.ts-logo{margin:0;width:min(88vw,348px);line-height:0;
-  filter:drop-shadow(0 14px 22px rgba(4,4,26,.55)) drop-shadow(0 3px 4px rgba(4,4,26,.35));
-  animation:tsLogoIn .6s cubic-bezier(.2,1.3,.35,1) both .05s}
-@keyframes tsLogoIn{0%{transform:scale(.9) translateY(8px);opacity:0}100%{transform:none;opacity:1}}
-.ts-logo svg{display:block;width:100%;height:auto;overflow:visible}
-.ts-spark{animation:tsSpark 2.8s ease-in-out infinite}
-.ts-spark.s2{animation-delay:1.2s}
-@keyframes tsSpark{0%,100%{opacity:.35;transform:scale(.72) rotate(0deg)}50%{opacity:1;transform:scale(1) rotate(18deg)}}
-.ts-actions{width:100%;max-width:362px;margin-top:clamp(14px,2.4vh,22px);display:flex;flex-direction:column;gap:13px;
-  animation:tsBtnIn .55s cubic-bezier(.2,1.2,.35,1) both .16s}
-@keyframes tsBtnIn{0%{transform:translateY(16px);opacity:0}100%{transform:none;opacity:1}}
-.ts-btn{position:relative;isolation:isolate;width:100%;border:0;border-radius:22px;padding:0 13px 0 11px;cursor:pointer;overflow:hidden;
-  display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:11px;text-align:left;
-  font-family:"TS UI",Pretendard,system-ui,sans-serif;font-weight:800;letter-spacing:-.025em;
-  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;
-  transition:transform .13s cubic-bezier(.2,.9,.3,1.3),box-shadow .13s ease,filter .13s ease}
-.ts-btn::before{content:"";position:absolute;left:5px;right:5px;top:2px;height:48%;border-radius:19px 19px 50% 50%/19px 19px 100% 100%;
-  background:linear-gradient(180deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.06) 55%,rgba(255,255,255,0) 100%);pointer-events:none;z-index:0}
-.ts-btn > *{position:relative;z-index:1;min-width:0}
-.ts-btn .ts-label{font-size:23px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ts-ico{width:46px;height:46px;border-radius:15px;display:grid;place-items:center}
-.ts-ico svg{width:24px;height:24px;display:block}
-.ts-badge{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 12px;border-radius:999px;line-height:1;white-space:nowrap}
-.ts-btn.stage{height:66px;color:#401404;
-  background:linear-gradient(180deg,#FFE873 0%,#FFC64B 26%,#FFA137 52%,#FF7A31 78%,#FF5637 100%);
-  box-shadow:
-    inset 0 1.5px 0 rgba(255,255,255,.85),
-    inset 0 0 0 1px rgba(255,255,255,.2),
-    inset 0 -3px 0 rgba(160,36,8,.28),
-    0 5px 0 #A32B13,
-    0 16px 28px -10px rgba(255,96,40,.6),
-    0 6px 12px rgba(4,4,24,.35);
-  text-shadow:0 1px 0 rgba(255,255,255,.3)}
-.ts-btn.stage::before{background:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.12) 58%,rgba(255,255,255,0) 100%)}
-.ts-btn.stage .ts-ico{background:linear-gradient(180deg,#FFFFFF 0%,#FFF0CE 100%);color:#FF5F25;
-  box-shadow:inset 0 -2.5px 0 rgba(255,164,84,.5),inset 0 1px 0 #FFFFFF,0 3px 8px rgba(118,32,0,.3)}
-.ts-btn.stage .ts-ico svg{width:26px;height:26px;margin-left:2px;filter:drop-shadow(0 1px 0 rgba(255,255,255,.6))}
-.ts-btn.stage .ts-badge{background:linear-gradient(180deg,#FFFFFF 0%,#FFF2DC 100%);color:#CF420E;
-  box-shadow:inset 0 -1.5px 0 rgba(255,168,88,.45),0 2px 6px rgba(118,32,0,.3);font-size:12.5px;letter-spacing:.03em}
-.ts-btn.vs{height:62px;color:#FFFFFF;text-shadow:0 1px 2px rgba(6,6,30,.6);
-  background:linear-gradient(180deg,rgba(104,112,206,.5) 0%,rgba(56,48,132,.56) 46%,rgba(32,24,90,.7) 100%);
-  -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
-  box-shadow:
-    inset 0 0 0 1.5px rgba(255,255,255,.2),
-    inset 0 1.5px 0 rgba(255,255,255,.4),
-    inset 0 -12px 20px -12px rgba(132,108,255,.5),
-    0 4px 0 rgba(8,5,34,.62),
-    0 16px 26px -12px rgba(0,0,0,.75)}
-.ts-btn.vs::before{background:linear-gradient(180deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.03) 58%,rgba(255,255,255,0) 100%)}
-.ts-btn.vs .ts-label{font-size:22px}
-.ts-btn.vs .ts-ico{background:linear-gradient(180deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.05) 100%);color:#FFFFFF;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.32)}
-.ts-btn.vs .ts-ico svg{width:26px;height:26px;filter:drop-shadow(0 1px 2px rgba(6,6,30,.6))}
-.ts-btn.vs .ts-badge{font-family:"TS Logo","TS UI",sans-serif;font-weight:400;font-size:16px;letter-spacing:.03em;padding:0 13px;
-  background:linear-gradient(180deg,#FF9A6C 0%,#FF4E78 100%);color:#FFFFFF;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(160,16,70,.3),0 3px 10px rgba(255,72,120,.5);
-  text-shadow:0 1.5px 0 rgba(150,10,56,.5)}
-.ts-btn:active{transform:translateY(4px) scale(.985)}
-.ts-btn.stage:active{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 0 0 1px rgba(255,255,255,.2),inset 0 -1px 0 rgba(160,36,8,.24),0 1px 0 #A32B13,0 8px 16px -8px rgba(255,96,40,.55)}
-.ts-btn.vs:active{transform:translateY(3px) scale(.985);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22),inset 0 1.5px 0 rgba(255,255,255,.32),0 1px 0 rgba(8,5,34,.62),0 8px 16px -10px rgba(0,0,0,.7)}
-@media (hover:hover){.ts-btn:hover{filter:brightness(1.06)}}
-.ts-btn:focus-visible{outline:3px solid #8FD3FF;outline-offset:3px}
-@media (min-width:560px){
-  .ts-stage{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38px,#000 calc(100% - 38px),transparent 100%);
-    mask-image:linear-gradient(90deg,transparent 0,#000 38px,#000 calc(100% - 38px),transparent 100%)}
-}
-@media (max-height:720px){
-  .ts-hero{height:57%}
-  .ts-logo{width:min(76vw,300px)}
-  .ts-actions{margin-top:12px;gap:10px}
-  .ts-btn.stage{height:60px}
-  .ts-btn.vs{height:56px}
-  .ts-btn .ts-label{font-size:21px}
-  .ts-btn.vs .ts-label{font-size:20px}
-  .ts-content{padding-bottom:calc(env(safe-area-inset-bottom) + 16px)}
-}
 /* ── board result banner (shown before summary sheet) ── */
 .result-banner{position:absolute;inset:0;z-index:42;display:flex;align-items:center;justify-content:center;
   pointer-events:none;overflow:hidden}
@@ -1277,7 +1161,7 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 }
 @keyframes rbCardOut{to{transform:scale(.92) translateY(-7px) rotate(-1.3deg);opacity:0}}
 @media (prefers-reduced-motion: reduce){
-  .title-screen,.ts-logo,.ts-hero img,.ts-actions,.ts-spark,.result-banner .rb-card,.result-banner .rb-stars span,.rb-confetti,.rb-spark{animation:none}
+  .result-banner .rb-card,.result-banner .rb-stars span,.rb-confetti,.rb-spark{animation:none}
   .result-banner .rb-card{opacity:1;transform:rotate(-1.3deg)}
   .rb-confetti{display:none}
 }
@@ -1293,29 +1177,6 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 }
 [hidden]{display:none!important}
 /* ── 🎓 3-step tutorial ─────────────────────────── */
-.ts-tut{width:100%;max-width:362px;margin-top:10px;display:flex;align-items:center;gap:8px;
-  animation:tsBtnIn .55s cubic-bezier(.2,1.2,.35,1) both .24s}
-.ts-tut[hidden]{display:none!important}
-.ts-tut-btn{flex:1;height:46px;border:0;border-radius:16px;padding:0 12px;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;gap:6px;
-  font-family:"TS UI",Pretendard,system-ui,sans-serif;font-weight:800;font-size:15.5px;letter-spacing:-.02em;
-  color:#EAF6FF;background:linear-gradient(180deg,rgba(120,190,255,.30) 0%,rgba(40,50,130,.42) 100%);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  box-shadow:inset 0 0 0 1.5px rgba(143,211,255,.6),inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 rgba(8,5,34,.55),0 10px 18px -10px rgba(0,0,0,.7);
-  text-shadow:0 1px 2px rgba(6,6,30,.6);-webkit-tap-highlight-color:transparent}
-.ts-tut-btn .tt-ico{font-size:17px;line-height:1}
-.ts-tut-btn:active{transform:translateY(2px);box-shadow:inset 0 0 0 1.5px rgba(143,211,255,.6),0 1px 0 rgba(8,5,34,.55)}
-.ts-tut-skip{flex:0 0 auto;height:46px;padding:0 13px;border:0;border-radius:16px;cursor:pointer;
-  font-family:"TS UI",Pretendard,system-ui,sans-serif;font-weight:800;font-size:12.5px;letter-spacing:-.01em;
-  color:rgba(214,230,255,.86);background:rgba(10,8,36,.42);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);-webkit-tap-highlight-color:transparent}
-.ts-tut-skip:active{transform:translateY(2px)}
-@media (max-height:720px){
-  .ts-tut{margin-top:8px}
-  .ts-tut-btn,.ts-tut-skip{height:44px}
-  .ts-tut-btn{font-size:14.5px}
-}
-
 .tutbar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:6px;
   height:32px;padding:0 4px 0 8px;border-radius:12px;
   background:linear-gradient(90deg,#3B1259 0%,#5B27A8 58%,#B4460A 100%);
@@ -1377,22 +1238,6 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 @keyframes tcConf{0%{transform:translate(-50%,-50%) scale(.3) rotate(0);opacity:0}10%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(var(--rot));opacity:0}}
 
 /* ── 🌐 online PvP ─────────────────────────── */
-.ts-btn.online{height:46px;color:#EAFFF8;text-shadow:0 1px 2px rgba(4,20,26,.55);
-  background:linear-gradient(180deg,rgba(60,196,190,.42) 0%,rgba(22,104,150,.56) 52%,rgba(12,44,96,.72) 100%);
-  -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
-  box-shadow:inset 0 0 0 1.5px rgba(170,255,240,.28),inset 0 1.5px 0 rgba(255,255,255,.38),0 4px 0 rgba(6,20,44,.62),0 12px 22px -12px rgba(0,0,0,.7)}
-.ts-btn.online::before{background:linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.04) 58%,rgba(255,255,255,0) 100%)}
-.ts-btn.online .ts-label{font-size:18px;letter-spacing:-.02em}
-.ts-btn.online .ts-ico{width:36px;height:36px;border-radius:12px;margin-left:5px;
-  background:linear-gradient(180deg,rgba(255,255,255,.24) 0%,rgba(255,255,255,.06) 100%);color:#FFFFFF;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1px 0 rgba(255,255,255,.32)}
-.ts-btn.online .ts-ico svg{width:22px;height:22px;filter:drop-shadow(0 1px 2px rgba(2,16,26,.55))}
-.ts-btn.online .ts-badge{font-family:"TS UI",Pretendard,system-ui,sans-serif;font-weight:800;font-size:12.5px;letter-spacing:.02em;height:24px;padding:0 10px;
-  background:linear-gradient(180deg,#5FE7D2 0%,#23B3A0 100%);color:#03322C;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(6,88,78,.3),0 3px 8px rgba(16,160,150,.5)}
-.ts-btn.online:active{transform:translateY(3px) scale(.985);box-shadow:inset 0 0 0 1.5px rgba(170,255,240,.24),0 1px 0 rgba(6,20,44,.62)}
-@media (max-height:720px){.ts-btn.online{height:42px}.ts-btn.online .ts-label{font-size:16.5px}}
-
 .stagebar .sbtn.pvp-open{background:linear-gradient(180deg,#7CE9DC,#22AE9C);color:#043B34;box-shadow:0 2px 0 #147C70,inset 0 1px 0 rgba(255,255,255,.5)}
 .stagebar .sbtn.pvp-open:active{box-shadow:0 1px 0 #147C70}
 
@@ -1842,6 +1687,7 @@ header{height:32px;align-items:center;gap:6px;justify-content:space-between}
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
+   v1.0 (2026-12-25) — BELL BANG!풍 깔끔 로비 + 슬림 인게임 탑바 + 차례 강조 + 팝 피드백 + 😄 이모지 + 2인 대결
    v0.9.3 (2026-12-25) — 보드의 +2/+3 숫자 미리보기 제거: 착수 가능 칸은 깔끔한 + 만, 황금 젤리 원형 숫자 배지 없음(점선 테두리만)
    v0.9.2 (2026-12-25) — 어머님도 쉽게(난이도 하향) + 글자 0줄 직관 UX (v0.9.1 레이아웃 그대로)
    · baby AI 대폭 하향·1~15턴 +2 · + 칸에 +2/+3 미리보기(점 제거) · 👆 추천 칸 힌트 · 스코어 바 나/미니 젤리 · 🔒
@@ -1897,7 +1743,7 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
 #app[data-theme] .gauge{background:rgba(25,22,40,.09)}
 
 /* 3) 상태 배너 — 평상시엔 없음. 특수 이벤트(AI 턴·발사·테마·차단·PvP)만 얇게 떠오름 */
-.banner{position:absolute;z-index:36;top:calc(env(safe-area-inset-top) + 70px);left:50%;
+.banner{position:absolute;z-index:36;top:calc(env(safe-area-inset-top) + 78px);left:50%;
   transform:translateX(-50%) translateY(-4px);display:flex;align-items:center;gap:6px;
   height:26px;min-height:0;max-width:calc(100% - 28px);padding:0 12px;border-radius:99px;
   background:rgba(255,255,255,.95);box-shadow:0 6px 18px -8px rgba(25,15,50,.32),0 0 0 1px rgba(25,22,40,.06);
@@ -1923,7 +1769,7 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
 .flipgauge{
   height:38px;padding:0 12px 0 11px;gap:7px;border-radius:19px;
   background:transparent;border:0 solid transparent;
-  border-image:url(assets/ui/panel-gold.webp?v=20261225-v093) 38 fill / 17px 24px / 0 stretch;
+  border-image:url(assets/ui/panel-gold.webp?v=20261225-v10) 38 fill / 17px 24px / 0 stretch;
   box-shadow:0 6px 13px -8px rgba(140,80,0,.62);
 }
 .flipgauge.near{box-shadow:0 0 0 2px #FFB020,0 0 18px -2px rgba(255,166,30,.85),0 6px 13px -8px rgba(140,80,0,.62)}
@@ -1935,13 +1781,13 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
 .flipgauge .fg-bar{
   flex:1;min-width:0;height:20px;padding:4px 14px;border-radius:0;overflow:visible;
   background:transparent;border:0 solid transparent;
-  border-image:url(assets/ui/gauge-track.webp?v=20261225-v093) 22 fill / 10px 14px / 0 stretch;
+  border-image:url(assets/ui/gauge-track.webp?v=20261225-v10) 22 fill / 10px 14px / 0 stretch;
   box-shadow:none;
 }
 .flipgauge .fg-bar::after{content:"";position:absolute;inset:4px 14px;border-radius:99px;pointer-events:none;
   background:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0 calc(20% - 1.5px),rgba(92,64,20,.36) calc(20% - 1.5px) calc(20% - .5px),rgba(255,255,255,.45) calc(20% - .5px) 20%)}
 .flipgauge .fg-bar i{display:block;height:100%;width:0;border-radius:99px;position:relative;transition:width .36s cubic-bezier(.2,.9,.3,1);
-  background:url(assets/ui/gauge-fill.webp?v=20261225-v093) 0 0/100% 100% no-repeat,
+  background:url(assets/ui/gauge-fill.webp?v=20261225-v10) 0 0/100% 100% no-repeat,
              linear-gradient(90deg,#FFE066 0%,#FFB020 52%,#FF5C7A 100%);
   box-shadow:0 0 8px rgba(255,170,40,.6)}
 .flipgauge .fg-bar i::after{content:"";position:absolute;inset:0;border-radius:inherit;
@@ -2112,44 +1958,193 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
   .flipgauge .fg-gift{width:28px;height:28px;font-size:16px}
   .flipgauge .fg-num{font-size:17px;min-width:34px}
 }
+
+/* ═════════════════════════════════════════════════════════════════════════════
+   v1.0 (2026-12-25) — 깔끔한 BELL BANG!풍 로비 · 슬림 인게임 탑바 · 차례 강조 · 팝 피드백 · 😄 이모지 · 2인 대결
+   ═════════════════════════════════════════════════════════════════════════════ */
+
+/* 1) 로비 — 밝고 깔끔 · 타이틀 + 한 줄 규칙 + 노란 CTA + 흰 2×2 모드 카드 + 하단 유틸 */
+.title-screen{
+  position:fixed;inset:0;z-index:48;overflow:hidden;
+  background:
+    radial-gradient(72% 42% at 50% -8%, #FFE9C2 0%, rgba(255,233,194,0) 64%),
+    radial-gradient(58% 36% at 106% 14%, #D9EBFF 0%, rgba(217,235,255,0) 66%),
+    radial-gradient(64% 38% at -8% 38%, #FFE1EB 0%, rgba(255,225,235,0) 66%),
+    linear-gradient(180deg,#FCFAF5 0%,#F3F0F8 100%);
+  animation:titleFade .28s ease both;
+}
+.title-screen[hidden]{display:none!important}
+.lobby{position:absolute;left:50%;top:0;bottom:0;transform:translateX(-50%);width:min(100%,470px);
+  display:flex;flex-direction:column;align-items:stretch;
+  padding:calc(env(safe-area-inset-top) + 12px) 18px calc(env(safe-area-inset-bottom) + 12px)}
+.lobby-hero{position:relative;flex:0 0 auto;height:clamp(150px,34vh,296px);border-radius:28px;overflow:hidden;background:#2B2340;
+  box-shadow:0 16px 34px -18px rgba(50,32,96,.5),0 0 0 3px rgba(255,255,255,.9);margin-top:clamp(0px,2.6vh,26px)}
+.lobby-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block;-webkit-user-drag:none}
+.lobby-hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(18,14,46,.06) 0%,rgba(18,14,46,0) 44%,rgba(18,14,46,.58) 100%)}
+.lobby-head{position:absolute;left:16px;right:16px;bottom:13px;z-index:2;display:flex;flex-direction:column;gap:5px}
+.lobby-logo{margin:0;font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:40px;line-height:1;letter-spacing:-1.4px;
+  text-shadow:0 2px 0 rgba(26,16,64,.32),0 8px 18px rgba(16,10,46,.55)}
+.lobby-logo .l1{color:#9BDCFF}
+.lobby-logo .l2{color:#FFB58C}
+.lobby-rule{margin:0;font-size:12.5px;font-weight:800;line-height:1.25;color:#FFFFFF;letter-spacing:-.2px;
+  text-shadow:0 1px 2px rgba(12,8,36,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lobby-cta{flex:0 0 auto;margin-top:14px;height:62px;border:0;border-radius:22px;cursor:pointer;
+  font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:24px;letter-spacing:-.4px;color:#4A2400;
+  background:linear-gradient(180deg,#FFE56B 0%,#FFC33D 32%,#FF9826 68%,#FF7A1A 100%);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.8),inset 0 -3px 0 rgba(164,70,0,.22),0 5px 0 #C26A0C,0 16px 28px -10px rgba(255,130,30,.55);
+  text-shadow:0 1px 0 rgba(255,255,255,.45);-webkit-tap-highlight-color:transparent;
+  transition:transform .1s ease,box-shadow .1s ease}
+.lobby-cta:active{transform:translateY(4px);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(164,70,0,.2),0 1px 0 #C26A0C,0 8px 16px -8px rgba(255,130,30,.5)}
+.lobby-cta:focus-visible,.lcard:focus-visible,.lutil:focus-visible,.lobby-privacy:focus-visible{outline:3px solid #2F7DF6;outline-offset:2px}
+.lobby-grid{flex:0 0 auto;margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lcard{position:relative;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;
+  padding:14px 14px 13px;border:0;border-radius:20px;cursor:pointer;font-family:inherit;color:#232030;
+  background:#FFFFFF;box-shadow:0 1px 0 rgba(255,255,255,.9),0 2px 0 #E7E1D5,0 12px 22px -16px rgba(40,28,70,.42);
+  -webkit-tap-highlight-color:transparent;transition:transform .1s ease,box-shadow .1s ease}
+.lcard:active{transform:scale(.97);box-shadow:0 1px 0 #E7E1D5,0 5px 12px -10px rgba(40,28,70,.4)}
+.lcard-ico{flex:0 0 auto;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;line-height:1;margin-bottom:8px}
+.lcard-ico.i1{background:#FFE7D6}
+.lcard-ico.i2{background:#DCE8FF}
+.lcard-ico.i3{background:#D9F4E4}
+.lcard-ico.i4{background:#FFF0BE}
+.lcard-t{font-size:17px;font-weight:800;line-height:1.15;letter-spacing:-.35px}
+.lcard-s{font-size:12px;font-weight:700;line-height:1.25;color:#8B8796;letter-spacing:-.15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.lobby-util{flex:0 0 auto;margin-top:auto;padding-top:14px;display:flex;align-items:center;justify-content:center;gap:8px}
+.lutil{height:34px;padding:0 6px;border:0;border-radius:10px;background:transparent;cursor:pointer;font-family:inherit;
+  font-size:12.5px;font-weight:800;letter-spacing:-.2px;color:#6B6779;-webkit-tap-highlight-color:transparent}
+.lutil:active{background:rgba(25,22,40,.06)}
+.lutil.tut{color:#2F7DF6}
+.lutil-sep{color:#CFCADB;font-size:11px}
+.lobby-privacy{flex:0 0 auto;align-self:center;margin-top:2px;padding:6px 8px;font-size:11px;font-weight:700;color:#A6A2B2;text-decoration:none;letter-spacing:-.1px}
+.lobby-privacy:active{color:#6B6779}
+@media (max-height:700px){
+  .lobby-hero{height:150px}
+  .lobby-cta{height:54px;font-size:21px;margin-top:10px}
+  .lobby-grid{margin-top:8px;gap:8px}
+  .lcard{padding:10px;border-radius:17px}
+  .lcard-ico{width:36px;height:36px;font-size:19px;border-radius:11px;margin-bottom:4px}
+  .lcard-t{font-size:15px}
+  .lobby-util{padding-top:8px}
+}
+@media (prefers-reduced-motion: reduce){
+  .lobby-cta,.lcard{transition:none}
+}
+
+/* 2) 슬림 인게임 탑바 — < 메뉴 · 스테이지/모드·턴 알약 · 🔊 (한 줄) */
+header{height:34px;align-items:center;gap:6px;justify-content:space-between}
+.menu-btn{flex:0 0 auto;height:30px;padding:0 11px;border:0;border-radius:99px;cursor:pointer;
+  background:rgba(255,255,255,.78);box-shadow:0 0 0 1px rgba(25,22,40,.06),0 1px 3px rgba(25,20,45,.08);
+  color:#2E2B3A;font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.2px;line-height:1;
+  display:inline-flex;align-items:center;gap:4px;-webkit-tap-highlight-color:transparent}
+.menu-btn .mb-arr{font-size:14px;font-weight:700;color:#8A8698;position:relative;top:-.5px}
+.menu-btn:active{transform:scale(.95);background:#fff}
+.topmid{flex:1 1 auto;min-width:0;display:flex;justify-content:center;align-items:center;overflow:hidden}
+.topmid .stagebar{flex:0 1 auto;min-width:0;max-width:100%;display:flex;align-items:center;gap:2px;height:30px;padding:0 11px;border-radius:99px;
+  background:rgba(255,255,255,.78);box-shadow:0 0 0 1px rgba(25,22,40,.06),0 1px 3px rgba(25,20,45,.08);overflow:hidden}
+.topmid .stagebar .sinfo{flex:0 1 auto;min-width:0;padding:0;font-size:12.5px;font-weight:800;color:#262331;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.topmid .stagebar .sturn{flex:0 0 auto;padding:0;font-size:12px;font-weight:800;color:#7B7888;letter-spacing:-.1px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.topmid .stagebar .sturn.low{background:none;box-shadow:none;color:#E02355;animation:none}
+.topmid .stagebar .sbtn{flex:0 0 auto;height:22px;padding:0 3px;border-radius:6px;background:transparent;box-shadow:none;color:#9A96A6;font-size:10px;line-height:1}
+.topmid .stagebar .sbtn:active{background:rgba(25,22,40,.07)}
+header .ico{width:32px;height:32px;border-radius:99px;background:rgba(255,255,255,.78);box-shadow:0 0 0 1px rgba(25,22,40,.06),0 1px 3px rgba(25,20,45,.08)}
+header .ico:active{transform:scale(.94);background:#fff;box-shadow:0 0 0 1px rgba(25,22,40,.06)}
+
+/* 3) 차례 강조 — 활성 쪽 글로우 테두리 + [내 차례] 알약 · ● 나 / ● {봇} */
+.hudrow{height:30px;gap:6px}
+.hudrow .score{flex:1 1 auto;min-width:0;height:30px;gap:6px}
+.hudrow .score .side{position:relative;gap:3px;padding:3px 5px;border-radius:99px;transition:background .2s ease,box-shadow .2s ease}
+.hudrow .score .side.me{margin-left:-5px}
+.hudrow .score .side.ai{margin-right:-5px}
+.hudrow .score .side.on{background:rgba(47,125,246,.10);box-shadow:0 0 0 2px rgba(47,125,246,.88),0 0 14px rgba(47,125,246,.55);animation:turnGlowMe 1.25s ease-in-out infinite}
+.hudrow .score .side.ai.on{background:rgba(240,67,106,.10);box-shadow:0 0 0 2px rgba(240,67,106,.88),0 0 14px rgba(240,67,106,.5);animation:turnGlowAi 1.25s ease-in-out infinite}
+@keyframes turnGlowMe{0%,100%{box-shadow:0 0 0 2px rgba(47,125,246,.88),0 0 10px rgba(47,125,246,.40)}50%{box-shadow:0 0 0 2.5px rgba(47,125,246,1),0 0 18px rgba(47,125,246,.78)}}
+@keyframes turnGlowAi{0%,100%{box-shadow:0 0 0 2px rgba(240,67,106,.88),0 0 10px rgba(240,67,106,.40)}50%{box-shadow:0 0 0 2.5px rgba(240,67,106,1),0 0 18px rgba(240,67,106,.78)}}
+.hudrow .score .side .sme.me{background:#2F7DF6;color:#FFFFFF}
+.hudrow .score .side .sme.ai{background:#F0436A;color:#FFFFFF;display:inline-flex;align-items:center;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hudrow .score .side .turnpill{display:none;flex:0 0 auto;align-items:center;height:18px;max-width:92px;padding:0 6px;border-radius:99px;
+  font-size:10px;font-weight:800;line-height:1;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  color:#FFFFFF;background:#2F7DF6;box-shadow:0 1px 0 rgba(20,50,120,.35)}
+.hudrow .score .side.ai .turnpill{background:#F0436A;box-shadow:0 1px 0 rgba(130,20,50,.3)}
+.hudrow .score .side.on .turnpill{display:inline-flex}
+
+/* 4) 마이크로 피드백 — 짧은 팝 단어(콤보!/싹쓸이!/빵!) + 한 줄 토스트는 .combo(기존 위치/페이드 그대로)가 담당 */
+.combo b{font-size:calc(var(--cs)*.74)}
+.combo span{background:rgba(30,26,44,.90);color:#FFFFFF;box-shadow:0 6px 14px -6px rgba(20,10,40,.5);font-size:calc(var(--cs)*.27);padding:3px 9px 2px}
+
+/* 5) 😄 이모지 리액션 — 오른쪽 아래 플로팅 버튼 + 미니 피커 + 말풍선 */
+.emoji-fab{position:absolute;right:3px;bottom:calc(env(safe-area-inset-bottom) + 118px);z-index:34;width:34px;height:34px;padding:0;border:0;border-radius:50%;cursor:pointer;
+  display:grid;place-items:center;font-size:19px;line-height:1;
+  background:rgba(255,255,255,.94);box-shadow:0 0 0 1px rgba(25,22,40,.08),0 6px 14px -6px rgba(20,10,40,.35);
+  -webkit-tap-highlight-color:transparent}
+.emoji-fab:active{transform:scale(.92)}
+.emoji-fab[aria-expanded="true"]{box-shadow:0 0 0 2px #2F7DF6,0 6px 14px -6px rgba(20,10,40,.35)}
+.emoji-pick{position:absolute;right:41px;bottom:calc(env(safe-area-inset-bottom) + 120px);z-index:35;display:flex;gap:2px;padding:3px;border-radius:99px;
+  background:rgba(255,255,255,.97);box-shadow:0 0 0 1px rgba(25,22,40,.08),0 8px 20px -8px rgba(20,10,40,.4);animation:emojiPickIn .16s ease both}
+.emoji-pick[hidden]{display:none!important}
+.emoji-pick button{width:34px;height:34px;padding:0;border:0;border-radius:50%;background:transparent;font-size:20px;line-height:1;cursor:pointer}
+.emoji-pick button:active{transform:scale(.88);background:rgba(25,22,40,.06)}
+@keyframes emojiPickIn{0%{opacity:0;transform:translateY(6px) scale(.9)}100%{opacity:1;transform:none}}
+.emoji-layer{position:absolute;inset:0;z-index:33;pointer-events:none;overflow:hidden}
+.emoji-bubble{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 150px);display:flex;flex-direction:column;align-items:center;gap:2px;
+  animation:emojiFloat 1.9s cubic-bezier(.2,1.2,.3,1) both}
+.emoji-bubble.me{left:12%}
+.emoji-bubble.ai{right:12%}
+.emoji-bubble .eb-emoji{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:30px;line-height:1;
+  background:#FFFFFF;box-shadow:0 0 0 2px rgba(47,125,246,.7),0 8px 18px -6px rgba(20,10,40,.4)}
+.emoji-bubble.ai .eb-emoji{box-shadow:0 0 0 2px rgba(240,67,106,.75),0 8px 18px -6px rgba(20,10,40,.4)}
+.emoji-bubble .eb-who{font-size:10px;font-weight:800;color:#5F5B6E;background:rgba(255,255,255,.92);padding:1px 6px;border-radius:99px;box-shadow:0 1px 2px rgba(20,10,40,.15)}
+@keyframes emojiFloat{0%{opacity:0;transform:translateY(14px) scale(.5)}16%{opacity:1;transform:translateY(0) scale(1.08)}28%{transform:translateY(-6px) scale(1)}78%{opacity:1;transform:translateY(-18px)}100%{opacity:0;transform:translateY(-40px) scale(.92)}}
+@media (max-height:700px){
+  .emoji-fab{bottom:calc(env(safe-area-inset-bottom) + 106px)}
+  .emoji-pick{bottom:calc(env(safe-area-inset-bottom) + 108px)}
+  .emoji-bubble{bottom:calc(env(safe-area-inset-bottom) + 138px)}
+}
+@media (prefers-reduced-motion: reduce){
+  .emoji-bubble,.emoji-pick{animation-duration:.01s}
+  .hudrow .score .side.on{animation:none}
+}
+
+/* 6) AI 대전 레벨 선택 시트 */
+.vsel{display:flex;align-items:center;gap:10px;margin:6px 0 10px}
+.vsel .lvbtn{flex:0 0 auto;width:44px;height:44px;border:0;border-radius:14px;background:#F2F3F5;color:#33303F;font-family:inherit;font-size:22px;font-weight:800;line-height:1;cursor:pointer}
+.vsel .lvbtn:active{background:#E6E7EB;transform:scale(.95)}
+.vsel .lvbtn:disabled{opacity:.3;cursor:default;transform:none}
+.vsel-mid{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.vsel-mid b{font-family:Barlow Condensed,Pretendard,sans-serif;font-size:28px;font-weight:800;line-height:1;color:#1F1C2B;font-variant-numeric:tabular-nums}
+.vsel-mid span{font-size:12px;font-weight:800;color:#85818F;letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.vsel-track{height:8px;border-radius:99px;background:#EEE9DF;overflow:hidden;margin:0 2px 6px}
+.vsel-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7CC8FF,#6D22C0 60%,#FF8A2B)}
+.vsel-sub{font-size:11.5px;font-weight:700;color:#85818F;text-align:center;margin-bottom:2px}
 </style>
 </head>
 <body>
 <div id="app">
   <header>
-    <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="타이틀 화면으로">
-      <h1><img class="heroThumb" src="assets/jelly-hero.webp?v=20261225-v093" width="60" height="60" alt="" decoding="async" fetchpriority="high"><span class="t">젤리대전</span></h1>
-      <p id="subTitle">100스테이지</p>
+    <button type="button" class="menu-btn" id="btnHome" aria-label="메뉴"><span class="mb-arr" aria-hidden="true">&lt;</span> 메뉴</button>
+    <div class="topmid">
+      <div class="stagebar" id="stageBar" hidden>
+        <span class="sinfo" id="stageInfo">스테이지 1</span>
+        <button type="button" class="sbtn" id="btnStages" aria-label="스테이지 선택">▾</button>
+        <span class="thb" id="themeBadgeS" hidden>🧁 크림</span>
+        <span class="sturn" id="stageTurn"></span>
+      </div>
+      <div class="stagebar vsbar" id="vsBar" hidden>
+        <span class="thb" id="themeBadgeV" hidden>🧁 크림</span>
+        <span class="sinfo" id="vsInfo">AI 대전</span>
+        <span class="sturn" id="vsTurn">48수</span>
+      </div>
     </div>
-  <div class="modetabs" id="modeTabs" role="tablist" aria-label="모드 선택">
-    <button type="button" data-mode="stage" role="tab" aria-selected="true">스테이지</button>
-    <button type="button" data-mode="vs" role="tab" aria-selected="false">1:1 대전</button>
-  </div>
-    <div class="tools">
-      <button class="ico" id="btnHome" aria-label="타이틀 화면">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M3.8 11.4 12 4.4l8.2 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M5.8 10.2v8.8h4.1v-5.2h4.2V19h4.1v-8.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="currentColor" fill-opacity=".12"/>
-        </svg>
-      </button>
-      <button class="ico" id="btnRules" aria-label="규칙">?</button>
-      <button class="ico" id="btnSound" aria-label="소리 켜기/끄기">
-        <svg class="on-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="currentColor"/>
-          <path d="M15.6 8.4a5 5 0 010 7.2M18.2 5.8a8.6 8.6 0 010 12.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
-        </svg>
-        <svg class="off-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="currentColor"/>
-          <path d="M16 9.6l5 4.8M21 9.6l-5 4.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
-        </svg>
-      </button>
-      <button class="ico" id="btnNew" aria-label="새 게임">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M19.4 8.2A7.8 7.8 0 105.1 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          <path d="M20.4 4.4v4.4h-4.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </button>
-    </div>
+    <button type="button" class="ico" id="btnSound" aria-label="소리 켜기/끄기">
+      <svg class="on-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="currentColor"/>
+        <path d="M15.6 8.4a5 5 0 010 7.2M18.2 5.8a8.6 8.6 0 010 12.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      </svg>
+      <svg class="off-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="currentColor"/>
+        <path d="M16 9.6l5 4.8M21 9.6l-5 4.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      </svg>
+    </button>
   </header>
 
   <div class="tutbar" id="tutBar" hidden>
@@ -2170,28 +2165,16 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
   </div>
 
   <div class="bosscard" id="bossCard" hidden>
-    <span class="bemoji" id="bossEmoji" aria-hidden="true"><img class="bemojiImg" src="assets/sprites/boss-king.webp?v=20261225-v093" width="128" height="128" alt="" decoding="async" draggable="false"></span>
+    <span class="bemoji" id="bossEmoji" aria-hidden="true"><img class="bemojiImg" src="assets/sprites/boss-king.webp?v=20261225-v10" width="128" height="128" alt="" decoding="async" draggable="false"></span>
     <div class="btxt"><b id="bossName">먹보 젤리킹</b><small id="bossTaunt"></small></div>
     <span class="bskill" id="bossSkill"></span>
   </div>
 
   <div class="hudrow">
-  <div class="stagebar" id="stageBar" hidden>
-    <span class="sinfo" id="stageInfo">스테이지 1</span>
-    <button type="button" class="sbtn" id="btnStages" aria-label="스테이지 선택">▾</button>
-    <span class="thb" id="themeBadgeS" hidden>🧁 크림</span>
-    <span class="sturn" id="stageTurn"></span>
-  </div>
-  <div class="stagebar vsbar" id="vsBar" hidden>
-    <span class="thb" id="themeBadgeV" hidden>🧁 크림</span>
-    <span class="sinfo" id="vsInfo">1:1 대전</span>
-    <button type="button" class="sbtn pvp-open" id="btnOnlineSmall">온라인</button>
-    <span class="sturn" id="vsTurn">48수</span>
-  </div>
   <div class="score">
-    <div class="side me"><img class="sico" src="assets/sprites/jelly-blue.webp?v=20261225-v093" width="32" height="32" alt="" decoding="async" draggable="false"><em class="sme">나</em><b class="mine" id="scoreMe">0</b><small id="boardMe">젤리 2개</small></div>
+    <div class="side me" id="sideMe"><img class="sico" src="assets/sprites/jelly-blue.webp?v=20261225-v10" width="32" height="32" alt="" decoding="async" draggable="false"><em class="sme me" id="meTag">● 나</em><span class="turnpill" id="turnPillMe">내 차례</span><b class="mine" id="scoreMe">0</b><small id="boardMe">젤리 2개</small></div>
     <div class="gauge"><i class="me" id="gaugeMe" style="width:50%"></i><i class="ai"></i></div>
-    <div class="side ai"><b class="ai" id="scoreAi">0</b><img class="sico" src="assets/sprites/jelly-red.webp?v=20261225-v093" width="32" height="32" alt="" decoding="async" draggable="false"><small id="boardAi">젤리 3개</small></div>
+    <div class="side ai" id="sideAi"><b class="ai" id="scoreAi">0</b><em class="sme ai" id="aiTag">● 다람이</em><span class="turnpill" id="turnPillAi">다람이 차례</span><img class="sico" src="assets/sprites/jelly-red.webp?v=20261225-v10" width="32" height="32" alt="" decoding="async" draggable="false"><small id="boardAi">젤리 3개</small></div>
   </div>
   </div>
 
@@ -2204,7 +2187,7 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
     <div class="board" id="board"></div>
     <div class="toast" id="toast"></div>
     <div class="reward-banner" id="rewardBanner" hidden>
-      <span class="rb-imgwrap"><img class="rb-img" id="rewardBannerImg" src="assets/sprites/item-shark.webp?v=20261225-v093" width="128" height="128" alt="" decoding="async" draggable="false"></span>
+      <span class="rb-imgwrap"><img class="rb-img" id="rewardBannerImg" src="assets/sprites/item-shark.webp?v=20261225-v10" width="128" height="128" alt="" decoding="async" draggable="false"></span>
       <span class="rb-text"><b class="rb-title" id="rewardBannerTitle">🎁 상어 획득!</b><small class="rb-hint" id="rewardBannerHint">주위 8칸+직진 3칸</small></span>
       <span class="rb-multi" id="rewardBannerMulti" hidden></span>
     </div>
@@ -2225,22 +2208,22 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
 
   <div class="items" id="items" role="group" aria-label="아이템">
     <button class="item" id="itemShark" data-item="shark" type="button" aria-pressed="false">
-      <span class="itop"><img class="iemo im" src="assets/sprites/item-shark.webp?v=20261225-v093" width="128" height="128" alt="" decoding="async" draggable="false"><b>상어</b><span class="icnt" id="cntShark">×0</span></span>
+      <span class="itop"><img class="iemo im" src="assets/sprites/item-shark.webp?v=20261225-v10" width="128" height="128" alt="" decoding="async" draggable="false"><b>상어</b><span class="icnt" id="cntShark">×0</span></span>
       <span class="isub"><span class="ibar"><i id="barShark"></i></span><small id="subShark">2턴</small></span>
     </button>
     <button class="item" id="itemMissile" data-item="missile" type="button" aria-pressed="false">
       <span class="ibubble" id="bubbleMissile" aria-hidden="true">🚀 미사일!</span>
-      <span class="itop"><img class="iemo im" src="assets/sprites/item-missile.webp?v=20261225-v093" width="128" height="128" alt="" decoding="async" draggable="false"><b>미사일</b><span class="icnt" id="cntMissile">×0</span></span>
+      <span class="itop"><img class="iemo im" src="assets/sprites/item-missile.webp?v=20261225-v10" width="128" height="128" alt="" decoding="async" draggable="false"><b>미사일</b><span class="icnt" id="cntMissile">×0</span></span>
       <span class="isub"><span class="ibar"><i id="barMissile"></i></span><small id="subMissile">4턴</small></span>
     </button>
     <button class="item" id="itemBomb" data-item="bomb" type="button" aria-pressed="false">
       <span class="ibubble" id="bubbleBomb" aria-hidden="true">💣 폭탄!</span>
-      <span class="itop"><img class="iemo im" src="assets/item-bomb.webp?v=20261225-v093" width="128" height="128" alt="" decoding="async" draggable="false"><b>폭탄</b><span class="icnt" id="cntBomb">×0</span></span>
+      <span class="itop"><img class="iemo im" src="assets/item-bomb.webp?v=20261225-v10" width="128" height="128" alt="" decoding="async" draggable="false"><b>폭탄</b><span class="icnt" id="cntBomb">×0</span></span>
       <span class="isub"><span class="ibar"><i id="barBomb"></i></span><small id="subBomb">게이지</small></span>
     </button>
     <button class="item" id="itemValkyrie" data-item="valkyrie" type="button" aria-pressed="false">
       <span class="ibubble" id="bubbleValkyrie" aria-hidden="true">⚔️ 발키리!</span>
-      <span class="itop"><img class="iemo im" src="assets/sprites/item-valkyrie.webp?v=20261225-v093" width="128" height="128" alt="" decoding="async" draggable="false"><b>발키리</b><span class="icnt" id="cntValkyrie">×0</span></span>
+      <span class="itop"><img class="iemo im" src="assets/sprites/item-valkyrie.webp?v=20261225-v10" width="128" height="128" alt="" decoding="async" draggable="false"><b>발키리</b><span class="icnt" id="cntValkyrie">×0</span></span>
       <span class="isub"><span class="ibar"><i id="barValkyrie"></i></span><small id="subValkyrie">게이지</small></span>
     </button>
   </div>
@@ -2255,6 +2238,17 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
   </div>
 
   <div class="tut-bubble" id="tutBubble" hidden></div>
+
+  <button type="button" class="emoji-fab" id="emojiFab" aria-label="이모지 보내기" aria-expanded="false"><span aria-hidden="true">😄</span></button>
+  <div class="emoji-pick" id="emojiPick" hidden role="group" aria-label="이모지 선택">
+    <button type="button" data-emo="😄" aria-label="웃음">😄</button>
+    <button type="button" data-emo="🔥" aria-label="불꽃">🔥</button>
+    <button type="button" data-emo="😭" aria-label="엉엉">😭</button>
+    <button type="button" data-emo="👏" aria-label="박수">👏</button>
+    <button type="button" data-emo="😱" aria-label="놀람">😱</button>
+    <button type="button" data-emo="🎉" aria-label="축하">🎉</button>
+  </div>
+  <div class="emoji-layer" id="emojiLayer" aria-hidden="true"></div>
 </div>
 
 <div class="tut-complete" id="tutComplete" hidden>
@@ -2267,83 +2261,43 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
 </div>
 
 <div id="titleScreen" class="title-screen" hidden>
-  <div class="ts-stage">
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-      <filter id="tsSharpen" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
-        <feConvolveMatrix order="3" preserveAlpha="true" kernelMatrix="-0.055 -0.055 -0.055 -0.055 1.44 -0.055 -0.055 -0.055 -0.055"/>
-      </filter>
-    </defs></svg>
-    <div class="ts-hero" aria-hidden="true">
-      <img src="assets/jelly-hero.webp?v=20261225-v093" width="512" height="512" alt="젤리대전 키 비주얼" decoding="async" fetchpriority="high" draggable="false">
-    </div>
-    <div class="ts-content">
-      <div class="ts-kicker">JELLY BATTLE</div>
-      <h1 class="ts-logo" aria-label="젤리대전">
-        <svg viewBox="0 0 360 132" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="tsFillA" x1="0" y1="20" x2="0" y2="108" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stop-color="#C4F4FF"/>
-              <stop offset=".22" stop-color="#67D3FF"/>
-              <stop offset=".5" stop-color="#2FA4FF"/>
-              <stop offset=".8" stop-color="#1C6BF4"/>
-              <stop offset="1" stop-color="#2743D6"/>
-            </linearGradient>
-            <linearGradient id="tsFillB" x1="0" y1="20" x2="0" y2="108" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stop-color="#FFE3AB"/>
-              <stop offset=".22" stop-color="#FFB577"/>
-              <stop offset=".5" stop-color="#FF7659"/>
-              <stop offset=".8" stop-color="#FF4267"/>
-              <stop offset="1" stop-color="#D91F60"/>
-            </linearGradient>
-            <linearGradient id="tsGloss" x1="0" y1="22" x2="0" y2="104" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stop-color="#FFFFFF" stop-opacity=".62"/>
-              <stop offset=".26" stop-color="#FFFFFF" stop-opacity=".2"/>
-              <stop offset=".42" stop-color="#FFFFFF" stop-opacity="0"/>
-            </linearGradient>
-            <filter id="tsBlur" x="-20%" y="-30%" width="140%" height="170%">
-              <feGaussianBlur stdDeviation="5"/>
-            </filter>
-          </defs>
-          <g font-family="'TS Logo',Jua,sans-serif" font-size="90" text-anchor="middle" letter-spacing="-1">
-            <text x="180" y="103" fill="#200A48" stroke="#200A48" stroke-width="18" stroke-linejoin="round" filter="url(#tsBlur)" opacity=".9">젤리대전</text>
-            <text x="180" y="95" fill="#2A0F5E" stroke="#2A0F5E" stroke-width="17" stroke-linejoin="round">젤리대전</text>
-            <text x="180" y="95" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8.5" stroke-linejoin="round">젤리대전</text>
-            <text x="180" y="95"><tspan fill="url(#tsFillA)">젤리</tspan><tspan fill="url(#tsFillB)">대전</tspan></text>
-            <text x="180" y="95" fill="url(#tsGloss)">젤리대전</text>
-          </g>
-          <g transform="translate(336 26)"><g class="ts-spark">
-            <path d="M0-11C1.6-3.4 3.4-1.6 11 0 3.4 1.6 1.6 3.4 0 11-1.6 3.4-3.4 1.6-11 0-3.4-1.6-1.6-3.4 0-11Z" fill="#FFE98A"/>
-          </g></g>
-          <g transform="translate(20 84)"><g class="ts-spark s2">
-            <path d="M0-7C1-2.2 2.2-1 7 0 2.2 1 1 2.2 0 7-1 2.2-2.2 1-7 0-2.2-1-1-2.2 0-7Z" fill="#FFFFFF"/>
-          </g></g>
-        </svg>
-      </h1>
-      <div class="ts-actions">
-        <button type="button" class="ts-btn stage" id="titleStageBtn">
-          <span class="ts-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.6 5.9c0-1.1 1.2-1.8 2.2-1.2l9 6.1c.9.6.9 1.9 0 2.5l-9 6.1c-1 .6-2.2-.1-2.2-1.2V5.9Z" fill="currentColor"/></svg></span>
-          <span class="ts-label">스테이지</span>
-          <span class="ts-badge" id="titleStageMeta">100 STAGES</span>
-        </button>
-        <button type="button" class="ts-btn vs" id="titleVsBtn">
-          <span class="ts-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
-            <g transform="rotate(45 12 12)"><path d="M12 2.8v11"/><path d="M8.9 13.8h6.2"/><path d="M12 13.8v4.4"/><circle cx="12" cy="19.6" r="1.15" fill="currentColor" stroke="none"/></g>
-            <g transform="rotate(-45 12 12)"><path d="M12 2.8v11"/><path d="M8.9 13.8h6.2"/><path d="M12 13.8v4.4"/><circle cx="12" cy="19.6" r="1.15" fill="currentColor" stroke="none"/></g>
-          </svg></span>
-          <span class="ts-label">1:1 대전</span>
-          <span class="ts-badge">VS</span>
-        </button>
-        <button type="button" class="ts-btn online" id="titleOnlineBtn">
-          <span class="ts-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.6 2.4 3.9 5.3 3.9 8.6s-1.3 6.2-3.9 8.6c-2.6-2.4-3.9-5.3-3.9-8.6s1.3-6.2 3.9-8.6Z"/></svg></span>
-          <span class="ts-label">온라인 대전</span>
-          <span class="ts-badge">🌐 PvP</span>
-        </button>
-      </div>
-      <div class="ts-tut" id="titleTutRow" hidden>
-        <button type="button" class="ts-tut-btn" id="titleTutBtn"><span class="tt-ico" aria-hidden="true">🎓</span> 튜토리얼</button>
-        <button type="button" class="ts-tut-skip" id="titleTutSkip">건너뛰기</button>
+  <div class="lobby">
+    <div class="lobby-hero">
+      <img src="assets/jelly-hero.webp?v=20261225-v10" width="512" height="512" alt="" decoding="async" fetchpriority="high" draggable="false">
+      <div class="lobby-head">
+        <h1 class="lobby-logo" aria-label="젤리대전"><span class="l1">젤리</span><span class="l2">대전</span></h1>
+        <p class="lobby-rule">젤리 놓아서 더 많이 뒤집으면 승리!</p>
       </div>
     </div>
+    <button type="button" class="lobby-cta" id="titleQuickBtn">⚡ 바로 도전! · <span id="lobbyNextStage">1</span>단계</button>
+    <div class="lobby-grid">
+      <button type="button" class="lcard" id="titleStageBtn">
+        <span class="lcard-ico i1" aria-hidden="true">🎯</span>
+        <b class="lcard-t">도전 모드</b>
+        <small class="lcard-s">100단계 · 보스전</small>
+      </button>
+      <button type="button" class="lcard" id="titleVsBtn">
+        <span class="lcard-ico i2" aria-hidden="true">⚔️</span>
+        <b class="lcard-t">AI 대전</b>
+        <small class="lcard-s">Lv.1~99 · 자유 연습</small>
+      </button>
+      <button type="button" class="lcard" id="titleP2Btn">
+        <span class="lcard-ico i3" aria-hidden="true">🙌</span>
+        <b class="lcard-t">2인 대결</b>
+        <small class="lcard-s">한 기기에서 둘이</small>
+      </button>
+      <button type="button" class="lcard" id="titleOnlineBtn">
+        <span class="lcard-ico i4" aria-hidden="true">🌐</span>
+        <b class="lcard-t">온라인 대전</b>
+        <small class="lcard-s">실시간 PvP</small>
+      </button>
+    </div>
+    <div class="lobby-util">
+      <button type="button" class="lutil" id="lobbyHowBtn">게임 방법</button>
+      <span class="lutil-sep" aria-hidden="true">|</span>
+      <button type="button" class="lutil tut" id="titleTutBtn">처음이라면? 연습 한 판 →</button>
+    </div>
+    <a class="lobby-privacy" href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a>
   </div>
 </div>
 
@@ -2388,23 +2342,23 @@ var GAUGE_POOL = ['shark', 'missile', 'bomb', 'valkyrie'];
 
 /* 3D 스프라이트 (128x128 WebP). 미니앱 빌드는 이 경로들을 data URI로 치환한다. */
 var SPRITES = {
-  blue:    'assets/sprites/jelly-blue.webp?v=20261225-v093',
-  red:     'assets/sprites/jelly-red.webp?v=20261225-v093',
-  shark:   'assets/sprites/item-shark.webp?v=20261225-v093',
-  missile: 'assets/sprites/item-missile.webp?v=20261225-v093',
-  bomb:    'assets/item-bomb.webp?v=20261225-v093',
-  valkyrie:'assets/sprites/item-valkyrie.webp?v=20261225-v093',
-  iceIntact: 'assets/sprites/ice-intact.webp?v=20261225-v093',
-  iceCracked:'assets/sprites/ice-cracked.webp?v=20261225-v093',
-  sandpit:  'assets/sprites/sandpit.webp?v=20261225-v093',
-  lava:     'assets/sprites/fire-lava.webp?v=20261225-v093'
+  blue:    'assets/sprites/jelly-blue.webp?v=20261225-v10',
+  red:     'assets/sprites/jelly-red.webp?v=20261225-v10',
+  shark:   'assets/sprites/item-shark.webp?v=20261225-v10',
+  missile: 'assets/sprites/item-missile.webp?v=20261225-v10',
+  bomb:    'assets/item-bomb.webp?v=20261225-v10',
+  valkyrie:'assets/sprites/item-valkyrie.webp?v=20261225-v10',
+  iceIntact: 'assets/sprites/ice-intact.webp?v=20261225-v10',
+  iceCracked:'assets/sprites/ice-cracked.webp?v=20261225-v10',
+  sandpit:  'assets/sprites/sandpit.webp?v=20261225-v10',
+  lava:     'assets/sprites/fire-lava.webp?v=20261225-v10'
 };
 var BOSS_SPRITES = {
-  king:      'assets/sprites/boss-king.webp?v=20261225-v093',
-  bolt:      'assets/sprites/boss-lightning.webp?v=20261225-v093',
-  sharkking: 'assets/sprites/boss-shark.webp?v=20261225-v093',
-  bomber:    'assets/sprites/boss-bomber.webp?v=20261225-v093',
-  final:     'assets/sprites/boss-final-king.webp?v=20261225-v093'
+  king:      'assets/sprites/boss-king.webp?v=20261225-v10',
+  bolt:      'assets/sprites/boss-lightning.webp?v=20261225-v10',
+  sharkking: 'assets/sprites/boss-shark.webp?v=20261225-v10',
+  bomber:    'assets/sprites/boss-bomber.webp?v=20261225-v10',
+  final:     'assets/sprites/boss-final-king.webp?v=20261225-v10'
 };
 var RUSH_BASE = { shark: 180, missile: -64 };   /* 스프라이트 이미지가 가리키는 방향(도, 화면 좌표 기준) */
 function goldCubeHTML(){
@@ -2470,6 +2424,8 @@ var stageLastResult = null;
 var modeSnapshots = { stage: null, vs: null };
 var pendingModeSwitch = null, pendingModeSwitchTimer = null;
 var titleVisible = false;
+/* v1.0: 2인 대결 (한 기기 번갈아 두기 · AI 없음) */
+var P2_ON = false;
 var autoFinish = null;
 /* 🛡️ AI 고립 지원: 빈칸이 남았는데 AI가 둘 곳이 0이면 상대(빨강)에게 돌파 아이템(발키리 우선)을
    지급해 그 자리에서 쓰게 한다. 한 턴에 한 번, 한 판에 AI_RESCUE_MAX번까지. */
@@ -2579,6 +2535,19 @@ var brandHome = document.getElementById('brandHome');
 var titleTutRow = document.getElementById('titleTutRow');
 var titleTutBtn = document.getElementById('titleTutBtn');
 var titleTutSkipBtn = document.getElementById('titleTutSkip');
+var titleQuickBtn = document.getElementById('titleQuickBtn');
+var lobbyNextStage = document.getElementById('lobbyNextStage');
+var titleP2Btn = document.getElementById('titleP2Btn');
+var lobbyHowBtn = document.getElementById('lobbyHowBtn');
+var meTag = document.getElementById('meTag');
+var aiTag = document.getElementById('aiTag');
+var sideMe = document.getElementById('sideMe');
+var sideAi = document.getElementById('sideAi');
+var turnPillMe = document.getElementById('turnPillMe');
+var turnPillAi = document.getElementById('turnPillAi');
+var emojiFab = document.getElementById('emojiFab');
+var emojiPick = document.getElementById('emojiPick');
+var emojiLayer = document.getElementById('emojiLayer');
 var tutBarEl = document.getElementById('tutBar');
 var tutStepLabel = document.getElementById('tutStepLabel');
 var tutSkipBtn = document.getElementById('tutSkip');
@@ -2589,6 +2558,38 @@ var tutStartBtn = document.getElementById('tutStartBtn');
 var chipsEl = null;
 var aimSvg = null, aimTag = null;
 var cells = [];
+
+/* ─────────────────────────── v1.0 helpers ─────────────────────────── */
+var BOT_NAMES = ['다람이','젤리토끼','푸딩곰','말랑냥','꿀떡이','초코펭귄','딸기곰','모찌','호떡이','복숭아','눈꽃이','용암이','구름이','단팥이','메론빵','치즈냥','버터쿠키','두쫀쿠','탱글방울','솜사탕'];
+function botNameForLevel(lv){ return BOT_NAMES[Math.max(0, (lv | 0) - 1) % BOT_NAMES.length]; }
+function botNameFor(){
+  if(mode === 'stage' && stageNo > 0) return BOT_NAMES[(stageNo - 1) % BOT_NAMES.length];
+  return botNameForLevel(vsLevel);
+}
+function oppName(){
+  if(P2_ON) return 'P2';
+  if(pvpOn() && pvp.oppInfo && pvp.oppInfo.nick) return String(pvp.oppInfo.nick).slice(0, 12);
+  return botNameFor();
+}
+function localP(){ return P2_ON ? turn : ME; }
+function humanCanTap(){ return !over && !busy && !!bd && (P2_ON || turn === ME); }
+function updateTurnUI(){
+  if(!meTag || !aiTag) return;
+  var meLbl = P2_ON ? '● P1' : '● 나';
+  var opLbl = '● ' + oppName();
+  if(meTag.textContent !== meLbl) meTag.textContent = meLbl;
+  if(aiTag.textContent !== opLbl) aiTag.textContent = opLbl;
+  if(turnPillMe) turnPillMe.textContent = P2_ON ? 'P1 차례' : '내 차례';
+  if(turnPillAi) turnPillAi.textContent = (P2_ON ? 'P2' : oppName()) + ' 차례';
+  var active = !over;
+  if(sideMe) sideMe.classList.toggle('on', active && turn === ME);
+  if(sideAi) sideAi.classList.toggle('on', active && turn === AI);
+  if(appEl){
+    appEl.dataset.p2 = P2_ON ? '1' : '0';
+    appEl.dataset.cur = (turn === ME) ? 'p1' : (P2_ON ? 'p2' : 'ai');
+    appEl.dataset.bot = P2_ON ? 'P2' : botNameFor();
+  }
+}
 
 /* ─────────────────────────── engine ─────────────────────────── */
 /*#ENGINE-CORE-BEGIN*/
@@ -3882,23 +3883,25 @@ function restartAnim(el, cls, delayMs, hold){
 
 /* ─────────────────────────── item slots ─────────────────────────── */
 /* does my jelly at (r,c) have any direction a missile can hit (flip, fill or capture)? */
-function hasShootDir(r, c){
-  if(!bd || bd[r][c] !== ME) return false;
+function hasShootDir(r, c, p){
+  p = p || localP();
+  if(!bd || bd[r][c] !== p) return false;
   for(var i=0;i<ATK.length;i++){
-    var o = rayOutcome(bd, ME, r, c, ATK[i].id);
+    var o = rayOutcome(bd, p, r, c, ATK[i].id);
     if(o.flips.length + o.fills.length + o.captured.length) return true;
   }
   return false;
 }
 /* my jelly whose best missile ray changes the most cells (null when none can fire) */
-function bestMissileSource(){
+function bestMissileSource(p){
+  p = p || localP();
   if(!bd) return null;
   var best = null, bestScore = 0;
   for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++){
-    if(bd[r][c] !== ME) continue;
+    if(bd[r][c] !== p) continue;
     var score = 0;
     for(var i=0;i<ATK.length;i++){
-      var o = rayOutcome(bd, ME, r, c, ATK[i].id);
+      var o = rayOutcome(bd, p, r, c, ATK[i].id);
       var v = o.flips.length*2 + o.fills.length + o.captured.length*2;
       if(v > score) score = v;
     }
@@ -3908,11 +3911,12 @@ function bestMissileSource(){
 }
 /* my turn, no empty + cell next to my jellies, but a missile / valkyrie / bomb is ready to break through */
 function blockedItemId(){
-  if(!bd || over || busy || turn !== ME) return null;
-  if(legalPlacements(bd, ME).length > 0) return null;
-  if(legalMissiles(bd, ME).length > 0) return 'missile';
-  if(legalValkyries(bd, ME).length > 0) return 'valkyrie';
-  if(legalBombs(bd, ME).length > 0) return 'bomb';
+  if(!bd || over || busy || !(P2_ON || turn === ME)) return null;
+  var LP = localP();
+  if(legalPlacements(bd, LP).length > 0) return null;
+  if(legalMissiles(bd, LP).length > 0) return 'missile';
+  if(legalValkyries(bd, LP).length > 0) return 'valkyrie';
+  if(legalBombs(bd, LP).length > 0) return 'bomb';
   return null;
 }
 function isBlockedNow(){ return blockedItemId() !== null; }
@@ -4097,21 +4101,22 @@ function launchRewardSprite(id, total, token){
   fxLater(finish, TOTAL_MS + 420);   /* safety net if Animation.finished never resolves */
 }
 /* called with the opponent jellies a player move flipped; overflow carries into the next gauge */
-function addFlipGauge(gained){
+function addFlipGauge(gained, p){
   if(!(gained > 0)) return;
+  var WP = p || ME;
   flipGauge += gained;
   var rewards = [];
   while(flipGauge >= GAUGE_GOAL){
     flipGauge -= GAUGE_GOAL;
     var id = (tutOn() && TUT_REWARD) ? TUT_REWARD : GAUGE_POOL[(Math.random() * GAUGE_POOL.length) | 0];
-    itemCount[ME][id] = itemCountOf(ME, id) + 1;
+    itemCount[WP][id] = itemCountOf(WP, id) + 1;
     pendingRewardCount[id] = (pendingRewardCount[id] || 0) + 1;   /* +1 shows once the sprite lands */
     gaugeRewards++;
     lastRewardId = id;
     rewards.push(id);
   }
   if(rewards.length){
-    if(pvpOn() && !pvp.ai) pvpSendGaugeReward(rewards);
+    if(pvpOn() && !pvp.ai && WP === ME) pvpSendGaugeReward(rewards);
     var myToken = gameToken;
     if(flipGaugeEl){
       flipGaugeEl.classList.remove('burst');
@@ -4162,12 +4167,13 @@ function runRewardSequence(rewards, token){
 }
 
 function updateItemUI(){
-  var idle = !over && !busy && turn === ME && !!bd;
-  var plusN = bd ? legalPlacements(bd, ME).length : 0;
-  var canShark = idle && plusN > 0 && itemCountOf(ME, 'shark') > 0;
-  var canMissile = idle && itemCountOf(ME, 'missile') > 0 && legalMissiles(bd, ME).length > 0;
-  var canBomb = idle && itemCountOf(ME, 'bomb') > 0 && legalBombs(bd, ME).length > 0;
-  var canValkyrie = idle && itemCountOf(ME, 'valkyrie') > 0 && legalValkyries(bd, ME).length > 0;
+  var LP = localP();
+  var idle = humanCanTap();
+  var plusN = bd ? legalPlacements(bd, LP).length : 0;
+  var canShark = idle && plusN > 0 && itemCountOf(LP, 'shark') > 0;
+  var canMissile = idle && itemCountOf(LP, 'missile') > 0 && legalMissiles(bd, LP).length > 0;
+  var canBomb = idle && itemCountOf(LP, 'bomb') > 0 && legalBombs(bd, LP).length > 0;
+  var canValkyrie = idle && itemCountOf(LP, 'valkyrie') > 0 && legalValkyries(bd, LP).length > 0;
   var blockedId = (!idle || activeItem || plusN > 0) ? null : (canMissile ? 'missile' : (canValkyrie ? 'valkyrie' : (canBomb ? 'bomb' : null)));
   var blockedHint = !!blockedId;
   renderFlipGauge(false);
@@ -4175,7 +4181,7 @@ function updateItemUI(){
     var id = ITEM_IDS[i], btn = itemBtn[id], it = ITEMS[id];
     if(!btn) continue;
     btn.hidden = false;
-    var n = itemCountOf(ME, id);
+    var n = itemCountOf(LP, id);
     var visN = Math.max(0, n - (pendingRewardCount[id] || 0));   /* gauge reward +1 appears once its sprite lands */
     var enabled = !!itemsEnabled[id];
     /* ×0 dimmed: a turn-charged item on a locked stage, or a gauge-only item (bomb) before any reward */
@@ -4208,14 +4214,14 @@ function updateItemUI(){
       pct = visN > 0 ? 100 : 0;
     }else{
       full = visN >= it.cap;
-      var until = turnsToCharge(ME, id);
+      var until = turnsToCharge(LP, id);
       pct = full ? 100 : Math.round((it.every - until) / it.every * 100);
     }
     if(itemBarEl[id]) itemBarEl[id].style.width = pct + '%';
     if(itemSubEl[id]){
       if(isBlocked) itemSubEl[id].textContent = '돌파!';
       else if(it.gaugeOnly || !enabled || full || stalled || visN > 0) itemSubEl[id].textContent = '';
-      else itemSubEl[id].textContent = turnsToCharge(ME, id) + '턴';
+      else itemSubEl[id].textContent = turnsToCharge(LP, id) + '턴';
     }
   }
   if(itemsEl) itemsEl.classList.toggle('locked', !idle);
@@ -4226,10 +4232,10 @@ function updateItemUI(){
     appEl.dataset.item = activeItem || '';
     appEl.dataset.turnMe = String(turnNo[ME]);
     appEl.dataset.turnAi = String(turnNo[AI]);
-    appEl.dataset.shark = String(itemCountOf(ME, 'shark'));
-    appEl.dataset.missile = String(itemCountOf(ME, 'missile'));
-    appEl.dataset.bomb = String(itemCountOf(ME, 'bomb'));
-    appEl.dataset.valkyrie = String(itemCountOf(ME, 'valkyrie'));
+    appEl.dataset.shark = String(itemCountOf(LP, 'shark'));
+    appEl.dataset.missile = String(itemCountOf(LP, 'missile'));
+    appEl.dataset.bomb = String(itemCountOf(LP, 'bomb'));
+    appEl.dataset.valkyrie = String(itemCountOf(LP, 'valkyrie'));
     appEl.dataset.flipGauge = String(flipGauge);
     appEl.dataset.gaugeGoal = String(GAUGE_GOAL);
     appEl.dataset.gaugeRewards = String(gaugeRewards);
@@ -4259,10 +4265,12 @@ function updateItemUI(){
     appEl.dataset.aiRescue = String(aiRescueCount);
     appEl.dataset.aiRescueItem = aiRescueLast || '';
   }
+  updateTurnUI();
 }
 
 function toggleItem(id){
-  if(over || busy || turn !== ME || !bd) return;
+  if(over || busy || !(P2_ON || turn === ME) || !bd) return;
+  var LP = localP();
   if(tutOn() && !(tut.step === 2 && tut.phase === 'item' && id === TUT_REWARD)){ tutNudge(); return; }
   var it = ITEMS[id];
   if(!it) return;
@@ -4272,33 +4280,33 @@ function toggleItem(id){
     activeItem = null; sharkCell = null; selected = null; previewDir = null; bombCell = null; valkCell = null;
     sfx.sel(); updateClasses(); guideForTurn(); hintArm(HINT_IDLE_MS); return;
   }
-  if(itemCountOf(ME, id) <= 0){
+  if(itemCountOf(LP, id) <= 0){
     sfx.nope();
-    if(itemsEnabled[id] && it.every) toast(it.icon + ' ' + turnsToCharge(ME, id) + '턴 뒤 충전');
+    if(itemsEnabled[id] && it.every) toast(it.icon + ' ' + turnsToCharge(LP, id) + '턴 뒤 충전');
     else toast('⚡ 게이지를 채우면 획득!');
     return;
   }
-  var plusN = legalPlacements(bd, ME).length;
+  var plusN = legalPlacements(bd, LP).length;
   if(id === 'shark' && plusN === 0){
     sfx.nope();
-    var canBreak = legalMissiles(bd, ME).length > 0;
-    var canValkBreak = legalValkyries(bd, ME).length > 0;
-    var canBombBreak = legalBombs(bd, ME).length > 0;
+    var canBreak = legalMissiles(bd, LP).length > 0;
+    var canValkBreak = legalValkyries(bd, LP).length > 0;
+    var canBombBreak = legalBombs(bd, LP).length > 0;
     toast(canBreak ? '🦈 ＋칸 없음 · 🚀!' : (canValkBreak ? '🦈 ＋칸 없음 · ⚔️!' : (canBombBreak ? '🦈 ＋칸 없음 · 💣!' : '🦈 ＋칸 없음')));
     if(canBreak) shakeMissileBtn(); else if(canValkBreak) shakeItemBtn('valkyrie'); else if(canBombBreak) shakeItemBtn('bomb');
     return;
   }
-  if(id === 'missile' && legalMissiles(bd, ME).length === 0){
+  if(id === 'missile' && legalMissiles(bd, LP).length === 0){
     sfx.nope();
     toast('🚀 대상 없음');
     return;
   }
-  if(id === 'bomb' && legalBombs(bd, ME).length === 0){
+  if(id === 'bomb' && legalBombs(bd, LP).length === 0){
     sfx.nope();
     toast('💣 바꿀 칸 없음');
     return;
   }
-  if(id === 'valkyrie' && legalValkyries(bd, ME).length === 0){
+  if(id === 'valkyrie' && legalValkyries(bd, LP).length === 0){
     sfx.nope();
     toast('⚔️ 놓을 칸 없음');
     return;
@@ -4307,7 +4315,7 @@ function toggleItem(id){
   sharkCell = null; selected = null; previewDir = null; bombCell = null; valkCell = null;
   /* blocked with no + cell: jump straight to a jelly that can fire so the direction arrows show at once */
   if(id === 'missile' && plusN === 0){
-    var pick = bestMissileSource();
+    var pick = bestMissileSource(LP);
     if(pick) selected = {r: pick[0], c: pick[1]};
   }
   sfx.sel();
@@ -4321,13 +4329,14 @@ function toggleItem(id){
    flips = opponent jellies that turn into mine (shark also counts the 8 cells around)
    fills = empty cells a missile fills with mine
    n     = how many cells change in all */
-function dirEffect(mode, center, dir){
+function dirEffect(mode, center, dir, p){
+  p = p || localP();
   if(mode === 'missile'){
-    var o = rayOutcome(bd, ME, center.r, center.c, dir);
+    var o = rayOutcome(bd, p, center.r, center.c, dir);
     var allM = o.flips.concat(o.captured);
     return {beam:o.beam, flips:allM, captured:o.captured, fills:o.fills, n:allM.length + o.fills.length, ok:(allM.length + o.fills.length) > 0};
   }
-  var so = sharkOutcome(bd, ME, center.r, center.c, dir);
+  var so = sharkOutcome(bd, p, center.r, center.c, dir);
   var allS = so.flips.concat(so.captured);
   return {beam:so.beam, line:so.line, flips:allS, captured:so.captured, fills:[], n:allS.length, ok:allS.length > 0};
 }
@@ -4335,7 +4344,7 @@ function dirEffect(mode, center, dir){
 /* 4-way arrow chips around the chosen cell: shark → per-dir 8-around + 3-line count,
    missile → per-dir flips + fills. First tap previews that direction, a second tap fires. */
 function updateChips(center){
-  var show = !!(center && turn === ME && !over && !busy && bd);
+  var show = !!(center && (P2_ON || turn === ME) && !over && !busy && bd);
   if(!show){
     if(chipsEl){ chipsEl.hidden = true; chipsEl.innerHTML = ''; }
     return;
@@ -4444,7 +4453,7 @@ function updateAimLayer(center, mode, selDir){
       if(inB(rrK, ccK)) tagKeys.push(rrK*COLS + ccK);
     }
     if(mode === 'shark'){
-      var auT = auraCells(bd, ME, center.r, center.c);
+      var auT = auraCells(bd, localP(), center.r, center.c);
       tagKeys = tagKeys.concat(auT);
     }
     /* beside the ray first (mid-beam ± 1 cell perpendicular) so a long ray's pill never lands on the ray itself */
@@ -4497,19 +4506,19 @@ var hintBestKey = -1;
 
 /* + 칸 (r,c)에 착수했을 때 내 편이 되는 칸 수: 뒤집는 상대 젤리(gain) + 먹는 황금(captured) */
 function hintValueAt(b, r, c){
-  var a = placeAction(b, ME, r, c);
+  var a = placeAction(b, localP(), r, c);
   if(!a) return 0;
   var res = applyAction(b, a);
   if(!res) return 0;
   return res.gain + ((res.captured && res.captured.length) || 0);
 }
 function bestHintCell(){
-  if(!bd || over || busy || turn !== ME || tutOn() || pvpOn()) return -1;
+  if(!bd || over || busy || !(P2_ON || turn === ME) || tutOn() || pvpOn()) return -1;
   if(activeItem || swipe) return -1;
   if(mode !== 'stage' && mode !== 'vs') return -1;
   var bk = -1, bs = -1;
   for(var r=0;r<ROWS;r++) for(var c=0;c<COLS;c++){
-    if(!isPlusCell(bd, ME, r, c)) continue;
+    if(!isPlusCell(bd, localP(), r, c)) continue;
     var n = hintValueAt(bd, r, c);
     var s = n * 2 + (bd[r][c] === 0 ? 1 : 0);   /* 같은 수면 빈 칸을 먼저 */
     if(s > bs){ bs = s; bk = r*COLS + c; }
@@ -4539,11 +4548,11 @@ function hintClear(){
 }
 function hintArm(ms){
   hintClear();
-  if(!bd || over || tutOn() || pvpOn() || turn !== ME || activeItem) return;
+  if(!bd || over || tutOn() || pvpOn() || !(P2_ON || turn === ME) || activeItem) return;
   var tok = gameToken;
   hintTimer = setTimeout(function(){
     hintTimer = null;
-    if(tok !== gameToken || over || busy || turn !== ME || activeItem || tutOn() || pvpOn() || !bd) return;
+    if(tok !== gameToken || over || busy || !(P2_ON || turn === ME) || activeItem || tutOn() || pvpOn() || !bd) return;
     var k = bestHintCell();
     if(k < 0) return;
     hintBestKey = k;
@@ -4553,18 +4562,19 @@ function hintArm(ms){
 /* player input: the hint vanishes right away and the 4s idle timer restarts */
 function hintTouch(){
   hintClear();
-  if(!bd || over || tutOn() || pvpOn() || turn !== ME || activeItem || busy) return;
+  if(!bd || over || tutOn() || pvpOn() || !(P2_ON || turn === ME) || activeItem || busy) return;
   hintArm(HINT_IDLE_MS);
 }
 
 function updateClasses(){
-  var myTurn = !over && !busy && turn === ME && !!bd;
+  var myTurn = humanCanTap();
+  var LP = localP();
   var mode = myTurn ? (activeItem || 'place') : null;
 
   var hints = {};
   /* 🚀 미사일 스와이프 조준 중: 기존 미사일 미리보기(광선·+N칸 태그)를 그대로 재사용한다 */
-  var swCenter = (myTurn && swipe && swipe.dir && bd[swipe.r][swipe.c] === ME) ? swipe : null;
-  if(myTurn && !swCenter && (mode === 'place' || mode === 'shark')) hints = placeHints(bd, ME);
+  var swCenter = (myTurn && swipe && swipe.dir && bd[swipe.r][swipe.c] === LP) ? swipe : null;
+  if(myTurn && !swCenter && (mode === 'place' || mode === 'shark')) hints = placeHints(bd, LP);
   var vkTargets = {};
   if(myTurn && mode === 'valkyrie'){
     for(var vr=0;vr<ROWS;vr++)for(var vc=0;vc<COLS;vc++){
@@ -4573,8 +4583,8 @@ function updateClasses(){
   }
 
   /* shark item: chosen + cell; missile item: chosen my jelly; valkyrie: chosen landing cell */
-  var shCenter = (mode === 'shark' && sharkCell && isPlusCell(bd, ME, sharkCell.r, sharkCell.c)) ? sharkCell : null;
-  var miCenter = (mode === 'missile' && selected && bd[selected.r][selected.c] === ME) ? selected : null;
+  var shCenter = (mode === 'shark' && sharkCell && isPlusCell(bd, LP, sharkCell.r, sharkCell.c)) ? sharkCell : null;
+  var miCenter = (mode === 'missile' && selected && bd[selected.r][selected.c] === LP) ? selected : null;
   var bombCenter = (mode === 'bomb' && bombCell) ? bombCell : null;
   var vkCenter = (mode === 'valkyrie' && valkCell && (bd[valkCell.r][valkCell.c] === 0 || bd[valkCell.r][valkCell.c] === NEUT)) ? valkCell : null;
   var center = swCenter ? swCenter : (shCenter || miCenter);
@@ -4585,7 +4595,7 @@ function updateClasses(){
      are pooled as a faint hint; with one direction picked only that direction is marked */
   var aimFlip = {}, aimFill = {}, aimPath = {};
   if(vkCenter){
-    var vo = valkyrieOutcome(bd, ME, vkCenter.r, vkCenter.c);
+    var vo = valkyrieOutcome(bd, LP, vkCenter.r, vkCenter.c);
     var vkKey = vkCenter.r*COLS + vkCenter.c;
     for(var v1=0;v1<vo.flips.length;v1++) if(vo.flips[v1] !== vkKey) aimFlip[vo.flips[v1]] = 1;
     for(var v2=0;v2<vo.captured.length;v2++) if(vo.captured[v2] !== vkKey) aimFlip[vo.captured[v2]] = 1;
@@ -4600,7 +4610,7 @@ function updateClasses(){
     }
     if(selDir && amMode === 'shark'){
       /* the 8 cells around the shark turn whatever direction is chosen */
-      var au = auraCells(bd, ME, center.r, center.c);
+      var au = auraCells(bd, LP, center.r, center.c);
       for(var a=0;a<au.length;a++) aimFlip[au[a]] = 1;
     }
   }
@@ -4632,7 +4642,7 @@ function updateClasses(){
     cell.classList.toggle('sp-center', isSh);
     cell.classList.toggle('pvc', isSh);
     cell.classList.toggle('shot-center', isMi);
-    cell.classList.toggle('shootable', mode === 'missile' && v === ME && !isMi);
+    cell.classList.toggle('shootable', mode === 'missile' && v === LP && !isMi);
     cell.classList.toggle('last', !!lastMove && lastMove.r === r && lastMove.c === c && v !== 0);
     cell.classList.toggle('aim-bomb', isBomb);
 
@@ -4657,7 +4667,7 @@ function updateClasses(){
     /* ghost jelly on the shark chosen cell / valkyrie landing cell */
     var pg = cell.querySelector('.pjelly');
     if(isSh || isVkCenter){
-      if(!pg){ pg = document.createElement('div'); pg.className = 'pjelly'; pg.innerHTML = jellyImgHTML(ME); cell.appendChild(pg); }
+      if(!pg){ pg = document.createElement('div'); pg.className = 'pjelly'; pg.innerHTML = jellyImgHTML(LP); cell.appendChild(pg); }
       pg.classList.toggle('fill', isSh);
     }else if(pg) pg.remove();
 
@@ -4686,7 +4696,7 @@ function updateBombAimTag(bc){
     var rr = bc.r + dr, cc = bc.c + dc;
     if(inB(rr, cc)) keys.push(rr*COLS + cc);
   }
-  var efB = bombOutcome(bd, ME, bc.r, bc.c);
+  var efB = bombOutcome(bd, localP(), bc.r, bc.c);
   /* the pill sits above the 2×2 block (below it when the block is in the top rows), never on the block itself */
   aimTagOutsideKeys(keys, '2×2 +' + efB.n + '칸 · 다시 탭!', 'bomb');
 }
@@ -4694,7 +4704,7 @@ function updateBombAimTag(bc){
 /* golden preview tag over the valkyrie landing cell */
 function updateValkAimTag(vc){
   if(!vc || !bd) return;
-  var vo = valkyrieOutcome(bd, ME, vc.r, vc.c);
+  var vo = valkyrieOutcome(bd, localP(), vc.r, vc.c);
   var n = vo.flips.length + vo.captured.length;
   var keys = [vc.r*COLS + vc.c].concat(vo.flips, vo.captured);
   /* above the 3×3 landing wave (or below it near the top edge), so the 8 neighbours it will flip stay visible */
@@ -4709,6 +4719,7 @@ function updateScore(){
   var total = scMe + scAi;
   gaugeMe.style.width = (total ? scMe/total*100 : 50) + '%';
   if(mode === 'stage') updateStageBar(); else updateVsTurn();
+  updateTurnUI();
 }
 
 function isQuietStatus(txt){
@@ -4745,7 +4756,8 @@ var GUIDE_SHARK_PICK = '🦈 방향 화살표 탭';
 var GUIDE_MISSILE_PICK = '🚀 방향 화살표 탭';
 var blockedShown = false;
 function guideForTurn(){
-  if(over || turn !== ME) return;
+  if(over || !(P2_ON || turn === ME)) return;
+  var LP = localP();
   statusEl.classList.remove('missile');
   statusEl.classList.remove('bomb');
   statusEl.classList.remove('valkyrie');
@@ -4754,7 +4766,7 @@ function guideForTurn(){
   if(activeItem === 'valkyrie'){
     statusEl.classList.add('valkyrie');
     if(valkCell && (bd[valkCell.r][valkCell.c] === 0 || bd[valkCell.r][valkCell.c] === NEUT)){
-      var voG = valkyrieOutcome(bd, ME, valkCell.r, valkCell.c);
+      var voG = valkyrieOutcome(bd, LP, valkCell.r, valkCell.c);
       var nv = voG.flips.length + voG.captured.length;
       setStatus('⚔️ ' + (nv > 0 ? '+' + nv + '칸 변환' : '착수') + ' · 다시 탭!', false, true);
     }else{
@@ -4765,7 +4777,7 @@ function guideForTurn(){
   if(activeItem === 'bomb'){
     statusEl.classList.add('bomb');
     if(bombCell){
-      var efB = bombOutcome(bd, ME, bombCell.r, bombCell.c);
+      var efB = bombOutcome(bd, LP, bombCell.r, bombCell.c);
       setStatus('💣 2×2 +' + efB.n + ' · 다시 탭!', false, true);
     }else{
       setStatus('💣 터뜨릴 곳 탭', false, false);
@@ -4773,7 +4785,7 @@ function guideForTurn(){
     return;
   }
   if(activeItem === 'shark'){
-    if(sharkCell && isPlusCell(bd, ME, sharkCell.r, sharkCell.c)){
+    if(sharkCell && isPlusCell(bd, LP, sharkCell.r, sharkCell.c)){
       if(previewDir){
         var efS = dirEffect('shark', sharkCell, previewDir);
         var dS = ATK_BY_ID[previewDir];
@@ -4789,7 +4801,7 @@ function guideForTurn(){
   }
   if(activeItem === 'missile'){
     statusEl.classList.add('missile');
-    if(selected && bd[selected.r][selected.c] === ME){
+    if(selected && bd[selected.r][selected.c] === LP){
       if(previewDir){
         var efM = dirEffect('missile', selected, previewDir);
         var dM = ATK_BY_ID[previewDir];
@@ -4861,51 +4873,33 @@ function burst(r,c,big){
   }
 }
 
-var PRAISE = ['Sweet!','Delicious!','Tasty!','Yummy!','Divine!','Sugar Crush!'];
-function showCombo(res, tr, tc){
-  var total = res.flipped.length;
+function showCombo(res, tr, tc, who){
+  var flipped = res.flipped.length;
   var filled = (res.filled && res.filled.length) || 0;
   var captured = (res.captured && res.captured.length) || 0;
-  if(!total && !filled && !captured) return;
+  var total = flipped + filled;
+  var isItem = (res.kind === 'bomb' || res.kind === 'shark' || res.kind === 'missile' || res.kind === 'valkyrie');
+  var golden = captured > 0;
+  /* v1.0: 3칸 이상 뒤집기 · 폭탄/상어/미사일/발키리 · 황금 젤리일 때만 짧게 팝 (1~2칸 일반 착수는 조용히) */
+  if(!(flipped >= 3 || isItem || golden)) return;
 
   burst(tr,tc,true);
-  for(var j=0;j<res.flipped.length;j++) burst((res.flipped[j]/COLS)|0, res.flipped[j]%COLS, false);
+  for(var j=0;j<flipped;j++) burst((res.flipped[j]/COLS)|0, res.flipped[j]%COLS, false);
   for(var j2=0;j2<filled;j2++) burst((res.filled[j2]/COLS)|0, res.filled[j2]%COLS, false);
   for(var j3=0;j3<captured;j3++) burst((res.captured[j3]/COLS)|0, res.captured[j3]%COLS, true);
 
   var el = document.createElement('div');
   el.className = 'combo';
-  var big, bits = [];
-  if(res.kind === 'place'){
-    big = total >= 4 ? PRAISE[Math.min(PRAISE.length-1, total-3)] : (total >= 2 ? '전염 x' + total + '!' : 'Pop!');
-    bits.push('＋ 착수');
-    bits.push('전염 ' + total);
-    if(captured) bits.push('⭐ +' + captured);
-  }else if(res.kind === 'bomb'){
-    big = (total + filled + captured) >= 4 ? 'BOOM!!' : 'Boom!';
-    bits.push('💣 폭탄');
-    if(filled) bits.push('+빈칸 ' + filled);
-    if(captured) bits.push('⭐ +' + captured);
-    bits.push('전염 ' + total);
-  }else if(res.kind === 'valkyrie'){
-    big = total >= 4 ? PRAISE[Math.min(PRAISE.length-1, total-3)] : (total >= 2 ? '전염 x' + total + '!' : (total === 1 ? '전염 x1!' : '강림!'));
-    bits.push('⚔️ 발키리');
-    if(filled) bits.push('+빈칸 ' + filled);
-    if(captured) bits.push('⭐ +' + captured);
-    bits.push('전염 ' + total);
-  }else{
-    var d = ATK_BY_ID[res.dir];
-    var wp = ITEMS[res.item] || ITEMS.shark;
-    if(total >= 4) big = PRAISE[Math.min(PRAISE.length-1, total-3)];
-    else if(res.kind === 'missile' && (total + filled) >= 2) big = 'Boom!';
-    else if(total >= 2) big = '전염 x' + total + '!';
-    else big = 'Pop!';
-    if(d) bits.push(d.arrow + ' ' + wp.icon + ' ' + wp.name);
-    if(filled) bits.push('+빈칸 ' + filled);
-    if(captured) bits.push('⭐ +' + captured);
-    bits.push('전염 ' + total);
-  }
-  el.innerHTML = '<b>' + big + '</b>' + (bits.length ? '<span>' + bits.join(' · ') + '</span>' : '');
+  var big;
+  if(res.kind === 'bomb') big = '빵!';
+  else if(golden && !isItem) big = '황금!';
+  else if(total >= 4 || res.kind === 'valkyrie') big = '싹쓸이!';
+  else big = '콤보!';
+  var whoName = (who === ME) ? (P2_ON ? 'P1' : '나') : (P2_ON ? 'P2' : oppName());
+  var cnt = (res.gain || 0) + filled + captured;
+  var line = whoName + ' +' + cnt + ' 뒤집기!';
+  if(golden) line += ' · ⭐+' + captured;
+  el.innerHTML = '<b>' + big + '</b>' + (line ? '<span>' + line + '</span>' : '');
 
   /* sit OUTSIDE the cells the move changed (above them, or below when the block touches the top edge)
      so the freshly flipped cubes stay in full view */
@@ -4924,7 +4918,7 @@ function showCombo(res, tr, tc){
   requestAnimationFrame(function(){ el.classList.add('show'); });
   setTimeout(function(){ el.remove(); }, 1250);
 
-  if(total >= 3) sfx.combo();
+  if(total >= 3 || isItem) sfx.combo();
 }
 
 /* ── shark rush / missile launch animations ── */
@@ -5694,7 +5688,7 @@ function gainAnchorOf(res){
   return {x:p.x, y:p.y, w:p.w, h:p.h};
 }
 function playGainTierFx(res, who){
-  if(who !== ME || !res || !board || !(res.gain > 0)) return;
+  if((!P2_ON && who !== ME) || !res || !board || !(res.gain > 0)) return;
   var n = res.gain;
   var tier = n >= 4 ? 4 : n;
   var token = gameToken;
@@ -5974,6 +5968,7 @@ function updateTitleMeta(){
     for(var k in stageStars){ if(stageStars[k] > 0){ hasProgress = true; break; } }
   }
   if(titleStageMeta) titleStageMeta.textContent = hasProgress ? ('이어하기 · ' + n) : '100 STAGES';
+  if(lobbyNextStage) lobbyNextStage.textContent = String(n);
 }
 function showTitleScreen(){
   cancelAutoFinish();
@@ -5981,9 +5976,11 @@ function showTitleScreen(){
   clearResultPresentation();
   cancelTutorial();
   if(pvp || pvpConn) pvpLeaveRoom(true);
+  P2_ON = false;
   modeSnapshots.stage = null; modeSnapshots.vs = null;
   gameToken++;
   closeSheet();
+  if(emojiPick) emojiPickToggle(false);
   titleVisible = true;
   if(titleScreen) titleScreen.hidden = false;
   if(appEl){
@@ -6218,7 +6215,8 @@ function clearBoardVisuals(){
   bossEl = null;
 }
 
-function newGame(){
+function newGame(p2){
+  P2_ON = !!p2;
   if(pvp || pvpConn) pvpLeaveRoom(true);
   cancelAutoFinish();
   cancelPendingModeSwitch();
@@ -6260,7 +6258,8 @@ function newGame(){
 }
 
 function onCellTap(r,c){
-  if(over || busy || turn !== ME || !bd) return;
+  if(over || busy || !(P2_ON || turn === ME) || !bd) return;
+  var LP = localP();
   if(tutOn()){ tutTap(r, c); return; }
   hintTouch();
   var v = bd[r][c];
@@ -6276,10 +6275,10 @@ function onCellTap(r,c){
      tapping any cell of the previewed block again → boom */
   if(activeItem === 'bomb'){
     if(bombCell && r >= bombCell.r && r <= bombCell.r + 1 && c >= bombCell.c && c <= bombCell.c + 1){
-      var actB0 = bombActionAt(bd, ME, bombCell.r, bombCell.c);
+      var actB0 = bombActionAt(bd, LP, bombCell.r, bombCell.c);
       if(actB0){ play(actB0); return; }
     }
-    var actB = bombActionAt(bd, ME, r, c);
+    var actB = bombActionAt(bd, LP, r, c);
     if(!actB){
       sfx.nope(); toast('💣 바꿀 칸 없음');
       return;
@@ -6293,7 +6292,7 @@ function onCellTap(r,c){
 
   /* ⚔️ valkyrie item ON: tap ANY playable empty / golden cell → preview the 8-around wave; tap again → descend */
   if(activeItem === 'valkyrie'){
-    var actV = valkyrieActionAt(bd, ME, r, c);
+    var actV = valkyrieActionAt(bd, LP, r, c);
     if(!actV){
       sfx.nope(); toast('⚔️ 빈 칸 탭');
       return;
@@ -6307,7 +6306,7 @@ function onCellTap(r,c){
 
   /* 🦈 shark item ON: tap a + cell → 4 direction arrows appear around it */
   if(activeItem === 'shark'){
-    if((v === 0 || v === NEUT) && isPlusCell(bd, ME, r, c)){
+    if((v === 0 || v === NEUT) && isPlusCell(bd, LP, r, c)){
       if(!(sharkCell && sharkCell.r === r && sharkCell.c === c)){ sharkCell = {r:r, c:c}; previewDir = null; sfx.sel(); }
       else if(previewDir){ previewDir = null; sfx.sel(); }   /* tap the centre again → back to the 4-way view */
       updateClasses(); guideForTurn();
@@ -6321,12 +6320,12 @@ function onCellTap(r,c){
 
   /* 🚀 missile item ON: tap my jelly → 4 direction arrows appear around it */
   if(activeItem === 'missile'){
-    if(v === ME){
+    if(v === LP){
       if(!(selected && selected.r === r && selected.c === c)){ selected = {r:r, c:c}; previewDir = null; sfx.sel(); }
       else if(previewDir){ previewDir = null; sfx.sel(); }
       var anyDir = false;
       for(var i2=0;i2<ATK.length;i2++){
-        var o2 = rayOutcome(bd, ME, r, c, ATK[i2].id);
+        var o2 = rayOutcome(bd, LP, r, c, ATK[i2].id);
         if(o2.flips.length + o2.fills.length + o2.captured.length){ anyDir = true; break; }
       }
       if(!anyDir){ sfx.nope(); toast('🚀 다른 젤리 탭'); }
@@ -6355,27 +6354,27 @@ function onCellTap(r,c){
   /* blocked: no + cell to place and a missile / bomb is ready → one tap jumps straight to that item's targeting */
   if(isBlockedNow()){
     var bidNow = blockedItemId();
-    if(bidNow === 'missile' && v === ME && hasShootDir(r, c)){
+    if(bidNow === 'missile' && v === LP && hasShootDir(r, c, LP)){
       activeItem = 'missile'; selected = {r:r, c:c}; previewDir = null; sharkCell = null; bombCell = null; valkCell = null;
       sfx.sel(); updateClasses(); guideForTurn();
       return;
     }
     if(bidNow === 'valkyrie'){
       activeItem = 'valkyrie'; valkCell = null; selected = null; previewDir = null; sharkCell = null; bombCell = null;
-      var actBlkV = valkyrieActionAt(bd, ME, r, c);
+      var actBlkV = valkyrieActionAt(bd, LP, r, c);
       if(actBlkV) valkCell = {r:actBlkV.r, c:actBlkV.c};
       sfx.sel(); updateClasses(); guideForTurn();
       return;
     }
     if(bidNow === 'bomb'){
       activeItem = 'bomb'; bombCell = null; selected = null; previewDir = null; sharkCell = null; valkCell = null;
-      var actBlk = bombActionAt(bd, ME, r, c);
+      var actBlk = bombActionAt(bd, LP, r, c);
       if(actBlk) bombCell = {r:actBlk.r, c:actBlk.c};
       sfx.sel(); updateClasses(); guideForTurn();
       return;
     }
     sfx.nope();
-    if(bidNow === 'missile'){ if(v === ME) toast('🚀 다른 젤리 탭'); else toast('🚀 미사일!'); shakeMissileBtn(); }
+    if(bidNow === 'missile'){ if(v === LP) toast('🚀 다른 젤리 탭'); else toast('🚀 미사일!'); shakeMissileBtn(); }
     else if(bidNow === 'valkyrie'){ toast('⚔️ 발키리! 빈 칸 탭'); shakeItemBtn('valkyrie'); }
     else { toast('💣 폭탄!'); shakeItemBtn('bomb'); }
     return;
@@ -6384,8 +6383,8 @@ function onCellTap(r,c){
   /* plain placement: one tap on a + cell places right away (8-around flip), no preview step.
      a golden cell next to my jelly is a + cell too: placing on it absorbs that gold. */
   if(v === 0 || v === NEUT){
-    if(isPlusCell(bd, ME, r, c)){
-      var a = placeAction(bd, ME, r, c);
+    if(isPlusCell(bd, LP, r, c)){
+      var a = placeAction(bd, LP, r, c);
       if(a){ play(a); return; }
     }
     sfx.nope();
@@ -6393,7 +6392,7 @@ function onCellTap(r,c){
     return;
   }
   sfx.nope();
-  if(v === ME && itemCountOf(ME, 'missile') > 0) toast('🚀 내 젤리에서 스와이프!');
+  if(v === LP && itemCountOf(LP, 'missile') > 0) toast('🚀 내 젤리에서 스와이프!');
   else toast('＋ 칸 탭!');
 }
 
@@ -6401,7 +6400,8 @@ function onCellTap(r,c){
    (strong arrow + changed cells + "+N칸 변함"), a second tap on the same chip fires;
    tapping another chip switches the preview to that side */
 function onDirChip(dir){
-  if(over || busy || turn !== ME || !bd) return;
+  if(over || busy || !(P2_ON || turn === ME) || !bd) return;
+  var LP = localP();
   var center = null, mode = null;
   if(activeItem === 'shark' && sharkCell){ center = sharkCell; mode = 'shark'; }
   else if(activeItem === 'missile' && selected){ center = selected; mode = 'missile'; }
@@ -6419,12 +6419,12 @@ function onDirChip(dir){
   }
   /* second tap on the same chip = fire */
   if(mode === 'shark'){
-    var a = sharkActionAt(bd, ME, center.r, center.c, dir);
+    var a = sharkActionAt(bd, LP, center.r, center.c, dir);
     if(a){ play(a); return; }
     sfx.nope(); toast('🦈 다른 방향!');
     return;
   }
-  var m = missileActionAt(bd, ME, center.r, center.c, dir);
+  var m = missileActionAt(bd, LP, center.r, center.c, dir);
   if(m){ play(m); return; }
   sfx.nope(); toast('🚀 다른 방향!');
 }
@@ -6441,7 +6441,7 @@ function shake(r,c){
 /* 보드 위 내 젤리 칸에서 상/하/좌/우로 스와이프하면 미사일 버튼을 고르지 않아도 바로 발사.
    18px 드래그부터 조준 광선(+N칸 태그) 미리보기, 36px 이상 놓으면 발사, 시작 칸 근처로 되돌리면 취소.
    일반 탭 착수는 기존 click 경로 그대로(스와이프 뒤 따라오는 click만 잠시 무시). */
-function canSwipeNow(){ return !!bd && !over && !busy && turn === ME && !tutOn(); }
+function canSwipeNow(){ return !!bd && !over && !busy && (P2_ON || turn === ME) && !tutOn(); }
 function swipeDirOf(dx, dy){
   var ax = Math.abs(dx), ay = Math.abs(dy);
   if(Math.max(ax, ay) < 1) return null;
@@ -6450,7 +6450,7 @@ function swipeDirOf(dx, dy){
 }
 function updateSwipeStatus(){
   if(!swipe || !swipe.dir) return;
-  var ef = dirEffect('missile', swipe, swipe.dir);
+  var ef = dirEffect('missile', swipe, swipe.dir, localP());
   var d = ATK_BY_ID[swipe.dir];
   statusEl.classList.remove('blocked','bomb','valkyrie','rescue');
   statusEl.classList.add('missile');
@@ -6469,7 +6469,7 @@ board.addEventListener('pointerdown', function(e){
   var cellEl = e.target && e.target.closest ? e.target.closest('.cell') : null;
   if(!cellEl || !board.contains(cellEl)) return;
   var r = +cellEl.dataset.r, c = +cellEl.dataset.c;
-  if(bd[r][c] !== ME) return;                          /* 미사일은 내 젤리 칸에서 출발 */
+  if(bd[r][c] !== localP()) return;                    /* 미사일은 내 젤리 칸에서 출발 */
   swipe = {id: e.pointerId, r: r, c: c, x0: e.clientX, y0: e.clientY, dir: null};
 });
 window.addEventListener('pointermove', function(e){
@@ -6500,10 +6500,10 @@ function swipeEnd(e, canceled){
   swipe = null;
   if(dragged) swipeClickBlock = fxNow() + 420;         /* 이 제스처의 뒤따르는 click 무시 */
   if(!canceled && dragged && sw.dir && dist >= SWIPE_FIRE_PX){
-    if(itemCountOf(ME, 'missile') <= 0){
+    if(itemCountOf(localP(), 'missile') <= 0){
       sfx.nope(); toast('🚀 미사일 없음 · 5턴마다 충전'); updateClasses(); guideForTurn(); return;
     }
-    var a = missileActionAt(bd, ME, sw.r, sw.c, dir);
+    var a = missileActionAt(bd, localP(), sw.r, sw.c, dir);
     if(a){ hideBlockedHelp(); play(a); return; }
     sfx.nope(); toast('🚀 그 방향은 0칸!');
   }
@@ -6529,7 +6529,7 @@ function play(a){
   sharkCell = null; selected = null; previewDir = null; bombCell = null; valkCell = null;
   activeItem = null;
   if(a.kind === 'place'){
-    commitMove(a, res, ME);
+    commitMove(a, res, a.p);
     return;
   }
   /* lock input, clear the live preview marks, then launch the shark / missile / bomb / valkyrie */
@@ -6538,23 +6538,23 @@ function play(a){
   if(a.kind === 'bomb'){
     setStatus('💣 팡!', false, true);
     statusEl.classList.add('bomb');
-    bombAttack(a, res, ME, function(){ commitMove(a, res, ME); });
+    bombAttack(a, res, a.p, function(){ commitMove(a, res, a.p); });
     return;
   }
   if(a.kind === 'valkyrie'){
     setStatus('⚔️ 강림!', false, true);
     statusEl.classList.add('valkyrie');
-    valkyrieAttack(a, res, ME, function(){ commitMove(a, res, ME); });
+    valkyrieAttack(a, res, a.p, function(){ commitMove(a, res, a.p); });
     return;
   }
   var d = ATK_BY_ID[a.dir];
   setStatus((res.kind === 'missile' ? '🚀 ' : '🦈 ') + d.arrow + (res.kind === 'missile' ? ' 끝' : ' +' + SHARK_LINE), false, true);
   statusEl.classList.toggle('missile', res.kind === 'missile');
-  rushAttack(a, res, ME, function(){ commitMove(a, res, ME); });
+  rushAttack(a, res, a.p, function(){ commitMove(a, res, a.p); });
 }
 
 function commitMove(a, res, who){
-  if(who === ME) hintClear();
+  hintClear();
   bd = res.board;
   lastMove = {r: res.r, c: res.c};
   if(res.item) spendItem(who, res.item);
@@ -6581,26 +6581,26 @@ function commitMove(a, res, who){
     var delays = animDelaysFor(res);
     render(animKeysOf(res), delays);
     markChangedCells(res, who, delays);
-    showCombo(res, res.r, res.c);
+    showCombo(res, res.r, res.c, who);
     playInfectFx(res, who, delays);
     fxMs = maxDelayOf(delays) + 740;   /* last flip starts at max delay and bounces for .56s (+ class linger) */
   }else{
     /* shark / missile / bomb / valkyrie: flips were already animated cell by cell during the attack animation */
     render(animKeysOf(res));
     markChangedCells(res, who, null);
-    showCombo(res, res.r, res.c);
+    showCombo(res, res.r, res.c, who);
   }
   /* the opponent's aim overlay waits for the player's flip wave to finish, so the result is readable */
   if(who === ME) moveFxUntil = fxNow() + fxMs;
   /* capture size feel: 1칸 톡! / 2칸 팡팡! / 3칸 쾅! / 4칸+ 대박! (player moves only) */
-  if(who === ME && res.gain > 0){
-    playGainTierFx(res, ME);
+  if((who === ME || P2_ON) && res.gain > 0){
+    playGainTierFx(res, who);
     if(sfx.gainTier) sfx.gainTier(res.gain);
   }
-  setLast(attackLine(who === ME ? '나' : (pvpOn() && pvp.oppInfo && pvp.oppInfo.nick ? pvpEsc(pvp.oppInfo.nick) : 'AI'), res));
+  setLast(attackLine(who === ME ? (P2_ON ? 'P1' : '나') : (P2_ON ? 'P2' : (pvpOn() && pvp.oppInfo && pvp.oppInfo.nick ? pvpEsc(pvp.oppInfo.nick) : botNameFor())), res));
   if(sv.revived) reviveNote(sv.revived, who, false);
   /* flip gauge: only the player's own moves charge it (auto finish is AI-only and never lands here) */
-  if(who === ME) addFlipGauge(res.gain);
+  addFlipGauge(res.gain, who);
 
   moves++;
   if(pvpOn() && !pvp.ai && who === ME) pvpSendMove(a);
@@ -6719,6 +6719,25 @@ function advanceTurn(){
 }
 function advanceTurnCore(){
   hintClear();
+  if(P2_ON){
+    /* v1.0 2인 대결: AI 없음 — 한 기기에서 P1(파랑) ↔ P2(빨강) 번갈아 두기 */
+    var nx2 = other(turn);
+    if(actionsAfterCharge(bd, nx2).length === 0){
+      if(actionsAfterCharge(bd, other(nx2)).length === 0){ finish(); return; }
+      toast(nx2 === ME ? 'P1 패스' : 'P2 패스'); sfx.pass();
+      nx2 = other(nx2);
+    }
+    turn = nx2;
+    chargeStart(turn);
+    busy = false;
+    statusEl.classList.remove('missile', 'bomb', 'valkyrie', 'blocked', 'pv');
+    updateClasses();
+    updateVsTurn();
+    updateItemUI();
+    guideForTurn();
+    hintArm(HINT_IDLE_MS);
+    return;
+  }
   if(pvpOn() && !pvp.ai){
     /* online PvP: no local AI, no auto pass — the side whose turn it is decides (and broadcasts) */
     turn = other(turn);
@@ -6814,7 +6833,7 @@ function finish(){
   statusEl.classList.remove('pv');
   if(toastEl) toastEl.classList.remove('show');
   var cls = scMe > scAi ? 'win' : (scMe < scAi ? 'lose' : 'draw');
-  var title = scMe > scAi ? '승리!' : (scMe < scAi ? '패배' : '무승부!');
+  var title = P2_ON ? (scMe > scAi ? 'P1 승리!' : (scMe < scAi ? 'P2 승리!' : '무승부!')) : (scMe > scAi ? '승리!' : (scMe < scAi ? '패배' : '무승부!'));
   showResultBanner(title, cls, {});
   playResultSfx(cls);
   scheduleResultModal(showResult);
@@ -6822,6 +6841,19 @@ function finish(){
 
 function showResult(){
   var cls = scMe>scAi ? 'win' : (scMe<scAi ? 'lose' : 'draw');
+  if(P2_ON){
+    var t2 = scMe > scAi ? '🏆 P1 승리!' : (scMe < scAi ? '🏆 P2 승리!' : '무승부!');
+    var why2 = endReason(bd, moves);
+    var whyT2 = why2 === 'full' ? '보드 가득' : (why2 === 'stuck' ? '둘 곳 없음' : (why2 === 'limit' ? MAX_MOVES + '수 종료' : ''));
+    openSheet(
+      '<div class="res-title ' + cls + '">' + t2 + '</div>'
+      + '<div class="res-score"><i class="me">' + scMe + '</i><span>:</span><i class="ai">' + scAi + '</i></div>'
+      + '<div class="res-sub">' + (whyT2 ? whyT2 + ' · ' : '') + moves + '수 · 젤리 ' + count(bd,ME) + ':' + count(bd,AI) + ' · P1 블루 vs P2 레드</div>'
+      + '<button class="btn" data-act="again">다시 하기</button>'
+      + '<button class="btn ghost" data-act="close">보드 보기</button>'
+    );
+    return;
+  }
   var title = scMe>scAi ? '승리!' : (scMe<scAi ? '패배' : '무승부!');
   var why = endReason(bd, moves);
   var whyTxt = why === 'full' ? '보드 가득'
@@ -7366,7 +7398,7 @@ function syncModeUI(){
   if(tutBarEl) tutBarEl.hidden = !tutNow;
   if(stageBar) stageBar.hidden = !isStage || tutNow;
   if(vsBar) vsBar.hidden = isStage || tutNow;
-  if(lvlBar) lvlBar.hidden = isStage || tutNow || pvpInGame();
+  if(lvlBar) lvlBar.hidden = isStage || tutNow || pvpInGame() || P2_ON;
   if(!isStage && !tutNow){ updateVsLevelUI(); updateVsTurn(); }
   if(pvpBar) pvpBar.hidden = !(pvpInGame() && !isStage && !tutNow);
   if(btnOnlineSmall) btnOnlineSmall.hidden = (isStage || tutNow || pvpInGame());
@@ -7377,7 +7409,8 @@ function syncModeUI(){
   if(itemBtn.bomb) itemBtn.bomb.hidden = false;
   if(itemBtn.valkyrie) itemBtn.valkyrie.hidden = false;
   if(itemsEl) itemsEl.hidden = false;
-  if(subTitle) subTitle.textContent = tutNow ? '🎓 튜토리얼' : (isStage ? '100스테이지' : (pvpInGame() ? (pvp.ai ? '🤖 AI 대타' : '🌐 온라인 대전') : '1:1 대전'));
+  if(subTitle) subTitle.textContent = tutNow ? '🎓 튜토리얼' : (isStage ? '100스테이지' : (pvpInGame() ? (pvp.ai ? '🤖 AI 대타' : '🌐 온라인 대전') : (P2_ON ? '2인 대결' : 'AI 대전')));
+  if(emojiFab) emojiFab.style.display = tutNow ? 'none' : '';
   updateBossCard();
 }
 
@@ -7388,16 +7421,16 @@ function updateStageBar(){
   var left = Math.max(0, g.turns - used);
   var ruleTag = stageCfg.rule ? (ruleRevealed ? ' ' + RULES[stageCfg.rule].icon : ' ❓') : '';
   stageInfo.textContent = '스테이지 ' + stageNo + ruleTag;
-  if(g.type === 'neutral') stageTurn.textContent = '⭐ ' + nMe + '/' + g.need + ' · ' + left + '턴';
-  else if(g.type === 'cells') stageTurn.textContent = '🔥 ' + count(bd, ME) + '/' + g.cells + ' · ' + left + '턴';
-  else if(g.type === 'wipe') stageTurn.textContent = '💥 ' + count(bd, AI) + ' · ' + left + '턴';
-  else stageTurn.textContent = left + '턴';
+  if(g.type === 'neutral') stageTurn.textContent = '· ⭐ ' + nMe + '/' + g.need + ' · ' + left + '턴';
+  else if(g.type === 'cells') stageTurn.textContent = '· 🔥 ' + count(bd, ME) + '/' + g.cells + ' · ' + left + '턴';
+  else if(g.type === 'wipe') stageTurn.textContent = '· 💥 ' + count(bd, AI) + ' · ' + left + '턴';
+  else stageTurn.textContent = '· ' + left + '턴';
 }
 
 function updateVsTurn(){
   if(!vsTurn) return;
   var left = Math.max(0, MAX_MOVES - moves);
-  vsTurn.textContent = left + '수';
+  vsTurn.textContent = '· ' + left + '수';
   var low = left <= 10;
   vsTurn.classList.toggle('low', low);
   if(vsBar) vsBar.classList.toggle('low', low);
@@ -7415,7 +7448,8 @@ function updateVsLevelUI(){
   if(lvlBar) lvlBar.classList.toggle('max', vsLevel >= 99);
   if(lvMinus) lvMinus.disabled = (vsLevel <= 1);
   if(lvPlus) lvPlus.disabled = (vsLevel >= 99);
-  if(vsInfo) vsInfo.textContent = pvpInGame() ? (pvp.ai ? '🤖 AI 대타' : '방 ' + (pvp.code || '')) : '1:1 대전';
+  if(vsInfo) vsInfo.textContent = pvpInGame() ? (pvp.ai ? '🤖 AI 대타' : '방 ' + (pvp.code || '')) : (P2_ON ? '2인 대결' : 'AI 대전');
+  updateTurnUI();
   if(appEl){
     appEl.dataset.vsLevel = String(vsLevel);
     appEl.dataset.vsTier = vsLevelTier(vsLevel);
@@ -7676,6 +7710,35 @@ function openRules(){
   openSheet(html, true);
 }
 
+/* v1.0: AI 대전 레벨 선택 시트 (Lv.1~99) */
+function vsSelectHTML(){
+  vsLevel = Math.max(1, Math.min(99, vsLevel | 0));
+  var tier = vsLevelTier(vsLevel);
+  return '<h2>⚔️ AI 대전</h2>'
+    + '<div class="vsel">'
+    + '<button type="button" class="lvbtn" data-act="vs-minus" aria-label="레벨 낮추기"' + (vsLevel <= 1 ? ' disabled' : '') + '>−</button>'
+    + '<div class="vsel-mid"><b>Lv.' + vsLevel + '</b><span>' + tier + ' · ' + botNameForLevel(vsLevel) + '</span></div>'
+    + '<button type="button" class="lvbtn" data-act="vs-plus" aria-label="레벨 높이기"' + (vsLevel >= 99 ? ' disabled' : '') + '>+</button>'
+    + '</div>'
+    + '<div class="vsel-track"><i style="width:' + Math.round((vsLevel - 1) / 98 * 100) + '%"></i></div>'
+    + '<div class="vsel-sub">Lv.1 ~ 99 · 자유 연습</div>'
+    + '<button class="btn" data-act="vs-start">Lv.' + vsLevel + ' 시작하기</button>'
+    + '<button class="btn ghost" data-act="close">닫기</button>';
+}
+function openVsSelect(){ sfx.sel(); openSheet(vsSelectHTML()); }
+function openMenu(){
+  sfx.sel();
+  var isStage = (mode === 'stage');
+  var againLbl = isStage ? '스테이지 다시 시작' : (P2_ON ? '2인 대결 다시 시작' : '새 판 시작');
+  openSheet(
+    '<h2>메뉴</h2>'
+    + '<button class="btn" data-act="close">계속하기</button>'
+    + (pvpInGame() ? '' : '<button class="btn ghost" data-act="restart">' + againLbl + '</button>')
+    + '<button class="btn ghost" data-act="rules">게임 방법</button>'
+    + '<button class="btn ghost" data-act="lobby">로비로</button>'
+  );
+}
+
 function openRestart(){
   var isStage = (mode === 'stage');
   openSheet(
@@ -7796,6 +7859,7 @@ function restoreModeSnapshot(snap){
 }
 function performModeSwitch(target){
   if(!target || target === mode) return;
+  P2_ON = false;
   if(pvp || pvpConn) pvpLeaveRoom(true);
   var prev = mode;
   modeSnapshots[prev] = takeModeSnapshot();
@@ -7831,7 +7895,8 @@ function markTutDone(){
   tutSyncData();
 }
 function updateTitleTut(){
-  if(titleTutRow) titleTutRow.hidden = tutDone();
+  /* v1.0: 로비 하단 '처음이라면? 연습 한 판 →' 링크는 항상 보인다 */
+  if(titleTutRow) titleTutRow.hidden = false;
 }
 function tutOn(){ return !!tut; }
 function tutSyncData(){
@@ -8992,6 +9057,7 @@ function pvpRoomBroadcast(evt, data){
   if(evt === 'move' || evt === 'place' || evt === 'item_shark' || evt === 'item_missile' || evt === 'item_bomb' || evt === 'item_valkyrie'){ pvpHandleRemoteMove(data); return; }
   if(evt === 'pass'){ pvpHandlePass(data); return; }
   if(evt === 'forfeit_timeout'){ pvpHandleOppTimeoutForfeit(data); return; }
+  if(evt === 'emoji'){ if(data && data.e && (data.cid || '') !== pvpCid) showEmojiBubble(data.e, AI); return; }
   if(evt === 'rematch'){ pvpHandleOppRematch(data); return; }
   if(evt === 'leave'){ pvpHandleOppLeave(data); return; }
 }
@@ -9256,6 +9322,33 @@ function pvpOpenOnline(){
   openPvpSheet(null);
 }
 
+/* ─────────────────────────── v1.0: 😄 이모지 리액션 ─────────────────────────── */
+var EMOJIS = ['😄','🔥','😭','👏','😱','🎉'];
+var emojiPickOpen = false;
+function emojiPickToggle(open){
+  if(!emojiPick) return;
+  emojiPickOpen = (open === undefined) ? !emojiPickOpen : !!open;
+  emojiPick.hidden = !emojiPickOpen;
+  if(emojiFab) emojiFab.setAttribute('aria-expanded', emojiPickOpen ? 'true' : 'false');
+}
+function showEmojiBubble(e, who){
+  if(!emojiLayer) return;
+  var em = EMOJIS.indexOf(e) >= 0 ? e : '😄';
+  var mine = (who === ME);
+  var b = document.createElement('div');
+  b.className = 'emoji-bubble ' + (mine ? 'me' : 'ai');
+  b.innerHTML = '<span class="eb-emoji">' + em + '</span><span class="eb-who">' + (mine ? (P2_ON ? 'P1' : '나') : (P2_ON ? 'P2' : oppName())) + '</span>';
+  emojiLayer.appendChild(b);
+  setTimeout(function(){ if(b.parentNode) b.remove(); }, 1900);
+}
+function sendEmoji(e){
+  if(!e || EMOJIS.indexOf(e) < 0) return;
+  emojiPickToggle(false);
+  showEmojiBubble(e, (P2_ON && turn === AI) ? AI : ME);
+  if(sfx && sfx.sel) sfx.sel();
+  try{ if(pvpOn() && !pvp.ai && pvpConn) pvpSend('emoji', { e: e, cid: pvpCid }); }catch(err){}
+}
+
 /* ─────────────────────────── wiring ─────────────────────────── */
 (function buildBoard(){
   for(var r=0;r<ROWS;r++){
@@ -9285,23 +9378,41 @@ itemsEl.addEventListener('click', function(e){
   toggleItem(b.dataset.item);
 });
 
-if(btnHome) btnHome.addEventListener('click', returnToTitleScreen);
+if(btnHome) btnHome.addEventListener('click', function(){ openMenu(); });
 if(brandHome){
   brandHome.addEventListener('click', returnToTitleScreen);
   brandHome.addEventListener('keydown', function(e){
     if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); returnToTitleScreen(); }
   });
 }
-if(titleStageBtn) titleStageBtn.addEventListener('click', function(){ enterFromTitle('stage'); });
-if(titleVsBtn) titleVsBtn.addEventListener('click', function(){ enterFromTitle('vs'); });
+if(titleStageBtn) titleStageBtn.addEventListener('click', function(){ sfx.sel(); openStageSelect(); });
+if(titleVsBtn) titleVsBtn.addEventListener('click', function(){ openVsSelect(); });
+if(titleP2Btn) titleP2Btn.addEventListener('click', function(){ sfx.sel(); hideTitleScreen(); newGame(true); });
+if(titleQuickBtn) titleQuickBtn.addEventListener('click', function(){ sfx.sel(); hideTitleScreen(); startStage(resumeStage()); });
+if(lobbyHowBtn) lobbyHowBtn.addEventListener('click', function(){ sfx.sel(); openRules(); });
+if(emojiFab) emojiFab.addEventListener('click', function(e){ if(e && e.stopPropagation) e.stopPropagation(); sfx.sel(); emojiPickToggle(); });
+if(emojiPick) emojiPick.addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('button[data-emo]') : null;
+  if(!b) return;
+  sendEmoji(b.dataset.emo);
+});
+document.addEventListener('pointerdown', function(e){
+  if(!emojiPickOpen) return;
+  var t = e.target;
+  if(emojiPick && emojiPick.contains(t)) return;
+  if(emojiFab && emojiFab.contains(t)) return;
+  emojiPickToggle(false);
+}, {passive: true});
 if(titleOnlineBtn) titleOnlineBtn.addEventListener('click', function(){ pvpOpenOnline(); });
 if(btnOnlineSmall) btnOnlineSmall.addEventListener('click', function(){ pvpOpenOnline(); });
 if(titleTutBtn) titleTutBtn.addEventListener('click', function(){ sfx.sel(); startTutorial(); });
 if(titleTutSkipBtn) titleTutSkipBtn.addEventListener('click', function(){ sfx.sel(); markTutDone(); });
 if(tutSkipBtn) tutSkipBtn.addEventListener('click', skipTutorial);
 if(blockedHelpSkipEl) blockedHelpSkipEl.addEventListener('click', function(e){ if(e && e.stopPropagation) e.stopPropagation(); skipBlockedFinish(); });
-document.getElementById('btnRules').addEventListener('click', function(){ sfx.sel(); openRules(); });
-document.getElementById('btnNew').addEventListener('click', function(){
+var btnRulesEl = document.getElementById('btnRules');
+if(btnRulesEl) btnRulesEl.addEventListener('click', function(){ sfx.sel(); openRules(); });
+var btnNewEl = document.getElementById('btnNew');
+if(btnNewEl) btnNewEl.addEventListener('click', function(){
   sfx.sel();
   if(tutOn()){ startTutorial(); return; }
   if(pvpOn()){ openPvpLeaveConfirm(); return; }
@@ -9309,7 +9420,7 @@ document.getElementById('btnNew').addEventListener('click', function(){
   var played = (scMe + scAi) > 0 || moves > 0;
   if(played && !over) openRestart();
   else if(mode === 'stage') startStage(stageNo);
-  else newGame();
+  else newGame(P2_ON);
 });
 btnSound.addEventListener('click', function(){
   soundOn = !soundOn;
@@ -9342,7 +9453,15 @@ overlay.addEventListener('click', function(e){
     var act = t.dataset.act;
     if(act === 'close') closeSheet();
     else if(act === 'tutorial'){ sfx.sel(); closeSheet(); startTutorial(); }
-    else if(act === 'again'){ if(mode === 'stage') startStage(stageNo); else newGame(); }
+    else if(act === 'again'){ if(mode === 'stage') startStage(stageNo); else newGame(P2_ON); }
+    else if(act === 'restart'){ closeSheet(); if(mode === 'stage') startStage(stageNo); else newGame(P2_ON); }
+    else if(act === 'rules'){ closeSheet(); sfx.sel(); openRules(); }
+    else if(act === 'lobby'){ if(pvpOn()){ openPvpLeaveConfirm(); } else { closeSheet(); returnToTitleScreen(); } }
+    else if(act === 'vs-minus' || act === 'vs-plus'){
+      vsLevel = Math.max(1, Math.min(99, vsLevel + (act === 'vs-plus' ? 1 : -1)));
+      saveVsLevel(); updateVsLevelUI(); sfx.sel(); sheet.innerHTML = vsSelectHTML();
+    }
+    else if(act === 'vs-start'){ closeSheet(); sfx.sel(); hideTitleScreen(); newGame(false); }
     else if(act === 'nextlv'){ setVsLevel(Math.min(99, vsLevel + 1)); }
     else if(act === 'prevlv'){ setVsLevel(Math.max(1, vsLevel - 1)); }
     else if(act === 'retry') startStage(stageNo);
@@ -9365,7 +9484,7 @@ overlay.addEventListener('click', function(e){
   if(e.target === overlay) closeSheet();
 });
 
-modeTabs.addEventListener('click', function(e){
+if(modeTabs) modeTabs.addEventListener('click', function(e){
   var b = e.target.closest ? e.target.closest('button[data-mode]') : null;
   if(!b || b.dataset.mode === mode) return;
   sfx.sel();
