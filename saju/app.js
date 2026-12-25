@@ -1703,6 +1703,8 @@
   }
 
   openSharedCompat();
+  // A link opened in the same WebView can change only the fragment. Reload so the recipient view and privacy guards initialize together.
+  window.addEventListener("hashchange", function () { if (/^#cr1=/.test(location.hash)) location.reload(); });
 
   /* 디버그·검증용 읽기 전용 노출 (저장·전송 없음) */
   window.__sajuCalc = compute;
