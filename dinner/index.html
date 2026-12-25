@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preload" as="image" href="assets/samgyeopsal.webp">
-<link rel="stylesheet" href="style.css?v=20261224-v11b">
+<link rel="stylesheet" href="style.css?v=20261225-vsfix">
 
 <script type="application/ld+json">
 {
@@ -286,8 +286,9 @@
       <div class="vrr-window">
         <img class="vrr-img" id="vrrImg" width="480" height="480" alt="" decoding="async">
         <div class="cust-card" id="vrrCustom" hidden><span class="cust-icon" aria-hidden="true">🍽️</span><span class="cust-name" id="vrrCustomName"></span></div>
-        <div class="vrr-name" id="vrrName">–</div>
       </div>
+      <!-- v=20261225-vsfix: 이름 라벨을 사진 위 오버레이에서 사진 아래 독립 슬롯으로 분리 -->
+      <div class="vrr-name" id="vrrName">–</div>
     </div>
   </section>
 
@@ -403,7 +404,7 @@
 
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js" async crossorigin="anonymous"></script>
 <script src="dinner-data.js?v=20261224-v11b" defer></script>
-<script src="app.js?v=20261225-mealcopy" defer></script>
+<script src="app.js?v=20261225-vsfix" defer></script>
 <script defer src="/site-track.js?v=20261224-dinner-privacy"></script>
 </body>
 </html>
