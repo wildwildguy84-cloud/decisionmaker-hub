@@ -25,22 +25,26 @@
 <meta name="twitter:image" content="https://decisionmaker.kr/jelly/assets/jelly-og.jpg">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/jelly-icon-192.png">
 <!-- 3D 스프라이트 preload (128x128 WebP) -->
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/jelly-blue.webp?v=20261225-clean">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/jelly-red.webp?v=20261225-clean">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-shark.webp?v=20261225-clean">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-missile.webp?v=20261225-clean">
-<link rel="preload" as="image" type="image/webp" href="assets/item-bomb.webp?v=20261225-clean">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-valkyrie.webp?v=20261225-clean">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-king.webp?v=20261225-clean">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-lightning.webp?v=20261225-clean">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-shark.webp?v=20261225-clean">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-bomber.webp?v=20261225-clean">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-final-king.webp?v=20261225-clean">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/jelly-blue.webp?v=20261225-v091">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/jelly-red.webp?v=20261225-v091">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-shark.webp?v=20261225-v091">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-missile.webp?v=20261225-v091">
+<link rel="preload" as="image" type="image/webp" href="assets/item-bomb.webp?v=20261225-v091">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-valkyrie.webp?v=20261225-v091">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-king.webp?v=20261225-v091">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-lightning.webp?v=20261225-v091">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-shark.webp?v=20261225-v091">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-bomber.webp?v=20261225-v091">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-final-king.webp?v=20261225-v091">
 <!-- 테마 기믹 스프라이트 (얼음 2단계 · 모래구덩이 · 용암) -->
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/ice-intact.webp?v=20261225-clean">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/ice-cracked.webp?v=20261225-clean">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/sandpit.webp?v=20261225-clean">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/fire-lava.webp?v=20261225-clean">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/ice-intact.webp?v=20261225-v091">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/ice-cracked.webp?v=20261225-v091">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/sandpit.webp?v=20261225-v091">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/fire-lava.webp?v=20261225-v091">
+<!-- v0.9.1 뒤집기 게이지 3D 에셋 preload (panel-gold · gauge-track · gauge-fill) -->
+<link rel="preload" as="image" type="image/webp" href="assets/ui/panel-gold.webp?v=20261225-v091">
+<link rel="preload" as="image" type="image/webp" href="assets/ui/gauge-track.webp?v=20261225-v091">
+<link rel="preload" as="image" type="image/webp" href="assets/ui/gauge-fill.webp?v=20261225-v091">
 <!-- GA4 · Clarity (?notrack · dm_track_off 이면 전송하지 않음) -->
 <script>
   (function () {
@@ -1836,7 +1840,9 @@ header{height:32px;align-items:center;gap:6px;justify-content:space-between}
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   v0.9 (2026-12-25) — CLEAN / SIMPLE 리디자인
+   v0.9.1 (2026-12-25) — v0.9 CLEAN 레이아웃 유지 + 뒤집기 게이지만 v0.8 3D 골드 바로 복원
+   · 게이지: panel-gold 캔디 바 · gauge-track 5칸 눈금 · gauge-fill 유리광 · 🎁 · 0/5 (설명 문구 없음)
+   · 그 밖의 v0.9 CLEAN(2줄 HUD·보더리스 보드·플랫 화이트 아이템/모달)은 그대로
    · 보드의 3D 구미 젤리가 유일한 주인공 — 프레임·유리광·알약·설명 문구를 덜어낸다
    · HUD 2줄(헤더 + 스테이지/스코어 한 줄), 상태 배너는 이벤트 때만 조용히 떠오름
    · 규칙·스테이지·결과·온라인·튜토리얼 = 플랫 화이트 라운드 카드
@@ -1906,21 +1912,37 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
 #app[data-theme="fire"] .board{box-shadow:inset 0 0 0 1px rgba(166,84,48,.13),0 10px 24px -18px rgba(112,48,22,.44)}
 #app[data-theme="mix"] .board{box-shadow:inset 0 0 0 1px rgba(116,80,128,.13),0 10px 24px -18px rgba(80,40,92,.44)}
 
-/* 5) 뒤집기 게이지 — 슬림 프로그레스 바 + ⚡ + 0/5 */
-.flipgauge{height:22px;padding:0 2px;gap:6px;border-radius:0;background:none;box-shadow:none}
-.flipgauge .fg-ico{font-size:13px;line-height:1;filter:none}
+/* 5) 뒤집기 게이지 — v0.8 3D 골드 바 복원: ⚡ [5칸 눈금 골드 트랙] 🎁 0/5 (설명 문구 없음) */
+.flipgauge{
+  height:38px;padding:0 12px 0 11px;gap:7px;border-radius:19px;
+  background:transparent;border:0 solid transparent;
+  border-image:url(assets/ui/panel-gold.webp?v=20261225-v091) 38 fill / 17px 24px / 0 stretch;
+  box-shadow:0 6px 13px -8px rgba(140,80,0,.62);
+}
+.flipgauge.near{box-shadow:0 0 0 2px #FFB020,0 0 18px -2px rgba(255,166,30,.85),0 6px 13px -8px rgba(140,80,0,.62)}
+.flipgauge .fg-ico{font-size:17px;line-height:1;filter:drop-shadow(0 1px 1px rgba(120,70,0,.25));text-shadow:0 1px 0 rgba(255,255,255,.5)}
 .flipgauge .fg-label{display:none}
-.flipgauge .fg-gift{display:none}
-.flipgauge .fg-bar{flex:1;min-width:0;height:6px;padding:0;border-radius:99px;background:rgba(25,22,40,.09);box-shadow:none;overflow:hidden}
-.flipgauge .fg-bar::after{content:none}
-.flipgauge .fg-bar i{height:100%;border-radius:99px;background:linear-gradient(90deg,#FFC53D,#FF9A1F);box-shadow:none}
-.flipgauge .fg-bar i::after{content:none}
-.flipgauge .fg-num{min-width:0;font-family:Barlow Condensed,Pretendard,sans-serif;font-size:13px;font-weight:800;color:#77737F;text-shadow:none}
-.flipgauge.near{box-shadow:none}
-.flipgauge.near .fg-bar{box-shadow:none;outline:1.5px solid rgba(255,160,20,.75);outline-offset:1px}
-.flipgauge.near .fg-num{color:#D9730A}
-.flipgauge.burst{animation:none}
-.flipgauge.burst .fg-bar i{filter:none}
+.flipgauge .fg-gift{display:grid;width:30px;height:30px;font-size:17px}
+.flipgauge .fg-num{min-width:36px;font-size:18px;color:#5E3A04;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+.flipgauge.near .fg-num{color:#9E1F08}
+.flipgauge .fg-bar{
+  flex:1;min-width:0;height:20px;padding:4px 14px;border-radius:0;overflow:visible;
+  background:transparent;border:0 solid transparent;
+  border-image:url(assets/ui/gauge-track.webp?v=20261225-v091) 22 fill / 10px 14px / 0 stretch;
+  box-shadow:none;
+}
+.flipgauge .fg-bar::after{content:"";position:absolute;inset:4px 14px;border-radius:99px;pointer-events:none;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0 calc(20% - 1.5px),rgba(92,64,20,.36) calc(20% - 1.5px) calc(20% - .5px),rgba(255,255,255,.45) calc(20% - .5px) 20%)}
+.flipgauge .fg-bar i{display:block;height:100%;width:0;border-radius:99px;position:relative;transition:width .36s cubic-bezier(.2,.9,.3,1);
+  background:url(assets/ui/gauge-fill.webp?v=20261225-v091) 0 0/100% 100% no-repeat,
+             linear-gradient(90deg,#FFE066 0%,#FFB020 52%,#FF5C7A 100%);
+  box-shadow:0 0 8px rgba(255,170,40,.6)}
+.flipgauge .fg-bar i::after{content:"";position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.75) 48%,rgba(255,255,255,0) 66%);
+  background-size:220% 100%;animation:fgShine 2.2s linear infinite}
+.flipgauge.near .fg-bar{box-shadow:none}
+.flipgauge.burst{animation:fgBurst .55s cubic-bezier(.2,1.5,.4,1)}
+.flipgauge.burst .fg-bar i{filter:brightness(1.18)}
 
 /* 6) 아이템 바 4칸 — 평평한 화이트 카드 · 아이콘+이름 · 충전 중에만 '2턴' · 원형 개수 배지(보유 시에만) */
 .items{gap:6px}
@@ -2076,7 +2098,10 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
 @media (max-height:700px){
   .item{height:54px}
   .item .iemo.im{width:20px;height:20px}
-  .flipgauge{height:20px}
+  .flipgauge{height:34px;padding:0 11px 0 10px}
+  .flipgauge .fg-bar{height:18px}
+  .flipgauge .fg-gift{width:28px;height:28px;font-size:16px}
+  .flipgauge .fg-num{font-size:17px;min-width:34px}
 }
 </style>
 </head>
@@ -2084,7 +2109,7 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
 <div id="app">
   <header>
     <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="타이틀 화면으로">
-      <h1><img class="heroThumb" src="assets/jelly-hero.webp?v=20261225-clean" width="60" height="60" alt="" decoding="async" fetchpriority="high"><span class="t">젤리대전</span></h1>
+      <h1><img class="heroThumb" src="assets/jelly-hero.webp?v=20261225-v091" width="60" height="60" alt="" decoding="async" fetchpriority="high"><span class="t">젤리대전</span></h1>
       <p id="subTitle">100스테이지</p>
     </div>
   <div class="modetabs" id="modeTabs" role="tablist" aria-label="모드 선택">
@@ -2136,7 +2161,7 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
   </div>
 
   <div class="bosscard" id="bossCard" hidden>
-    <span class="bemoji" id="bossEmoji" aria-hidden="true"><img class="bemojiImg" src="assets/sprites/boss-king.webp?v=20261225-clean" width="128" height="128" alt="" decoding="async" draggable="false"></span>
+    <span class="bemoji" id="bossEmoji" aria-hidden="true"><img class="bemojiImg" src="assets/sprites/boss-king.webp?v=20261225-v091" width="128" height="128" alt="" decoding="async" draggable="false"></span>
     <div class="btxt"><b id="bossName">먹보 젤리킹</b><small id="bossTaunt"></small></div>
     <span class="bskill" id="bossSkill"></span>
   </div>
@@ -2170,7 +2195,7 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
     <div class="board" id="board"></div>
     <div class="toast" id="toast"></div>
     <div class="reward-banner" id="rewardBanner" hidden>
-      <span class="rb-imgwrap"><img class="rb-img" id="rewardBannerImg" src="assets/sprites/item-shark.webp?v=20261225-clean" width="128" height="128" alt="" decoding="async" draggable="false"></span>
+      <span class="rb-imgwrap"><img class="rb-img" id="rewardBannerImg" src="assets/sprites/item-shark.webp?v=20261225-v091" width="128" height="128" alt="" decoding="async" draggable="false"></span>
       <span class="rb-text"><b class="rb-title" id="rewardBannerTitle">🎁 상어 획득!</b><small class="rb-hint" id="rewardBannerHint">주위 8칸+직진 3칸</small></span>
       <span class="rb-multi" id="rewardBannerMulti" hidden></span>
     </div>
@@ -2184,7 +2209,6 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
 
   <div class="flipgauge" id="flipGauge" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-label="뒤집기 게이지 — 5개마다 🎁 랜덤 아이템">
     <span class="fg-ico" aria-hidden="true">⚡</span>
-    <span class="fg-label" id="flipGaugeLabel" aria-hidden="true">5개 →</span>
     <span class="fg-bar"><i id="flipGaugeFill"></i></span>
     <span class="fg-gift" id="flipGaugeGift" aria-hidden="true">🎁</span>
     <span class="fg-num" id="flipGaugeNum">0/5</span>
@@ -2192,22 +2216,22 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
 
   <div class="items" id="items" role="group" aria-label="아이템">
     <button class="item" id="itemShark" data-item="shark" type="button" aria-pressed="false">
-      <span class="itop"><img class="iemo im" src="assets/sprites/item-shark.webp?v=20261225-clean" width="128" height="128" alt="" decoding="async" draggable="false"><b>상어</b><span class="icnt" id="cntShark">×0</span></span>
+      <span class="itop"><img class="iemo im" src="assets/sprites/item-shark.webp?v=20261225-v091" width="128" height="128" alt="" decoding="async" draggable="false"><b>상어</b><span class="icnt" id="cntShark">×0</span></span>
       <span class="isub"><span class="ibar"><i id="barShark"></i></span><small id="subShark">2턴</small></span>
     </button>
     <button class="item" id="itemMissile" data-item="missile" type="button" aria-pressed="false">
       <span class="ibubble" id="bubbleMissile" aria-hidden="true">🚀 미사일!</span>
-      <span class="itop"><img class="iemo im" src="assets/sprites/item-missile.webp?v=20261225-clean" width="128" height="128" alt="" decoding="async" draggable="false"><b>미사일</b><span class="icnt" id="cntMissile">×0</span></span>
+      <span class="itop"><img class="iemo im" src="assets/sprites/item-missile.webp?v=20261225-v091" width="128" height="128" alt="" decoding="async" draggable="false"><b>미사일</b><span class="icnt" id="cntMissile">×0</span></span>
       <span class="isub"><span class="ibar"><i id="barMissile"></i></span><small id="subMissile">4턴</small></span>
     </button>
     <button class="item" id="itemBomb" data-item="bomb" type="button" aria-pressed="false">
       <span class="ibubble" id="bubbleBomb" aria-hidden="true">💣 폭탄!</span>
-      <span class="itop"><img class="iemo im" src="assets/item-bomb.webp?v=20261225-clean" width="128" height="128" alt="" decoding="async" draggable="false"><b>폭탄</b><span class="icnt" id="cntBomb">×0</span></span>
+      <span class="itop"><img class="iemo im" src="assets/item-bomb.webp?v=20261225-v091" width="128" height="128" alt="" decoding="async" draggable="false"><b>폭탄</b><span class="icnt" id="cntBomb">×0</span></span>
       <span class="isub"><span class="ibar"><i id="barBomb"></i></span><small id="subBomb">게이지</small></span>
     </button>
     <button class="item" id="itemValkyrie" data-item="valkyrie" type="button" aria-pressed="false">
       <span class="ibubble" id="bubbleValkyrie" aria-hidden="true">⚔️ 발키리!</span>
-      <span class="itop"><img class="iemo im" src="assets/sprites/item-valkyrie.webp?v=20261225-clean" width="128" height="128" alt="" decoding="async" draggable="false"><b>발키리</b><span class="icnt" id="cntValkyrie">×0</span></span>
+      <span class="itop"><img class="iemo im" src="assets/sprites/item-valkyrie.webp?v=20261225-v091" width="128" height="128" alt="" decoding="async" draggable="false"><b>발키리</b><span class="icnt" id="cntValkyrie">×0</span></span>
       <span class="isub"><span class="ibar"><i id="barValkyrie"></i></span><small id="subValkyrie">게이지</small></span>
     </button>
   </div>
@@ -2241,7 +2265,7 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
       </filter>
     </defs></svg>
     <div class="ts-hero" aria-hidden="true">
-      <img src="assets/jelly-hero.webp?v=20261225-clean" width="512" height="512" alt="젤리대전 키 비주얼" decoding="async" fetchpriority="high" draggable="false">
+      <img src="assets/jelly-hero.webp?v=20261225-v091" width="512" height="512" alt="젤리대전 키 비주얼" decoding="async" fetchpriority="high" draggable="false">
     </div>
     <div class="ts-content">
       <div class="ts-kicker">JELLY BATTLE</div>
@@ -2355,23 +2379,23 @@ var GAUGE_POOL = ['shark', 'missile', 'bomb', 'valkyrie'];
 
 /* 3D 스프라이트 (128x128 WebP). 미니앱 빌드는 이 경로들을 data URI로 치환한다. */
 var SPRITES = {
-  blue:    'assets/sprites/jelly-blue.webp?v=20261225-clean',
-  red:     'assets/sprites/jelly-red.webp?v=20261225-clean',
-  shark:   'assets/sprites/item-shark.webp?v=20261225-clean',
-  missile: 'assets/sprites/item-missile.webp?v=20261225-clean',
-  bomb:    'assets/item-bomb.webp?v=20261225-clean',
-  valkyrie:'assets/sprites/item-valkyrie.webp?v=20261225-clean',
-  iceIntact: 'assets/sprites/ice-intact.webp?v=20261225-clean',
-  iceCracked:'assets/sprites/ice-cracked.webp?v=20261225-clean',
-  sandpit:  'assets/sprites/sandpit.webp?v=20261225-clean',
-  lava:     'assets/sprites/fire-lava.webp?v=20261225-clean'
+  blue:    'assets/sprites/jelly-blue.webp?v=20261225-v091',
+  red:     'assets/sprites/jelly-red.webp?v=20261225-v091',
+  shark:   'assets/sprites/item-shark.webp?v=20261225-v091',
+  missile: 'assets/sprites/item-missile.webp?v=20261225-v091',
+  bomb:    'assets/item-bomb.webp?v=20261225-v091',
+  valkyrie:'assets/sprites/item-valkyrie.webp?v=20261225-v091',
+  iceIntact: 'assets/sprites/ice-intact.webp?v=20261225-v091',
+  iceCracked:'assets/sprites/ice-cracked.webp?v=20261225-v091',
+  sandpit:  'assets/sprites/sandpit.webp?v=20261225-v091',
+  lava:     'assets/sprites/fire-lava.webp?v=20261225-v091'
 };
 var BOSS_SPRITES = {
-  king:      'assets/sprites/boss-king.webp?v=20261225-clean',
-  bolt:      'assets/sprites/boss-lightning.webp?v=20261225-clean',
-  sharkking: 'assets/sprites/boss-shark.webp?v=20261225-clean',
-  bomber:    'assets/sprites/boss-bomber.webp?v=20261225-clean',
-  final:     'assets/sprites/boss-final-king.webp?v=20261225-clean'
+  king:      'assets/sprites/boss-king.webp?v=20261225-v091',
+  bolt:      'assets/sprites/boss-lightning.webp?v=20261225-v091',
+  sharkking: 'assets/sprites/boss-shark.webp?v=20261225-v091',
+  bomber:    'assets/sprites/boss-bomber.webp?v=20261225-v091',
+  final:     'assets/sprites/boss-final-king.webp?v=20261225-v091'
 };
 var RUSH_BASE = { shark: 180, missile: -64 };   /* 스프라이트 이미지가 가리키는 방향(도, 화면 좌표 기준) */
 function goldCubeHTML(){
