@@ -25,28 +25,22 @@
 <meta name="twitter:image" content="https://decisionmaker.kr/jelly/assets/jelly-og.jpg">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/jelly-icon-192.png">
 <!-- 3D 스프라이트 preload (128x128 WebP) -->
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/jelly-blue.webp">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/jelly-red.webp">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-shark.webp">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-missile.webp">
-<link rel="preload" as="image" type="image/webp" href="assets/item-bomb.webp">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-valkyrie.webp">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-king.webp">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-lightning.webp">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-shark.webp">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-bomber.webp">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-final-king.webp">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/jelly-blue.webp?v=20261225-clean">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/jelly-red.webp?v=20261225-clean">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-shark.webp?v=20261225-clean">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-missile.webp?v=20261225-clean">
+<link rel="preload" as="image" type="image/webp" href="assets/item-bomb.webp?v=20261225-clean">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-valkyrie.webp?v=20261225-clean">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-king.webp?v=20261225-clean">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-lightning.webp?v=20261225-clean">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-shark.webp?v=20261225-clean">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-bomber.webp?v=20261225-clean">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-final-king.webp?v=20261225-clean">
 <!-- 테마 기믹 스프라이트 (얼음 2단계 · 모래구덩이 · 용암) -->
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/ice-intact.webp">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/ice-cracked.webp">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/sandpit.webp">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/fire-lava.webp">
-<!-- 3D UI 에셋 preload (v0.8 하이브리드: 9-slice 패널·게이지·버튼 껍데기·보드 프레임) -->
-<link rel="preload" as="image" type="image/webp" href="assets/ui/panel-cream.webp?v=20261225-ui">
-<link rel="preload" as="image" type="image/webp" href="assets/ui/panel-gold.webp?v=20261225-ui">
-<link rel="preload" as="image" type="image/webp" href="assets/ui/gauge-track.webp?v=20261225-ui">
-<link rel="preload" as="image" type="image/webp" href="assets/ui/btn-shell.webp?v=20261225-ui">
-<link rel="preload" as="image" type="image/webp" href="assets/ui/frame-cream.webp?v=20261225-ui">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/ice-intact.webp?v=20261225-clean">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/ice-cracked.webp?v=20261225-clean">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/sandpit.webp?v=20261225-clean">
+<link rel="preload" as="image" type="image/webp" href="assets/sprites/fire-lava.webp?v=20261225-clean">
 <!-- GA4 · Clarity (?notrack · dm_track_off 이면 전송하지 않음) -->
 <script>
   (function () {
@@ -1842,149 +1836,260 @@ header{height:32px;align-items:center;gap:6px;justify-content:space-between}
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   v0.8 (2026-12-25) — 3D WebP UI × CSS 하이브리드 리뉴얼
-   · 이미지(텍스트 없는 3D WebP) = 9-slice border-image / 배경 레이어로만
-   · 폭·높이·정렬·한글 텍스트·text-shadow·애니메이션·동적 게이지 % 는 전부 CSS
+   v0.9 (2026-12-25) — CLEAN / SIMPLE 리디자인
+   · 보드의 3D 구미 젤리가 유일한 주인공 — 프레임·유리광·알약·설명 문구를 덜어낸다
+   · HUD 2줄(헤더 + 스테이지/스코어 한 줄), 상태 배너는 이벤트 때만 조용히 떠오름
+   · 규칙·스테이지·결과·온라인·튜토리얼 = 플랫 화이트 라운드 카드
    ═══════════════════════════════════════════════════════════════════════ */
 
-/* 1) 상단 HUD — 크림 젤리 쿠션 스코어 바 */
-.score{
-  height:26px;padding:0 14px;gap:8px;border-radius:14px;
-  background:transparent;border:0 solid transparent;
-  border-image:url(assets/ui/panel-cream.webp?v=20261225-ui) 64 fill / 10px 13px / 0 stretch;
-  box-shadow:0 6px 11px -7px rgba(92,68,40,.55);
-}
-.score .side b{text-shadow:0 1px 0 #FFF,0 2px 0 rgba(255,255,255,.55)}
-.score .side small{text-shadow:0 1px 0 rgba(255,255,255,.85)}
-.score .gauge{height:12px;padding:3px 10px;background:transparent;border:0 solid transparent;
-  border-image:url(assets/ui/gauge-track.webp?v=20261225-ui) 22 fill / 5px 10px / 0 stretch;
-  box-shadow:none;align-items:center}
-.score .gauge i{height:100%;border-radius:99px}
-.score .gauge .me{box-shadow:inset 0 1px 0 rgba(255,255,255,.65)}
-.score .gauge .ai{box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
-
-/* 2) 상태 배너 — 같은 크림 쿠션 패널을 ::before 레이어 + 상태별 CSS 필터 틴트 */
-.banner{position:relative;isolation:isolate;min-height:28px;padding:3px 14px;border-radius:14px;gap:7px;background:transparent;box-shadow:none}
-.banner::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border:0 solid transparent;
-  border-image:url(assets/ui/panel-cream.webp?v=20261225-ui) 64 fill / 10px 13px / 0 stretch;
-  box-shadow:0 6px 11px -7px rgba(92,68,40,.55)}
-.banner > *{position:relative;z-index:1}
-.banner.ai-t::before{filter:hue-rotate(-32deg) saturate(1.15)}
-.banner.pv::before{filter:hue-rotate(168deg) saturate(1.05)}
-.banner.missile::before,.banner.blocked::before{filter:hue-rotate(-16deg) saturate(1.3)}
-.banner.valkyrie::before,.banner.rescue::before,.banner.theme-ev::before{filter:saturate(1.35) brightness(1.02)}
-.banner.theme-ev.lava::before{filter:hue-rotate(-20deg) saturate(1.4)}
-.banner.valkyrie.blocked::before{filter:saturate(1.4) brightness(1.03)}
-
-/* 3) 뒤집기 게이지 — 골드 캔디 필 + 유리광 트랙 + 캔디 필 텍스처 */
-.flipgauge{
-  height:38px;padding:0 12px 0 11px;gap:7px;border-radius:19px;
-  background:transparent;border:0 solid transparent;
-  border-image:url(assets/ui/panel-gold.webp?v=20261225-ui) 38 fill / 17px 24px / 0 stretch;
-  box-shadow:0 6px 13px -8px rgba(140,80,0,.62);
-}
-.flipgauge.near{box-shadow:0 0 0 2px #FFB020,0 0 18px -2px rgba(255,166,30,.85),0 6px 13px -8px rgba(140,80,0,.62)}
-.flipgauge .fg-ico{text-shadow:0 1px 0 rgba(255,255,255,.5)}
-.flipgauge .fg-label{color:#6E3E00;text-shadow:0 1px 0 rgba(255,255,255,.55)}
-.flipgauge .fg-num{color:#5E3A04;text-shadow:0 1px 0 rgba(255,255,255,.55)}
-.flipgauge.near .fg-num{color:#9E1F08}
-.flipgauge .fg-bar{height:20px;padding:4px 14px;border-radius:0;overflow:visible;
-  background:transparent;border:0 solid transparent;
-  border-image:url(assets/ui/gauge-track.webp?v=20261225-ui) 22 fill / 10px 14px / 0 stretch;
-  box-shadow:none}
-.flipgauge .fg-bar i{height:100%;border-radius:99px;
-  background:url(assets/ui/gauge-fill.webp?v=20261225-ui) 0 0/100% 100% no-repeat,
-             linear-gradient(90deg,#FFE066 0%,#FFB020 52%,#FF5C7A 100%);
-  box-shadow:0 0 8px rgba(255,170,40,.6)}
-.flipgauge .fg-bar::after{inset:4px 14px;border-radius:99px}
-
-/* 4) 아이템 4종 버튼 — CSS 색 상태 + 유리 껍데기(btn-shell) 하이브리드 */
-.item{height:68px;border-radius:15px;isolation:isolate}
-.item::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border:0 solid transparent;
-  border-image:url(assets/ui/btn-shell.webp?v=20261225-ui) 30 fill / 10px / 0 stretch}
-.item .itop,.item .isub{position:relative;z-index:1}
-.item:active{filter:brightness(1.07) saturate(1.05)}
-@media (hover:hover){.item:hover,.btn:hover,.tc-btn:hover,.ico:hover,.stagebar .sbtn:hover{filter:brightness(1.05)}}
-.item:active,.btn:active,.tc-btn:active{filter:brightness(1.08) saturate(1.05)}
-
-/* 5) 버튼 껍데기(btn-shell) — .btn / .tc-btn / .ico / .sbtn / .lvbtn / PvP 시트 버튼 */
-.btn,.tc-btn,.ico,.stagebar .sbtn,.lvbar .lvbtn,.pvp-quickbtn,.pvp-joinbtn,.pvp-copybtn,.pp-reroll,.bh-skip{
-  position:relative;isolation:isolate;overflow:hidden}
-.btn::before,.tc-btn::before,.ico::before,.stagebar .sbtn::before,.lvbar .lvbtn::before,
-.pvp-quickbtn::before,.pvp-joinbtn::before,.pvp-copybtn::before,.pp-reroll::before,.bh-skip::before{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border:0 solid transparent;
-  border-image:url(assets/ui/btn-shell.webp?v=20261225-ui) 30 fill / 11px / 0 stretch}
-.ico::before,.stagebar .sbtn::before,.lvbar .lvbtn::before,.pp-reroll::before,.bh-skip::before{border-image-width:8px}
-.tc-btn{text-shadow:0 1px 0 rgba(120,40,0,.35)}
-
-/* 6) 모달·팝업 — 도톰한 팝업 판(panel-popup 9-slice) */
-.overlay{padding:14px}
-.sheet{
-  max-width:360px;padding:2px 2px 6px;
-  background:transparent;border-radius:0;
-  border:24px solid transparent;
-  border-image:url(assets/ui/panel-popup.webp?v=20261225-ui) 104 fill / 24px / 0 stretch;
-  box-shadow:0 22px 44px -16px rgba(60,30,10,.55);
-}
-.sheet.wide{max-width:364px;padding:2px 2px 4px;border-width:20px;border-image-width:20px}
-.sheet h2{text-shadow:0 1px 0 rgba(255,255,255,.85)}
-.sheet .btn:first-of-type{margin-top:12px}
-.tc-card{
-  max-width:342px;padding:4px 2px 4px;border-radius:0;
-  background:transparent;border:24px solid transparent;
-  border-image:url(assets/ui/panel-popup.webp?v=20261225-ui) 104 fill / 24px / 0 stretch;
-  box-shadow:0 24px 46px -16px rgba(60,30,10,.55);
+#app{
+  gap:5px;
+  padding:calc(env(safe-area-inset-top) + 6px) 5px calc(env(safe-area-inset-bottom) + 5px);
 }
 
-/* 7) 승리/패배/무승부 리본 배너 (ribbon 9-slice + CSS hue 필터) */
-.result-banner .rb-card{
-  padding:12px 34px 10px;border-radius:0;max-width:calc(100% - 34px);gap:2px;
-  background:transparent;box-shadow:none;
-  filter:drop-shadow(0 12px 14px rgba(80,45,20,.34));
-}
-.result-banner.win .rb-card,.result-banner.lose .rb-card,.result-banner.draw .rb-card{box-shadow:none}
-.result-banner .rb-card::before{content:"";position:absolute;inset:-14px -26px;z-index:0;pointer-events:none;border:0 solid transparent;
-  border-image:url(assets/ui/ribbon.webp?v=20261225-ui) 30 64 fill / 20px 44px / 0 stretch}
-.result-banner .rb-card > *{position:relative;z-index:1}
-.result-banner .rb-card > .rb-spark{position:absolute;z-index:2}
-.result-banner.lose .rb-card::before{filter:hue-rotate(-55deg) saturate(.8)}
-.result-banner.draw .rb-card::before{filter:hue-rotate(168deg) saturate(.72)}
-.result-banner .rb-stars{margin-top:-2px}
-.result-banner .rb-sub{color:#7A3E1A;font-size:12px;line-height:1.15;padding:2px 12px 3px;border-radius:99px;
-  background:rgba(255,252,242,.72);box-shadow:0 1px 2px rgba(120,70,30,.18),inset 0 1px 0 rgba(255,255,255,.8);
-  margin-top:-2px;margin-bottom:-3px;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+/* 1) 헤더 한 줄 — 모드 세그먼트 + 작은 아이콘 4개 */
+.thb{display:none!important}
+header{height:30px;align-items:center;gap:6px;justify-content:space-between}
+.tools{gap:2px}
+.ico{width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.62);color:#55515F;box-shadow:none;font-size:13px;font-weight:700}
+.ico:active{transform:scale(.94);background:rgba(255,255,255,.96);box-shadow:none}
+.ico svg{width:16px;height:16px}
+.modetabs{height:30px;padding:2px;gap:2px;border-radius:10px;background:rgba(25,22,40,.07);box-shadow:none}
+.modetabs button{height:26px;padding:0 12px;border-radius:8px;background:transparent;color:#7B7888;font-size:12px;font-weight:700;letter-spacing:-.2px}
+.modetabs button.on,.modetabs button[data-mode="stage"].on,.modetabs button[data-mode="vs"].on{
+  background:#FFFFFF;color:#1F1C2B;box-shadow:0 1px 3px rgba(25,20,45,.16),0 0 0 .5px rgba(25,20,45,.05)}
 
-/* 8) 4테마 보드 프레임 (9-slice, 중앙 투명 → 6×8 젤리 가독성 유지) */
-#bwrap{margin:8px 9px}
-.board{border-radius:30px}
-.board::after{content:"";position:absolute;inset:-11px;z-index:4;pointer-events:none;
-  border:0 solid transparent;
-  border-image:var(--bd-frame,url(assets/ui/frame-cream.webp?v=20261225-ui)) var(--bd-slice,104) fill / var(--bd-w,28px) / 0 stretch}
-#app{--bd-frame:url(assets/ui/frame-cream.webp?v=20261225-ui);--bd-slice:104;--bd-w:28px}
-#app[data-theme="ice"]{--bd-frame:url(assets/ui/frame-ice.webp?v=20261225-ui);--bd-slice:80;--bd-w:30px}
-#app[data-theme="desert"]{--bd-frame:url(assets/ui/frame-desert.webp?v=20261225-ui);--bd-slice:96;--bd-w:30px}
-#app[data-theme="fire"]{--bd-frame:url(assets/ui/frame-fire.webp?v=20261225-ui);--bd-slice:84;--bd-w:30px}
-#app[data-theme="mix"]{--bd-frame:url(assets/ui/frame-mix.webp?v=20261225-ui);--bd-slice:110;--bd-w:32px}
+/* 2) HUD 둘째 줄 — 왼쪽: 스테이지 번호 · 목표/남은 턴 / 오른쪽: 스코어 바 */
+.hudrow{flex:0 0 auto;display:flex;align-items:center;gap:8px;min-width:0;height:26px}
+.hudrow .stagebar{flex:0 0 auto}
+.stagebar{gap:2px}
+.stagebar .sbtn{height:22px;padding:0 4px;border-radius:6px;background:transparent;box-shadow:none;color:#6F6B7C;font-size:12px;font-weight:700;line-height:1}
+.stagebar .sbtn:active{transform:none;background:rgba(25,22,40,.07);box-shadow:none}
+#btnStages{font-size:10px;color:#9A96A6;padding:0 3px}
+.stagebar .sinfo{flex:0 0 auto;padding:0;border-radius:0;background:none;box-shadow:none;font-size:13px;font-weight:800;color:#262331;letter-spacing:-.25px;white-space:nowrap;overflow:visible;text-overflow:clip;cursor:pointer}
+.stagebar .sturn{flex:0 0 auto;padding:0;border-radius:0;background:none;box-shadow:none;font-size:11.5px;font-weight:700;color:#6F6B7C;letter-spacing:-.1px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stagebar .sturn.low{background:none;box-shadow:none;color:#E02355;animation:none}
+.stagebar .sbtn.pvp-open{height:22px;padding:0 7px;background:rgba(255,255,255,.72);color:#2F7DF6;box-shadow:none;font-size:11px}
+.stagebar .sbtn.pvp-open:active{background:rgba(255,255,255,.96);box-shadow:none}
+.hudrow .score{flex:1 1 auto;min-width:0;height:26px;padding:0;gap:8px;border-radius:0;background:none;box-shadow:none}
+.hudrow .score .side{flex:0 0 auto;flex-direction:row;align-items:center;justify-content:center;min-width:20px;gap:0}
+.hudrow .score .side small{display:none}
+.hudrow .score .side b{font-size:17px;line-height:1;font-weight:800;text-shadow:none}
+.hudrow .score .side b.mine{color:#2F7DF6}
+.hudrow .score .side b.ai{color:#F0436A}
+.hudrow .score .gauge{flex:1 1 auto;height:6px;padding:0;border-radius:99px;background:rgba(25,22,40,.09);box-shadow:none;overflow:hidden}
+.hudrow .score .gauge i{border-radius:99px;box-shadow:none}
+.hudrow .score .gauge .me{background:#4E97FF}
+.hudrow .score .gauge .ai{background:#FF5C7E}
+#app[data-theme] .gauge{background:rgba(25,22,40,.09)}
 
-@media (prefers-reduced-motion: reduce){
-  .item:hover,.btn:hover,.tc-btn:hover{filter:none}
-}
-@media (max-height:720px){
-  #bwrap{margin:6px 9px}
-}
+/* 3) 상태 배너 — 평상시엔 없음. 특수 이벤트(AI 턴·발사·테마·차단·PvP)만 얇게 떠오름 */
+.banner{position:absolute;z-index:36;top:calc(env(safe-area-inset-top) + 70px);left:50%;
+  transform:translateX(-50%) translateY(-4px);display:flex;align-items:center;gap:6px;
+  height:26px;min-height:0;max-width:calc(100% - 28px);padding:0 12px;border-radius:99px;
+  background:rgba(255,255,255,.95);box-shadow:0 6px 18px -8px rgba(25,15,50,.32),0 0 0 1px rgba(25,22,40,.06);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s ease,transform .16s ease,visibility .16s}
+.banner:not(.quiet){opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.banner .brow{gap:6px}
+.banner .dot{width:6px;height:6px;box-shadow:none}
+#statusText{font-size:11.5px;font-weight:700;color:#2E2B3A;letter-spacing:-.1px}
+#lastText{display:none}
+.banner.ai-t,.banner.pv,.banner.blocked,.banner.valkyrie.blocked,.banner.rescue,.banner.theme-ev,.banner.theme-ev.lava{
+  background:rgba(255,255,255,.95);box-shadow:0 6px 18px -8px rgba(25,15,50,.32),0 0 0 1px rgba(25,22,40,.06)}
 
+/* 4) 보드 — 프레임 없이 얇은 라운드 보더 + 소프트 섀도, 화면을 넓게 */
+#bwrap{margin:0}
+.board{border-radius:22px;box-shadow:inset 0 0 0 1px rgba(70,55,35,.09),0 10px 24px -18px rgba(60,44,26,.42)}
+#app[data-theme="ice"] .board{box-shadow:inset 0 0 0 1px rgba(36,104,134,.13),0 10px 24px -18px rgba(22,84,114,.44)}
+#app[data-theme="desert"] .board{box-shadow:inset 0 0 0 1px rgba(150,110,50,.13),0 10px 24px -18px rgba(104,70,28,.44)}
+#app[data-theme="fire"] .board{box-shadow:inset 0 0 0 1px rgba(166,84,48,.13),0 10px 24px -18px rgba(112,48,22,.44)}
+#app[data-theme="mix"] .board{box-shadow:inset 0 0 0 1px rgba(116,80,128,.13),0 10px 24px -18px rgba(80,40,92,.44)}
+
+/* 5) 뒤집기 게이지 — 슬림 프로그레스 바 + ⚡ + 0/5 */
+.flipgauge{height:22px;padding:0 2px;gap:6px;border-radius:0;background:none;box-shadow:none}
+.flipgauge .fg-ico{font-size:13px;line-height:1;filter:none}
+.flipgauge .fg-label{display:none}
+.flipgauge .fg-gift{display:none}
+.flipgauge .fg-bar{flex:1;min-width:0;height:6px;padding:0;border-radius:99px;background:rgba(25,22,40,.09);box-shadow:none;overflow:hidden}
+.flipgauge .fg-bar::after{content:none}
+.flipgauge .fg-bar i{height:100%;border-radius:99px;background:linear-gradient(90deg,#FFC53D,#FF9A1F);box-shadow:none}
+.flipgauge .fg-bar i::after{content:none}
+.flipgauge .fg-num{min-width:0;font-family:Barlow Condensed,Pretendard,sans-serif;font-size:13px;font-weight:800;color:#77737F;text-shadow:none}
+.flipgauge.near{box-shadow:none}
+.flipgauge.near .fg-bar{box-shadow:none;outline:1.5px solid rgba(255,160,20,.75);outline-offset:1px}
+.flipgauge.near .fg-num{color:#D9730A}
+.flipgauge.burst{animation:none}
+.flipgauge.burst .fg-bar i{filter:none}
+
+/* 6) 아이템 바 4칸 — 평평한 화이트 카드 · 아이콘+이름 · 충전 중에만 '2턴' · 원형 개수 배지(보유 시에만) */
+.items{gap:6px}
+.item{height:60px;padding:4px 4px 8px;border-radius:16px;background:rgba(255,255,255,.7);
+  box-shadow:0 0 0 1px rgba(25,22,40,.05),0 6px 14px -10px rgba(40,30,60,.24);
+  align-items:center;justify-content:center;gap:2px;text-align:center;isolation:auto}
+.item:active{transform:scale(.97);box-shadow:0 0 0 1px rgba(25,22,40,.05)}
+.item .itop{flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%}
+.item .iemo.im{width:22px;height:22px}
+.item .itop b{flex:0 0 auto;font-size:10.5px;font-weight:700;line-height:1.1;color:#55515F;letter-spacing:-.2px}
+.item .isub{width:100%;min-width:0;align-items:center;justify-content:center;gap:0}
+.item .isub small{font-size:9.5px;font-weight:700;line-height:1.1;color:#8D8997}
+.item .isub small:empty{display:none}
+.item .ibar{position:absolute;left:14px;right:14px;bottom:3px;width:auto;height:2px;border-radius:99px;background:rgba(25,22,40,.07);box-shadow:none}
+.item .ibar i{border-radius:99px}
+.item .icnt{position:absolute;top:5px;right:5px;z-index:3;min-width:18px;height:18px;padding:0 4px;border:0;border-radius:99px;
+  display:grid;place-items:center;font-family:Pretendard,system-ui,sans-serif;font-size:10px;font-weight:800;line-height:1;letter-spacing:-.3px;
+  color:#FFFFFF;background:#B9B5C2;box-shadow:none;font-variant-numeric:tabular-nums}
+.item.empty .icnt,.item.off .icnt{display:none}
+.item[data-item="shark"]{--itd:#12B596}
+.item[data-item="missile"]{--itd:#F07B1D}
+.item[data-item="bomb"]{--itd:#E8482B}
+.item[data-item="valkyrie"]{--itd:#D99A0E}
+.item.off,.item.empty{background:rgba(255,255,255,.46);box-shadow:0 0 0 1px rgba(25,22,40,.04);filter:none;opacity:1}
+.item:last-child .icnt{right:5px}
+.item.off .iemo.im,.item.empty .iemo.im{filter:grayscale(1);opacity:.42}
+.item.off .itop b,.item.empty .itop b{color:#9692A2}
+.item.off .isub small,.item.empty .isub small{color:#B4B0BE}
+.item.off .ibar,.item.empty .ibar{background:rgba(25,22,40,.05)}
+.item.off .ibar i,.item.empty .ibar i{background:#DAD7E2}
+.item.ready{background:#FFFFFF;box-shadow:0 0 0 1.5px var(--itl),0 6px 14px -10px rgba(40,30,60,.26)}
+.item.ready .icnt{background:var(--itd);color:#FFFFFF}
+.item.ready .itop b{color:#2E2B3A}
+.item.usable,.item.usable[data-item="shark"],.item.usable[data-item="missile"],.item.usable[data-item="bomb"],.item.usable[data-item="valkyrie"]{
+  background:#FFFFFF;box-shadow:0 0 0 2px var(--itl),0 4px 16px -6px var(--itgl);animation:none}
+.item.usable::after{content:none}
+.item.usable .isub small{color:#77737F}
+.item.stalled{filter:saturate(.35);opacity:.6}
+.item.stalled .icnt{background:#C9C5D2}
+.item.on{border-radius:16px}
+.item.on .ibar{background:rgba(255,255,255,.4)}
+.item.on .itop b{color:inherit}
+.item.on .isub small{color:inherit;opacity:.85}
+.item.on .icnt{background:rgba(255,255,255,.92);color:inherit}
+.item.blocked .icnt{background:var(--itd);color:#FFFFFF}
+.item.gain{animation:itemGain .8s cubic-bezier(.2,1.3,.4,1)}
+.item.tut-target{box-shadow:0 0 0 2.5px #2F7DF6,0 0 18px 2px rgba(47,125,246,.55);animation:tutTargetPulse .8s ease-in-out infinite}
+
+/* 7) 1:1 레벨 바 — 플랫 화이트 */
+.lvlbar{height:44px;padding:4px 6px;border-radius:14px;background:rgba(255,255,255,.72);box-shadow:0 0 0 1px rgba(25,22,40,.05)}
+.lvlbar .lvbtn{width:32px;height:32px;border-radius:10px;background:rgba(25,22,40,.06);color:#4D4A59;box-shadow:none;font-size:17px}
+.lvlbar .lvbtn:active{transform:none;background:rgba(25,22,40,.12);box-shadow:none}
+.lvlbar .lvbtn:disabled{box-shadow:none;opacity:.3}
+.lvlbar .lvlabel{font-family:Barlow Condensed,Pretendard,sans-serif;font-size:15px;font-weight:800;color:#262331}
+.lvlbar .lvtier{font-size:9.5px;color:#6F6B7C;background:rgba(25,22,40,.06)}
+.lvlbar .lvtrack{height:4px;background:rgba(25,22,40,.09);box-shadow:none}
+.lvlbar .lvtrack i{background:#6F6B7C}
+.lvlbar.max .lvlabel{color:#D9730A}
+
+/* 8) 시트·모달 — 깔끔한 화이트 라운드 카드 + 여백 + 단정한 버튼 */
+.overlay{padding:20px;background:rgba(22,18,32,.44);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.sheet{max-width:342px;padding:22px 20px 18px;border-radius:24px;background:#FFFFFF;box-shadow:0 24px 56px -18px rgba(20,10,40,.45)}
+.sheet.wide{max-width:356px;padding:20px 14px 14px}
+.sheet h2{margin:0 0 12px;font-family:Pretendard,system-ui,sans-serif;font-weight:800;font-size:19px;color:#1F1C2B;letter-spacing:-.35px;text-shadow:none}
+.sheet ul{gap:6px}
+.sheet li{color:#55515F}
+.sheet b{color:#262331}
+.btn{height:46px;margin-top:12px;border-radius:14px;background:#2F7DF6;color:#fff;font-size:15px;font-weight:700;letter-spacing:-.2px;box-shadow:none}
+.btn:active{transform:scale(.985);filter:brightness(.95);box-shadow:none}
+.btn.ghost{background:#F2F3F5;color:#4D4A59;box-shadow:none;margin-top:8px}
+.btn.ghost:active{background:#E8E9ED}
+.tut-replay{height:42px;font-size:13.5px;color:#4D4A59}
+.rules-grid + .rules-note + .tut-replay{color:#4D4A59}
+
+/* 규칙 시트 */
+.rules-grid{gap:6px}
+.rule-card{min-height:42px;padding:6px 8px;border-radius:12px;background:#F6F6F8;box-shadow:none}
+.rule-card .ri{width:26px;height:26px;border-radius:8px;background:#ECECF1;color:#33303F;font-size:14px}
+.rule-card .rt b{font-size:12px;color:#2B2838}
+.rule-card .rt span{color:#85818F}
+.rules-note{margin:8px 0 4px;padding:8px 10px;border-radius:10px;background:#F6F6F8;box-shadow:none;color:#6E6A7A;font-weight:600;font-size:11px}
+.rules-note b{color:#33303F}
+
+/* 결과 시트 */
+.res-title{margin:0 0 6px;font-family:Jua,Pretendard,sans-serif;font-size:30px}
+.res-score i{font-size:34px}
+.res-sub{color:#85818F;font-size:11.5px;margin:2px 0 10px}
+.rr{padding:8px 10px;border-radius:12px;background:#F6F6F8;box-shadow:none}
+.rr-row{font-size:12px;color:#55515F}
+.rlv{margin:6px 0 10px;border-radius:10px;background:#F6F6F8;box-shadow:none;color:#6E6A7A;font-weight:700}
+
+/* 스테이지 선택 */
+.shead{margin:0 4px 10px}
+.shead h2{font-size:18px}
+.sgrid{gap:5px}
+.stile{min-height:44px;border-radius:10px;background:#F6F6F8;box-shadow:none!important;color:#2B2838}
+.stile .sn{font-size:16px}
+.stile.cleared{background:#E3F0FF}
+.stile.cleared .sn{color:#0C4F9E}
+.stile.boss{background:#2B2340;color:#FFD86B}
+.stile.boss .sn{color:#FFD86B}
+.stile.boss.cleared{background:#3B2E5C}
+.stile.boss.cleared .sn{color:#FFF3D0}
+.stile.locked{background:#F1F1F4;color:#B5B1BF}
+.stile.current{outline:2px solid #2F7DF6;outline-offset:1px}
+.stile.th-ice:not(.boss),.stile.th-desert:not(.boss),.stile.th-fire:not(.boss),.stile.th-mix:not(.boss),.stile .th-ice{background:#F6F6F8}
+.stile.th-ice.cleared:not(.boss){background:#E3F0FF}
+.stile.th-desert.cleared:not(.boss){background:#FFF0D6}
+.stile.th-fire.cleared:not(.boss){background:#FFE7DC}
+.stile.th-mix:not(.boss){background:#F3EEF9}
+
+/* 9) 결과 배너(보드 위 승패 연출) — 화이트 카드 */
+.result-banner .rb-card{max-width:calc(100% - 44px);padding:20px 24px 16px;border-radius:26px;gap:4px;
+  background:#FFFFFF;box-shadow:0 20px 40px -18px rgba(20,10,40,.45);filter:none}
+.result-banner.win .rb-card,.result-banner.lose .rb-card,.result-banner.draw .rb-card{box-shadow:0 20px 40px -18px rgba(20,10,40,.45)}
+.result-banner .rb-sub{margin:0;padding:0;border-radius:0;background:none;box-shadow:none;color:#85818F;font-size:11.5px;text-shadow:none}
+.result-banner .rb-stars{margin-top:0}
+
+/* 10) 튜토리얼 — 화이트 카드 · 조용한 바 */
+.tutbar{height:28px;padding:0 4px 0 8px;border-radius:10px;background:rgba(255,255,255,.8);box-shadow:0 0 0 1px rgba(25,22,40,.05)}
+.tut-pill{color:#6F6B7C}
+.tut-pill b{color:#2E2B3A}
+.tut-dot{background:rgba(25,22,40,.14);box-shadow:none}
+.tut-dot.on{background:#2F7DF6;box-shadow:none}
+.tut-dot.done{background:#B9B5C2;box-shadow:none}
+.tut-skip{background:#F2F3F5;color:#4D4A59;box-shadow:none}
+.tut-skip:active{transform:scale(.96);box-shadow:none}
+.tut-bubble{padding:8px 13px;border-radius:13px;background:#FFFFFF;color:#2E2B3A;font-weight:700;
+  box-shadow:0 8px 20px -8px rgba(20,10,40,.32),0 0 0 1.5px #2F7DF6}
+.tut-bubble::after{background:#FFFFFF;box-shadow:2px 2px 0 0 #2F7DF6}
+.tut-bubble.below::after{box-shadow:-2px -2px 0 0 #2F7DF6}
+.tc-card{max-width:308px;padding:28px 22px 20px;border-radius:24px;background:#FFFFFF;
+  box-shadow:0 24px 56px -18px rgba(20,10,40,.45)}
+.tc-btn{height:48px;margin-top:16px;border-radius:14px;background:#2F7DF6;box-shadow:none;font-size:16px;font-weight:700}
+.tc-btn:active{transform:scale(.985);box-shadow:none;filter:brightness(.95)}
+
+/* 11) 그 밖의 이벤트 UI — 같은 화이트 카드 언어로 */
+.reward-banner{padding:10px 16px 10px 10px;border-radius:22px;background:#FFFFFF;color:#262331;
+  box-shadow:0 14px 30px -12px rgba(25,15,50,.45),0 0 0 1px rgba(25,22,40,.06)}
+.reward-banner .rb-imgwrap{background:#F4F3F7;box-shadow:none}
+.reward-banner .rb-title{color:#262331;text-shadow:none}
+.reward-banner .rb-hint{color:#7B7888}
+.blocked-help{background:rgba(255,255,255,.96);box-shadow:0 8px 20px -8px rgba(25,15,50,.35),0 0 0 1.5px #FF9A3D}
+.blocked-help .bh-title{color:#8A3B00}
+.blocked-help .bh-sub{color:#A05A18}
+.blocked-help .bh-skip{background:#F2F3F5;box-shadow:none;color:#4D4A59}
+.pvpbar{padding:4px 5px;border-radius:12px;background:rgba(255,255,255,.82);box-shadow:0 0 0 1px rgba(25,22,40,.05)}
+.bosscard{padding:4px 9px;border-radius:12px;box-shadow:0 0 0 1px rgba(25,22,40,.06)}
+.toast{background:rgba(30,26,44,.92);box-shadow:0 6px 16px -6px rgba(20,10,40,.5);font-weight:600}
+.toast.gold{background:#FFB938;color:#402400}
+
+/* 좁은/높은 화면 보정 */
+@media (max-height:700px){
+  .item{height:54px}
+  .item .iemo.im{width:20px;height:20px}
+  .flipgauge{height:20px}
+}
 </style>
 </head>
 <body>
 <div id="app">
   <header>
     <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="타이틀 화면으로">
-      <h1><img class="heroThumb" src="assets/jelly-hero.webp" width="60" height="60" alt="" decoding="async" fetchpriority="high"><span class="t">젤리대전</span></h1>
+      <h1><img class="heroThumb" src="assets/jelly-hero.webp?v=20261225-clean" width="60" height="60" alt="" decoding="async" fetchpriority="high"><span class="t">젤리대전</span></h1>
       <p id="subTitle">100스테이지</p>
     </div>
   <div class="modetabs" id="modeTabs" role="tablist" aria-label="모드 선택">
-    <button type="button" data-mode="stage" role="tab" aria-selected="true">🎯 스테이지</button>
-    <button type="button" data-mode="vs" role="tab" aria-selected="false">⚔️ 1:1 대전</button>
+    <button type="button" data-mode="stage" role="tab" aria-selected="true">스테이지</button>
+    <button type="button" data-mode="vs" role="tab" aria-selected="false">1:1 대전</button>
   </div>
     <div class="tools">
       <button class="ico" id="btnHome" aria-label="타이틀 화면">
@@ -2018,20 +2123,6 @@ header{height:32px;align-items:center;gap:6px;justify-content:space-between}
     <button type="button" class="tut-skip" id="tutSkip">건너뛰기</button>
   </div>
 
-  <div class="stagebar" id="stageBar" hidden>
-    <button type="button" class="sbtn" id="btnStages">☰ 스테이지</button>
-    <span class="thb" id="themeBadgeS" hidden>🧁 크림</span>
-    <span class="sinfo" id="stageInfo">스테이지 1</span>
-    <span class="sturn" id="stageTurn"></span>
-  </div>
-
-  <div class="stagebar vsbar" id="vsBar" hidden>
-    <span class="thb" id="themeBadgeV" hidden>🧁 크림</span>
-    <span class="sinfo" id="vsInfo">⚔️ 1:1 대전 · 48수 승부</span>
-    <button type="button" class="sbtn pvp-open" id="btnOnlineSmall">🌐 온라인</button>
-    <span class="sturn" id="vsTurn">⏱ 남은 48수</span>
-  </div>
-
   <div class="pvpbar" id="pvpBar" hidden>
     <div class="pvp-side me" id="pvpMeSide">
       <div class="pvp-nameline"><span class="pvp-name" id="pvpMeName">—</span></div>
@@ -2045,18 +2136,32 @@ header{height:32px;align-items:center;gap:6px;justify-content:space-between}
   </div>
 
   <div class="bosscard" id="bossCard" hidden>
-    <span class="bemoji" id="bossEmoji" aria-hidden="true"><img class="bemojiImg" src="assets/sprites/boss-king.webp" width="128" height="128" alt="" decoding="async" draggable="false"></span>
+    <span class="bemoji" id="bossEmoji" aria-hidden="true"><img class="bemojiImg" src="assets/sprites/boss-king.webp?v=20261225-clean" width="128" height="128" alt="" decoding="async" draggable="false"></span>
     <div class="btxt"><b id="bossName">먹보 젤리킹</b><small id="bossTaunt"></small></div>
     <span class="bskill" id="bossSkill"></span>
   </div>
 
+  <div class="hudrow">
+  <div class="stagebar" id="stageBar" hidden>
+    <span class="sinfo" id="stageInfo">스테이지 1</span>
+    <button type="button" class="sbtn" id="btnStages" aria-label="스테이지 선택">▾</button>
+    <span class="thb" id="themeBadgeS" hidden>🧁 크림</span>
+    <span class="sturn" id="stageTurn"></span>
+  </div>
+  <div class="stagebar vsbar" id="vsBar" hidden>
+    <span class="thb" id="themeBadgeV" hidden>🧁 크림</span>
+    <span class="sinfo" id="vsInfo">1:1 대전</span>
+    <button type="button" class="sbtn pvp-open" id="btnOnlineSmall">온라인</button>
+    <span class="sturn" id="vsTurn">48수</span>
+  </div>
   <div class="score">
     <div class="side"><b class="mine" id="scoreMe">0</b><small id="boardMe">젤리 2개</small></div>
     <div class="gauge"><i class="me" id="gaugeMe" style="width:50%"></i><i class="ai"></i></div>
     <div class="side"><b class="ai" id="scoreAi">0</b><small id="boardAi">젤리 3개</small></div>
   </div>
+  </div>
 
-  <div class="banner" id="status">
+  <div class="banner quiet" id="status">
     <div class="brow"><span class="dot"></span><span id="statusText">내 차례</span></div>
     <div id="lastText"></div>
   </div>
@@ -2065,7 +2170,7 @@ header{height:32px;align-items:center;gap:6px;justify-content:space-between}
     <div class="board" id="board"></div>
     <div class="toast" id="toast"></div>
     <div class="reward-banner" id="rewardBanner" hidden>
-      <span class="rb-imgwrap"><img class="rb-img" id="rewardBannerImg" src="assets/sprites/item-shark.webp" width="128" height="128" alt="" decoding="async" draggable="false"></span>
+      <span class="rb-imgwrap"><img class="rb-img" id="rewardBannerImg" src="assets/sprites/item-shark.webp?v=20261225-clean" width="128" height="128" alt="" decoding="async" draggable="false"></span>
       <span class="rb-text"><b class="rb-title" id="rewardBannerTitle">🎁 상어 획득!</b><small class="rb-hint" id="rewardBannerHint">주위 8칸+직진 3칸</small></span>
       <span class="rb-multi" id="rewardBannerMulti" hidden></span>
     </div>
@@ -2087,22 +2192,22 @@ header{height:32px;align-items:center;gap:6px;justify-content:space-between}
 
   <div class="items" id="items" role="group" aria-label="아이템">
     <button class="item" id="itemShark" data-item="shark" type="button" aria-pressed="false">
-      <span class="itop"><img class="iemo im" src="assets/sprites/item-shark.webp" width="128" height="128" alt="" decoding="async" draggable="false"><b>상어</b><span class="icnt" id="cntShark">×0</span></span>
+      <span class="itop"><img class="iemo im" src="assets/sprites/item-shark.webp?v=20261225-clean" width="128" height="128" alt="" decoding="async" draggable="false"><b>상어</b><span class="icnt" id="cntShark">×0</span></span>
       <span class="isub"><span class="ibar"><i id="barShark"></i></span><small id="subShark">2턴</small></span>
     </button>
     <button class="item" id="itemMissile" data-item="missile" type="button" aria-pressed="false">
       <span class="ibubble" id="bubbleMissile" aria-hidden="true">🚀 미사일!</span>
-      <span class="itop"><img class="iemo im" src="assets/sprites/item-missile.webp" width="128" height="128" alt="" decoding="async" draggable="false"><b>미사일</b><span class="icnt" id="cntMissile">×0</span></span>
+      <span class="itop"><img class="iemo im" src="assets/sprites/item-missile.webp?v=20261225-clean" width="128" height="128" alt="" decoding="async" draggable="false"><b>미사일</b><span class="icnt" id="cntMissile">×0</span></span>
       <span class="isub"><span class="ibar"><i id="barMissile"></i></span><small id="subMissile">4턴</small></span>
     </button>
     <button class="item" id="itemBomb" data-item="bomb" type="button" aria-pressed="false">
       <span class="ibubble" id="bubbleBomb" aria-hidden="true">💣 폭탄!</span>
-      <span class="itop"><img class="iemo im" src="assets/item-bomb.webp" width="128" height="128" alt="" decoding="async" draggable="false"><b>폭탄</b><span class="icnt" id="cntBomb">×0</span></span>
+      <span class="itop"><img class="iemo im" src="assets/item-bomb.webp?v=20261225-clean" width="128" height="128" alt="" decoding="async" draggable="false"><b>폭탄</b><span class="icnt" id="cntBomb">×0</span></span>
       <span class="isub"><span class="ibar"><i id="barBomb"></i></span><small id="subBomb">게이지</small></span>
     </button>
     <button class="item" id="itemValkyrie" data-item="valkyrie" type="button" aria-pressed="false">
       <span class="ibubble" id="bubbleValkyrie" aria-hidden="true">⚔️ 발키리!</span>
-      <span class="itop"><img class="iemo im" src="assets/sprites/item-valkyrie.webp" width="128" height="128" alt="" decoding="async" draggable="false"><b>발키리</b><span class="icnt" id="cntValkyrie">×0</span></span>
+      <span class="itop"><img class="iemo im" src="assets/sprites/item-valkyrie.webp?v=20261225-clean" width="128" height="128" alt="" decoding="async" draggable="false"><b>발키리</b><span class="icnt" id="cntValkyrie">×0</span></span>
       <span class="isub"><span class="ibar"><i id="barValkyrie"></i></span><small id="subValkyrie">게이지</small></span>
     </button>
   </div>
@@ -2136,7 +2241,7 @@ header{height:32px;align-items:center;gap:6px;justify-content:space-between}
       </filter>
     </defs></svg>
     <div class="ts-hero" aria-hidden="true">
-      <img src="assets/jelly-hero.webp" width="512" height="512" alt="젤리대전 키 비주얼" decoding="async" fetchpriority="high" draggable="false">
+      <img src="assets/jelly-hero.webp?v=20261225-clean" width="512" height="512" alt="젤리대전 키 비주얼" decoding="async" fetchpriority="high" draggable="false">
     </div>
     <div class="ts-content">
       <div class="ts-kicker">JELLY BATTLE</div>
@@ -2250,23 +2355,23 @@ var GAUGE_POOL = ['shark', 'missile', 'bomb', 'valkyrie'];
 
 /* 3D 스프라이트 (128x128 WebP). 미니앱 빌드는 이 경로들을 data URI로 치환한다. */
 var SPRITES = {
-  blue:    'assets/sprites/jelly-blue.webp',
-  red:     'assets/sprites/jelly-red.webp',
-  shark:   'assets/sprites/item-shark.webp',
-  missile: 'assets/sprites/item-missile.webp',
-  bomb:    'assets/item-bomb.webp',
-  valkyrie:'assets/sprites/item-valkyrie.webp',
-  iceIntact: 'assets/sprites/ice-intact.webp',
-  iceCracked:'assets/sprites/ice-cracked.webp',
-  sandpit:  'assets/sprites/sandpit.webp',
-  lava:     'assets/sprites/fire-lava.webp'
+  blue:    'assets/sprites/jelly-blue.webp?v=20261225-clean',
+  red:     'assets/sprites/jelly-red.webp?v=20261225-clean',
+  shark:   'assets/sprites/item-shark.webp?v=20261225-clean',
+  missile: 'assets/sprites/item-missile.webp?v=20261225-clean',
+  bomb:    'assets/item-bomb.webp?v=20261225-clean',
+  valkyrie:'assets/sprites/item-valkyrie.webp?v=20261225-clean',
+  iceIntact: 'assets/sprites/ice-intact.webp?v=20261225-clean',
+  iceCracked:'assets/sprites/ice-cracked.webp?v=20261225-clean',
+  sandpit:  'assets/sprites/sandpit.webp?v=20261225-clean',
+  lava:     'assets/sprites/fire-lava.webp?v=20261225-clean'
 };
 var BOSS_SPRITES = {
-  king:      'assets/sprites/boss-king.webp',
-  bolt:      'assets/sprites/boss-lightning.webp',
-  sharkking: 'assets/sprites/boss-shark.webp',
-  bomber:    'assets/sprites/boss-bomber.webp',
-  final:     'assets/sprites/boss-final-king.webp'
+  king:      'assets/sprites/boss-king.webp?v=20261225-clean',
+  bolt:      'assets/sprites/boss-lightning.webp?v=20261225-clean',
+  sharkking: 'assets/sprites/boss-shark.webp?v=20261225-clean',
+  bomber:    'assets/sprites/boss-bomber.webp?v=20261225-clean',
+  final:     'assets/sprites/boss-final-king.webp?v=20261225-clean'
 };
 var RUSH_BASE = { shark: 180, missile: -64 };   /* 스프라이트 이미지가 가리키는 방향(도, 화면 좌표 기준) */
 function goldCubeHTML(){
@@ -3866,7 +3971,7 @@ function qbez(p0, p1, p2, t){
 /* gift badge → pop → arc/bezier flight → lands inside the target item button */
 function launchRewardSprite(id, total, token){
   var btn = itemBtn[id];
-  var gift = flipGaugeGift || flipGaugeEl;
+  var gift = (flipGaugeGift && flipGaugeGift.getClientRects().length) ? flipGaugeGift : flipGaugeEl;
   if(!btn || !gift || !rewardFxLayer){
     fxLater(function(){ if(token === gameToken) playRewardLand(id, token); }, 60);
     return;
@@ -4026,7 +4131,7 @@ function updateItemUI(){
       btn.setAttribute('aria-pressed','false');
       if(itemCntEl[id]) itemCntEl[id].textContent = '×0';
       if(itemBarEl[id]) itemBarEl[id].style.width = '0%';
-      if(itemSubEl[id]) itemSubEl[id].textContent = '게이지';
+      if(itemSubEl[id]) itemSubEl[id].textContent = '';
       continue;
     }
     btn.classList.remove('off');
@@ -4055,10 +4160,7 @@ function updateItemUI(){
     if(itemBarEl[id]) itemBarEl[id].style.width = pct + '%';
     if(itemSubEl[id]){
       if(isBlocked) itemSubEl[id].textContent = '돌파!';
-      else if(it.gaugeOnly) itemSubEl[id].textContent = visN > 0 ? '준비!' : '게이지';
-      else if(!enabled) itemSubEl[id].textContent = '게이지';
-      else if(full) itemSubEl[id].textContent = '가득';
-      else if(stalled) itemSubEl[id].textContent = (id === 'shark' && plusN === 0) ? '＋칸 없음' : '대상 없음';
+      else if(it.gaugeOnly || !enabled || full || stalled || visN > 0) itemSubEl[id].textContent = '';
       else itemSubEl[id].textContent = turnsToCharge(ME, id) + '턴';
     }
   }
@@ -4484,10 +4586,17 @@ function updateScore(){
   if(mode === 'stage') updateStageBar(); else updateVsTurn();
 }
 
+function isQuietStatus(txt){
+  return txt === '＋ 탭해서 착수' || txt === '🦈 빈 ＋ 칸 탭' || txt === '🚀 내 젤리에서 스와이프!'
+    || txt === '🦈 방향 화살표 탭' || txt === '🚀 방향 화살표 탭'
+    || txt === '⚔️ 강림할 빈 칸 탭' || txt === '💣 터뜨릴 곳 탭' || txt === '🚀 다른 젤리 탭'
+    || txt === '결과 확인';
+}
 function setStatus(txt, aiTurn, pv){
   statusTx.textContent = txt;
   statusEl.classList.toggle('ai-t', !!aiTurn);
   statusEl.classList.toggle('pv', !!pv);
+  statusEl.classList.toggle('quiet', isQuietStatus(txt));
 }
 function setLast(html, warn){
   lastText.innerHTML = html || '';
@@ -7143,18 +7252,18 @@ function updateStageBar(){
   var g = stageCfg.goal;
   var used = Math.ceil(moves / 2);
   var left = Math.max(0, g.turns - used);
-  var ruleTag = stageCfg.rule ? (ruleRevealed ? ' · ' + RULES[stageCfg.rule].icon + ' ' + RULES[stageCfg.rule].name : ' · ❓') : '';
-  stageInfo.textContent = '스테이지 ' + stageNo + ' · ' + MAP_NAMES[stageCfg.map] + ruleTag;
-  if(g.type === 'neutral') stageTurn.textContent = '⭐ ' + nMe + '/' + g.need + ' · ⏱' + left;
-  else if(g.type === 'cells') stageTurn.textContent = '🔥 ' + count(bd, ME) + '/' + g.cells + ' · ⏱' + left;
-  else if(g.type === 'wipe') stageTurn.textContent = '💥 ' + count(bd, AI) + ' · ⏱' + left;
-  else stageTurn.textContent = '🎯 점수 · ⏱' + left;
+  var ruleTag = stageCfg.rule ? (ruleRevealed ? ' ' + RULES[stageCfg.rule].icon : ' ❓') : '';
+  stageInfo.textContent = '스테이지 ' + stageNo + ruleTag;
+  if(g.type === 'neutral') stageTurn.textContent = '⭐ ' + nMe + '/' + g.need + ' · ' + left + '턴';
+  else if(g.type === 'cells') stageTurn.textContent = '🔥 ' + count(bd, ME) + '/' + g.cells + ' · ' + left + '턴';
+  else if(g.type === 'wipe') stageTurn.textContent = '💥 ' + count(bd, AI) + ' · ' + left + '턴';
+  else stageTurn.textContent = left + '턴';
 }
 
 function updateVsTurn(){
   if(!vsTurn) return;
   var left = Math.max(0, MAX_MOVES - moves);
-  vsTurn.textContent = '⏱ 남은 ' + left + '수';
+  vsTurn.textContent = left + '수';
   var low = left <= 10;
   vsTurn.classList.toggle('low', low);
   if(vsBar) vsBar.classList.toggle('low', low);
@@ -7172,7 +7281,7 @@ function updateVsLevelUI(){
   if(lvlBar) lvlBar.classList.toggle('max', vsLevel >= 99);
   if(lvMinus) lvMinus.disabled = (vsLevel <= 1);
   if(lvPlus) lvPlus.disabled = (vsLevel >= 99);
-  if(vsInfo) vsInfo.textContent = pvpInGame() ? (pvp.ai ? '🤖 AI 대타 · Lv.' + vsLevel : '🌐 실시간 대전 · 방 ' + (pvp.code || '')) : ('⚔️ 1:1 대전 · Lv.' + vsLevel);
+  if(vsInfo) vsInfo.textContent = pvpInGame() ? (pvp.ai ? '🤖 AI 대타' : '방 ' + (pvp.code || '')) : '1:1 대전';
   if(appEl){
     appEl.dataset.vsLevel = String(vsLevel);
     appEl.dataset.vsTier = vsLevelTier(vsLevel);
@@ -7426,7 +7535,7 @@ function openRules(){
   for(var i=0;i<cards.length;i++){
     html += '<div class="rule-card"><span class="ri">' + cards[i][0] + '</span><span class="rt"><b>' + cards[i][1] + '</b><span>' + cards[i][2] + '</span></span></div>';
   }
-  html += '</div><p class="rules-note">큰 숫자 = 누적 먹은 젤리 · 아래 <b>젤리 N개</b> = 지금 판 위 내 젤리 수</p>'
+  html += '</div><p class="rules-note"><b>큰 숫자</b> = 지금까지 뒤집어 먹은 젤리 수 · 앞이 내 젤리, 뒤가 상대 젤리</p>'
     + '<button class="btn ghost tut-replay" data-act="tutorial">🎓 튜토리얼 다시 보기</button>'
     + '<button class="btn" data-act="close">알겠어요</button>';
   openSheet(html, true);
@@ -9127,6 +9236,7 @@ modeTabs.addEventListener('click', function(e){
   requestModeSwitch(b.dataset.mode);
 });
 document.getElementById('btnStages').addEventListener('click', function(){ sfx.sel(); openStageSelect(); });
+if(stageInfo) stageInfo.addEventListener('click', function(){ sfx.sel(); openStageSelect(); });
 sheet.addEventListener('input', function(e){
   if(!e.target) return;
   if(e.target.id === 'pvpNickInput'){
