@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-mode="solo">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2027 정미년 예언서 · 띠별 신년운세·사주 무료 풀이 | DecisionMaker</title>
-<meta name="description" content="2027 정미년(丁未年·붉은 양의 해) 신년운세. 양력 생년월일만 넣으면 띠별운세, 총운·사업·재물·애정·건강운, 1~12월 흐름과 행운의 열쇠를 한 장의 예언서로 풀어 드립니다. 회원가입 없이 무료, 입력한 생년월일은 서버로 전송·저장되지 않아요.">
-<meta name="keywords" content="2027 신년운세, 정미년, 띠별운세, 2027 토정비결, 양띠운세, 무료운세, 2027 운세, 신년운세">
+<title>2027 정미년 예언서 · 띠별 신년운세·사주·궁합 무료 풀이 | DecisionMaker</title>
+<meta name="description" content="2027 정미년(丁未年·붉은 양의 해) 신년운세와 궁합. 양력 생년월일만 넣으면 띠별운세, 총운·사업·재물·애정·건강운, 1~12월 흐름과 행운의 열쇠, 두 사람의 2027 궁합을 한 장의 예언서로 풀어 드립니다. 회원가입 없이 무료, 입력한 생년월일은 서버로 전송·저장되지 않아요.">
+<meta name="keywords" content="2027 신년운세, 정미년, 띠별운세, 2027 토정비결, 양띠운세, 무료운세, 2027 운세, 신년운세, 2027 궁합, 궁합 테스트, 띠 궁합, 무료 궁합">
 <meta name="author" content="얼렁뚱땅개발자">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://decisionmaker.kr/saju/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DecisionMaker">
 <meta property="og:title" content="2027 정미년 예언서 — 붉은 양의 해, 한 장의 신년운세">
-<meta property="og:description" content="양력 생년월일 하나로 띠별운세 · 총운 · 사업·재물 · 애정 · 건강 · 열두 달의 흐름을 예언서 한 장에. 무료, 개인정보 수집 없음.">
+<meta property="og:description" content="양력 생년월일 하나로 띠별운세 · 총운 · 사업·재물 · 애정 · 건강 · 열두 달의 흐름, 그리고 두 사람의 2027 궁합을 예언서 한 장에. 무료, 개인정보 수집 없음.">
 <meta property="og:url" content="https://decisionmaker.kr/saju/">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://decisionmaker.kr/saju/og-saju.jpg">
@@ -35,7 +35,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Cinzel+Decorative:wght@700&amp;family=Noto+Serif+KR:wght@400..700&amp;family=Song+Myung&amp;display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=20261224-pub">
+<link rel="stylesheet" href="style.css?v=20261225-compat">
+<script>try{if(/[?&]mode=compat\b/.test(location.search)||location.hash==="#compat")document.documentElement.setAttribute("data-mode","compat");}catch(e){}</script>
 
 <script type="application/ld+json">
 {
@@ -43,7 +44,7 @@
   "@type": "WebApplication",
   "name": "2027 정미년 예언서",
   "url": "https://decisionmaker.kr/saju/",
-  "description": "2027 정미년(丁未年) 신년운세. 양력 생년월일로 띠별운세, 총운·사업·재물·애정·건강운, 1~12월 흐름과 행운의 열쇠를 브라우저 안에서 계산해 예언서 한 장으로 보여 줍니다.",
+  "description": "2027 정미년(丁未年) 신년운세와 궁합. 양력 생년월일로 띠별운세, 총운·사업·재물·애정·건강운, 1~12월 흐름과 행운의 열쇠, 두 사람의 2027 궁합을 브라우저 안에서 계산해 예언서 한 장으로 보여 줍니다.",
   "applicationCategory": "EntertainmentApplication",
   "operatingSystem": "Any",
   "inLanguage": "ko-KR",
@@ -51,7 +52,7 @@
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
   "author": { "@type": "Person", "name": "얼렁뚱땅개발자", "url": "https://decisionmaker.kr/about.html" },
   "publisher": { "@type": "Organization", "name": "DecisionMaker", "url": "https://decisionmaker.kr/" },
-  "featureList": ["2027 정미년 띠별 신년운세", "총운·사업·재물·애정·건강운", "1~12월 월별 흐름", "행운의 열쇠", "예언서 카드 이미지 저장(QR)·링크 공유"]
+  "featureList": ["2027 정미년 띠별 신년운세", "총운·사업·재물·애정·건강운", "1~12월 월별 흐름", "행운의 열쇠", "2027 정미년 궁합(연인·부부·친구·가족·직장·동료)", "예언서 카드 이미지 저장(QR)·링크 공유"]
 }
 </script>
 <script type="application/ld+json">
@@ -70,12 +71,16 @@
     { "@type": "Question", "name": "운세는 어떻게 계산되나요? 같은 날짜면 같은 결과가 나오나요?",
       "acceptedAnswer": { "@type": "Answer", "text": "양력 생일의 연·월·일로 입춘 기준 연주와 일진을 구하고, 일간 오행과 2027년의 화·토 기운이 맺는 십성 관계(비겁·식상·재성·관성·인성), 띠와 해(未)의 합·충·해·파를 함께 살펴 점수와 해설을 만듭니다. 계산은 결정적이라 같은 생년월일을 넣으면 언제나 같은 예언서가 나옵니다." } },
     { "@type": "Question", "name": "운세 결과를 믿어도 되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "이 예언서는 재미와 한 해의 방향을 돌아보는 참고용입니다. 의료·법률·재무처럼 중요한 결정은 꼭 전문가와 상의하세요." } }
+      "acceptedAnswer": { "@type": "Answer", "text": "이 예언서는 재미와 한 해의 방향을 돌아보는 참고용입니다. 의료·법률·재무처럼 중요한 결정은 꼭 전문가와 상의하세요." } },
+    { "@type": "Question", "name": "2027 궁합은 어떻게 보나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "두 사람의 양력 생년월일로 12띠 관계(육합·삼합·방합·상생·평합·상충·원진·상해), 일간 오행의 상생·상극, 그리고 2027 정미년의 화(火)·토(土) 기운을 함께 살펴 점수와 해설을 만듭니다. 관계 유형(연인·부부, 친구, 가족, 직장·동료)에 맞는 톤으로 풀이하며, 모든 계산은 브라우저 안에서만 이뤄집니다." } },
+    { "@type": "Question", "name": "궁합에서 생년월일 순서를 바꾸면 결과가 달라지나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 두 사람의 생년월일을 바꿔 넣어도 궁합 점수와 풀이는 똑같이 나옵니다. 입력한 두 사람의 이름과 생년월일은 서버로 보내지 않고 공유 링크·공유 문구에도 담지 않습니다." } }
   ]
 }
 </script>
 </head>
-<body data-view="input">
+<body data-view="input" data-mode="solo">
 
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 
@@ -86,8 +91,14 @@
 
 <main id="main">
 
+  <!-- ── 모드 탭: 개인 신년운세 / 2027 궁합 ─────────────── -->
+  <nav class="mode-tabs" aria-label="예언서 모드">
+    <button type="button" class="mode-tab active" id="tabSolo" aria-pressed="true">📜 개인 신년운세</button>
+    <button type="button" class="mode-tab" id="tabCompat" aria-pressed="false">💞 2027 궁합</button>
+  </nav>
+
   <!-- ── 히어로 ─────────────────────────────────────────── -->
-  <section class="hero" id="hero">
+  <section class="hero solo-only" id="hero">
     <p class="eyebrow"><span class="num">2027</span> 丁未年 · 붉은 양의 해</p>
     <h1><span class="h1-num">2027</span> 정미년<em>예언서</em></h1>
     <p class="sub">양력 생년월일 하나면 충분합니다. 한 줄 예언과 총운·사업·재물·애정·건강운, 열두 달의 흐름을 붉은 봉인 뒤에 감춰 둔 예언서 한 장으로 풀어 드립니다.</p>
@@ -99,7 +110,7 @@
   </section>
 
   <!-- ── 입력 · 봉인 ─────────────────────────────────────── -->
-  <section class="ritual" id="ritual" aria-labelledby="ritual-title">
+  <section class="ritual solo-only" id="ritual" aria-labelledby="ritual-title">
     <div class="parchment input-sheet" id="inputSheet">
       <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
       <span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
@@ -132,7 +143,7 @@
   </section>
 
   <!-- ── 결과 · 펼쳐진 예언서 ───────────────────────────── -->
-  <section class="result" id="result" hidden aria-label="2027 정미년 예언서 결과">
+  <section class="result solo-only" id="result" hidden aria-label="2027 정미년 예언서 결과">
     <article class="parchment scroll-sheet" id="scrollSheet">
       <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
       <span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
@@ -223,7 +234,166 @@
           <button type="button" id="btnAgain" class="btn-line">다시 점치기</button>
         </div>
         <p class="share-note" id="shareNote" role="status" aria-live="polite"></p>
+        <button type="button" id="btnCompatCta" class="btn-compat-cta">💞 그 사람과의 2027 궁합 보기</button>
+        <p class="compat-cta-sub">내 정보는 자동으로 채워져요 — 상대 생일만 넣으면 끝!</p>
         <p class="privacy-badge small"><span aria-hidden="true">&#128274;</span><span>공유 카드에는 생년월일이 기본으로 숨겨져요. 위 띠 표시를 직접 켰을 때만 띠가 들어갑니다.</span></p>
+      </section>
+    </article>
+  </section>
+
+  <!-- ══ 2027 궁합 ═══════════════════════════════════════ -->
+  <section class="hero compat-only" id="heroCompat">
+    <p class="eyebrow"><span class="num">2027</span> 丁未年 · 궁합 예언서</p>
+    <h1><span class="h1-num">2027</span> 정미년<em>궁합</em></h1>
+    <p class="sub">두 사람의 양력 생년월일만 넣으면 됩니다. 띠의 합과 오행의 기운, 그리고 2027 붉은 양의 해가 두 사람에게 건네는 말을 한 장의 궁합 예언서로 풀어 드립니다.</p>
+    <ul class="hero-facts">
+      <li>무료 · 회원가입 없음</li>
+      <li>양력 생일만</li>
+      <li>서버로 보내지 않음</li>
+    </ul>
+  </section>
+
+  <section class="ritual ritual-compat compat-only" id="compatRitual" aria-labelledby="compat-title">
+    <div class="parchment input-sheet" id="compatSheet">
+      <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
+      <span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+      <p class="kicker">제1장 · 두 사람의 생년월일을 적어 주세요</p>
+      <h2 id="compat-title">우리의 봉인된 궁합</h2>
+
+      <form id="compatForm" novalidate>
+        <p class="field-label" id="relLabel">관계 유형 <small>가까울수록 궁합 풀이도 다정해져요</small></p>
+        <div class="rel-group" role="radiogroup" aria-labelledby="relLabel">
+          <button type="button" class="rel-btn active" data-rel="couple" role="radio" aria-checked="true">💕 연인·부부</button>
+          <button type="button" class="rel-btn" data-rel="friend" role="radio" aria-checked="false">🤝 친구</button>
+          <button type="button" class="rel-btn" data-rel="family" role="radio" aria-checked="false">🏠 가족</button>
+          <button type="button" class="rel-btn" data-rel="work" role="radio" aria-checked="false">💼 직장·동료</button>
+        </div>
+
+        <fieldset class="person-fieldset">
+          <legend>나</legend>
+          <label class="field-label" for="cNick">이름 <small>선택 · 비워 두면 ‘나’</small></label>
+          <input class="nick-input" id="cNick" name="cNick" type="text" maxlength="12" placeholder="이름을 입력해 주세요" autocomplete="off" spellcheck="false">
+          <label class="field-label" for="cYear">양력 생년월일 <small>입춘(2월 4일) 기준</small></label>
+          <div class="date-fields">
+            <select id="cYear" name="cYear" aria-label="나의 양력 출생 연도" autocomplete="bday-year"></select>
+            <select id="cMonth" name="cMonth" aria-label="나의 출생 월" autocomplete="bday-month"></select>
+            <select id="cDay" name="cDay" aria-label="나의 출생 일" autocomplete="bday-day"></select>
+          </div>
+        </fieldset>
+
+        <fieldset class="person-fieldset">
+          <legend>상대</legend>
+          <label class="field-label" for="pNick">이름 <small>선택 · 비워 두면 ‘그 사람’</small></label>
+          <input class="nick-input" id="pNick" name="pNick" type="text" maxlength="12" placeholder="그 사람의 이름" autocomplete="off" spellcheck="false">
+          <label class="field-label" for="pYear">양력 생년월일 <small>입춘(2월 4일) 기준</small></label>
+          <div class="date-fields">
+            <select id="pYear" name="pYear" aria-label="상대의 양력 출생 연도" autocomplete="off"></select>
+            <select id="pMonth" name="pMonth" aria-label="상대의 출생 월" autocomplete="off"></select>
+            <select id="pDay" name="pDay" aria-label="상대의 출생 일" autocomplete="off"></select>
+          </div>
+        </fieldset>
+
+        <p class="compat-prefill-note" id="prefillNote" hidden>✨ 나의 정보를 채워 두었어요. 상대 정보만 넣으면 돼요.</p>
+        <p class="form-error" id="compatError" role="alert" aria-live="assertive" hidden></p>
+
+        <button class="wax" id="compatSealBtn" type="submit" aria-label="봉인 열기 — 궁합 예언서 펼치기">
+          <span class="wax-glow" aria-hidden="true"></span>
+          <span class="wax-disc"><span class="wax-emblem" aria-hidden="true">緣</span></span>
+          <span class="wax-label">봉인 열기</span>
+        </button>
+
+        <p class="privacy-badge"><span aria-hidden="true">&#128274;</span><span>생년월일은 브라우저 안에서만 계산되고 서버로 나가지 않아요</span></p>
+        <p class="disclaimer">재미와 참고용으로 즐겨 주세요. 중요한 결정은 전문가와 상의하세요.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="result compat-only" id="compatResult" hidden aria-label="2027 정미년 궁합 결과">
+    <article class="parchment scroll-sheet" id="compatScrollSheet">
+      <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
+      <span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+
+      <header class="scroll-head">
+        <p class="kicker"><span class="num">2027</span> 丁未年 · 궁합 예언서</p>
+        <div class="scroll-id">
+          <div class="medallion" aria-hidden="true">
+            <span id="cMedHanja">緣</span>
+            <small id="cMedKo">연인 · 부부</small>
+          </div>
+          <div class="scroll-who">
+            <h2 id="cResName">나 · 그 사람의 2027 궁합</h2>
+            <p class="scroll-meta" id="cResMeta">관계 유형 · 띠</p>
+            <p class="scroll-meta2" id="cResTie">띠 관계 · 오행</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="compat-total" aria-labelledby="lbl-compat-total">
+        <p class="sec-label" id="lbl-compat-total">두 사람의 2027 궁합</p>
+        <div class="compat-score-row">
+          <div class="compat-total-score"><b id="cTotal">0</b><span>점</span></div>
+        </div>
+        <p class="compat-grade" id="cGradeWrap"><span class="grade grade-top" id="cGrade">천생연분</span><span class="compat-grade-hanja" id="cGradeHanja">天作之合</span></p>
+        <p class="compat-headline" id="cHeadline"></p>
+      </section>
+
+      <section aria-labelledby="lbl-compat-sub">
+        <p class="sec-label" id="lbl-compat-sub">세 가지 궁합 지표</p>
+        <div class="sub-gauges">
+          <article class="fortune">
+            <div class="f-head"><h3>케미 <small>대화 · 티키타카</small></h3><div class="f-score"><b id="cScore-chem">0점</b></div></div>
+            <div class="gauge" role="progressbar" aria-label="케미 점수" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="cBar-chem"></i></div>
+            <p id="cText-chem"></p>
+          </article>
+          <article class="fortune">
+            <div class="f-head"><h3>시너지 <small>같이 할 일 · 재물</small></h3><div class="f-score"><b id="cScore-synergy">0점</b></div></div>
+            <div class="gauge" role="progressbar" aria-label="시너지 점수" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="cBar-synergy"></i></div>
+            <p id="cText-synergy"></p>
+          </article>
+          <article class="fortune">
+            <div class="f-head"><h3>안정감 <small>배려 · 편안함</small></h3><div class="f-score"><b id="cScore-stability">0점</b></div></div>
+            <div class="gauge" role="progressbar" aria-label="안정감 점수" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="cBar-stability"></i></div>
+            <p id="cText-stability"></p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="lbl-compat-flow">
+        <p class="sec-label" id="lbl-compat-flow">2027년 두 사람의 흐름</p>
+        <div class="flow"><p id="cFlow"></p></div>
+      </section>
+
+      <section aria-labelledby="lbl-compat-syn">
+        <p class="sec-label" id="lbl-compat-syn">시너지가 터지는 포인트</p>
+        <ul class="synergy-list" id="cSynergy"></ul>
+      </section>
+
+      <section aria-labelledby="lbl-compat-caut">
+        <p class="sec-label" id="lbl-compat-caut">살짝 조심하면 더 좋아져요</p>
+        <div class="caution-box"><p id="cCaution"></p></div>
+      </section>
+
+      <section aria-labelledby="lbl-compat-lucky">
+        <p class="sec-label" id="lbl-compat-lucky">2027 행운 키워드</p>
+        <ul class="keys-grid compat-keys">
+          <li><span>함께 가기 좋은 곳</span><b id="cLuckyPlace"></b></li>
+          <li><span>함께하면 좋은 일</span><b id="cLuckyAct"></b></li>
+          <li><span>마음이 열리는 시기</span><b id="cLuckyTime"></b></li>
+        </ul>
+      </section>
+
+      <section class="sharing" aria-labelledby="lbl-compat-share">
+        <p class="sec-label" id="lbl-compat-share">궁합 공유</p>
+        <img id="cCardPreview" alt="2027 정미년 궁합 공유 카드 미리보기" width="1080" height="1350" hidden>
+        <div class="share-btns">
+          <button type="button" id="cBtnKakao" class="btn-kakao wide">💬 카카오톡 공유</button>
+          <button type="button" id="cBtnShareLink" class="btn-gold">🔗 링크 공유</button>
+          <button type="button" id="cBtnDownload" class="btn-gold">🖼️ 카드 저장</button>
+          <button type="button" id="cBtnCopy" class="btn-line">📋 링크 복사</button>
+          <button type="button" id="cBtnAgain" class="btn-line">다시 궁합 보기</button>
+        </div>
+        <p class="share-note" id="cShareNote" role="status" aria-live="polite"></p>
+        <p class="privacy-badge small"><span aria-hidden="true">&#128274;</span><span>공유 링크와 문구에는 두 사람의 이름·생년월일이 들어가지 않아요.</span></p>
       </section>
     </article>
   </section>
@@ -329,6 +499,15 @@
       </article>
     </div>
 
+    <h2 id="guide-compat"><span>2027 정미년 궁합 — 띠와 오행으로 보는 두 사람의 한 해</span></h2>
+    <p class="lead-p">궁합은 두 사람의 양력 생년월일로 띠(지지)의 관계와 일간 오행의 기운, 그리고 2027 정미년의 화(火)·토(土) 기운을 함께 살펴 봅니다. 12띠에는 서로 손을 맞잡는 육합(六合)·삼합(三合)·방합(方合)이 있고, 부딪히는 상충(相沖)·원진(怨嗔)·상해(相害)가 있습니다. 부딪히는 관계가 나와도 오행이 서로 살려 주면 올해의 궁합은 충분히 따뜻해집니다.</p>
+    <ul class="points">
+      <li><strong>점수</strong> — 총 궁합 80~98점(천생연분 · 아주 좋음 · 좋은 인연), 세부 지표 케미·시너지·안정감 78~97점. 두 사람의 생년월일 순서를 바꿔도 점수는 같습니다.</li>
+      <li><strong>관계 유형 4종</strong> — 연인·부부 / 친구 / 가족 / 직장·동료. 같은 생일이라도 관계에 맞는 문장과 조언이 달라집니다.</li>
+      <li><strong>2027 붉은 양의 해</strong> — 천간 丁(음화)과 지지 未(음토)가 두 사람 각각의 일간과 맺는 관계(식상·재성·인성·관성·비겁)를 함께 봅니다.</li>
+      <li><strong>개인정보 0수집</strong> — 두 사람의 이름과 생년월일은 브라우저 안에서만 계산되고 서버로 보내지 않으며, 공유 링크·공유 문구에도 담지 않습니다.</li>
+    </ul>
+
     <h2 id="guide-faq">자주 묻는 질문 (FAQ)</h2>
     <div class="faq">
       <details open>
@@ -355,6 +534,14 @@
         <summary>운세 결과를 믿어도 되나요?</summary>
         <p>이 예언서는 재미와 한 해의 방향을 돌아보는 참고용입니다. 의료·법률·재무처럼 중요한 결정은 꼭 전문가와 상의하세요.</p>
       </details>
+      <details>
+        <summary>2027 궁합은 어떻게 보나요?</summary>
+        <p>두 사람의 양력 생년월일로 12띠 관계(육합·삼합·방합·상생·평합·상충·원진·상해), 일간 오행의 상생·상극, 그리고 2027 정미년의 화(火)·토(土) 기운을 함께 살펴 점수와 해설을 만듭니다. 관계 유형(연인·부부, 친구, 가족, 직장·동료)에 맞는 톤으로 풀이하며, 모든 계산은 브라우저 안에서만 이뤄집니다.</p>
+      </details>
+      <details>
+        <summary>궁합에서 생년월일 순서를 바꾸면 결과가 달라지나요?</summary>
+        <p>아니요. 두 사람의 생년월일을 바꿔 넣어도 궁합 점수와 풀이는 똑같이 나옵니다. 입력한 두 사람의 이름과 생년월일은 서버로 보내지 않고 공유 링크·공유 문구에도 담지 않습니다.</p>
+      </details>
     </div>
   </section>
 
@@ -368,7 +555,6 @@
     <a href="https://decisionmaker.kr/k-life/">If You Were Born in Korea</a>
     <a href="https://decisionmaker.kr/apps.html">앱과 게임</a>
     <a href="https://decisionmaker.kr/privacy.html">개인정보처리방침</a>
-    <a href="https://dreamboat.kr/discover/jeongmi-year-prophecy-zodiac-new-year-fortune" target="_blank" rel="noopener">드림보트 소개 글</a>
     <a href="mailto:sk@decisionmaker.kr">문의 sk@decisionmaker.kr</a>
   </nav>
   <p>2027 정미년 예언서는 재미와 참고용입니다. 입력한 생년월일은 브라우저 밖으로 나가지 않습니다.</p>
@@ -376,8 +562,10 @@
 </footer>
 
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js" async crossorigin="anonymous"></script>
-<script src="saju-data.js?v=20261224-pub" defer></script>
-<script src="app.js?v=20261224-pub" defer></script>
+<script src="saju-data.js?v=20261225-compat" defer></script>
+<script src="compat-data.js?v=20261225-compat" defer></script>
+<script src="compat-engine.js?v=20261225-compat" defer></script>
+<script src="app.js?v=20261225-compat" defer></script>
 <script defer src="/site-track.js"></script>
 </body>
 </html>

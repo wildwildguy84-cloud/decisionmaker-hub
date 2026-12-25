@@ -1,9 +1,10 @@
 /* ────────────────────────────────────────────────────────────────────────
-   2027 정미년 예언서 — 계산·화면·공유 카드
+   2027 정미년 예언서 — 계산·화면·공유 카드 (+ 2027 정미년 궁합)
    100% 브라우저 안에서만 계산합니다. 생년월일·이름은 어디에도 저장·전송하지 않습니다.
-   (URL 파라미터에 생년월일 없음 · 생년월일을 담은 요청 없음)
+   (URL 파라미터에 생년월일 없음 · 생년월일을 담은 요청 없음; 모드 표시 ?mode=compat 만)
    익명 통계(game_events · game_id saju_2027)만 페이지뷰·봉인 열기·예언 열람·
-   공유 채널 클릭·다시 점치기의 횟수를 셉니다. 생년월일·띠·일주·이름·생년·점수는
+   공유 채널 클릭·다시 점치기의 횟수를 셉니다(궁합은 compat_start·compat_result·
+   compat_share·compat_retry·compat_cta). 생년월일·띠·일주·이름·생년·점수는
    어떤 이벤트에도 넣지 않습니다. (?notrack · dm_track_off · 봇은 기록하지 않음)
    ──────────────────────────────────────────────────────────────────────── */
 (function () {
@@ -11,6 +12,7 @@
 
   var D = window.SAJU_DATA;
   var SHARE_URL = "https://decisionmaker.kr/saju/";
+  var COMPAT_URL = "https://decisionmaker.kr/saju/?mode=compat";
 
   /* ── 익명 트래킹 (site-track.js 와 같은 Supabase 표·anon 키) ─────────
      POST /rest/v1/game_events · game_id = saju_2027
@@ -834,21 +836,22 @@
     img.hidden = false;
   }
 
-  function canvasToBlob() {
+  function canvasToBlob(cv) {
     return new Promise(function (resolve) {
-      if (!shareCanvas) return resolve(null);
-      if (shareCanvas.toBlob) shareCanvas.toBlob(function (b) { resolve(b); }, "image/png");
+      var c = cv || shareCanvas;
+      if (!c) return resolve(null);
+      if (c.toBlob) c.toBlob(function (b) { resolve(b); }, "image/png");
       else resolve(null);
     });
   }
 
-  function saveCardBlob(blob) {
+  function saveCardBlob(blob, filename) {
     return new Promise(function (resolve) {
       if (!blob) return resolve(false);
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
       a.href = url;
-      a.download = "2027-정미년-예언서.png";
+      a.download = filename || "2027-정미년-예언서.png";
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -950,13 +953,14 @@
     }
   }
 
-  function copyShareUrl() {
+  function copyUrl(url) {
     return new Promise(function (resolve) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(SHARE_URL).then(function () { resolve(true); }, function () { resolve(fallbackCopy()); });
-      } else { resolve(fallbackCopy()); }
+        navigator.clipboard.writeText(url).then(function () { resolve(true); }, function () { resolve(fallbackCopy(url)); });
+      } else { resolve(fallbackCopy(url)); }
     });
   }
+  function copyShareUrl() { return copyUrl(SHARE_URL); }
 
   /* 📋 링크 복사 */
   function copyLink() {
@@ -966,9 +970,9 @@
       else setNote("링크를 복사하지 못했어요. 주소창의 주소를 복사해 주세요.");
     });
   }
-  function fallbackCopy() {
+  function fallbackCopy(text) {
     var ta = document.createElement("textarea");
-    ta.value = SHARE_URL;
+    ta.value = text || SHARE_URL;
     ta.setAttribute("readonly", "");
     ta.style.position = "fixed"; ta.style.opacity = "0";
     document.body.appendChild(ta); ta.select();
@@ -1058,8 +1062,591 @@
   initKakao();
   window.addEventListener("load", initKakao);
 
+  /* ═══════════════════════════════════════════════════════════════════
+     2027 정미년 궁합 — 두 사람의 띠·오행·2027 기운으로 보는 궁합
+     생년월일·이름은 브라우저 안에서만 계산한다.
+     URL(?mode=compat 외)·공유 문구·공유 링크·익명 통계에는 넣지 않는다.
+     익명 통계(game_id saju_2027): compat_start · compat_result · compat_share ·
+     compat_retry · compat_cta — meta에는 관계 유형(rel)만 쓴다.
+     ═══════════════════════════════════════════════════════════════════ */
+  var C = window.SAJU_COMPAT || null;
+  var CE = window.SAJU_COMPAT_ENGINE || null;
+
+  /* 궁합 공유 카드 QR — "https://decisionmaker.kr/saju/?mode=compat"
+     (QR version 3 · ECC L · byte mode · mask 5 · 29×29)
+     다시 만들 때:
+     python3 -c "import segno; q=segno.make('https://decisionmaker.kr/saju/?mode=compat', version=3, error='l', mode='byte', boost_error=False); [print(''.join('1' if c else '0' for c in r)) for r in q.matrix]" */
+  var QR_COMPAT_MATRIX = [
+    "11111110011101100010001111111",
+    "10000010000111001110001000001",
+    "10111010011100111001101011101",
+    "10111010101101010101101011101",
+    "10111010101011000001001011101",
+    "10000010011001101110001000001",
+    "11111110101010101010101111111",
+    "00000000010010101011000000000",
+    "11000111011011110110100011000",
+    "10010100001001110111010110110",
+    "00100011010110110100110110000",
+    "10110101001100101000111001000",
+    "00111111111000011001101100001",
+    "11011100111010111001101110011",
+    "10101111111000011110111101100",
+    "11111000101010110001111010101",
+    "00000111101011100101000001100",
+    "10100001111000011011101110111",
+    "11011010111011110111000011001",
+    "10111101011100101000011110000",
+    "10100110011101100100111110111",
+    "00000000101010010110100011000",
+    "11111110101000111111101011100",
+    "10000010101010011011100010001",
+    "10111010010111100001111111010",
+    "10111010010000010001010001101",
+    "10111010010110011001111111110",
+    "10000010110100110000010011101",
+    "11111110100110000111011110100"
+  ];
+
+  var tabSolo = $("tabSolo"), tabCompat = $("tabCompat");
+  var heroCompat = $("heroCompat"), compatRitual = $("compatRitual"), compatResult = $("compatResult");
+  var compatSheet = $("compatSheet");
+  var compatForm = $("compatForm"), compatError = $("compatError"), compatSeal = $("compatSealBtn");
+  var cNick = $("cNick"), cYear = $("cYear"), cMonth = $("cMonth"), cDay = $("cDay");
+  var pNick = $("pNick"), pYear = $("pYear"), pMonth = $("pMonth"), pDay = $("pDay");
+  var prefillNote = $("prefillNote");
+  var mode = "solo";
+  var compatRel = "couple";
+  var compatState = null;
+  var compatNames = { a: "", b: "" };
+  var compatShareCanvas = null;
+  var compatCardToken = 0;
+
+  /* ── 궁합 선택 칸 채우기 ─────────────────────────────────────── */
+  (function fillCompatSelects() {
+    var ys = '<option value="">연도</option>';
+    for (var y = 2026; y >= 1930; y--) ys += '<option value="' + y + '">' + y + "년</option>";
+    var ms = '<option value="">월</option>';
+    for (var m = 1; m <= 12; m++) ms += '<option value="' + m + '">' + m + "월</option>";
+    var ds = '<option value="">일</option>';
+    for (var d = 1; d <= 31; d++) ds += '<option value="' + d + '">' + d + "일</option>";
+    [cYear, pYear].forEach(function (el) { el.innerHTML = ys; });
+    [cMonth, pMonth].forEach(function (el) { el.innerHTML = ms; });
+    [cDay, pDay].forEach(function (el) { el.innerHTML = ds; });
+  })();
+
+  /* ── 관계 유형 4종 ────────────────────────────────────────────── */
+  var relBtns = Array.prototype.slice.call(document.querySelectorAll(".rel-btn"));
+  function setRel(rel) {
+    compatRel = (C && C.RELATIONS[rel]) ? rel : "couple";
+    relBtns.forEach(function (b) {
+      var on = b.dataset.rel === compatRel;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-checked", on ? "true" : "false");
+    });
+  }
+  relBtns.forEach(function (b) {
+    b.addEventListener("click", function () { setRel(b.dataset.rel); });
+  });
+
+  /* ── 모드 전환 + URL(?mode=compat만) ──────────────────────────────
+     생년월일·이름은 URL에 절대 넣지 않는다. 모드 표시만 바꾼다. */
+  function syncModeUrl() {
+    try {
+      if (location.protocol !== "http:" && location.protocol !== "https:") return;
+      var u = new URL(location.href);
+      if (mode === "compat") u.searchParams.set("mode", "compat");
+      else u.searchParams.delete("mode");
+      u.hash = "";
+      history.replaceState(null, "", u.toString());
+    } catch (e) { /* 주소를 바꾸지 못해도 화면은 그대로 동작한다 */ }
+  }
+  function setMode(next, skipUrl) {
+    mode = next === "compat" ? "compat" : "solo";
+    var isC = mode === "compat";
+    document.documentElement.setAttribute("data-mode", mode);
+    document.body.dataset.mode = mode;
+    tabSolo.classList.toggle("active", !isC);
+    tabCompat.classList.toggle("active", isC);
+    tabSolo.setAttribute("aria-pressed", isC ? "false" : "true");
+    tabCompat.setAttribute("aria-pressed", isC ? "true" : "false");
+    if (!skipUrl) syncModeUrl();
+  }
+  tabSolo.addEventListener("click", function () { setMode("solo"); window.scrollTo(0, 0); });
+  tabCompat.addEventListener("click", function () { setMode("compat"); window.scrollTo(0, 0); });
+
+  (function initModeFromUrl() {
+    var q = "";
+    try { q = new URLSearchParams(location.search).get("mode") || ""; }
+    catch (e) { q = /[?&]mode=compat\b/.test(location.search) ? "compat" : ""; }
+    if (q === "compat" || location.hash === "#compat") setMode("compat");
+    else setMode("solo", true);
+  })();
+
+  /* ── 궁합 입력 읽기·오류 ──────────────────────────────────────── */
+  function showCompatError(msg) {
+    compatError.textContent = msg;
+    compatError.hidden = false;
+    compatSheet.classList.remove("shake");
+    void compatSheet.offsetWidth;
+    compatSheet.classList.add("shake");
+  }
+  function clearCompatError() { compatError.hidden = true; compatError.textContent = ""; }
+
+  function readPerson(ye, me, de, who) {
+    var y = parseInt(ye.value, 10), m = parseInt(me.value, 10), d = parseInt(de.value, 10);
+    if (!ye.value || !me.value || !de.value || isNaN(y) || isNaN(m) || isNaN(d)) {
+      return { err: who + "의 양력 생년월일 연·월·일을 모두 골라 주세요." };
+    }
+    if (y < 1930 || y > 2026) return { err: who + "의 출생 연도는 1930년부터 2026년 사이로 골라 주세요." };
+    if (m < 1 || m > 12) return { err: who + "의 태어난 달은 1월부터 12월 사이여야 합니다." };
+    var last = daysInMonth(y, m);
+    if (d < 1 || d > last) {
+      return { err: y + "년 " + m + "월은 " + last + "일까지 있습니다. " + who + "의 생일을 다시 확인해 주세요." };
+    }
+    return { y: y, m: m, d: d };
+  }
+  [cYear, cMonth, cDay, pYear, pMonth, pDay].forEach(function (el) {
+    el.addEventListener("change", clearCompatError);
+  });
+
+  /* ── 궁합 결과 렌더 ──────────────────────────────────────────── */
+  function renderCompat(r, nickA, nickB) {
+    compatState = r;
+    compatNames = { a: nickA, b: nickB };
+    var Crel = C.RELATIONS[r.rel];
+    var nameA = nickA || Crel.defaultA, nameB = nickB || Crel.defaultB;
+
+    $("cMedHanja").textContent = Crel.emblem;
+    $("cMedKo").textContent = Crel.medallionKo;
+    $("cResName").textContent = nameA + " · " + nameB + "의 2027 궁합";
+    $("cResMeta").textContent = Crel.ko + " · " + r.a.animal + "띠 × " + r.b.animal + "띠";
+    $("cResTie").textContent = "띠 관계 — " + r.tie.label + " · 오행 — " + r.elem.text;
+
+    $("cTotal").textContent = String(r.score.total);
+    var gEl = $("cGrade");
+    gEl.textContent = r.grade.ko;
+    gEl.className = "grade grade-" + r.grade.cls;
+    $("cGradeHanja").textContent = r.grade.hanja;
+    $("cHeadline").textContent = r.headline;
+
+    ["chem", "synergy", "stability"].forEach(function (k) {
+      var sc = r.score[k];
+      $("cScore-" + k).textContent = sc + "점";
+      var bar = $("cBar-" + k);
+      bar.dataset.target = pct(sc);
+      bar.style.width = "0%";
+      bar.parentNode.setAttribute("aria-valuenow", String(sc));
+      $("cText-" + k).textContent = CE.subText(k, sc, C);
+    });
+
+    $("cFlow").textContent = r.flow;
+    var ul = $("cSynergy");
+    ul.innerHTML = "";
+    r.synergy.forEach(function (line) {
+      var li = document.createElement("li");
+      li.textContent = line;
+      ul.appendChild(li);
+    });
+    $("cCaution").textContent = r.caution;
+    $("cLuckyPlace").textContent = r.lucky.place;
+    $("cLuckyAct").textContent = r.lucky.activity;
+    $("cLuckyTime").textContent = r.lucky.time;
+
+    renderCompatCard();
+    track("compat_result", r.grade.key, { rel: r.rel });
+  }
+
+  function fillCompatBars() {
+    ["chem", "synergy", "stability"].forEach(function (k) {
+      var el = $("cBar-" + k);
+      if (el.dataset.target) el.style.width = el.dataset.target;
+    });
+  }
+
+  function openCompatSeal(res, nickA, nickB) {
+    compatSeal.disabled = true;
+    prefillNote.hidden = true;
+    track("compat_start", null, { rel: compatRel });
+    compatRitual.classList.add("opening");
+    var delay = reduceMotion ? 60 : 980;
+    setTimeout(function () {
+      renderCompat(res, nickA, nickB);
+      compatResult.hidden = false;
+      heroCompat.hidden = true;
+      compatRitual.hidden = true;
+      compatRitual.classList.remove("opening");
+      compatSeal.disabled = false;
+      window.scrollTo(0, 0);
+      var sheet = $("compatScrollSheet");
+      sheet.classList.remove("reveal");
+      void sheet.offsetWidth;
+      sheet.classList.add("reveal");
+      $("cResName").setAttribute("tabindex", "-1");
+      $("cResName").focus({ preventScroll: true });
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { fillCompatBars(); });
+      });
+    }, delay);
+  }
+
+  function backToCompatInput() {
+    compatResult.hidden = true;
+    heroCompat.hidden = false;
+    compatRitual.hidden = false;
+    $("cShareNote").textContent = "";
+    window.scrollTo(0, 0);
+    setTimeout(function () { cYear.focus({ preventScroll: true }); }, 60);
+  }
+
+  compatForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    clearCompatError();
+    var a = readPerson(cYear, cMonth, cDay, "나");
+    if (a.err) { showCompatError(a.err); return; }
+    var b = readPerson(pYear, pMonth, pDay, "상대");
+    if (b.err) { showCompatError(b.err); return; }
+    if (!CE || !C) { showCompatError("궁합 계산을 불러오지 못했어요. 잠시 후 새로고침해 주세요."); return; }
+    var nickA = cleanNick(cNick.value), nickB = cleanNick(pNick.value);
+    var res = CE.computeCompat({ y: a.y, m: a.m, d: a.d }, { y: b.y, m: b.m, d: b.d }, compatRel, D, C);
+    openCompatSeal(res, nickA, nickB);
+  });
+
+  /* ── 개인 결과 → 궁합 CTA: 본인 정보는 메모리에서만 폼에 채운다 ── */
+  $("btnCompatCta").addEventListener("click", function () {
+    track("compat_cta");
+    var had = false;
+    if (state) {
+      cNick.value = currentNick;
+      cYear.value = String(state.input.y);
+      cMonth.value = String(state.input.m);
+      cDay.value = String(state.input.d);
+      had = true;
+    }
+    prefillNote.hidden = !had;
+    clearCompatError();
+    setMode("compat");
+    window.scrollTo(0, 0);
+    setTimeout(function () { (had ? pNick : cYear).focus({ preventScroll: true }); }, 80);
+  });
+
+  /* ── 궁합 공유 카드 (Canvas 2D · 1080×1350 · QR 포함) ──────────── */
+  function compatCardFontText() {
+    var parts = [
+      "2027 정미년 궁합 예언서 연인 부부 친구 가족 직장 동료",
+      "케미 시너지 안정감 점 천생연분 아주 좋음 좋은 인연",
+      "함께 갈 곳 함께할 일 열리는 시기 행운 키워드",
+      "緣 友 家 同 天作之合 上上緣 良緣",
+      "0123456789 · — . /",
+      "재미와 참고용으로만 즐겨 주세요 DecisionMaker"
+    ];
+    if (compatState) {
+      parts.push(compatNames.a || "나", compatNames.b || "그 사람");
+      parts.push(compatState.headline, compatState.lucky.place, compatState.lucky.activity, compatState.lucky.time);
+      parts.push(C.RELATIONS[compatState.rel].ko);
+      ["chem", "synergy", "stability"].forEach(function (k) { parts.push(C.SUB_META[k].ko, C.SUB_META[k].desc); });
+    }
+    return parts.join(" ");
+  }
+
+  function renderCompatCard() {
+    if (!compatState) return;
+    var token = ++compatCardToken;
+    var draw = function () { if (token === compatCardToken) drawCompatCard(); };
+    if (!document.fonts || !document.fonts.load) { draw(); return; }
+    var text = compatCardFontText();
+    var loads = [];
+    var failed = false;
+    CARD_FONT_SPECS.forEach(function (spec) {
+      try {
+        loads.push(document.fonts.load(spec, text).catch(function () { failed = true; }));
+      } catch (e) { failed = true; }
+    });
+    var all = Promise.all(loads).then(function () { return document.fonts.ready; }).catch(function () { failed = true; });
+    var watchdog = new Promise(function (resolve) { setTimeout(resolve, 3500); });
+    Promise.race([all, watchdog]).then(function () {
+      draw();
+      if (!failed && document.fonts.status !== "loaded") {
+        all.then(function () {
+          if (token === compatCardToken) { compatCardToken++; drawCompatCard(); }
+        });
+      }
+    });
+  }
+
+  function drawCompatCard() {
+    if (!compatState) return;
+    var r = compatState, Crel = C.RELATIONS[r.rel];
+    var cv = document.createElement("canvas");
+    cv.width = 1080; cv.height = 1350;
+    var ctx = cv.getContext("2d");
+
+    /* 배경 — 촛불 비치는 고서실 (개인 예언서 카드와 같은 톤) */
+    var bg = ctx.createLinearGradient(0, 0, 0, 1350);
+    bg.addColorStop(0, "#1b130c"); bg.addColorStop(0.45, "#140e09"); bg.addColorStop(1, "#0e0a07");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, 1080, 1350);
+    var glow = ctx.createRadialGradient(540, 210, 40, 540, 260, 640);
+    glow.addColorStop(0, "rgba(214,152,70,.32)");
+    glow.addColorStop(0.5, "rgba(160,96,40,.10)");
+    glow.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = glow; ctx.fillRect(0, 0, 1080, 1350);
+    drawConstellation(ctx, r.seed);
+
+    /* 금빛 이중 테두리 */
+    ctx.strokeStyle = "#c9a24b"; ctx.lineWidth = 4;
+    roundRect(ctx, 26, 26, 1028, 1298, 20); ctx.stroke();
+    ctx.strokeStyle = "rgba(201,162,75,.45)"; ctx.lineWidth = 1.6;
+    roundRect(ctx, 44, 44, 992, 1262, 14); ctx.stroke();
+    [[44, 44], [1036, 44], [44, 1306], [1036, 1306]].forEach(function (p) {
+      ctx.beginPath(); ctx.arc(p[0], p[1], 7, 0, Math.PI * 2);
+      ctx.fillStyle = "#c9a24b"; ctx.fill();
+    });
+    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+
+    /* 상단 라벨 */
+    drawRuns(ctx, [
+      { text: "2027", font: "600 30px " + ROMAN, color: "#e0bb68", gap: 14 },
+      { text: "丁未年", font: "400 31px " + DISPLAY, color: "#c9a24b", gap: 14 },
+      { text: "·", font: "400 31px " + DISPLAY, color: "#c9a24b", gap: 14 },
+      { text: "궁 합 예 언 서", font: "400 30px " + DISPLAY, color: "#c9a24b" }
+    ], 540, 108);
+
+    /* 타이틀 — 2027(금박) + 궁합 예언서 */
+    var numFont = "700 79px " + ROMAN_DECO;
+    var koFont = "400 95px " + DISPLAY;
+    ctx.font = numFont; var numW = ctx.measureText("2027").width;
+    ctx.font = koFont; var koW = ctx.measureText("궁합 예언서").width;
+    var tgap = 24, tx0 = 540 - (numW + tgap + koW) / 2;
+    ctx.textAlign = "left";
+    ctx.font = numFont;
+    var tgold = ctx.createLinearGradient(0, 140, 0, 222);
+    tgold.addColorStop(0, "#fff5d4"); tgold.addColorStop(0.45, "#f1d08a"); tgold.addColorStop(1, "#c0903c");
+    ctx.fillStyle = tgold;
+    ctx.fillText("2027", tx0, 218);
+    ctx.font = koFont;
+    ctx.fillStyle = "#f6ead0";
+    ctx.shadowColor = "rgba(0,0,0,.6)"; ctx.shadowBlur = 12; ctx.shadowOffsetY = 5;
+    ctx.fillText("궁합 예언서", tx0 + numW + tgap, 218);
+    ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    ctx.textAlign = "center";
+
+    /* 봉인 문양 — 관계 유형 문장(緣·友·家·同) */
+    sealStamp(ctx, 540, 332, 67, Crel.emblem);
+    ctx.fillStyle = "#d9b877";
+    ctx.font = "500 26px " + NUM;
+    ctx.fillText(Crel.ko + "  ·  2027 정미년", 540, 443);
+
+    /* 두 사람 이름 */
+    var nameA = compatNames.a || "나", nameB = compatNames.b || "그 사람";
+    var nameText = nameA + " · " + nameB;
+    var nf = 46;
+    ctx.font = "400 " + nf + "px " + DISPLAY;
+    while (ctx.measureText(nameText).width > 900 && nf > 26) {
+      nf -= 2;
+      ctx.font = "400 " + nf + "px " + DISPLAY;
+    }
+    ctx.fillStyle = "#f8efd9";
+    ctx.fillText(nameText, 540, 508);
+
+    /* 총 궁합 점수 */
+    drawRuns(ctx, [
+      { text: String(r.score.total), font: "700 130px " + ROMAN, color: "#ffe7a6", gap: 8 },
+      { text: "점", font: "400 44px " + SERIF, color: "#e0bb68" }
+    ], 540, 648);
+    ctx.fillStyle = "#f1d08a";
+    ctx.font = "400 36px " + DISPLAY;
+    ctx.fillText(r.grade.ko + " · " + r.grade.hanja, 540, 710);
+
+    /* 한 줄 궁합 요약 */
+    ctx.fillStyle = "#f8efd9";
+    ctx.font = "400 42px " + DISPLAY;
+    var hlines = wrapLines(ctx, "“" + r.headline + "”", 860);
+    if (hlines.length > 2) hlines = hlines.slice(0, 2);
+    hlines.forEach(function (ln, i) { ctx.fillText(ln, 540, 764 + i * 54); });
+
+    /* 세 가지 궁합 지표 */
+    var subs = ["chem", "synergy", "stability"];
+    var gx = 118, gy = 850, gw = 269, gh = 104, ggap = 18;
+    subs.forEach(function (k, i) {
+      var meta = C.SUB_META[k], sc = r.score[k];
+      var x = gx + i * (gw + ggap), y = gy;
+      roundRect(ctx, x, y, gw, gh, 16);
+      ctx.fillStyle = "rgba(244,232,201,.055)"; ctx.fill();
+      ctx.strokeStyle = "rgba(201,162,75,.34)"; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#ecd9ae"; ctx.font = "600 26px " + SERIF;
+      ctx.fillText(meta.ko, x + 22, y + 36);
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#ffe6a8"; ctx.font = "700 32px " + NUM;
+      ctx.fillText(sc + "점", x + gw - 22, y + 37);
+      var tx = x + 22, ty = y + 54, tw = gw - 44, th = 13;
+      roundRect(ctx, tx, ty, tw, th, 6.5); ctx.fillStyle = "rgba(201,162,75,.16)"; ctx.fill();
+      var fw = Math.max(12, tw * sc / 100);
+      var lg = ctx.createLinearGradient(tx, 0, tx + tw, 0);
+      lg.addColorStop(0, "#a8762c"); lg.addColorStop(0.6, "#e2bd68"); lg.addColorStop(1, "#ffe9ae");
+      roundRect(ctx, tx, ty, fw, th, 6.5); ctx.fillStyle = lg; ctx.fill();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#c2ab7a"; ctx.font = "500 20px " + SERIF;
+      ctx.fillText(meta.desc, x + gw / 2, y + 92);
+    });
+
+    /* 2027 행운 키워드 */
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#c9a24b";
+    ctx.font = "400 27px " + DISPLAY;
+    ctx.fillText("—  2027 행운 키워드  —", 540, 1004);
+    var keys = [["함께 갈 곳", r.lucky.place], ["함께할 일", r.lucky.activity], ["열리는 시기", r.lucky.time]];
+    var ky = 1016, kh = 72;
+    keys.forEach(function (k, i) {
+      var x = gx + i * (gw + ggap);
+      roundRect(ctx, x, ky, gw, kh, 14);
+      ctx.fillStyle = "rgba(20,14,9,.55)"; ctx.fill();
+      ctx.strokeStyle = "rgba(201,162,75,.35)"; ctx.lineWidth = 1.4; ctx.stroke();
+      ctx.fillStyle = "#b8a275"; ctx.font = "500 19px " + SERIF;
+      ctx.fillText(k[0], x + gw / 2, ky + 26);
+      ctx.fillStyle = "#f4e8c9"; ctx.font = "400 26px " + NUM_DISPLAY;
+      ctx.fillText(k[1], x + gw / 2, ky + 58);
+    });
+
+    /* 하단 워터마크(왼쪽) + 스캔용 QR(오른쪽 아래) */
+    ctx.textAlign = "left";
+    ctx.fillStyle = "rgba(201,162,75,.92)";
+    ctx.font = "600 29px " + ROMAN;
+    ctx.fillText("decisionmaker.kr/saju", 108, 1198);
+    var footerW1 = ctx.measureText("decisionmaker.kr/saju").width;
+    ctx.fillStyle = "rgba(184,162,117,.78)";
+    ctx.font = "400 21px " + SERIF;
+    var footer2 = "재미와 참고용으로만 즐겨 주세요 · DecisionMaker";
+    ctx.fillText(footer2, 108, 1238);
+    var footerW2 = ctx.measureText(footer2).width;
+
+    var qrMod = 5, qrN = QR_COMPAT_MATRIX.length, qrPad = 20;
+    var qrPlate = qrN * qrMod + qrPad * 2;
+    var qrX = 1016 - qrPlate, qrY = 1294 - qrPlate;
+    roundRect(ctx, qrX, qrY, qrPlate, qrPlate, 16);
+    ctx.fillStyle = "#f3e8cd"; ctx.fill();
+    ctx.strokeStyle = "rgba(201,162,75,.8)"; ctx.lineWidth = 2; ctx.stroke();
+    drawQR(ctx, QR_COMPAT_MATRIX, qrX + qrPad, qrY + qrPad, qrMod, "#241811");
+    ctx.textAlign = "center";
+
+    /* 검증용 읽기 전용 레이아웃 수치 (저장·전송 없음) */
+    window.__compatCardMetrics = {
+      lines: hlines.length, headlineEnd: 764 + (hlines.length - 1) * 54,
+      gaugesTop: gy, gaugesBottom: gy + gh, luckyTop: ky, luckyBottom: ky + kh,
+      luckyRight: gx + 2 * (gw + ggap) + gw, footerRight: 108 + Math.max(footerW1, footerW2),
+      qr: { x: qrX, y: qrY, w: qrPlate, h: qrPlate, module: qrMod },
+      qrClearanceY: qrY - (ky + kh), qrClearanceX: qrX - (108 + Math.max(footerW1, footerW2))
+    };
+
+    compatShareCanvas = cv;
+    var img = $("cCardPreview");
+    img.src = cv.toDataURL("image/png");
+    img.hidden = false;
+  }
+
+  /* ── 궁합 공유: 카카오톡 · 링크 · 카드 저장(QR) · 링크 복사 ──────────
+     공유 문구·URL에는 이름·생년월일을 넣지 않는다. */
+  function compatShareText() {
+    return "2027 정미년, 우리 궁합 — " + compatState.headline;
+  }
+  function compatKakaoPayload() {
+    var r = compatState, Crel = C.RELATIONS[r.rel];
+    var link = { mobileWebUrl: COMPAT_URL, webUrl: COMPAT_URL };
+    return {
+      objectType: "feed",
+      content: {
+        title: "2027 정미년 궁합 — " + Crel.ko + " " + r.score.total + "점 (" + r.grade.ko + ")",
+        description: r.headline,
+        imageUrl: KAKAO_IMAGE,
+        imageWidth: 800,
+        imageHeight: 800,
+        link: link
+      },
+      buttons: [{ title: "우리 궁합 보기", link: link }]
+    };
+  }
+  function setCompatNote(msg) { $("cShareNote").textContent = msg; }
+  function trackCompatShare(kind) {
+    track("compat_share", kind, { rel: compatState ? compatState.rel : compatRel });
+  }
+  function shareCompatKakao() {
+    initKakao();
+    if (!window.Kakao || !window.Kakao.Share || typeof window.Kakao.Share.sendDefault !== "function") {
+      setCompatNote("카카오톡 SDK를 불러오지 못해 링크 공유로 넘어가요.");
+      shareCompatLink();
+      return;
+    }
+    try {
+      window.Kakao.Share.sendDefault(compatKakaoPayload());
+      trackCompatShare("kakao");
+      setCompatNote("카카오톡으로 궁합을 보낼 준비가 됐어요!");
+    } catch (err) {
+      setCompatNote("카카오톡 공유가 막혀 링크 공유로 넘어가요.");
+      shareCompatLink();
+    }
+  }
+  function shareCompatLink() {
+    trackCompatShare("link");
+    var payload = { title: "2027 정미년 궁합", text: compatShareText(), url: COMPAT_URL };
+    if (navigator.share) {
+      navigator.share(payload).then(function () {
+        setCompatNote("링크를 보냈어요 — " + COMPAT_URL);
+      }).catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        copyUrl(COMPAT_URL).then(function (ok) {
+          if (ok) setCompatNote("링크가 복사됐어요 — 카톡에 붙여넣어 보내 주세요!");
+          else setCompatNote("공유 창을 열지 못했어요. 주소창의 주소를 복사해 주세요 — " + COMPAT_URL);
+        });
+      });
+    } else {
+      copyUrl(COMPAT_URL).then(function (ok) {
+        if (ok) setCompatNote("링크가 복사됐어요 — 카톡에 붙여넣어 보내 주세요!");
+        else setCompatNote("링크를 복사하지 못했어요. 주소창의 주소를 복사해 주세요 — " + COMPAT_URL);
+      });
+    }
+  }
+  function downloadCompatCard() {
+    trackCompatShare("card");
+    return canvasToBlob(compatShareCanvas).then(function (blob) {
+      if (!blob) { setCompatNote("카드 이미지를 만들지 못했어요. 다시 시도해 주세요."); return false; }
+      return saveCardBlob(blob, "2027-정미년-궁합.png").then(function (saved) {
+        if (!saved) { setCompatNote("카드 이미지를 만들지 못했어요. 다시 시도해 주세요."); return false; }
+        return copyUrl(COMPAT_URL).then(function (copied) {
+          if (copied) setCompatNote("카드 이미지를 저장하고 링크도 복사했어요!");
+          else setCompatNote("카드 이미지를 저장했어요. 링크는 주소창에서 복사해 주세요 — " + COMPAT_URL);
+          return saved;
+        });
+      });
+    });
+  }
+  function copyCompatLink() {
+    trackCompatShare("copy");
+    copyUrl(COMPAT_URL).then(function (ok) {
+      if (ok) setCompatNote("링크가 복사됐어요 — " + COMPAT_URL);
+      else setCompatNote("링크를 복사하지 못했어요. 주소창의 주소를 복사해 주세요.");
+    });
+  }
+
+  $("cBtnKakao").addEventListener("click", shareCompatKakao);
+  $("cBtnShareLink").addEventListener("click", shareCompatLink);
+  $("cBtnDownload").addEventListener("click", downloadCompatCard);
+  $("cBtnCopy").addEventListener("click", copyCompatLink);
+  $("cBtnAgain").addEventListener("click", function () {
+    track("compat_retry", null, { rel: compatState ? compatState.rel : compatRel });
+    backToCompatInput();
+  });
+
+  /* 결과 화면 진입 시 폰트가 준비됐으면 궁합 카드 글꼴까지 반영 */
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      if (compatState && !compatResult.hidden) renderCompatCard();
+    });
+  }
+
   /* 디버그·검증용 읽기 전용 노출 (저장·전송 없음) */
   window.__sajuCalc = compute;
   window.__sajuCardSubLabel = cardSubLabel;
   window.__sajuKakaoPayload = kakaoPayload;
+  window.__compatKakaoPayload = compatKakaoPayload;
+  window.__compatShareText = compatShareText;
 })();
