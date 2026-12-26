@@ -251,6 +251,41 @@ em,i{font-style:normal}
 .screen-play.is-bust-stun .tile.is-burst-last{animation:tileBurstFlash .42s ease-out both}
 @keyframes tileBurstFlash{0%{transform:scale(1.08)}18%{transform:scale(.96)}38%{transform:scale(1.04)}100%{transform:scale(1)}}
 
+/* ── PERFECT STUN (딱 100 · 황금 0.1초 스턴 + 짧은 폭죽) ───────────── */
+.perfect-stun{position:fixed; inset:0; z-index:45; pointer-events:none; visibility:hidden; opacity:0}
+.perfect-stun.is-on{visibility:visible; opacity:1}
+.perfect-stun .pf-vignette{position:absolute; inset:0; background:radial-gradient(ellipse at 50% 42%, rgba(255,230,150,0) 42%, rgba(255,205,70,.18) 66%, rgba(255,170,0,.44) 86%, rgba(255,130,0,.82) 100%); box-shadow:inset 0 0 0 4px rgba(255,222,120,.8), inset 0 0 60px rgba(255,180,30,.45); animation:pfVignette .42s ease-out both}
+.perfect-stun .pf-flash{position:absolute; inset:0; background:radial-gradient(circle at 50% 39%, rgba(255,250,230,.82) 0%, rgba(255,220,120,.34) 24%, rgba(255,197,49,0) 52%); animation:pfFlash .2s ease-out both}
+.perfect-stun .pf-fireworks, .pop-firework{position:absolute; inset:0; overflow:hidden; pointer-events:none}
+.perfect-stun .pf-badge{position:absolute; left:50%; top:39%; transform:translate(-50%,-50%) rotate(-4deg); display:flex; flex-direction:column; align-items:center; gap:2px}
+.perfect-stun .pf-word{font-family:"Barlow Condensed","Black Han Sans",sans-serif; font-weight:900; font-size:78px; line-height:.9; letter-spacing:.02em; padding:0 4px; background:linear-gradient(180deg,#FFFBE0 0%,#FFE068 34%,#FFC531 62%,#F59E0B 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 5px 0 rgba(122,67,0,.95)) drop-shadow(0 0 20px rgba(255,205,70,.9))}
+.perfect-stun .pf-tag{font-family:"Black Han Sans",sans-serif; font-size:21px; color:#231500; background:linear-gradient(180deg,#FFF1B8 0%,#FFC531 55%,#F5A800 100%); padding:3px 15px; border-radius:999px; box-shadow:0 4px 0 #8A5A00, 0 0 22px rgba(255,197,49,.75); letter-spacing:.01em}
+.perfect-stun.is-on .pf-badge{animation:pfBadge .42s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pfVignette{0%{opacity:1} 60%{opacity:.95} 100%{opacity:0}}
+@keyframes pfFlash{0%{opacity:1} 100%{opacity:0}}
+@keyframes pfBadge{0%{transform:translate(-50%,-50%) rotate(-4deg) scale(.45); opacity:0} 15%{transform:translate(-50%,-50%) rotate(-4deg) scale(1.18); opacity:1} 32%{transform:translate(-50%,-50%) rotate(-4deg) scale(1)} 72%{opacity:1} 100%{transform:translate(-50%,-50%) rotate(-4deg) scale(1.08); opacity:0}}
+.pf-spark{position:absolute; left:var(--x); top:var(--y); width:var(--w); height:var(--h); border-radius:999px; background:var(--c); box-shadow:0 0 10px var(--c), 0 0 18px rgba(255,197,49,.7); opacity:0; transform:translate(-50%,-50%) rotate(var(--a)) translateY(-6px) scale(.3); animation:pfSpark var(--t) cubic-bezier(.15,.72,.3,1) var(--d) both}
+@keyframes pfSpark{0%{opacity:0; transform:translate(-50%,-50%) rotate(var(--a)) translateY(-6px) scale(.3)} 12%{opacity:1} 62%{opacity:1} 100%{opacity:0; transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(var(--dist) * -1)) scale(1)}}
+.pf-confetti{position:absolute; left:var(--x); top:var(--y); width:var(--w); height:var(--h); border-radius:2px; background:var(--c); opacity:0; transform:translate(-50%,-50%) rotate(var(--r0)) scale(.3); animation:pfConfetti var(--t) cubic-bezier(.16,.68,.3,1) var(--d) both}
+@keyframes pfConfetti{0%{opacity:0; transform:translate(-50%,-50%) translate(0,0) rotate(var(--r0)) scale(.3)} 10%{opacity:1} 58%{opacity:1} 100%{opacity:0; transform:translate(-50%,-50%) translate(var(--dx), calc(var(--dy) + 14px)) rotate(calc(var(--r0) + var(--rot))) scale(.95)}}
+.pf-ring{position:absolute; left:var(--x); top:var(--y); width:22px; height:22px; margin:-11px 0 0 -11px; border-radius:50%; border:3px solid rgba(255,230,150,.95); box-shadow:0 0 20px rgba(255,197,49,.85), inset 0 0 10px rgba(255,197,49,.55); opacity:0; animation:pfRing var(--t,.36s) ease-out both}
+@keyframes pfRing{0%{opacity:.95; transform:scale(.3)} 100%{opacity:0; transform:scale(9)}}
+.pf-core{position:absolute; left:var(--x); top:var(--y); width:120px; height:120px; margin:-60px 0 0 -60px; border-radius:50%; background:radial-gradient(circle, rgba(255,252,235,.98) 0%, rgba(255,224,120,.85) 28%, rgba(255,197,49,.35) 55%, rgba(255,180,0,0) 72%); opacity:0; transform:scale(.25); animation:pfCore var(--t,.3s) ease-out both}
+@keyframes pfCore{0%{opacity:1; transform:scale(.25)} 100%{opacity:0; transform:scale(2.3)}}
+.screen-play.is-perfect-stun{animation:perfectPulse .46s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes perfectPulse{0%{transform:scale(1)} 22%{transform:scale(1.032)} 48%{transform:scale(.994)} 70%{transform:scale(1.008)} 100%{transform:scale(1)}}
+.screen-play.is-perfect-stun .gauge-card{box-shadow:0 0 0 2px rgba(255,215,110,.85), 0 0 36px rgba(255,197,49,.62); animation:gaugeGoldPulse .44s ease-out both}
+@keyframes gaugeGoldPulse{0%{box-shadow:0 0 0 3px rgba(255,225,140,.95), 0 0 48px rgba(255,197,49,.85)} 100%{box-shadow:0 0 0 1px rgba(255,197,49,.4), 0 0 20px rgba(255,197,49,.3)}}
+.screen-play.is-perfect-stun .gauge-fill{filter:brightness(1.3) saturate(1.15)}
+.screen-play.is-perfect-stun .sum-num{text-shadow:0 0 24px rgba(255,220,120,.9); animation:sumGoldPop .44s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes sumGoldPop{0%{transform:scale(1.3)} 55%{transform:scale(.97)} 100%{transform:scale(1)}}
+.tile.is-picked.is-perfect-last{background:linear-gradient(180deg,#FFF2B0 0%,#FFD24A 46%,#FFB000 100%); color:#2A1700; border-color:#FFFBE0; box-shadow:0 0 0 3px rgba(255,197,49,.7), 0 0 32px rgba(255,197,49,.95), 0 4px 0 #8A5A00}
+.tile.is-picked.is-perfect-last .tile-name{color:#3B2400}
+.tile.is-picked.is-perfect-last .tile-score{color:#1E1200}
+.tile.is-picked.is-perfect-last::before{background:#fff; box-shadow:0 0 10px #fff}
+.screen-play.is-perfect-stun .tile.is-perfect-last{animation:tilePerfectFlash .46s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes tilePerfectFlash{0%{transform:scale(1.14)} 30%{transform:scale(.96)} 62%{transform:scale(1.05)} 100%{transform:scale(1)}}
+
 .callout-slot{margin-top:10px; min-height:46px; display:flex; align-items:center; justify-content:center}
 .callout{display:flex; align-items:center; gap:8px; width:100%; height:46px; padding:0 12px; border-radius:15px;
   background:linear-gradient(180deg, rgba(255,197,49,.22) 0%, rgba(255,197,49,.1) 100%);
@@ -401,6 +436,8 @@ em,i{font-style:normal}
 .pop-layer[data-kind="miss"] .calc-chip i,.pop-layer[data-kind="miss"] .calc-total{color:var(--cyan)}
 .pop-layer[data-kind="miss"] .pop-pill{background:var(--cyan); color:#062030}
 .pop-layer[data-kind="miss"] .confetti{display:none}
+.pop-layer:not([data-kind="perfect"]) .pop-firework{display:none}
+.pop-layer[data-kind="perfect"] .pop-firework::before{content:""; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 22%, rgba(255,214,102,.36) 0%, rgba(255,197,49,.12) 34%, rgba(255,197,49,0) 62%); animation:pfFlash .5s ease-out both}
 
 /* ── SHEET ────────────────────────────────────────────────── */
 .sheet-layer{position:fixed; inset:0; z-index:60; display:flex; align-items:flex-end; justify-content:center}
@@ -630,11 +667,20 @@ em,i{font-style:normal}
     <div class="stun-badge"><span class="stun-over">OVER!</span><span class="stun-sub">100 초과!</span></div>
   </div>
 
+  <!-- ═══════════════════════ PERFECT STUN (딱 100 · 황금 스턴 + 짧은 폭죽) ═══════════════════════ -->
+  <div class="perfect-stun" id="perfectStun" aria-hidden="true">
+    <div class="pf-vignette"></div>
+    <div class="pf-flash"></div>
+    <div class="pf-fireworks" id="pfFireworks"></div>
+    <div class="pf-badge"><span class="pf-word">PERFECT!</span><span class="pf-tag">딱 100!</span></div>
+  </div>
+
   <!-- ═══════════════════════ POP ═══════════════════════ -->
   <div class="pop-layer" id="popLayer" data-kind="perfect" hidden>
     <div class="pop-backdrop" aria-hidden="true"></div>
     <div class="pop-rays" aria-hidden="true"></div>
     <div class="confetti" id="confetti" aria-hidden="true"></div>
+    <div class="pop-firework" id="popFirework" aria-hidden="true"></div>
     <div class="pop-inner">
       <div class="pop-card" id="popCard" role="dialog" aria-modal="true" aria-labelledby="popTitle">
         <p class="pop-kicker" id="popKicker">ROUND 1 · 퍼펙트</p>
@@ -725,7 +771,8 @@ em,i{font-style:normal}
     stBars: $("#stBars"), stTotal: $("#stTotal"), stTitle: $("#stTitle"),
     bestMedal: $("#bestMedal"), bestTotal: $("#bestTotal"), bestTitle: $("#bestTitle"), bestStreak: $("#bestStreak"),
     infoSource: $("#infoSource"), shareCanvas: $("#shareCanvas"),
-    screenPlay: $("#screenPlay"), burstStun: $("#burstStun"), topicTitleText: $("#topicTitleText")
+    screenPlay: $("#screenPlay"), burstStun: $("#burstStun"), topicTitleText: $("#topicTitleText"),
+    perfectStun: $("#perfectStun"), pfFireworks: $("#pfFireworks"), popFirework: $("#popFirework")
   };
 
   /* ── 상태 ───────────────────────────────────────────────── */
@@ -843,11 +890,14 @@ em,i{font-style:normal}
     el.infoSheet.hidden = true;
     clearTimeout(S.popTimer);
     endBurstStun();
+    endPerfectStun();
+    if (el.popFirework) el.popFirework.innerHTML = "";
   }
 
   /* ── 버스트 0.1초 스턴(히트스톱) ─────────────────────────── */
   var REDUCED_MOTION = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   var BURST_STUN_MS = REDUCED_MOTION ? 120 : 420; // 0ms 클릭 → ~120ms 히트스톱·셰이크 피크 → 420ms 버스트 정산 팝
+  var PERFECT_STUN_MS = REDUCED_MOTION ? 120 : 420; // 0ms 클릭 → 황금 스턴·폭죽(≤0.5초) → 420ms 퍼펙트 정산 팝
   function startBurstStun() {
     S.stun = true;
     el.burstStun.classList.add("is-on");
@@ -858,6 +908,68 @@ em,i{font-style:normal}
     S.stun = false;
     if (el.burstStun) el.burstStun.classList.remove("is-on");
     if (el.screenPlay) el.screenPlay.classList.remove("is-bust-stun");
+  }
+
+  /* ── 딱 100 퍼펙트 0.1초 황금 스턴 + 짧은 폭죽 ───────────── */
+  var FW_GOLD = ["#FFE68A", "#FFFDF6", "#FFC531", "#FFD34D"];
+  var FW_COLORS = ["#FFC531", "#FFE68A", "#FFFDF6", "#FFB000", "#FF3B4E", "#38CFF0", "#2BE08C", "#FF8A96"];
+  function burstFxHTML(origins, seed) {
+    var rnd = mulberry32(hashStr(seed)), out = "";
+    origins.forEach(function (og) {
+      var i;
+      out += '<i class="pf-core" style="--x:' + og.x + '%;--y:' + og.y + '%;--t:' + (og.t1 + 0.02).toFixed(2) + 's"></i>';
+      for (i = 0; i < og.sparks; i++) {
+        var ang = Math.round(360 / og.sparks * i + rnd() * 22 - 11);
+        var sd = Math.round(og.s0 + rnd() * (og.s1 - og.s0));
+        var st = (og.t0 + rnd() * (og.t1 - og.t0)).toFixed(2);
+        var sdl = (rnd() * og.stagger).toFixed(2);
+        var sw = 2 + Math.round(rnd() * 2), sh = 12 + Math.round(rnd() * 9);
+        var sc = FW_GOLD[Math.floor(rnd() * FW_GOLD.length)];
+        out += '<i class="pf-spark" style="--x:' + og.x + '%;--y:' + og.y + '%;--a:' + ang + 'deg;--dist:' + sd + 'px;--w:' + sw + 'px;--h:' + sh + 'px;--t:' + st + 's;--d:' + sdl + 's;--c:' + sc + '"></i>';
+      }
+      for (i = 0; i < og.confetti; i++) {
+        var ca = rnd() * Math.PI * 2;
+        var cd = og.c0 + rnd() * (og.c1 - og.c0);
+        var dx = Math.round(Math.cos(ca) * cd), dy = Math.round(Math.sin(ca) * cd * 0.85 - 8);
+        var cc = FW_COLORS[Math.floor(rnd() * FW_COLORS.length)];
+        var cw = 7 + Math.round(rnd() * 6), ch = 4 + Math.round(rnd() * 4);
+        var r0 = Math.round(rnd() * 180);
+        var rot = (rnd() < 0.5 ? -1 : 1) * (170 + Math.round(rnd() * 200));
+        var ct = (og.t0 + 0.03 + rnd() * (og.t1 - og.t0)).toFixed(2);
+        var cdl = (rnd() * og.stagger).toFixed(2);
+        out += '<i class="pf-confetti" style="--x:' + og.x + '%;--y:' + og.y + '%;--dx:' + dx + 'px;--dy:' + dy + 'px;--r0:' + r0 + 'deg;--rot:' + rot + 'deg;--w:' + cw + 'px;--h:' + ch + 'px;--t:' + ct + 's;--d:' + cdl + 's;--c:' + cc + '"></i>';
+      }
+      out += '<i class="pf-ring" style="--x:' + og.x + '%;--y:' + og.y + '%;--t:' + (og.t1 + 0.03).toFixed(2) + 's"></i>';
+    });
+    return out;
+  }
+  function startPerfectStun() {
+    S.stun = true;
+    el.screenPlay.classList.add("is-perfect-stun");
+    el.perfectStun.classList.add("is-on");
+    if (REDUCED_MOTION) {
+      el.pfFireworks.innerHTML = ""; // 움직임 최소화: 파티클 없이 정적 골드 글로우만
+    } else {
+      el.pfFireworks.innerHTML = burstFxHTML([
+        { x: 50, y: 39, sparks: 22, confetti: 34, s0: 92, s1: 200, c0: 66, c1: 172, t0: 0.29, t1: 0.36, stagger: 0.02 }
+      ], "pfstun:" + DATE_KEY + ":" + (S.mode === "daily" ? S.roundIdx : S.practiceSeq));
+    }
+    try { if (navigator.vibrate) navigator.vibrate([25, 25, 45]); } catch (e) {}
+  }
+  function endPerfectStun() {
+    S.stun = false;
+    if (el.perfectStun) el.perfectStun.classList.remove("is-on");
+    if (el.screenPlay) el.screenPlay.classList.remove("is-perfect-stun");
+    if (el.pfFireworks) el.pfFireworks.innerHTML = "";
+  }
+  function spawnPopFirework() {
+    if (!el.popFirework) return;
+    if (REDUCED_MOTION) { el.popFirework.innerHTML = ""; return; }
+    el.popFirework.innerHTML = burstFxHTML([
+      { x: 50, y: 13, sparks: 12, confetti: 14, s0: 54, s1: 104, c0: 42, c1: 104, t0: 0.32, t1: 0.42, stagger: 0.04 },
+      { x: 14, y: 30, sparks: 6, confetti: 7, s0: 48, s1: 96, c0: 36, c1: 86, t0: 0.30, t1: 0.40, stagger: 0.03 },
+      { x: 86, y: 30, sparks: 6, confetti: 7, s0: 48, s1: 96, c0: 36, c1: 86, t0: 0.30, t1: 0.40, stagger: 0.03 }
+    ], "pfpop:" + DATE_KEY + ":" + (S.mode === "daily" ? S.roundIdx : S.practiceSeq));
   }
 
   /* ── 홈 ─────────────────────────────────────────────────── */
@@ -928,6 +1040,7 @@ em,i{font-style:normal}
   /* ── 플레이 렌더 ────────────────────────────────────────── */
   function renderRound() {
     endBurstStun();
+    endPerfectStun();
     var r = currentRound(), t = currentTopic(), n = roundNumber();
     if (S.mode === "daily") {
       el.roundLabel.classList.remove("is-free");
@@ -962,12 +1075,13 @@ em,i{font-style:normal}
       var picked = r.picks.indexOf(origIdx) !== -1;
       var burst = picked && r.status === "burst";
       var burstLast = burst && origIdx === r.picks[r.picks.length - 1];
+      var perfectLast = picked && r.status === "perfect" && origIdx === r.picks[r.picks.length - 1];
       var len = it.name.length;
       var longCls = len >= 6 ? " is-long" : "";
       var nameCls = (len >= 10 ? " is-xxlong" : (len >= 8 ? " is-xlong" : ""));
-      return '<button type="button" class="tile' + longCls + nameCls + (picked ? " is-picked" : "") + (burst ? " is-burst" : "") + (burstLast ? " is-burst-last" : "") + '" data-idx="' + origIdx + '" data-name="' + esc(it.name) + '" aria-pressed="' + (picked ? "true" : "false") + '"' + (picked || r.status !== "playing" ? " disabled" : "") + '>' +
+      return '<button type="button" class="tile' + longCls + nameCls + (picked ? " is-picked" : "") + (burst ? " is-burst" : "") + (burstLast ? " is-burst-last" : "") + (perfectLast ? " is-perfect-last" : "") + '" data-idx="' + origIdx + '" data-name="' + esc(it.name) + '" aria-pressed="' + (picked ? "true" : "false") + '"' + (picked || r.status !== "playing" ? " disabled" : "") + '>' +
         '<span class="tile-name">' + esc(it.name) + '</span>' +
-        '<span class="tile-score num"><b>' + (burstLast ? "+" : "") + it.score + '</b><small>점</small></span>' +
+        '<span class="tile-score num"><b>' + (burstLast || perfectLast ? "+" : "") + it.score + '</b><small>점</small></span>' +
       '</button>';
     }).join("");
     el.tiles.innerHTML = html;
@@ -1034,8 +1148,11 @@ em,i{font-style:normal}
         if (terminal === "burst") {
           startBurstStun();
           S.popTimer = setTimeout(function () { endBurstStun(); showPop(terminal); }, BURST_STUN_MS);
+        } else if (terminal === "perfect") {
+          startPerfectStun();
+          S.popTimer = setTimeout(function () { endPerfectStun(); showPop(terminal); }, PERFECT_STUN_MS);
         } else {
-          S.popTimer = setTimeout(function () { showPop(terminal); }, terminal === "miss" ? 480 : 640);
+          S.popTimer = setTimeout(function () { showPop(terminal); }, 480);
         }
       }
     }
@@ -1079,6 +1196,8 @@ em,i{font-style:normal}
   function showPop(kind) {
     var r = currentRound(), t = currentTopic(), n = roundNumber();
     endBurstStun();
+    endPerfectStun();
+    if (el.popFirework) el.popFirework.innerHTML = "";
     S.popKind = kind;
     el.popLayer.dataset.kind = kind;
     var roundWord = S.mode === "daily" ? ("ROUND " + n) : "연습 라운드";
@@ -1091,6 +1210,7 @@ em,i{font-style:normal}
       el.popPill.textContent = "+100점";
       el.popNext.textContent = isLast ? "오늘 결과 보기 →" : "다음 라운드 →";
       spawnConfetti();
+      spawnPopFirework();
     } else if (kind === "burst") {
       el.popKicker.textContent = roundWord + " · 버스트";
       el.popNum.textContent = String(r.sum);
@@ -1115,6 +1235,7 @@ em,i{font-style:normal}
   function popNext() {
     el.popLayer.hidden = true;
     S.popKind = null;
+    if (el.popFirework) el.popFirework.innerHTML = "";
     if (S.mode === "daily") {
       if (S.roundIdx >= 4) { finishDaily(); return; }
       S.roundIdx += 1;
