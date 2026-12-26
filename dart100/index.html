@@ -1470,6 +1470,7 @@ em,i{font-style:normal}
   function shareNative() {
     var res = resultOf();
     var text = "백점다트 — 딱 100 맞추기 · 오늘 " + res.total + "/500점 (" + res.title + ")";
+    var shareMsg = text + "\n" + SHARE_URL;
     if (!navigator.share) {
       toast("이 브라우저는 앱 공유가 없어요 · PNG 저장이나 링크 복사를 이용해 주세요");
       return;
@@ -1482,16 +1483,16 @@ em,i{font-style:normal}
             if (blob) {
               var file = new File([blob], "백점다트_" + DATE_KEY + ".png", { type: "image/png" });
               if (navigator.canShare({ files: [file] })) {
-                navigator.share({ files: [file], title: "백점다트", text: text }).catch(function () {});
+                navigator.share({ files: [file], title: "백점다트", text: shareMsg, url: SHARE_URL }).catch(function () {});
                 return;
               }
             }
-            navigator.share({ title: "백점다트", text: text, url: SHARE_URL }).catch(function () {});
+            navigator.share({ title: "백점다트", text: shareMsg, url: SHARE_URL }).catch(function () {});
           } catch (e) { toast("공유 창을 열 수 없어요 · PNG 저장이나 링크 복사를 이용해 주세요"); }
         }, "image/png");
         return;
       }
-      navigator.share({ title: "백점다트", text: text, url: SHARE_URL }).catch(function () {});
+      navigator.share({ title: "백점다트", text: shareMsg, url: SHARE_URL }).catch(function () {});
     } catch (e) { toast("공유 창을 열 수 없어요 · PNG 저장이나 링크 복사를 이용해 주세요"); }
   }
   function copyLink() {
