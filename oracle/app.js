@@ -1,5 +1,5 @@
 /* ────────────────────────────────────────────────────────────────────────
-   신비 오라클 45 — 화면·카드 선택·3D 공개·해석·공유 (v=20261226-1)
+   신비 오라클 45 — 화면·카드 선택·3D 공개·해석·공유 (v=20261226-3)
    100% 브라우저 안에서만 동작합니다. 입력 칸도, 회원 정보도 없습니다.
    브라우저 저장(localStorage): 연속 출석 · 오늘 뽑은 카드(번호) · 심층 해석 횟수/로컬 캐시/익명 id.
    서버로 보내는 것: ✦ 심층 3장 조합 해석을 열 때 카드 번호 3개 + 기간 + 주제 (+ 익명 랜덤 X-Client-Id) 뿐.
@@ -505,20 +505,62 @@
   });
 
   /* ── 공유: 문구 · 카카오 · 링크 · 복사 ─────────────────────────────── */
-  function setNote(msg) { $("shareNote").textContent = msg; }
+  function setNote(msg) { var el = $("shareNote"); if (el) el.textContent = msg || ""; }
   function shareText() {
     var r = state.res, pObj = PERIODS[r.period];
     return "신비 오라클 45 — " + pObj.label + "의 카드: " + r.cards[0].name + " · " + r.cards[1].name + " · " + r.cards[2].name;
   }
 
+  /* 인앱 WebView(피클 앱 · 앱인토스 · 카카오톡·네이버·인스타·라인 인앱 브라우저 · 안드로이드 wv) 판별.
+     이 환경에서는 <a download> 가 조용히 막히는 경우가 많아 파일 공유 시트·미리보기 저장 안내를 함께 쓴다. */
+  function isToss() { try { return !!window.__TOSS_MINIAPP__; } catch (e) { return false; } }
+  function isIOS() {
+    try {
+      var ua = navigator.userAgent || "";
+      return /iP(hone|ad|od)/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    } catch (e) { return false; }
+  }
+  function isInAppWebView() {
+    try {
+      if (isToss()) return true;
+      var ua = navigator.userAgent || "";
+      if (/Pickle|AppsInToss|TossApp|KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|; wv\)|WebView/i.test(ua)) return true;
+      if (isIOS() && /AppleWebKit/.test(ua) && !/Safari\//.test(ua)) return true;
+      return false;
+    } catch (e) { return false; }
+  }
+
   var KAKAO_JS_KEY = "9aad009685e2d4042e41670a139945c2";
   var KAKAO_IMAGE = "https://decisionmaker.kr/oracle/kakao-card.jpg?v=1";
+  function kakaoReady() {
+    try {
+      if (!window.Kakao) return false;
+      if (typeof window.Kakao.init === "function" && typeof window.Kakao.isInitialized === "function" && !window.Kakao.isInitialized()) {
+        window.Kakao.init(KAKAO_JS_KEY);
+      }
+      if (typeof window.Kakao.isInitialized === "function" && !window.Kakao.isInitialized()) return false;
+      return !!(window.Kakao.Share && typeof window.Kakao.Share.sendDefault === "function");
+    } catch (e) { return false; }
+  }
   function initKakao() {
     try {
       if (window.Kakao && typeof window.Kakao.init === "function" && !window.Kakao.isInitialized()) {
         window.Kakao.init(KAKAO_JS_KEY);
       }
-    } catch (e) { /* SDK 없음·초기화 실패 → 링크 공유 폴백 */ }
+    } catch (e) { /* SDK 없음·초기화 실패 → 링크 복사 폴백 */ }
+  }
+  function waitForKakao(timeoutMs) {
+    return new Promise(function (resolve) {
+      if (window.Kakao) return resolve(true);
+      var s = null;
+      try { s = document.querySelector('script[src*="kakao_js_sdk"]'); } catch (e) { s = null; }
+      if (!s || (s.dataset && s.dataset.kakaoFailed === "1")) return resolve(false);
+      var done = false;
+      function fin(ok) { if (done) return; done = true; resolve(!!ok); }
+      var timer = setTimeout(function () { fin(!!window.Kakao); }, timeoutMs || 1800);
+      s.addEventListener("load", function () { clearTimeout(timer); fin(!!window.Kakao); }, { once: true });
+      s.addEventListener("error", function () { clearTimeout(timer); try { s.dataset.kakaoFailed = "1"; } catch (e) {} fin(false); }, { once: true });
+    });
   }
   function kakaoPayload() {
     var r = state.res, pObj = PERIODS[r.period];
@@ -537,70 +579,239 @@
       buttons: [{ title: "나도 카드 뽑기", link: link }]
     };
   }
-  function shareKakao() {
-    if (!state.res) return;
-    initKakao();
-    if (!window.Kakao || !window.Kakao.Share || typeof window.Kakao.Share.sendDefault !== "function") {
-      setNote("카카오톡 SDK를 불러오지 못해 링크 공유로 넘어가요.");
-      shareLink();
-      return;
-    }
-    try {
-      window.Kakao.Share.sendDefault(kakaoPayload());
-      track("share", "kakao", { period: state.period, topic: state.topic });
-      setNote("카카오톡으로 오라클을 보낼 준비가 됐어요!");
-    } catch (err) {
-      setNote("카카오톡 공유가 막혀 링크 공유로 넘어가요.");
-      shareLink();
-    }
+
+  /* 카카오 폴백: 링크 복사 → 복사마저 막히면 직접 복사 시트 */
+  function kakaoFallback(reason) {
+    var prefix = reason || "카카오톡 공유가 막혀";
+    return copyShareUrl().then(function (ok) {
+      if (ok) {
+        track("share", "copy", { period: state.period, topic: state.topic });
+        setNote(prefix + " 링크를 복사했어요 — 카톡에 붙여넣어 보내 주세요!");
+        return false;
+      }
+      setNote(prefix + " 링크도 복사하지 못했어요. 주소를 길게 눌러 복사해 주세요 — " + SHARE_URL);
+      openCopySheet();
+      return false;
+    });
   }
 
-  function shareLink() {
-    if (!state.res) return;
-    track("share", "link", { period: state.period, topic: state.topic });
-    var payload = { title: "신비 오라클 45", text: shareText(), url: SHARE_URL };
-    if (navigator.share) {
-      navigator.share(payload).then(function () {
-        setNote("링크를 보냈어요 — " + SHARE_URL);
-      }).catch(function (err) {
-        if (err && err.name === "AbortError") return;
-        copyShareUrl().then(function (ok) {
-          if (ok) setNote("링크가 복사됐어요 — 카톡에 붙여넣어 보내 주세요!");
-          else setNote("공유 창을 열지 못했어요. 주소창의 주소를 복사해 주세요 — " + SHARE_URL);
-        });
-      });
-    } else {
-      copyShareUrl().then(function (ok) {
-        if (ok) setNote("링크가 복사됐어요 — 카톡에 붙여넣어 보내 주세요!");
-        else setNote("링크를 복사하지 못했어요. 주소창의 주소를 복사해 주세요 — " + SHARE_URL);
+  function shareKakao() {
+    if (!state.res) return Promise.resolve(false);
+    if (!window.Kakao) {
+      setNote("카카오톡 연결을 준비하고 있어요…");
+      return waitForKakao(1800).then(function () {
+        if (!kakaoReady()) return kakaoFallback("카카오톡 SDK를 불러오지 못해");
+        return sendKakao();
       });
     }
+    return sendKakao();
+  }
+
+  function sendKakao() {
+    if (!kakaoReady()) return kakaoFallback("카카오톡 초기화에 실패해");
+    /* PC 브라우저에서 팝업이 차단되면 SDK 가 조용히 아무것도 열지 않는다
+       → SDK 가 window.open 을 부르는 순간(비동기 호출 포함)을 지켜보다가 링크 복사로 폴백 */
+    var origOpen = window.open, restored = false, watchTimer = 0, blocked = false;
+    function restoreOpen() {
+      if (restored) return;
+      restored = true;
+      try { window.open = origOpen; } catch (e) { /* 무시 */ }
+      if (watchTimer) clearTimeout(watchTimer);
+    }
+    try {
+      window.open = function () {
+        var w = null;
+        try { w = origOpen.apply(window, arguments); } catch (e) { w = null; }
+        restoreOpen();
+        if (!w) {
+          blocked = true;
+          kakaoFallback("팝업이 차단되어 카카오톡 창을 열지 못했어요.");
+        }
+        return w;
+      };
+      watchTimer = setTimeout(restoreOpen, 5000);
+    } catch (e) { restoreOpen(); }
+    var ret = null, threw = false;
+    try { ret = window.Kakao.Share.sendDefault(kakaoPayload()); }
+    catch (err) { threw = true; }
+    finally { if (threw) restoreOpen(); }
+    if (threw) return kakaoFallback("카카오톡 공유가 막혀");
+    if (ret && typeof ret.catch === "function") {
+      ret.catch(function () { restoreOpen(); kakaoFallback("카카오톡 공유가 막혀"); });
+    }
+    if (!blocked) {
+      track("share", "kakao", { period: state.period, topic: state.topic });
+      setNote("카카오톡으로 오라클을 보낼 준비가 됐어요!");
+    }
+    return Promise.resolve(!blocked);
+  }
+
+  /* 링크 공유: 브라우저 공유 창(navigator.share)이 없거나·막히면 깔끔하게 링크 복사로 폴백 */
+  function linkFallbackCopy(okText) {
+    return copyShareUrl().then(function (ok) {
+      if (ok) {
+        setNote((okText || "링크가 복사됐어요") + " — 카톡에 붙여넣어 보내 주세요! " + SHARE_URL);
+        return true;
+      }
+      setNote("링크를 복사하지 못했어요. 주소를 길게 눌러 복사해 주세요 — " + SHARE_URL);
+      openCopySheet();
+      return false;
+    });
+  }
+  function shareLink() {
+    if (!state.res) return Promise.resolve(false);
+    track("share", "link", { period: state.period, topic: state.topic });
+    var payload = { title: "신비 오라클 45", text: shareText(), url: SHARE_URL };
+    var canNative = false;
+    try {
+      canNative = typeof navigator.share === "function";
+      if (canNative && typeof navigator.canShare === "function") canNative = !!navigator.canShare(payload);
+    } catch (e) { canNative = false; }
+    if (!canNative) return linkFallbackCopy("링크가 복사됐어요");
+    var p;
+    try { p = navigator.share(payload); }
+    catch (err) { return linkFallbackCopy("공유 창을 열지 못해 링크가 복사됐어요"); }
+    if (!p || typeof p.then !== "function") {
+      setNote("링크를 보냈어요 — " + SHARE_URL);
+      return Promise.resolve(true);
+    }
+    return p.then(function () {
+      setNote("링크를 보냈어요 — " + SHARE_URL);
+      return true;
+    }).catch(function (err) {
+      if (err && err.name === "AbortError") { setNote(""); return false; }
+      return linkFallbackCopy("공유 창을 열지 못해 링크가 복사됐어요");
+    });
   }
   function copyUrl(url) {
+    var val = url || SHARE_URL;
     return new Promise(function (resolve) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(function () { resolve(true); }, function () { resolve(fallbackCopy(url)); });
-      } else { resolve(fallbackCopy(url)); }
+      var done = false;
+      function fin(ok) { if (done) return; done = true; resolve(!!ok); }
+      var useClip = false;
+      try {
+        useClip = !!(navigator.clipboard && typeof navigator.clipboard.writeText === "function" && window.isSecureContext !== false);
+      } catch (e) { useClip = false; }
+      if (useClip) {
+        try {
+          navigator.clipboard.writeText(val).then(function () { fin(true); }, function () { fin(fallbackCopy(val)); });
+          /* 일부 WebView 는 클립보드 프라미스를 영영 끝내지 않는다 → 1.2초 뒤 직접 복사로 마무리 */
+          setTimeout(function () { if (!done) fin(fallbackCopy(val)); }, 1200);
+          return;
+        } catch (e) { /* 아래 직접 복사로 */ }
+      }
+      fin(fallbackCopy(val));
     });
   }
   function copyShareUrl() { return copyUrl(SHARE_URL); }
   function fallbackCopy(text) {
+    var val = text || SHARE_URL;
     var ta = document.createElement("textarea");
-    ta.value = text || SHARE_URL;
+    ta.value = val;
     ta.setAttribute("readonly", "");
-    ta.style.position = "fixed"; ta.style.opacity = "0";
-    document.body.appendChild(ta); ta.select();
+    ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "-9999px";
+    ta.style.opacity = "0"; ta.style.fontSize = "16px";
+    document.body.appendChild(ta);
     var ok = false;
-    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
-    ta.remove();
-    return ok;
+    try {
+      ta.focus();
+      ta.select();
+      try { ta.setSelectionRange(0, val.length); } catch (e) { /* 무시 */ }
+      ok = document.execCommand("copy");
+    } catch (e) { ok = false; }
+    try { ta.remove(); } catch (e) { /* 무시 */ }
+    return !!ok;
   }
   function copyLink() {
+    if (!state.res) return Promise.resolve(false);
     track("share", "copy", { period: state.period, topic: state.topic });
-    copyShareUrl().then(function (ok) {
-      if (ok) setNote("링크가 복사됐어요 — " + SHARE_URL);
-      else setNote("링크를 복사하지 못했어요. 주소창의 주소를 복사해 주세요.");
+    return copyShareUrl().then(function (ok) {
+      if (ok) { setNote("링크가 복사됐어요 — " + SHARE_URL); return true; }
+      setNote("링크를 복사하지 못했어요. 주소를 길게 눌러 복사해 주세요 — " + SHARE_URL);
+      openCopySheet();
+      return false;
     });
+  }
+
+  /* ── 공유 보조 시트: 카드 미리보기(길게 저장) · 링크 직접 복사 ───────── */
+  var cardSheetBlob = null, cardSheetName = "", sheetImgUrl = "";
+  function lockBody(on) { try { document.body.classList.toggle("sheet-open", !!on); } catch (e) { /* 무시 */ } }
+  function canShareFiles(blob, filename) {
+    try {
+      if (typeof navigator.share !== "function" || !blob) return false;
+      var f = cardFile(blob, filename);
+      if (!f) return false;
+      if (typeof navigator.canShare === "function") return !!navigator.canShare({ files: [f] });
+      return false;
+    } catch (e) { return false; }
+  }
+  function cardFile(blob, filename) {
+    try { return new File([blob], filename, { type: "image/png" }); }
+    catch (e) {
+      try { blob.name = filename; return blob; } catch (e2) { return null; }
+    }
+  }
+  function shareCardFile(blob, filename) {
+    return new Promise(function (resolve) {
+      try {
+        if (typeof navigator.share !== "function") return resolve("unsupported");
+        var f = cardFile(blob, filename);
+        if (!f) return resolve("unsupported");
+        var p = navigator.share({ files: [f], title: "신비 오라클 45" });
+        if (!p || typeof p.then !== "function") return resolve("shared");
+        p.then(function () { resolve("shared"); }, function (err) {
+          resolve(err && err.name === "AbortError" ? "aborted" : "failed");
+        });
+      } catch (e) { resolve("failed"); }
+    });
+  }
+  function openCopySheet() {
+    var sh = $("copySheet"); if (!sh) return;
+    var inp = $("copySheetUrl");
+    if (inp) inp.value = SHARE_URL;
+    sh.hidden = false;
+    lockBody(true);
+    if (inp) setTimeout(function () {
+      try { inp.focus(); inp.select(); inp.setSelectionRange(0, inp.value.length); } catch (e) { /* 무시 */ }
+    }, 60);
+    var c = $("copySheetClose"); if (c) c.focus();
+  }
+  function closeCopySheet() {
+    var sh = $("copySheet"); if (!sh || sh.hidden) return;
+    sh.hidden = true;
+    var cs = $("cardSheet");
+    if (!cs || cs.hidden) lockBody(false);
+    var b = $("btnCopy"); if (b) b.focus();
+  }
+  function openCardSheet(blob, filename) {
+    var sh = $("cardSheet"); if (!sh || !blob) return;
+    cardSheetBlob = blob; cardSheetName = filename;
+    var img = $("cardSheetImg");
+    try {
+      if (sheetImgUrl) URL.revokeObjectURL(sheetImgUrl);
+      sheetImgUrl = URL.createObjectURL(blob);
+    } catch (e) { sheetImgUrl = ""; }
+    if (img) {
+      if (sheetImgUrl) img.src = sheetImgUrl;
+      img.alt = filename + " 미리보기";
+    }
+    var hint = $("cardSheetHint");
+    if (hint) hint.textContent = "저장 창이 뜨지 않으면 아래 이미지를 길게 눌러 ‘이미지 저장’을 탭하세요. 파일 이름은 " + filename + " 입니다.";
+    var shb = $("cardSheetShare");
+    if (shb) shb.hidden = !canShareFiles(blob, filename);
+    sh.hidden = false;
+    lockBody(true);
+    var c = $("cardSheetClose"); if (c) c.focus();
+  }
+  function closeCardSheet() {
+    var sh = $("cardSheet"); if (!sh || sh.hidden) return;
+    sh.hidden = true;
+    var img = $("cardSheetImg"); if (img) { try { img.removeAttribute("src"); } catch (e) { /* 무시 */ } }
+    if (sheetImgUrl) { try { URL.revokeObjectURL(sheetImgUrl); } catch (e) { /* 무시 */ } sheetImgUrl = ""; }
+    cardSheetBlob = null;
+    var cs = $("copySheet");
+    if (!cs || cs.hidden) lockBody(false);
+    var b = $("btnDownload"); if (b) b.focus();
   }
 
   /* ── 공유용 카드 이미지 (1080×1350 · QR 포함) ──────────────────────── */
@@ -780,39 +991,94 @@
   function canvasToBlob(cv) {
     return new Promise(function (resolve) {
       if (!cv) return resolve(null);
-      if (cv.toBlob) cv.toBlob(function (b) { resolve(b); }, "image/png");
-      else resolve(null);
+      var settled = false;
+      function fin(b) { if (settled) return; settled = true; resolve(b || null); }
+      try {
+        if (cv.toBlob) cv.toBlob(function (b) { fin(b); }, "image/png");
+        else fin(null);
+      } catch (e) { fin(null); }
+      /* toBlob 콜백이 끝내 오지 않는 WebView 대비 */
+      setTimeout(function () { fin(null); }, 4000);
     });
   }
-  function saveCardBlob(blob, filename) {
+  function dataUrlToBlob(dataUrl) {
+    try {
+      var parts = String(dataUrl).split(","), mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/png";
+      var bin = atob(parts[1]), len = bin.length, arr = new Uint8Array(len);
+      for (var i = 0; i < len; i++) arr[i] = bin.charCodeAt(i);
+      return new Blob([arr], { type: mime });
+    } catch (e) { return null; }
+  }
+  function anchorDownload(blob, filename) {
     return new Promise(function (resolve) {
       if (!blob) return resolve(false);
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement("a");
-      a.href = url;
-      a.download = filename || ("타로_" + todayKey() + ".png");
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      var url = "";
+      try { url = URL.createObjectURL(blob); } catch (e) { return resolve(false); }
+      try {
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = filename || ("타로_" + todayKey() + ".png");
+        a.rel = "noopener";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      } catch (e) { /* 아래 정리 후 그대로 진행 */ }
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) { /* 무시 */ } }, 20000);
       resolve(true);
     });
   }
+  function saveCardBlob(blob, filename) { return anchorDownload(blob, filename); }
+
+  /* 자동 저장을 시도한 뒤 안내 문구 — 인앱 WebView 는 <a download> 가 조용히 막히는 경우가 많아
+     길게 눌러 저장 안내 시트를 함께 띄운다 */
+  function finishCardSave(blob, filename) {
+    var inApp = isInAppWebView();
+    return anchorDownload(blob, filename).then(function (saved) {
+      if (!saved) { setNote("카드 이미지를 만들지 못했어요. 잠시 후 다시 시도해 주세요."); return false; }
+      if (inApp) {
+        openCardSheet(blob, filename);
+        return copyShareUrl().then(function (copied) {
+          if (copied) setNote("카드 이미지를 준비했어요. 자동으로 저장되지 않으면 아래 이미지를 길게 눌러 저장하고, 링크도 복사했어요!");
+          else setNote("카드 이미지를 준비했어요. 자동으로 저장되지 않으면 아래 이미지를 길게 눌러 저장해 주세요.");
+          return true;
+        });
+      }
+      return copyShareUrl().then(function (copied) {
+        if (copied) setNote("카드 이미지를 저장하고 링크도 복사했어요!");
+        else setNote("카드 이미지를 저장했어요. 링크는 주소창에서 복사해 주세요 — " + SHARE_URL);
+        return true;
+      });
+    });
+  }
+
   function downloadCard() {
     if (!state.res) return Promise.resolve(false);
     track("share", "card", { period: state.period, topic: state.topic });
+    var filename = "타로_" + todayKey() + ".png";
     var ready = shareCanvas ? Promise.resolve(shareCanvas) : renderShareCard();
+    setNote("카드 이미지를 준비하고 있어요…");
     return ready.then(function (cv) {
-      if (!cv) { setNote("카드 이미지를 만들지 못했어요. 다시 시도해 주세요."); return false; }
+      if (!cv) { setNote("카드 이미지를 만들지 못했어요. 잠시 후 다시 시도해 주세요."); return false; }
       return canvasToBlob(cv).then(function (blob) {
-        return saveCardBlob(blob, "타로_" + todayKey() + ".png").then(function (saved) {
-          if (!saved) { setNote("카드 이미지를 만들지 못했어요. 다시 시도해 주세요."); return false; }
-          return copyShareUrl().then(function (copied) {
-            if (copied) setNote("카드 이미지를 저장하고 링크도 복사했어요!");
-            else setNote("카드 이미지를 저장했어요. 링크는 주소창에서 복사해 주세요 — " + SHARE_URL);
-            return saved;
+        if (!blob) {
+          try { blob = dataUrlToBlob(cv.toDataURL("image/png")); } catch (e) { blob = null; }
+        }
+        if (!blob) { setNote("카드 이미지를 만들지 못했어요. 화면을 캡처해 주세요."); return false; }
+        /* 인앱·iOS 에서는 파일 공유 시트(저장·메신저 전송)가 먼저 통하는 길 → 파일 이름 타로_YYYY-MM-DD.png 유지 */
+        if ((isInAppWebView() || isIOS()) && canShareFiles(blob, filename)) {
+          return shareCardFile(blob, filename).then(function (r) {
+            if (r === "shared") {
+              setNote("카드 이미지를 보냈어요 — 메신저로 보내거나 ‘이미지 저장’을 고르세요.");
+              return copyShareUrl().then(function (copied) {
+                if (copied) setNote("카드 이미지를 보냈어요. 링크도 복사해 두었어요 — " + SHARE_URL);
+                return true;
+              });
+            }
+            if (r === "aborted") { setNote(""); return false; }
+            return finishCardSave(blob, filename);
           });
-        });
+        }
+        return finishCardSave(blob, filename);
       });
     });
   }
@@ -821,6 +1087,28 @@
   $("btnShareLink").addEventListener("click", shareLink);
   $("btnDownload").addEventListener("click", downloadCard);
   $("btnCopy").addEventListener("click", copyLink);
+  /* 공유 보조 시트(카드 미리보기 · 링크 직접 복사) 닫기 */
+  (function () {
+    var shareBtn = $("cardSheetShare");
+    if (shareBtn) shareBtn.addEventListener("click", function () {
+      if (!cardSheetBlob) return;
+      shareCardFile(cardSheetBlob, cardSheetName).then(function (r) {
+        if (r === "shared") {
+          setNote("카드 이미지를 보냈어요 — 메신저로 보내거나 ‘이미지 저장’을 고르세요.");
+          closeCardSheet();
+        } else if (r === "failed") {
+          setNote("공유 시트를 열지 못했어요. 이미지를 길게 눌러 저장해 주세요.");
+        }
+      });
+    });
+    ["cardSheetClose", "cardSheetDone"].forEach(function (id) { var b = $(id); if (b) b.addEventListener("click", closeCardSheet); });
+    ["copySheetClose", "copySheetDone"].forEach(function (id) { var b = $(id); if (b) b.addEventListener("click", closeCopySheet); });
+    var cs = $("cardSheet"); if (cs) cs.addEventListener("click", function (ev) { if (ev.target === cs) closeCardSheet(); });
+    var cp = $("copySheet"); if (cp) cp.addEventListener("click", function (ev) { if (ev.target === cp) closeCopySheet(); });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" || ev.key === "Esc") { closeCardSheet(); closeCopySheet(); }
+    });
+  })();
 
   /* ══ ✦ 심층 3장 조합 해석 (v6 밤하늘 달빛 카드) ══════════════════════
      · Worker 프록시를 배포하면 아래 DEEP_API_URL 한 줄만 채우면 켜진다.
