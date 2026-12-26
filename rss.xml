@@ -8,10 +8,34 @@
     <copyright>© 2026 DecisionMaker</copyright>
     <managingEditor>sk@decisionmaker.kr (엉뚱한 개발자)</managingEditor>
     <generator>DecisionMaker 작업일지</generator>
-    <lastBuildDate>Fri, 25 Dec 2026 07:45:00 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 00:37:00 +0900</lastBuildDate>
     <atom:link href="https://decisionmaker.kr/rss.xml" rel="self" type="application/rss+xml" />
     <!-- 새 글은 최신 글이 위로 오도록 아래 형식의 <item> 을 추가합니다.
          (제목·설명의 &, <, > 는 &amp; &lt; &gt; 로 바꿔 주세요.) -->
+    <item>
+      <title>2027 정미년 예언서 그다음 수 — 140명·궁합, 그리고 「신비 오라클 45」</title>
+      <link>https://decisionmaker.kr/log/saju-140-compat-oracle-45.html</link>
+      <guid isPermaLink="true">https://decisionmaker.kr/log/saju-140-compat-oracle-45.html</guid>
+      <description>출시 34시간 만에 140명·공유율 17.1%를 찍은 「2027 정미년 예언서」에 관계 4종 궁합을 얹고, 매일 다시 뽑는 오리지널 타로 「신비 오라클 45」 45장과 실시간 3장 조합 심층 해석까지 하루 만에 붙인 기록.</description>
+      <category>개발일지</category>
+      <pubDate>Sun, 27 Dec 2026 00:37:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>아무거나 (WHATEVER) — 리뷰 한 줄에 1,737건, 전수 검수기로 0건까지</title>
+      <link>https://decisionmaker.kr/log/whatever-dinner-qa-1737.html</link>
+      <guid isPermaLink="true">https://decisionmaker.kr/log/whatever-dinner-qa-1737.html</guid>
+      <description>드림보트 첫 리뷰가 '샌드위치 아랫부분이 안 보여요'라고 짚었다. 하나만 고치지 않고 64종×3뷰포트 자동 검수 프레임워크를 세워 1,737건을 찾아내고, VS 독립 슬롯·4:3 사진·위아래 컴팩트 배치로 0건까지 만든 기록.</description>
+      <category>개발일지</category>
+      <pubDate>Sun, 27 Dec 2026 00:36:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>젤리대전 — 하루 일곱 판 대수술, '엄마가 어렵대'에서 게임다워지기까지</title>
+      <link>https://decisionmaker.kr/log/jelly-battle-7-updates.html</link>
+      <guid isPermaLink="true">https://decisionmaker.kr/log/jelly-battle-7-updates.html</guid>
+      <description>12월 25일 하루 동안 「젤리대전」은 v0.8에서 v1.0.1까지 일곱 판을 갈아엎었다. '대학생 PPT' 혹평에 3D 프레임을 걷어내고, '엄마가 어렵대' 한마디에 판을 쉽게 만들고, 짠앱의 BELL BANG!을 보고 로비와 2인 대결을 바꿨다.</description>
+      <category>개발일지</category>
+      <pubDate>Sun, 27 Dec 2026 00:35:00 +0900</pubDate>
+    </item>
     <item>
       <title>아무거나 (WHATEVER) — '순두부 먹을래?' 지옥을 끝낸 64종 HD·32강·투표방 제작기</title>
       <link>https://decisionmaker.kr/log/whatever-dinner-64-hd-vote.html</link>
