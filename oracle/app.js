@@ -790,7 +790,7 @@
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
       a.href = url;
-      a.download = filename || "sinbi-oracle-45.png";
+      a.download = filename || ("타로_" + todayKey() + ".png");
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -805,7 +805,7 @@
     return ready.then(function (cv) {
       if (!cv) { setNote("카드 이미지를 만들지 못했어요. 다시 시도해 주세요."); return false; }
       return canvasToBlob(cv).then(function (blob) {
-        return saveCardBlob(blob, "신비오라클45-" + dateKey(state.period) + ".png").then(function (saved) {
+        return saveCardBlob(blob, "타로_" + todayKey() + ".png").then(function (saved) {
           if (!saved) { setNote("카드 이미지를 만들지 못했어요. 다시 시도해 주세요."); return false; }
           return copyShareUrl().then(function (copied) {
             if (copied) setNote("카드 이미지를 저장하고 링크도 복사했어요!");
