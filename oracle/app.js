@@ -635,9 +635,14 @@
     try { ret = window.Kakao.Share.sendDefault(kakaoPayload()); }
     catch (err) { threw = true; }
     finally { if (threw) restoreOpen(); }
+    /* 팝업 차단은 window.open 이 null 을 돌려주는 순간 이미 폴백으로 들어간다 (그 뒤 SDK 가 던지는 오류는 무시) */
+    if (blocked) return Promise.resolve(false);
     if (threw) return kakaoFallback("카카오톡 공유가 막혀");
     if (ret && typeof ret.catch === "function") {
-      ret.catch(function () { restoreOpen(); kakaoFallback("카카오톡 공유가 막혀"); });
+      ret.catch(function () {
+        restoreOpen();
+        if (!blocked) { blocked = true; kakaoFallback("카카오톡 공유가 막혀"); }
+      });
     }
     if (!blocked) {
       track("share", "kakao", { period: state.period, topic: state.topic });
