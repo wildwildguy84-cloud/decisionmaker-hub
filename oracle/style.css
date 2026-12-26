@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════
-   신비 오라클 45 — style.css  (v=20261225-1)
+   신비 오라클 45 — style.css  (v=20261226-2)
    미드나잇 네이비 · 딥 에스프레소 · 앤티크 골드 · 금박 필기체
    ════════════════════════════════════════════════════════════════════ */
 
@@ -594,12 +594,30 @@ main {
 
 /* ── 안내 / 푸터 ──────────────────────────────────────────────────── */
 .guide {
-  margin: 14px 0 0; padding: 14px 14px 4px;
+  margin: 14px 0 0; padding: 0 14px;
   border-top: 1px solid var(--line-soft);
   font-size: 13.5px; color: var(--muted); line-height: 1.7;
 }
-.guide h2 { margin: 0 0 6px; font-family: var(--display); font-weight: 400; font-size: 17px; color: var(--gold-l); }
+/* 사용법은 기본 접힘 — 제목 줄을 누르면 펼쳐진다 */
+.guide summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 14px 0; cursor: pointer; list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.guide summary::-webkit-details-marker { display: none; }
+.guide summary::marker { content: ""; }
+.guide summary:focus-visible { outline: 2px solid var(--gold-l); outline-offset: 2px; border-radius: 6px; }
+.guide h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 17px; color: var(--gold-l); letter-spacing: .01em; }
+.guide-chev {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border-radius: 50%;
+  border: 1px solid var(--line); background: rgba(20, 16, 12, .45);
+  color: var(--gold-l); font-family: var(--ui); font-size: 11px; line-height: 1;
+  transition: transform .25s ease, border-color .2s ease;
+}
+.guide-fold[open] .guide-chev { transform: rotate(180deg); border-color: rgba(240, 215, 155, .6); }
 .guide p { margin: 0 0 9px; }
+.guide p:last-child { margin-bottom: 14px; }
 .guide strong { color: var(--ink); font-weight: 600; }
 
 .site-foot {
@@ -635,6 +653,7 @@ main {
   .flip-inner { transition-duration: .01s; }
   .screen { animation: none; }
   .deck-card, .fan-card { transition: none; }
+  .guide-chev { transition: none; }
 }
 
 
