@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Nanum+Brush+Script&amp;family=Noto+Serif+KR:wght@400..700&amp;family=Song+Myung&amp;display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=20261225-1">
+<link rel="stylesheet" href="style.css?v=20261226-1">
 
 <script type="application/ld+json">
 {
@@ -66,7 +66,9 @@
     { "@type": "Question", "name": "행운의 숫자는 어떻게 정해지나요?",
       "acceptedAnswer": { "@type": "Answer", "text": "뽑은 카드 3장의 고유 번호(1~45) 가운데 2개가 골라져 행운의 숫자로 보입니다. 숫자는 그날의 날짜와 선택한 기간·주제를 바탕으로 정해집니다." } },
     { "@type": "Question", "name": "입력한 정보가 서버로 전송되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 서비스는 아무런 개인정보도 요구하지 않습니다. 뽑은 카드와 연속 출석 기록은 이 브라우저(localStorage)에만 저장되고 서버로 보내지 않습니다. 페이지 방문·결과·공유 같은 익명 통계만 개인을 특정하지 않는 임시 세션 번호로 셉니다." } },
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 서비스는 아무런 개인정보도 요구하지 않습니다. 뽑은 카드와 연속 출석 기록은 이 브라우저(localStorage)에만 저장됩니다. ✦ 심층 3장 조합 해석을 열 때만 카드 번호 3개와 기간·주제가 해설 서버로 전송되며, 이름·생년월일·이메일 같은 개인정보는 보내지도 저장하지도 않습니다. 페이지 방문·결과·공유·심층 해석 같은 익명 통계만 개인을 특정하지 않는 임시 세션 번호로 셉니다." } },
+    { "@type": "Question", "name": "심층 3장 조합 해석은 무엇인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "뽑은 카드 세 장의 순서(흐름→현재→조언)와 카드 이름에 겹치는 기운을 엮어 읽어 주는 조합 풀이입니다. 하루 3번까지 열어 볼 수 있고, 같은 기간·주제·카드 조합은 다시 열어도 횟수를 쓰지 않습니다." } },
     { "@type": "Question", "name": "오라클 결과를 믿어도 되나요?",
       "acceptedAnswer": { "@type": "Answer", "text": "이 오라클은 재미와 하루를 돌아보는 참고용입니다. 의료·법률·재무처럼 중요한 결정은 꼭 전문가와 상의하세요." } }
   ]
@@ -190,12 +192,118 @@
     <div class="spread" id="spread"></div>
 
     <section class="luck" aria-labelledby="luckLabel">
-      <p class="luck-label" id="luckLabel">✨ 오늘의 행운의 숫자</p>
+      <p class="luck-label" id="luckLabel"><span class="luck-star" aria-hidden="true">✦</span> 오늘의 행운의 숫자</p>
       <p class="luck-nums"><span class="luck-num" id="luckA">00</span><span class="luck-dot" aria-hidden="true">·</span><span class="luck-num" id="luckB">00</span></p>
       <p class="luck-note">뽑힌 카드가 전하는 두 숫자예요</p>
     </section>
 
     <section class="reading" id="reading" aria-label="카드 해석"></section>
+
+    <!-- ✦ 심층 3장 조합 해석 (v6 밤하늘 달빛 카드) — 개별 해석 3장 아래 · 공유 버튼 바로 위 · 옛 '한 줄 정리' 자리 -->
+    <div class="ai-slot" id="aiSlot">
+
+      <!-- 상태 1 · 잠금 카드 -->
+      <section class="ai-card ai-locked" id="aiLocked" data-state="locked" aria-labelledby="aiLockedTitle">
+        <header class="ai-head">
+          <h3 class="ai-title" id="aiLockedTitle"><span class="em" aria-hidden="true">✦</span> 심층 3장 조합 해석</h3>
+          <div class="ai-rule" aria-hidden="true"><i>✦</i></div>
+        </header>
+
+        <div class="ai-preview" aria-hidden="true">
+          <p class="ai-preview-text" id="aiPreviewText"></p>
+          <span class="ai-lock">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="10.4" width="14" height="9.6" rx="2.4"/>
+              <path d="M8.2 10.4V8a3.8 3.8 0 0 1 7.6 0v2.4"/>
+              <circle cx="12" cy="15.1" r="1.35" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+        </div>
+
+        <p class="ai-hint" id="aiHint">순서와 겹치는 기운까지 엮어 읽어 드려요</p>
+        <p class="ai-fail" id="aiFail" role="alert" hidden></p>
+
+        <button type="button" class="ai-cta" id="aiCta" data-anim="moon">
+          <!-- 보름달 달빛 오라 CTA — v6: 테두리 13s 정방향 · Layer A 19s 역방향 + 호흡 7s · 달빛 블롭 4개 11/17/23/29s. 버튼 글자만 샴페인 골드 -->
+          <span class="ai-cta-halo" aria-hidden="true"><i></i></span>
+          <span class="ai-cta-ember" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="ai-cta-ring" aria-hidden="true"><i></i></span>
+          <span class="ai-cta-face">
+            <span class="ai-cta-spark" aria-hidden="true">✦</span>
+            <span class="ai-cta-text" id="aiCtaText">심층 해석 열어 보기</span>
+            <span class="ai-cta-sep" id="aiCtaSep" aria-hidden="true">·</span>
+            <span class="ai-cta-count" id="aiCtaCount">오늘 3/3회</span>
+          </span>
+        </button>
+
+        <p class="ai-note" id="aiNote">토스 미니앱에선 <b>‘짧은 광고 보고 열어 보기’</b>로 바뀌어요</p>
+      </section>
+
+      <!-- 상태 2 · 로딩 중 -->
+      <section class="ai-card ai-loading" id="aiLoading" data-state="loading" aria-labelledby="aiLoadTitle" hidden>
+        <div class="ai-shimmer" aria-hidden="true"></div>
+
+        <header class="ai-head">
+          <h3 class="ai-title"><span class="em" aria-hidden="true">✦</span> 심층 3장 조합 해석</h3>
+          <div class="ai-rule" aria-hidden="true"><i>✦</i></div>
+        </header>
+
+        <div class="ai-load-stage" role="status" aria-live="polite">
+          <div class="ai-orbit" aria-hidden="true">
+            <span class="ai-ring r1"></span>
+            <span class="ai-ring r2"></span>
+            <span class="ai-oc-item c1"><img class="ai-oc" id="aiOc1" src="card-back.webp" alt="" width="480" height="720"></span>
+            <span class="ai-oc-item c2"><img class="ai-oc" id="aiOc2" src="card-back.webp" alt="" width="480" height="720"></span>
+            <span class="ai-oc-item c3"><img class="ai-oc" id="aiOc3" src="card-back.webp" alt="" width="480" height="720"></span>
+            <span class="ai-spark s1">✦</span>
+            <span class="ai-spark s2">✦</span>
+            <span class="ai-spark s3">✦</span>
+            <span class="ai-spark s4">✦</span>
+            <span class="ai-spark s5">✦</span>
+          </div>
+          <p class="ai-load-title" id="aiLoadTitle">세 장의 흐름을 엮고 있어요…</p>
+          <p class="ai-load-sub">잠시만요, 별의 결을 맞춰 보는 중</p>
+        </div>
+
+        <div class="ai-bar" aria-hidden="true"><i></i></div>
+      </section>
+
+      <!-- 상태 3 · 열림 결과 -->
+      <section class="ai-card ai-open" id="aiOpen" data-state="open" aria-labelledby="aiOpenTitle" hidden>
+        <header class="ai-open-top">
+          <div class="ai-tags" id="aiTags"></div>
+          <span class="ai-kicker"><span aria-hidden="true">✦</span> 심층 해석</span>
+        </header>
+
+        <div class="ai-diag">
+          <p class="ai-label" id="aiOpenTitle">한 줄 진단</p>
+          <p class="ai-quote" id="aiQuote"></p>
+        </div>
+
+        <div class="ai-sep" aria-hidden="true"><i>✦</i></div>
+
+        <div class="ai-syn">
+          <p class="ai-label">세 장의 시너지</p>
+          <p class="ai-seq" id="aiSeq"></p>
+          <p class="ai-meta"><span>흐름 <i>→</i> 현재 <i>→</i> 조언</span><span class="bar" aria-hidden="true"></span><span id="aiMetaTopic"></span></p>
+          <p class="ai-body" id="aiBody"></p>
+        </div>
+
+        <div class="ai-two">
+          <article class="ai-mini do">
+            <p class="m-label"><span class="glyph" aria-hidden="true">✦</span> 오늘의 행동 하나</p>
+            <p class="m-text" id="aiAction"></p>
+          </article>
+          <article class="ai-mini trap">
+            <p class="m-label"><span class="glyph" aria-hidden="true">✧</span> 피할 함정</p>
+            <p class="m-text" id="aiPitfall"></p>
+          </article>
+        </div>
+
+        <p class="ai-foot"><span aria-hidden="true">✦</span> 카드 세 장의 흐름과 순서로 엮은 참고용 풀이예요</p>
+      </section>
+
+    </div>
 
     <section class="share" aria-labelledby="shareTitle">
       <h3 id="shareTitle">이 오라클을 나누기</h3>
@@ -218,8 +326,8 @@
     <h2 id="guideTitle">신비 오라클 45 사용법</h2>
     <p><strong>1. 기간과 주제를 고릅니다.</strong> 첫 화면에서 <strong>오늘 · 이번 달 · 올해</strong> 중 하나를 고르고, <strong>전체 · 연애·인연 · 일·재물 · 마음·휴식</strong> 중 지금 가장 궁금한 주제를 골라요.</p>
     <p><strong>2. 카드 3장을 직접 뽑습니다.</strong> 뒤집힌 12장 가운데 마음이 끌리는 카드를 차례로 탭하면 <strong>흐름(지나온 기운) · 현재(마주한 문) · 조언(나아갈 빛)</strong> 자리에 놓여요. 세 장을 골라 공개하면 카드가 3D로 한 장씩 뒤집힙니다.</p>
-    <p><strong>3. 해석과 행운의 숫자.</strong> 45장 오리지널 카드마다 기간 3종·주제 4종에 맞춘 문장이 준비되어 있고, 뽑은 카드의 고유 번호(1~45) 가운데 2개가 <strong>행운의 숫자</strong>로 보여요. 매일 다시 오면 <strong>연속 출석</strong>이 쌓입니다.</p>
-    <p><strong>개인정보 0수집</strong> — 회원가입도, 입력 칸도 없습니다. 뽑은 카드와 연속 출석은 이 브라우저에만 저장되고 서버로 보내지 않아요. 페이지 방문·결과·공유 같은 익명 통계만 개인을 특정하지 않는 임시 번호로 셉니다. 이 오라클은 재미와 참고용입니다.</p>
+    <p><strong>3. 해석과 행운의 숫자.</strong> 45장 오리지널 카드마다 기간 3종·주제 4종에 맞춘 문장이 준비되어 있고, 뽑은 카드의 고유 번호(1~45) 가운데 2개가 <strong>행운의 숫자</strong>로 보여요. 매일 다시 오면 <strong>연속 출석</strong>이 쌓입니다. 카드 3장 아래의 <strong>✦ 심층 3장 조합 해석</strong>은 세 장의 순서와 겹치는 기운까지 엮어 읽어 주는 조합 풀이로, 하루 3번까지 열어 볼 수 있어요. 같은 기간·주제·카드 조합은 다시 열어도 횟수를 쓰지 않습니다.</p>
+    <p><strong>개인정보 0수집</strong> — 회원가입도, 입력 칸도 없습니다. 뽑은 카드와 연속 출석은 이 브라우저에만 저장돼요. <strong>✦ 심층 3장 조합 해석을 열 때만</strong> 카드 번호 3개와 기간·주제가 해설 서버로 전송되며, 이름·생년월일·이메일 같은 개인정보는 보내지도 저장하지도 않아요. 페이지 방문·결과·공유 같은 익명 통계만 개인을 특정하지 않는 임시 번호로 셉니다. 이 오라클은 재미와 참고용입니다.</p>
   </section>
 
 </main>
@@ -240,6 +348,6 @@
 
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js" async crossorigin="anonymous"></script>
 <script src="oracle-data.js?v=20261225-1"></script>
-<script src="app.js?v=20261225-1"></script>
+<script src="app.js?v=20261226-1"></script>
 </body>
 </html>

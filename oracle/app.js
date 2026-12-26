@@ -1,9 +1,10 @@
 /* ────────────────────────────────────────────────────────────────────────
-   신비 오라클 45 — 화면·카드 선택·3D 공개·해석·공유 (v=20261225-1)
-   100% 브라우저 안에서만 동작합니다. 입력 칸도, 서버 전송도 없습니다.
-   브라우저 저장(localStorage): 연속 출석 · 오늘 뽑은 카드(번호)뿐.
-   익명 통계(game_events · game_id oracle_45): start · result · share · retry.
-   뽑은 카드 번호·기간·주제 외의 어떤 개인정보도 보내지 않습니다.
+   신비 오라클 45 — 화면·카드 선택·3D 공개·해석·공유 (v=20261226-1)
+   100% 브라우저 안에서만 동작합니다. 입력 칸도, 회원 정보도 없습니다.
+   브라우저 저장(localStorage): 연속 출석 · 오늘 뽑은 카드(번호) · 심층 해석 횟수/로컬 캐시/익명 id.
+   서버로 보내는 것: ✦ 심층 3장 조합 해석을 열 때 카드 번호 3개 + 기간 + 주제 (+ 익명 랜덤 X-Client-Id) 뿐.
+   이름·생년월일·이메일 등 개인정보는 보내지도 저장하지도 않습니다.
+   익명 통계(game_events · game_id oracle_45): start · result · share · retry · deep_open_click · deep_open_ok · deep_open_fail.
    (?notrack · dm_track_off · 봇은 기록하지 않음)
    ──────────────────────────────────────────────────────────────────────── */
 (function () {
@@ -426,12 +427,6 @@
     return { cards: cards, luck: luck, period: period, topic: topic };
   }
 
-  function summaryText(r) {
-    var c1 = r.cards[0], c2 = r.cards[1], c3 = r.cards[2];
-    return "「" + c1.name + "」의 기운을 지나 「" + c2.name + "」 앞에 서 있습니다. 「" +
-      withJosa(c3.name, "이", "가") + " 가리키는 쪽으로 — " + c3.essence + ".";
-  }
-
   function renderResult() {
     var r = state.res;
     var pObj = PERIODS[r.period], tObj = TOPICS[r.topic];
@@ -441,7 +436,7 @@
     $("resTitle").textContent = pObj.label + "의 오라클";
     $("resPeriodPill").textContent = pObj.label;
     $("resTopicPill").textContent = tObj.label;
-    $("luckLabel").textContent = "✨ " + pObj.luck;
+    $("luckLabel").innerHTML = '<span class="luck-star" aria-hidden="true">✦</span> ' + escHtml(pObj.luck);
     $("luckA").textContent = pad2(r.luck[0]);
     $("luckB").textContent = pad2(r.luck[1]);
 
@@ -471,14 +466,12 @@
       '<p class="t-text">' + c2.topic[r.topic] + "</p>" +
       '<p class="t-text">' + c3.topic[r.topic] + "</p>" +
       "</article>";
-    html += '<article class="read-summary">' +
-      '<p class="s-label">— 한 줄 정리 —</p>' +
-      '<p class="s-text">' + summaryText(r) + "</p>" +
-      "</article>";
+    /* 옛 '한 줄 정리'(닫는 괄호 「」 누락 버그가 있던 자리)는 아래 ✦ 심층 3장 조합 해석 잠금 카드가 대신한다 */
     $("reading").innerHTML = html;
 
     $("shareNote").textContent = "";
     requestAnimationFrame(function () { fitRibbons(); });
+    deepResetFor(r);
   }
 
   /* ── 금박 필기체 리본: 글자 크기 자동 맞춤 ──────────────────────────── */
@@ -829,6 +822,301 @@
   $("btnDownload").addEventListener("click", downloadCard);
   $("btnCopy").addEventListener("click", copyLink);
 
+  /* ══ ✦ 심층 3장 조합 해석 (v6 밤하늘 달빛 카드) ══════════════════════
+     · Worker 프록시를 배포하면 아래 DEEP_API_URL 한 줄만 채우면 켜진다.
+     · 서버로 보내는 것: 기간 · 주제 · 카드 번호 3개 + 익명 X-Client-Id(랜덤 id, 개인정보 아님).
+     · 하루 3/3회: localStorage 로컬 카운트를 Worker 응답 remaining 으로 동기화. 실패는 차감 없음.
+     · 상태: 로컬 캐시 → 바로 열림 / 잠금 → 로딩 → 열림 / 실패(안내 문구 + 재시도).
+     · 익명 통계(game_events · oracle_45): deep_open_click · deep_open_ok · deep_open_fail (PII 0)
+     · 토스 미니앱: window.__TOSS_MINIAPP__ 이 있으면 버튼·보조문이 ‘짧은 광고 보고 열어 보기’로 바뀌고
+       requestTossRewardToken() 훅이 준 rewardToken 을 Worker 로 넘겨 일일 한도를 우회한다. */
+  var DEEP_API_URL = "https://oracle-deep-proxy.wildwildguy84.workers.dev/api/oracle-deep"; /* Worker 프록시(oracle-deep-proxy) — Gemini 3.5 Flash-Lite · 하루 3회 · 30일 조합 캐시 */
+  var DEEP_DAILY_LIMIT = 3;
+  var DEEP_STORE_KEY = "oracle45_deep_v1";       /* { date, used } — 하루 열어 본 횟수 */
+  var DEEP_CID_KEY = "oracle45_cid_v1";          /* 익명 랜덤 id (X-Client-Id) */
+  var DEEP_CACHE_KEY = "oracle45_deep_cache_v1"; /* 기간|주제|카드3 조합별 열림 결과 로컬 캐시 */
+  var DEEP_CACHE_MAX = 16;
+  var DEEP_MIN_LOADING_MS = 900;
+  var deep = { state: "locked", busy: false, combo: "", result: null };
+  var DEEP_ERRORS = {
+    not_configured: "심층 해석이 아직 준비 중이에요. 조금 뒤에 다시 열어 주세요.",
+    daily_limit: "오늘 열 수 있는 횟수를 다 썼어요. 내일 다시 열어 보세요.",
+    reward_not_configured: "지금은 광고로 여는 방식이 준비 중이에요. 조금 뒤에 다시 시도해 주세요.",
+    invalid_reward_token: "광고 시청 확인이 되지 않았어요. 다시 시도해 주세요.",
+    expired_reward_token: "광고 확인 시간이 지났어요. 다시 시도해 주세요.",
+    reward_already_used: "이미 사용한 광고 확인이에요. 다시 시도해 주세요.",
+    upstream_timeout: "해석이 조금 늦어지고 있어요. 잠시 뒤 다시 시도해 주세요."
+  };
+  var DEEP_FAIL_DEFAULT = "지금은 심층 해석을 열지 못했어요. 잠시 뒤 다시 시도해 주세요.";
+  var DEEP_FAIL_NETWORK = "연결이 잠시 끊겼어요. 다시 시도해 주세요.";
+  var DEEP_FAIL_UNCONFIGURED = "심층 해석은 아직 준비 중이에요. 조금 뒤에 다시 열어 보세요.";
+
+  function escHtml(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function deepIsToss() { return !!window.__TOSS_MINIAPP__; }
+  function deepStore() {
+    var rec = readStore(DEEP_STORE_KEY);
+    if (!rec || rec.date !== todayKey()) rec = { date: todayKey(), used: 0 };
+    rec.used = Math.max(0, Math.min(DEEP_DAILY_LIMIT, parseInt(rec.used, 10) || 0));
+    return rec;
+  }
+  function deepRemaining() { return Math.max(0, DEEP_DAILY_LIMIT - deepStore().used); }
+  function deepSaveUsed(used) {
+    writeStore(DEEP_STORE_KEY, { date: todayKey(), used: Math.max(0, Math.min(DEEP_DAILY_LIMIT, used | 0)) });
+  }
+  function deepClientId() {
+    var v = "";
+    try { v = localStorage.getItem(DEEP_CID_KEY) || ""; } catch (e) { v = ""; }
+    if (!/^[A-Za-z0-9._:-]{8,80}$/.test(v)) {
+      v = "c-" + ((window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+        : (Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12)));
+      try { localStorage.setItem(DEEP_CID_KEY, v); } catch (e) { /* 저장 불가하면 메모리 값만 */ }
+    }
+    return v;
+  }
+  function deepCacheRead() {
+    var o = readStore(DEEP_CACHE_KEY);
+    return (o && typeof o === "object" && !Array.isArray(o)) ? o : {};
+  }
+  function deepCacheGet(combo) {
+    var hit = deepCacheRead()[combo];
+    return (hit && hit.result && typeof hit.result.synergy === "string") ? hit.result : null;
+  }
+  function deepCachePut(combo, result) {
+    var o = deepCacheRead();
+    o[combo] = { result: result, ts: Date.now() };
+    var keys = Object.keys(o);
+    if (keys.length > DEEP_CACHE_MAX) {
+      keys.sort(function (a, b) { return (o[a].ts || 0) - (o[b].ts || 0); });
+      while (keys.length > DEEP_CACHE_MAX) { delete o[keys.shift()]; }
+    }
+    writeStore(DEEP_CACHE_KEY, o);
+  }
+  function deepCombo(r) {
+    return r.period + "|" + r.topic + "|" + r.cards.map(function (c) { return c.id; }).join("-");
+  }
+
+  function deepSetState(s) {
+    deep.state = s;
+    try { document.body.dataset.aiState = s; } catch (e) { /* 계속 */ }
+    var locked = $("aiLocked"), loading = $("aiLoading"), open = $("aiOpen");
+    if (locked) { locked.hidden = (s === "loading" || s === "open"); locked.dataset.state = (s === "fail") ? "fail" : "locked"; }
+    if (loading) loading.hidden = (s !== "loading");
+    if (open) open.hidden = (s !== "open");
+  }
+
+  function deepSyncCountUI() {
+    var cta = $("aiCta"), count = $("aiCtaCount"), txt = $("aiCtaText"), sep = $("aiCtaSep"), note = $("aiNote");
+    if (!cta) return;
+    var rem = deepRemaining();
+    if (count) count.textContent = "오늘 " + rem + "/" + DEEP_DAILY_LIMIT + "회";
+    if (deepIsToss()) {
+      if (txt) txt.textContent = "짧은 광고 보고 열어 보기";
+      if (sep) sep.hidden = true;
+      if (count) count.hidden = true;
+      if (note) note.innerHTML = "광고를 끝까지 보면 하루 " + DEEP_DAILY_LIMIT + "번까지 열 수 있어요";
+      cta.disabled = !!deep.busy;
+    } else {
+      if (txt) txt.textContent = (deep.state === "fail") ? "다시 열어 보기" : "심층 해석 열어 보기";
+      if (sep) sep.hidden = false;
+      if (count) count.hidden = false;
+      if (note) note.innerHTML = "토스 미니앱에선 <b>‘짧은 광고 보고 열어 보기’</b>로 바뀌어요";
+      cta.disabled = (rem <= 0) || !!deep.busy;
+    }
+  }
+
+  function deepClear() {
+    deep.busy = false; deep.result = null; deep.combo = "";
+    deepSetState("locked");
+    if ($("aiFail")) { $("aiFail").hidden = true; $("aiFail").textContent = ""; }
+    deepSyncCountUI();
+  }
+
+  /* 새 결과가 그려질 때: 잠금 카드 준비 + 같은 조합의 로컬 캐시가 있으면 바로 열림 */
+  function deepResetFor(r) {
+    if (!r || !$("aiSlot")) return;
+    deep.busy = false; deep.result = null;
+    deep.combo = deepCombo(r);
+    var c1 = r.cards[0], c2 = r.cards[1], c3 = r.cards[2];
+    var pv = $("aiPreviewText");
+    if (pv) {
+      var c2j = withJosa(c2.name, "을", "를").slice(c2.name.length);
+      var c3j = withJosa(c3.name, "으로", "로").slice(c3.name.length);
+      pv.textContent = "‘" + c1.name + "’에서 ‘" + c2.name + "’" + c2j + " 지나 ‘" + c3.name + "’" + c3j +
+        " 이어지는 세 장의 흐름을, 순서와 겹치는 기운까지 엮어 읽어 드려요.";
+    }
+    var oc = [$("aiOc1"), $("aiOc2"), $("aiOc3")];
+    [c1, c2, c3].forEach(function (c, i) { if (oc[i]) oc[i].src = c.img + "?v=" + CACHE_V; });
+    if ($("aiFail")) { $("aiFail").hidden = true; $("aiFail").textContent = ""; }
+    deepSetState("locked");
+    deepSyncCountUI();
+    var saved = deepCacheGet(deep.combo);
+    if (saved) deepShowOpen(saved, true); /* 로컬 캐시 적중 — 네트워크·횟수 차감 없음 */
+  }
+
+  function deepBoldHtml(text) {
+    return escHtml(text).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  }
+  function deepNormalizeTags(tags) {
+    var out = [];
+    (Array.isArray(tags) ? tags : []).forEach(function (t) {
+      var s = String(t == null ? "" : t).trim();
+      if (!s) return;
+      if (s.charAt(0) !== "#") s = "#" + s;
+      if (out.length < 2) out.push(s);
+    });
+    return out;
+  }
+
+  function deepShowOpen(result, fromCache) {
+    if (!result || !state.res) return;
+    var r = state.res;
+    deep.result = result;
+    var tags = deepNormalizeTags(result.tags);
+    $("aiTags").innerHTML = tags.map(function (t) { return '<span class="ai-tag">' + escHtml(t) + "</span>"; }).join("");
+    $("aiQuote").textContent = "“" + String(result.headline || "").trim() + "”";
+    $("aiSeq").innerHTML = r.cards.map(function (c) {
+      return '<span class="nm">' + escHtml(c.name) + "</span>";
+    }).join('<i class="ar" aria-hidden="true">→</i>');
+    $("aiMetaTopic").textContent = (TOPICS[r.topic] ? TOPICS[r.topic].label : "전체") + " · " + (PERIODS[r.period] ? PERIODS[r.period].label : "");
+    $("aiBody").innerHTML = deepBoldHtml(result.synergy || "");
+    $("aiAction").textContent = result.action || "";
+    $("aiPitfall").textContent = result.pitfall || "";
+    if ($("aiFail")) { $("aiFail").hidden = true; $("aiFail").textContent = ""; }
+    deepSetState("open");
+    deepSyncCountUI();
+    return !!fromCache;
+  }
+
+  function deepFail(message, canRetry) {
+    var f = $("aiFail");
+    if (f) { f.textContent = message; f.hidden = false; }
+    deep.busy = false;
+    deepSetState("fail");
+    deepSyncCountUI();
+    var cta = $("aiCta");
+    if (cta) {
+      if (deepIsToss()) cta.disabled = !canRetry;
+      else cta.disabled = (!canRetry) || deepRemaining() <= 0;
+    }
+  }
+
+  /* 토스 미니앱(AppsInToss) 리워드 광고 연동 훅.
+     지금은 광고 브리지가 없어 null 을 돌려준다. 앱인토스 리워드 광고의 ‘시청 완료’ 콜백에서
+     서버가 발급한 rewardToken 으로 resolve 하면 deepOpen(token) 이 그대로 Worker 로 넘겨
+     일일 한도를 우회하고 1회 연다. */
+  function requestTossRewardToken() {
+    return new Promise(function (resolve) {
+      if (typeof window.__ORACLE_TOSS_REWARD__ === "function") {
+        try {
+          Promise.resolve(window.__ORACLE_TOSS_REWARD__()).then(
+            function (t) { resolve(t || null); },
+            function () { resolve(null); }
+          );
+          return;
+        } catch (e) { /* 아래 null */ }
+      }
+      resolve(null);
+    });
+  }
+
+  function deepOpen(rewardToken) {
+    if (deep.busy || !state.res) return;
+    var r = state.res;
+    deep.combo = deepCombo(r);
+    var meta = { period: r.period, topic: r.topic };
+    var local = deepCacheGet(deep.combo);
+    if (local) { /* ① 로컬 캐시 — 네트워크·횟수 차감 없음 */
+      track("deep_open_click", null, meta);
+      deepShowOpen(local, true);
+      track("deep_open_ok", null, { period: r.period, topic: r.topic, cached: true });
+      return;
+    }
+    var isReward = !!rewardToken;
+    if (!isReward && !deepIsToss() && deepRemaining() <= 0) {
+      deepFail(DEEP_ERRORS.daily_limit, false);
+      return;
+    }
+    var url = window.__ORACLE_DEEP_API_URL || DEEP_API_URL;
+    if (!url) {
+      deepFail(DEEP_FAIL_UNCONFIGURED, true);
+      track("deep_open_fail", null, { period: r.period, topic: r.topic, reason: "unconfigured" });
+      return;
+    }
+    deep.busy = true;
+    deepSetState("loading");
+    deepSyncCountUI();
+    track("deep_open_click", null, meta);
+    var started = Date.now();
+    var comboAtStart = deep.combo;
+    var payload = { period: r.period, topic: r.topic, cards: r.cards.map(function (c) { return c.id; }) };
+    var headers = { "Content-Type": "application/json", "X-Client-Id": deepClientId() };
+    if (isReward) { payload.rewardToken = rewardToken; headers["X-Reward-Token"] = rewardToken; }
+    var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 27000) : null;
+
+    fetch(url, {
+      method: "POST", headers: headers, body: JSON.stringify(payload),
+      mode: "cors", credentials: "omit", cache: "no-store",
+      signal: ctrl ? ctrl.signal : undefined
+    })
+      .then(function (res) {
+        return res.json().catch(function () { return null; }).then(function (data) { return { status: res.status, data: data }; });
+      })
+      .then(function (out) {
+        if (timer) clearTimeout(timer);
+        var data = out.data;
+        if (out.status === 200 && data && data.ok && data.result) {
+          if (typeof data.remaining === "number") deepSaveUsed((data.limit || DEEP_DAILY_LIMIT) - data.remaining);
+          deepCachePut(comboAtStart, data.result);
+          var wait = Math.max(0, DEEP_MIN_LOADING_MS - (Date.now() - started));
+          return new Promise(function (resolve) { setTimeout(resolve, wait); }).then(function () {
+            if (deep.combo !== comboAtStart) return; /* 그사이 다시 뽑기로 결과가 바뀌었으면 무시 */
+            deep.busy = false;
+            deepShowOpen(data.result, !!data.cached);
+            track("deep_open_ok", null, { period: meta.period, topic: meta.topic, cached: !!data.cached });
+          });
+        }
+        /* 실패 — 하루 횟수는 차감하지 않는다(서버 카운터도 성공 시에만 증가) */
+        if (deep.combo !== comboAtStart) return;
+        var code = (data && data.error) || ("http_" + out.status);
+        if (out.status === 429) deepSaveUsed(DEEP_DAILY_LIMIT);
+        else if (data && typeof data.remaining === "number") deepSaveUsed((data.limit || DEEP_DAILY_LIMIT) - data.remaining);
+        var msg = DEEP_ERRORS[code] || (data && data.message) || DEEP_FAIL_DEFAULT;
+        deepFail(msg, out.status !== 429);
+        track("deep_open_fail", null, { period: meta.period, topic: meta.topic, reason: code });
+      })
+      .catch(function (err) {
+        if (timer) clearTimeout(timer);
+        if (deep.combo !== comboAtStart) return;
+        var reason = (err && err.name === "AbortError") ? "timeout" : "network";
+        deepFail(reason === "timeout" ? DEEP_ERRORS.upstream_timeout : DEEP_FAIL_NETWORK, true);
+        track("deep_open_fail", null, { period: meta.period, topic: meta.topic, reason: reason });
+      });
+  }
+
+  var aiCtaEl = $("aiCta");
+  if (aiCtaEl) {
+    aiCtaEl.addEventListener("click", function () {
+      if (deep.busy || deep.state === "open") return;
+      if (deepIsToss()) {
+        requestTossRewardToken().then(function (token) {
+          if (!token) {
+            deepFail(DEEP_ERRORS.reward_not_configured, true);
+            track("deep_open_fail", null, { period: state.period, topic: state.topic, reason: "reward_unavailable" });
+            return;
+          }
+          deepOpen(token);
+        });
+        return;
+      }
+      deepOpen();
+    });
+  }
+
   /* ── 다시 뽑기 · 오늘 카드 다시 보기 ──────────────────────────────── */
   $("btnAgain").addEventListener("click", function () {
     track("retry", null, { period: state.period, topic: state.topic });
@@ -836,6 +1124,7 @@
     state.res = null;
     state.picks = [];
     state.attempt = 0;
+    deepClear();
     renderStreakBadge();
     renderResumeButton();
     show("start");
@@ -859,6 +1148,8 @@
   syncChoiceUI();
   initKakao();
   window.addEventListener("load", initKakao);
+  deepSetState("locked");
+  deepSyncCountUI();
 
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(function () {
@@ -876,7 +1167,17 @@
       deck: state.deck.slice(),
       picks: state.picks.slice(),
       luck: state.res ? state.res.luck.slice() : null,
-      cards: state.res ? state.res.cards.map(function (c) { return c.id; }) : null
+      cards: state.res ? state.res.cards.map(function (c) { return c.id; }) : null,
+      deep: {
+        state: deep.state,
+        combo: deep.combo,
+        busy: deep.busy,
+        remaining: deepRemaining(),
+        limit: DEEP_DAILY_LIMIT,
+        hasResult: !!deep.result,
+        api: !!(window.__ORACLE_DEEP_API_URL || DEEP_API_URL),
+        toss: deepIsToss()
+      }
     };
   };
   window.__oracleKakaoPayload = kakaoPayload;

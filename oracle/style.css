@@ -636,3 +636,812 @@ main {
   .screen { animation: none; }
   .deck-card, .fan-card { transition: none; }
 }
+
+
+/* ════════════════════════════════════════════════════════════════════
+   ✦ 심층 3장 조합 해석 (v6 밤하늘 달빛 카드) — 아래부터 추가 블록
+   ════════════════════════════════════════════════════════════════════ */
+/* ════════════════════════════════════════════════════════════════════
+   ✦ 심층 3장 조합 해석 — v6 밤하늘 달빛 카드 (2026-12-26 이식)
+   승인된 로컬 시안 work/oracle-ai-mockup/mockup.css (v6) 를 그대로 이식했다.
+   · v2: 개별 해석 3장 아래 · 기존 '한 줄 정리' 박스 대체
+   · v3: CTA 넓은 백라이트 오라
+   · v4: 변위 필터 제거 · 순수 CSS 블러 블롭 4개 + 회전 conic · 서로소 주기(13/19/7/11/17/23/29s)
+   · v5: 움직임 엔진 v4 그대로 · 컬러만 보름달 푸른 달빛 팔레트
+   · v6: CTA v5 100% 유지 · 잠금/로딩/열림 카드 전체를 밤하늘 달빛 톤으로 통일
+         (#1a284a→#0d1528→#070b15 · 실버 블루 테두리 rgba(148,184,240,.36))
+   무이음 서로소 주기: 테두리 13s 정방향 · Layer A 19s 역방향 + 호흡 7s(왕복 14s) ·
+   달빛 블롭 11/17/23/29s → LCM 431,312,882초 ≈ 13.7년. feTurbulence 없음.
+   prefers-reduced-motion: reduce → 모든 달빛 움직임 정지(호흡 .58 고정).
+   ════════════════════════════════════════════════════════════════════ */
+
+.ai-slot { margin: 0 0 12px; }
+
+/* 행운의 숫자 라벨의 ✦ (생산성 페이지의 ✨ 대신 선명한 ✦) */
+.luck-star {
+  display: inline-block;
+  color: var(--gold-l);
+  font-size: .86em;
+  transform: translateY(-1px);
+  text-shadow: 0 0 10px rgba(240, 215, 155, .45);
+}
+
+.ai-card {
+  position: relative;
+  border-radius: 20px;
+  border: 1px solid rgba(148, 184, 240, .36);
+  background:
+    radial-gradient(130% 100% at 50% 0%, rgba(148, 184, 240, .20) 0%, rgba(98, 134, 214, .08) 42%, rgba(98, 134, 214, 0) 68%),
+    radial-gradient(120% 120% at 50% 0%, #1a284a 0%, #0d1528 48%, #070b15 100%);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(214, 230, 255, .18);
+  color: #d6e2f5;
+  overflow: hidden;
+  word-break: keep-all;
+  text-align: left;
+}
+.ai-card[hidden] { display: none !important; }
+
+/* 안쪽 가는 달빛 프레임 */
+.ai-card::before {
+  content: "";
+  position: absolute; inset: 4px;
+  border-radius: 16px;
+  border: 1px solid rgba(148, 184, 240, .14);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ai-head { position: relative; z-index: 2; text-align: center; }
+.ai-title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.35;
+  letter-spacing: .015em;
+  color: #eef4ff;
+  text-shadow: 0 2px 14px rgba(120, 160, 235, .28);
+}
+.ai-title .em {
+  display: inline-block;
+  font-size: .88em;
+  transform: translateY(-1px);
+  margin-right: 2px;
+  color: #dbe8ff;
+  text-shadow: 0 0 12px rgba(170, 200, 255, .65);
+}
+.ai-rule {
+  display: flex; align-items: center; justify-content: center;
+  margin: 8px auto 0; width: 62%;
+}
+.ai-rule::before, .ai-rule::after {
+  content: ""; flex: 1; height: 1px;
+  background: linear-gradient(90deg, rgba(148, 184, 240, 0), rgba(148, 184, 240, .55));
+}
+.ai-rule::after { transform: scaleX(-1); }
+.ai-rule i { font-style: normal; font-size: 9px; line-height: 1; color: #8ab4f8; padding: 0 9px; }
+
+/* ── 상태 1 · 잠금 카드 ─────────────────────────────────────────── */
+.ai-locked { padding: 16px 16px 14px; }
+
+.ai-preview {
+  position: relative; z-index: 2;
+  margin: 12px 0 0;
+  padding: 12px 14px 13px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 184, 240, .24);
+  background: linear-gradient(180deg, rgba(14, 24, 48, .72), rgba(7, 12, 26, .80));
+  box-shadow: inset 0 1px 0 rgba(200, 220, 255, .08);
+  overflow: hidden;
+}
+.ai-preview-text {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.78;
+  color: #cfdcf2;
+  filter: blur(4.5px);
+  opacity: .5;
+  user-select: none;
+  max-height: calc(1.78em * 2 + 2px);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 58%, rgba(0, 0, 0, .12) 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 58%, rgba(0, 0, 0, .12) 100%);
+}
+.ai-lock {
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #dbe8ff;
+  border: 1px solid rgba(160, 194, 245, .78);
+  background: radial-gradient(circle at 50% 30%, rgba(110, 150, 228, .36), rgba(8, 13, 26, .95) 74%);
+  box-shadow: 0 0 0 7px rgba(6, 10, 20, .58), 0 6px 20px rgba(0, 0, 0, .55), 0 0 22px rgba(120, 160, 235, .30);
+}
+
+.ai-hint {
+  position: relative; z-index: 2;
+  margin: 11px 0 0;
+  text-align: center;
+  font-family: var(--ui);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .01em;
+  color: #b7c8e6;
+}
+
+/* ── 보름달 달빛 오라 CTA v5 — 무이음·무한·실크 오라 (순수 CSS) ─────────────
+   v4 의 움직임 엔진은 100% 그대로다. 컬러 스톱만 '밤하늘 보름달' 푸른 달빛 팔레트로 교체했다.
+   v3 의 SVG feTurbulence/feDisplacementMap(변위 필터)은 없다.
+   블러 radial 블롭 4개 + 회전 conic 그라데이션만 사용하고, 움직이는 것은
+   전부 transform / opacity 뿐이라 컴포지터(GPU)에서 돈다.
+   모든 주기가 서로소인 소수라 사람이 보는 동안 같은 장면이 반복되지 않는다.
+     · 테두리 2px 달빛 띠  .ai-cta-ring > i : ctaSpin   13s linear infinite          (정방향)
+     · Layer A 큰 백라이트 .ai-cta-halo > i : ctaSpin   19s linear infinite  reverse  (역방향)
+     · Layer A 호흡(밝기)  .ai-cta-halo     : ctaBreath  7s ease-in-out infinite alternate (왕복 14s)
+     · 달빛 블롭 A .ai-cta-ember > i:nth-child(1) : ctaBlobA 11s linear infinite
+     · 달빛 블롭 B .ai-cta-ember > i:nth-child(2) : ctaBlobB 17s linear infinite
+     · 달빛 블롭 C .ai-cta-ember > i:nth-child(3) : ctaBlobC 23s linear infinite
+     · 달빛 블롭 D .ai-cta-ember > i:nth-child(4) : ctaBlobD 29s linear infinite
+   LCM(13, 19, 14, 11, 17, 23, 29) = 431,312,882초 ≈ 4,992일 ≈ 13.7년
+   → 실제 브라우저에서는 같은 장면이 사실상 영원히 반복되지 않는다.
+   v5 컬러: 테두리 #3f63a8 → #8ab4f8 → #eef5ff / 백라이트 #1e3366 → #4e79c7 → #b8d4ff /
+            블롭 #d8e8ff(달빛 코어) · #8fb8ff(푸른 광륜) · #6d92d9(밤안개) · #b4c9f0(은빛 헤일로)
+            버튼 글자·✦ 아이콘·'오늘 3/3회' 는 기존 샴페인 골드 유지(찬 달빛 × 따뜻한 금박 대비). */
+
+.ai-cta {
+  position: relative;
+  z-index: 3;
+  display: block;
+  width: 100%;
+  margin: 13px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 17px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Layer A — 버튼 뒤 넓은 달빛 백라이트: 인디고 #1e3366 → 미스틱 블루 #4e79c7 → 문글로우 #b8d4ff.
+   conic 원판이 19s 역방향으로 돌고(transform 회전), 7s ease-in-out alternate 호흡이 밝기를 쥔다(왕복 14s) */
+.ai-cta-halo {
+  position: absolute;
+  inset: -13px -12px -5px;
+  z-index: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  filter: blur(22px) saturate(1.12);
+  opacity: .64;
+  animation: ctaBreath 7s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.ai-cta-halo > i {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 560px; height: 560px;
+  margin: -280px 0 0 -280px;
+  display: block;
+  background: conic-gradient(
+    rgba(30, 51, 102, .62) 0deg,
+    rgba(78, 121, 199, .86) 26deg,
+    rgba(150, 186, 240, .98) 60deg,
+    rgba(184, 212, 255, 1) 94deg,
+    rgba(140, 176, 232, .96) 128deg,
+    rgba(78, 121, 199, .86) 150deg,
+    rgba(70, 108, 182, .80) 166deg,
+    rgba(120, 160, 225, .94) 188deg,
+    rgba(170, 202, 250, 1) 210deg,
+    rgba(96, 138, 210, .92) 236deg,
+    rgba(78, 121, 199, .64) 258deg,
+    rgba(78, 121, 199, .26) 280deg,
+    rgba(78, 121, 199, 0) 300deg,
+    rgba(78, 121, 199, 0) 330deg,
+    rgba(30, 51, 102, .26) 348deg,
+    rgba(30, 51, 102, .62) 360deg);
+  animation: ctaSpin 19s linear infinite reverse;
+  will-change: transform;
+}
+
+/* Layer B — 보름달 달빛: 부드러운 radial 블롭 4개가 각자 소수 주기(11·17·23·29s)로 유영.
+   서로 미묘하게 다른 보름달 스펙트럼 — 1 달빛 코어 #d8e8ff · 2 푸른 광륜 #8fb8ff · 3 밤안개 #6d92d9 · 4 은빛 헤일로 #b4c9f0.
+   궤적은 sin/cos 폐곡선(0%=100%), 필터는 블러뿐(SVG 변위 필터 없음) */
+.ai-cta-ember {
+  position: absolute;
+  inset: -12px -10px -6px;
+  z-index: 0;
+  border-radius: 26px;
+  opacity: .92;
+  pointer-events: none;
+}
+.ai-cta-ember > i {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  filter: blur(13px);
+  pointer-events: none;
+  will-change: transform;
+}
+.ai-cta-ember > i:nth-child(1) {
+  left: -2%; top: 16%; width: 46%; height: 106%;
+  background: radial-gradient(closest-side,
+    rgba(216, 232, 255, .95) 0%,
+    rgba(143, 184, 255, .74) 34%,
+    rgba(109, 146, 217, .36) 60%,
+    rgba(109, 146, 217, 0) 78%);
+  animation: ctaBlobA 11s linear infinite;
+}
+.ai-cta-ember > i:nth-child(2) {
+  right: -2%; top: 10%; width: 44%; height: 112%;
+  background: radial-gradient(closest-side,
+    rgba(214, 234, 255, .92) 0%,
+    rgba(143, 184, 255, .72) 36%,
+    rgba(96, 136, 210, .34) 62%,
+    rgba(109, 146, 217, 0) 80%);
+  animation: ctaBlobB 17s linear infinite;
+}
+.ai-cta-ember > i:nth-child(3) {
+  left: 18%; top: -16%; width: 62%; height: 86%;
+  background: radial-gradient(closest-side,
+    rgba(196, 218, 252, .90) 0%,
+    rgba(109, 146, 217, .66) 38%,
+    rgba(84, 118, 190, .30) 64%,
+    rgba(109, 146, 217, 0) 82%);
+  animation: ctaBlobC 23s linear infinite;
+}
+.ai-cta-ember > i:nth-child(4) {
+  left: 34%; top: 14%; width: 32%; height: 96%;
+  background: radial-gradient(closest-side,
+    rgba(238, 245, 255, .82) 0%,
+    rgba(180, 201, 240, .56) 40%,
+    rgba(130, 163, 230, .22) 66%,
+    rgba(180, 201, 240, 0) 84%);
+  animation: ctaBlobD 29s linear infinite;
+}
+
+/* 테두리 2px — 넓은 2로브 달빛 띠(#3f63a8 → #8ab4f8 → #eef5ff → 투명)가 13s 선형으로 정방향 회전 (conic 원판을 transform 회전) */
+.ai-cta-ring {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 2px;
+  background: rgba(138, 180, 248, .20);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ai-cta-ring > i {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 420px; height: 420px;
+  margin: -210px 0 0 -210px;
+  display: block;
+  background: conic-gradient(
+    rgba(63, 99, 168, .58) 0deg,
+    #4a72c2 22deg,
+    #6f9ce8 46deg,
+    #a9c8fb 72deg,
+    #eef5ff 94deg,
+    #c0d9ff 112deg,
+    #8ab4f8 134deg,
+    #6e9aea 148deg,
+    #a2c4fa 168deg,
+    #e4efff 186deg,
+    #b6d2fb 206deg,
+    #7ea9ee 224deg,
+    rgba(138, 180, 248, .42) 238deg,
+    rgba(138, 180, 248, 0) 252deg,
+    rgba(138, 180, 248, 0) 334deg,
+    rgba(63, 99, 168, .18) 346deg,
+    rgba(63, 99, 168, .58) 360deg);
+  animation: ctaSpin 13s linear infinite;
+  will-change: transform;
+}
+
+@keyframes ctaSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes ctaBreath {
+  from { opacity: .42; }
+  to   { opacity: .86; }
+}
+
+@keyframes ctaBlobA {
+   0.0000% { transform: translate(0.00%, 3.15%) scale(1.03, 0.97) rotate(4.46deg); }
+   4.1667% { transform: translate(2.17%, 7.05%) scale(1.05, 0.95) rotate(4.89deg); }
+   8.3333% { transform: translate(4.20%, 9.06%) scale(1.07, 0.94) rotate(4.99deg); }
+  12.5000% { transform: translate(5.94%, 8.64%) scale(1.08, 0.93) rotate(4.75deg); }
+  16.6667% { transform: translate(7.27%, 5.91%) scale(1.08, 0.93) rotate(4.19deg); }
+  20.8333% { transform: translate(8.11%, 1.59%) scale(1.08, 0.93) rotate(3.34deg); }
+  25.0000% { transform: translate(8.40%, -3.15%) scale(1.08, 0.93) rotate(2.27deg); }
+  29.1667% { transform: translate(8.11%, -7.05%) scale(1.07, 0.94) rotate(1.04deg); }
+  33.3333% { transform: translate(7.27%, -9.06%) scale(1.05, 0.95) rotate(-0.26deg); }
+  37.5000% { transform: translate(5.94%, -8.64%) scale(1.03, 0.97) rotate(-1.55deg); }
+  41.6667% { transform: translate(4.20%, -5.91%) scale(1.01, 0.99) rotate(-2.73deg); }
+  45.8333% { transform: translate(2.17%, -1.59%) scale(0.99, 1.01) rotate(-3.72deg); }
+  50.0000% { transform: translate(0.00%, 3.15%) scale(0.97, 1.03) rotate(-4.46deg); }
+  54.1667% { transform: translate(-2.17%, 7.05%) scale(0.95, 1.05) rotate(-4.89deg); }
+  58.3333% { transform: translate(-4.20%, 9.06%) scale(0.93, 1.06) rotate(-4.99deg); }
+  62.5000% { transform: translate(-5.94%, 8.64%) scale(0.92, 1.07) rotate(-4.75deg); }
+  66.6667% { transform: translate(-7.27%, 5.91%) scale(0.92, 1.07) rotate(-4.19deg); }
+  70.8333% { transform: translate(-8.11%, 1.59%) scale(0.92, 1.07) rotate(-3.34deg); }
+  75.0000% { transform: translate(-8.40%, -3.15%) scale(0.92, 1.07) rotate(-2.27deg); }
+  79.1667% { transform: translate(-8.11%, -7.05%) scale(0.93, 1.06) rotate(-1.04deg); }
+  83.3333% { transform: translate(-7.27%, -9.06%) scale(0.95, 1.05) rotate(0.26deg); }
+  87.5000% { transform: translate(-5.94%, -8.64%) scale(0.97, 1.03) rotate(1.55deg); }
+  91.6667% { transform: translate(-4.20%, -5.91%) scale(0.99, 1.01) rotate(2.73deg); }
+  95.8333% { transform: translate(-2.17%, -1.59%) scale(1.01, 0.99) rotate(3.72deg); }
+  100.0000% { transform: translate(0.00%, 3.15%) scale(1.03, 0.97) rotate(4.46deg); }
+}
+
+@keyframes ctaBlobB {
+   0.0000% { transform: translate(-9.60%, 0.00%) scale(1.06, 0.95) rotate(3.30deg); }
+   4.1667% { transform: translate(-9.27%, 2.74%) scale(1.07, 0.93) rotate(2.60deg); }
+   8.3333% { transform: translate(-8.31%, 5.30%) scale(1.07, 0.93) rotate(1.73deg); }
+  12.5000% { transform: translate(-6.79%, 7.50%) scale(1.05, 0.96) rotate(0.74deg); }
+  16.6667% { transform: translate(-4.80%, 9.18%) scale(1.01, 0.99) rotate(-0.31deg); }
+  20.8333% { transform: translate(-2.48%, 10.24%) scale(0.97, 1.03) rotate(-1.33deg); }
+  25.0000% { transform: translate(0.00%, 10.60%) scale(0.94, 1.05) rotate(-2.26deg); }
+  29.1667% { transform: translate(2.48%, 10.24%) scale(0.93, 1.07) rotate(-3.04deg); }
+  33.3333% { transform: translate(4.80%, 9.18%) scale(0.93, 1.07) rotate(-3.61deg); }
+  37.5000% { transform: translate(6.79%, 7.50%) scale(0.95, 1.04) rotate(-3.93deg); }
+  41.6667% { transform: translate(8.31%, 5.30%) scale(0.99, 1.01) rotate(-3.99deg); }
+  45.8333% { transform: translate(9.27%, 2.74%) scale(1.03, 0.97) rotate(-3.77deg); }
+  50.0000% { transform: translate(9.60%, 0.00%) scale(1.06, 0.95) rotate(-3.30deg); }
+  54.1667% { transform: translate(9.27%, -2.74%) scale(1.07, 0.93) rotate(-2.60deg); }
+  58.3333% { transform: translate(8.31%, -5.30%) scale(1.07, 0.93) rotate(-1.73deg); }
+  62.5000% { transform: translate(6.79%, -7.50%) scale(1.05, 0.96) rotate(-0.74deg); }
+  66.6667% { transform: translate(4.80%, -9.18%) scale(1.01, 0.99) rotate(0.31deg); }
+  70.8333% { transform: translate(2.48%, -10.24%) scale(0.97, 1.03) rotate(1.33deg); }
+  75.0000% { transform: translate(0.00%, -10.60%) scale(0.94, 1.05) rotate(2.26deg); }
+  79.1667% { transform: translate(-2.48%, -10.24%) scale(0.93, 1.07) rotate(3.04deg); }
+  83.3333% { transform: translate(-4.80%, -9.18%) scale(0.93, 1.07) rotate(3.61deg); }
+  87.5000% { transform: translate(-6.79%, -7.50%) scale(0.95, 1.04) rotate(3.93deg); }
+  91.6667% { transform: translate(-8.31%, -5.30%) scale(0.99, 1.01) rotate(3.99deg); }
+  95.8333% { transform: translate(-9.27%, -2.74%) scale(1.03, 0.97) rotate(3.77deg); }
+  100.0000% { transform: translate(-9.60%, 0.00%) scale(1.06, 0.95) rotate(3.30deg); }
+}
+
+@keyframes ctaBlobC {
+   0.0000% { transform: translate(4.99%, 0.00%) scale(1.08, 0.93) rotate(1.86deg); }
+   4.1667% { transform: translate(8.88%, 3.31%) scale(1.06, 0.94) rotate(0.99deg); }
+   8.3333% { transform: translate(10.40%, 6.40%) scale(1.04, 0.96) rotate(0.06deg); }
+  12.5000% { transform: translate(9.13%, 9.05%) scale(1.02, 0.98) rotate(-0.87deg); }
+  16.6667% { transform: translate(5.41%, 11.09%) scale(1.00, 1.00) rotate(-1.74deg); }
+  20.8333% { transform: translate(0.25%, 12.36%) scale(0.98, 1.02) rotate(-2.50deg); }
+  25.0000% { transform: translate(-4.99%, 12.80%) scale(0.95, 1.04) rotate(-3.08deg); }
+  29.1667% { transform: translate(-8.88%, 12.36%) scale(0.94, 1.06) rotate(-3.46deg); }
+  33.3333% { transform: translate(-10.40%, 11.09%) scale(0.92, 1.07) rotate(-3.60deg); }
+  37.5000% { transform: translate(-9.13%, 9.05%) scale(0.91, 1.08) rotate(-3.49deg); }
+  41.6667% { transform: translate(-5.41%, 6.40%) scale(0.91, 1.08) rotate(-3.15deg); }
+  45.8333% { transform: translate(-0.25%, 3.31%) scale(0.91, 1.08) rotate(-2.59deg); }
+  50.0000% { transform: translate(4.99%, 0.00%) scale(0.92, 1.07) rotate(-1.86deg); }
+  54.1667% { transform: translate(8.88%, -3.31%) scale(0.94, 1.06) rotate(-0.99deg); }
+  58.3333% { transform: translate(10.40%, -6.40%) scale(0.96, 1.04) rotate(-0.06deg); }
+  62.5000% { transform: translate(9.13%, -9.05%) scale(0.98, 1.02) rotate(0.87deg); }
+  66.6667% { transform: translate(5.41%, -11.09%) scale(1.00, 1.00) rotate(1.74deg); }
+  70.8333% { transform: translate(0.25%, -12.36%) scale(1.02, 0.98) rotate(2.50deg); }
+  75.0000% { transform: translate(-4.99%, -12.80%) scale(1.05, 0.96) rotate(3.08deg); }
+  79.1667% { transform: translate(-8.88%, -12.36%) scale(1.06, 0.94) rotate(3.46deg); }
+  83.3333% { transform: translate(-10.40%, -11.09%) scale(1.08, 0.93) rotate(3.60deg); }
+  87.5000% { transform: translate(-9.13%, -9.05%) scale(1.09, 0.92) rotate(3.49deg); }
+  91.6667% { transform: translate(-5.41%, -6.40%) scale(1.09, 0.92) rotate(3.15deg); }
+  95.8333% { transform: translate(-0.25%, -3.31%) scale(1.09, 0.92) rotate(2.59deg); }
+  100.0000% { transform: translate(4.99%, 0.00%) scale(1.08, 0.93) rotate(1.86deg); }
+}
+
+@keyframes ctaBlobD {
+   0.0000% { transform: translate(-7.80%, 5.88%) scale(1.01, 0.99) rotate(2.38deg); }
+   4.1667% { transform: translate(-5.46%, 7.16%) scale(1.05, 0.95) rotate(1.91deg); }
+   8.3333% { transform: translate(-2.74%, 7.95%) scale(1.06, 0.95) rotate(0.92deg); }
+  12.5000% { transform: translate(0.16%, 8.20%) scale(1.04, 0.97) rotate(-0.31deg); }
+  16.6667% { transform: translate(3.06%, 7.89%) scale(0.99, 1.01) rotate(-1.46deg); }
+  20.8333% { transform: translate(5.74%, 7.04%) scale(0.95, 1.05) rotate(-2.22deg); }
+  25.0000% { transform: translate(8.03%, 5.71%) scale(0.94, 1.05) rotate(-2.38deg); }
+  29.1667% { transform: translate(9.78%, 4.00%) scale(0.96, 1.03) rotate(-1.91deg); }
+  33.3333% { transform: translate(10.86%, 2.01%) scale(1.01, 0.99) rotate(-0.92deg); }
+  37.5000% { transform: translate(11.20%, -0.12%) scale(1.05, 0.95) rotate(0.31deg); }
+  41.6667% { transform: translate(10.77%, -2.24%) scale(1.06, 0.95) rotate(1.46deg); }
+  45.8333% { transform: translate(9.62%, -4.20%) scale(1.04, 0.97) rotate(2.22deg); }
+  50.0000% { transform: translate(7.80%, -5.88%) scale(0.99, 1.01) rotate(2.38deg); }
+  54.1667% { transform: translate(5.46%, -7.16%) scale(0.95, 1.05) rotate(1.91deg); }
+  58.3333% { transform: translate(2.74%, -7.95%) scale(0.94, 1.05) rotate(0.92deg); }
+  62.5000% { transform: translate(-0.16%, -8.20%) scale(0.96, 1.03) rotate(-0.31deg); }
+  66.6667% { transform: translate(-3.06%, -7.89%) scale(1.01, 0.99) rotate(-1.46deg); }
+  70.8333% { transform: translate(-5.74%, -7.04%) scale(1.05, 0.95) rotate(-2.22deg); }
+  75.0000% { transform: translate(-8.03%, -5.71%) scale(1.06, 0.95) rotate(-2.38deg); }
+  79.1667% { transform: translate(-9.78%, -4.00%) scale(1.04, 0.97) rotate(-1.91deg); }
+  83.3333% { transform: translate(-10.86%, -2.01%) scale(0.99, 1.01) rotate(-0.92deg); }
+  87.5000% { transform: translate(-11.20%, 0.12%) scale(0.95, 1.05) rotate(0.31deg); }
+  91.6667% { transform: translate(-10.77%, 2.24%) scale(0.94, 1.05) rotate(1.46deg); }
+  95.8333% { transform: translate(-9.62%, 4.20%) scale(0.96, 1.03) rotate(2.22deg); }
+  100.0000% { transform: translate(-7.80%, 5.88%) scale(1.01, 0.99) rotate(2.38deg); }
+}
+
+/* 버튼 몸통 — 밤하늘 남색 표면 위에 따뜻한 샴페인 골드 글자·✦ 아이콘(대비 유지) */
+.ai-cta-face {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 59px;
+  padding: 12px 12px;
+  border-radius: 15px;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 180% at 50% -20%, rgba(184, 212, 255, .26) 0%, rgba(78, 121, 199, .09) 48%, rgba(78, 121, 199, 0) 72%),
+    linear-gradient(180deg, #131b30 0%, #0f1626 52%, #080c17 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(226, 240, 255, .24),
+    inset 0 0 22px rgba(78, 121, 199, .18),
+    0 4px 14px rgba(0, 0, 0, .45);
+  font-family: var(--ui);
+  font-size: 17.5px;
+  font-weight: 800;
+  letter-spacing: .01em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.ai-cta-spark {
+  font-size: 13px;
+  line-height: 1;
+  color: #ffeab5;
+  text-shadow: 0 0 10px rgba(255, 226, 160, .85);
+  transform: translateY(-1px);
+}
+.ai-cta-text {
+  background: linear-gradient(180deg, #fff8e4 0%, #f6dd9c 42%, #d9aa4a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .45));
+}
+.ai-cta-sep { color: rgba(240, 215, 155, .62); font-weight: 500; }
+.ai-cta-count {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: #ecd196;
+}
+.ai-cta:active .ai-cta-face { transform: translateY(1px) scale(.995); }
+
+.ai-note {
+  position: relative; z-index: 4;
+  margin: 9px 0 0;
+  text-align: center;
+  font-family: var(--ui);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-shadow: 0 0 6px rgba(8, 7, 13, .9), 0 1px 2px rgba(8, 7, 13, .95);
+}
+.ai-note b { color: var(--gold-l); font-weight: 600; }
+
+/* ── 상태 2 · 로딩 중 ───────────────────────────────────────────── */
+.ai-loading { padding: 16px 16px 16px; }
+
+.ai-shimmer {
+  position: absolute; inset: 0; z-index: 1;
+  border-radius: inherit; overflow: hidden; pointer-events: none;
+}
+.ai-shimmer::before {
+  content: "";
+  position: absolute; top: -30%; bottom: -30%; left: -90%; width: 64%;
+  background: linear-gradient(90deg,
+    rgba(190, 214, 255, 0) 0%,
+    rgba(190, 214, 255, .08) 36%,
+    rgba(232, 242, 255, .22) 50%,
+    rgba(190, 214, 255, .08) 64%,
+    rgba(190, 214, 255, 0) 100%);
+  transform: skewX(-18deg);
+  animation: aiShimmer 2.4s linear infinite;
+}
+@keyframes aiShimmer {
+  from { left: -90%; }
+  to   { left: 140%; }
+}
+
+.ai-load-stage { position: relative; z-index: 2; padding: 14px 0 2px; text-align: center; }
+
+.ai-orbit {
+  position: relative;
+  height: 150px;
+  margin: 0 auto;
+  display: flex; align-items: center; justify-content: center;
+}
+.ai-orbit::before {
+  content: "";
+  position: absolute; left: 50%; top: 50%;
+  width: 236px; height: 236px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(120, 160, 235, .28) 0%, rgba(120, 160, 235, .09) 38%, rgba(120, 160, 235, 0) 70%);
+}
+.ai-ring {
+  position: absolute; left: 50%; top: 50%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.ai-ring.r1 {
+  width: 132px; height: 132px; margin: -66px 0 0 -66px;
+  border: 1px solid rgba(148, 184, 240, .42);
+  box-shadow: 0 0 18px rgba(138, 180, 248, .20), inset 0 0 18px rgba(138, 180, 248, .12);
+}
+.ai-ring.r2 {
+  width: 190px; height: 190px; margin: -95px 0 0 -95px;
+  border: 1px dashed rgba(148, 184, 240, .32);
+  animation: aiSpin 28s linear infinite;
+}
+@keyframes aiSpin { to { transform: rotate(360deg); } }
+
+.ai-oc-item { position: relative; display: block; width: 54px; }
+.ai-oc-item.c1 { transform: rotate(-9deg) translate(-2px, 5px); }
+.ai-oc-item.c2 { z-index: 2; margin: 0 4px; transform: translateY(-7px); }
+.ai-oc-item.c3 { transform: rotate(9deg) translate(2px, 5px); }
+.ai-oc {
+  width: 100%; height: auto;
+  display: block;
+  border-radius: 7px;
+  box-shadow: 0 9px 20px rgba(0, 0, 0, .6), 0 0 0 1px rgba(148, 184, 240, .55);
+}
+.ai-oc-item.c2 .ai-oc { box-shadow: 0 10px 22px rgba(0, 0, 0, .62), 0 0 0 1.5px rgba(214, 232, 255, .82), 0 0 18px rgba(138, 180, 248, .40); }
+
+.ai-spark {
+  position: absolute;
+  font-size: 11px;
+  line-height: 1;
+  color: #cfe0ff;
+  text-shadow: 0 0 8px rgba(170, 200, 255, .8);
+  animation: aiTwinkle 1.8s ease-in-out infinite alternate;
+}
+.ai-spark.s1 { left: 62px;  top: 20px; font-size: 13px; animation-delay: -.2s; }
+.ai-spark.s2 { right: 62px; top: 34px; font-size: 10px; animation-delay: -.9s; }
+.ai-spark.s3 { left: 92px;  bottom: 20px; font-size: 9px;  animation-delay: -1.3s; }
+.ai-spark.s4 { right: 88px; bottom: 14px; font-size: 12px; animation-delay: -.5s; }
+.ai-spark.s5 { left: 50%;  top: 2px;  font-size: 8px;  color: #8ab4f8; animation-delay: -1.6s; }
+@keyframes aiTwinkle {
+  from { opacity: .25; transform: scale(.8); }
+  to   { opacity: 1;   transform: scale(1.12); }
+}
+
+.ai-load-title {
+  margin: 4px 0 0;
+  font-family: var(--display);
+  font-size: 19px;
+  letter-spacing: .02em;
+  color: #eef4ff;
+}
+.ai-load-sub {
+  margin: 5px 0 0;
+  font-family: var(--ui);
+  font-size: 12px;
+  color: #9fb2d1;
+}
+
+.ai-bar {
+  position: relative; z-index: 2;
+  height: 3px; margin: 15px 10px 1px;
+  border-radius: 999px;
+  background: rgba(138, 180, 248, .16);
+  overflow: hidden;
+}
+.ai-bar i {
+  display: block; height: 100%; width: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(138, 180, 248, .35), #a9c8fb 70%, #eef5ff);
+  box-shadow: 0 0 10px rgba(160, 196, 255, .55);
+  transform-origin: left center;
+  animation: aiBar 2.6s cubic-bezier(.25, .1, .25, 1) forwards;
+}
+@keyframes aiBar {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(.86); }
+}
+
+/* ── 상태 3 · 열림 결과 ─────────────────────────────────────────── */
+.ai-open { padding: 15px 16px 14px; }
+
+.ai-open-top {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px;
+}
+.ai-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.ai-tag {
+  display: inline-flex; align-items: center;
+  min-height: 26px; padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 184, 240, .46);
+  background: rgba(120, 160, 235, .16);
+  font-family: var(--ui);
+  font-size: 12.5px; font-weight: 700; letter-spacing: .02em;
+  color: #cfe0ff;
+}
+.ai-kicker {
+  flex: 0 0 auto;
+  font-family: var(--ui);
+  font-size: 10.5px; font-weight: 600; letter-spacing: .1em;
+  color: #9fb2d1;
+  white-space: nowrap;
+}
+.ai-kicker span { color: #8ab4f8; margin-right: 3px; }
+
+.ai-diag { position: relative; z-index: 2; margin: 17px 0 0; padding: 0 2px; text-align: center; }
+.ai-label {
+  margin: 0;
+  font-family: var(--ui);
+  font-size: 11px; font-weight: 700; letter-spacing: .16em;
+  color: #8ab4f8;
+}
+.ai-quote {
+  margin: 8px 0 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 21px;
+  line-height: 1.52;
+  letter-spacing: .005em;
+  color: #eef4ff;
+  text-shadow: 0 2px 16px rgba(120, 160, 235, .26);
+}
+
+.ai-sep {
+  position: relative; z-index: 2;
+  display: flex; align-items: center;
+  margin: 15px 2px 14px;
+}
+.ai-sep::before, .ai-sep::after {
+  content: ""; flex: 1; height: 1px;
+  background: linear-gradient(90deg, rgba(148, 184, 240, 0), rgba(148, 184, 240, .5));
+}
+.ai-sep::after { transform: scaleX(-1); }
+.ai-sep i { font-style: normal; font-size: 9px; color: #8ab4f8; padding: 0 10px; }
+
+.ai-syn { position: relative; z-index: 2; text-align: center; }
+.ai-seq {
+  margin: 8px 0 0;
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  color: #cfe0ff;
+  white-space: nowrap;
+}
+.ai-seq .nm { color: #e6f0ff; }
+.ai-seq .ar {
+  display: inline-block;
+  margin: 0 5px;
+  font-style: normal; font-weight: 400;
+  color: #8ab4f8;
+  transform: translateY(-1px);
+}
+.ai-meta {
+  margin: 5px 0 0;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  font-family: var(--ui);
+  font-size: 11.5px;
+  color: #9fb2d1;
+  letter-spacing: .01em;
+}
+.ai-meta i { font-style: normal; color: #8ab4f8; padding: 0 1px; }
+.ai-meta .bar { display: inline-block; width: 1px; height: 10px; background: rgba(148, 184, 240, .45); }
+
+.ai-body {
+  margin: 12px 0 0;
+  text-align: left;
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.84;
+  letter-spacing: -.003em;
+  color: #d6e2f5;
+}
+.ai-body strong { color: #f2f7ff; font-weight: 600; }
+
+.ai-two {
+  position: relative; z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 15px 0 0;
+}
+.ai-mini {
+  border-radius: 14px;
+  padding: 11px 12px 12px;
+  border: 1px solid rgba(148, 184, 240, .34);
+  background: linear-gradient(180deg, rgba(120, 160, 235, .18) 0%, rgba(9, 15, 30, .62) 100%);
+  box-shadow: inset 0 1px 0 rgba(214, 232, 255, .10);
+}
+.ai-mini.trap {
+  border-color: rgba(148, 184, 240, .20);
+  background: linear-gradient(180deg, rgba(16, 25, 46, .62) 0%, rgba(7, 11, 22, .62) 100%);
+  box-shadow: inset 0 1px 0 rgba(200, 214, 240, .08);
+}
+.m-label {
+  margin: 0 0 6px;
+  display: flex; align-items: center; gap: 5px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.3;
+  letter-spacing: .03em;
+  color: #cfe0ff;
+}
+.ai-mini.trap .m-label { color: #b6c7e4; }
+.m-label .glyph { font-size: 10px; line-height: 1; color: #8ab4f8; }
+.ai-mini.trap .m-label .glyph { color: #8ea6cf; }
+.m-text {
+  margin: 0;
+  font-family: var(--ui);
+  font-size: 13px;
+  line-height: 1.62;
+  letter-spacing: -.01em;
+  color: #d2def1;
+}
+
+.ai-foot {
+  position: relative; z-index: 2;
+  margin: 12px 0 0;
+  text-align: center;
+  font-family: var(--ui);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: .01em;
+  color: #8fa3c4;
+  opacity: .88;
+}
+.ai-foot span { color: #8ab4f8; margin-right: 3px; }
+
+/* 아주 좁은 화면(360px)에서도 한 줄 유지 */
+@media (max-width: 374px) {
+  .ai-seq { font-size: 12px; }
+  .ai-seq .ar { margin: 0 4px; }
+  .ai-quote { font-size: 20px; }
+  .ai-two { gap: 7px; }
+  .ai-mini { padding: 10px 10px 11px; }
+  .m-label { font-size: 13px; }
+  .m-text { font-size: 12.5px; }
+}
+
+/* ── v6: CTA 블록 안의 .ai-note(카드 하단 안내문)만 파일 끝에서 색 덮어쓰기 ──────
+   CTA 블록은 v5 그대로(한 글자도 안 바꿈) 유지하므로, 카드 문구 색만 여기서 달빛 톤으로 바꾼다. */
+.ai-note { color: #93a5c4; text-shadow: 0 0 6px rgba(5, 8, 16, .9), 0 1px 2px rgba(5, 8, 16, .95); }
+.ai-note b { color: #cfe0ff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-shimmer::before, .ai-ring.r2, .ai-spark, .ai-bar i { animation: none; }
+  /* v5: 회전(달빛 테두리·백라이트) · 7s 호흡 · 달빛 블롭 유영을 모두 정지.
+     테두리·백라이트는 0deg 시점의 정지된 달빛 그라데이션, 호흡은 중간 밝기 고정,
+     블롭은 제자리에 멈춘다. */
+  .ai-cta-ring > i, .ai-cta-halo > i, .ai-cta-halo, .ai-cta-ember > i:nth-child(n) { animation: none; }
+  .ai-cta-halo { opacity: .58; }
+  .ai-cta-ember > i:nth-child(n) { transform: none; }
+  .ai-cta:active .ai-cta-face { transform: none; }
+}
+
+/* ── 프로덕션 추가: 실패 안내(.ai-fail) · 소진 상태 버튼 — v6 카드 규칙은 위 그대로 ── */
+.ai-fail {
+  position: relative; z-index: 2;
+  margin: 8px 0 0;
+  text-align: center;
+  font-family: var(--ui);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: #f0c9c9;
+}
+.ai-fail[hidden] { display: none !important; }
+.ai-cta[disabled] { cursor: default; }
+.ai-cta[disabled] .ai-cta-face { filter: saturate(.55) brightness(.82); }
+.ai-cta[disabled] .ai-cta-text { opacity: .72; }
+.ai-cta[disabled]:active .ai-cta-face { transform: none; }
