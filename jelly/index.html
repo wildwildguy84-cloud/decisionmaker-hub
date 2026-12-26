@@ -213,18 +213,12 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   cursor:pointer;transition:box-shadow .12s;
 }
 .cell.alt{background:linear-gradient(180deg,#F0E6D6 0%,#E9DECC 100%)}
-/* empty floor cells 8-adjacent to one of my jellies: tap once to place right away */
-.cell.tapcopy{animation:tapCopyPulse 2.8s ease-in-out infinite}
+/* v1.1 (2026-12-27): 착수 가능 칸 = + 기호·숫자 없이 배경색·테두리 색으로만 구분 (탭 판정은 그대로) */
+.cell.tapcopy{background:linear-gradient(180deg,#E6F3FF 0%,#C2E1FC 100%);animation:tapCopyPulse 2.8s ease-in-out infinite}
 @keyframes tapCopyPulse{
-  0%,100%{box-shadow:inset 0 1.5px 2px rgba(115,88,58,.12),inset 0 0 0 1.5px rgba(47,143,232,.26)}
-  50%{box-shadow:inset 0 1.5px 2px rgba(115,88,58,.12),inset 0 0 0 2px rgba(47,143,232,.70)}
+  0%,100%{box-shadow:inset 0 1.5px 2px rgba(115,88,58,.12),inset 0 0 0 2px rgba(47,143,232,.60)}
+  50%{box-shadow:inset 0 1.5px 2px rgba(115,88,58,.12),inset 0 0 0 2.5px rgba(30,127,232,.98)}
 }
-.cell.tapcopy::after{
-  position:absolute;inset:0;display:grid;place-items:center;line-height:1;pointer-events:none;
-  font-family:Jua,Pretendard,sans-serif;font-weight:400;
-  text-shadow:0 1px 0 rgba(255,255,255,.75);
-  content:"+";font-size:calc(var(--cs)*.46);color:rgba(30,139,230,.55)}
-/* v0.9.3: +2/+3 숫자 미리보기 제거 — 착수 가능 칸은 깔끔한 + 하나만 (점·숫자 없음) */
 /* a golden jelly cell next to my jelly: tap it directly → place on top and absorb the gold */
 .cell.tapcopy.tapgold{animation:tapGoldPulse 1.7s ease-in-out infinite}
 @keyframes tapGoldPulse{
@@ -236,8 +230,7 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   background:none;border:calc(var(--cs)*.05) dashed rgba(30,139,230,.90);
   animation:tapGoldRing 2.2s ease-in-out infinite}
 @keyframes tapGoldRing{0%,100%{border-color:rgba(30,139,230,.90)}50%{border-color:rgba(150,214,255,.95)}}
-/* v0.9.3: 황금 젤리 착수 칸 — 우상단 원형 숫자 배지 제거, 점선 테두리(::before)만 유지 */
-.cell.tapcopy.tapgold::after{display:none}
+/* v1.1: 황금 젤리 착수 칸 — 점선 테두리(::before)만 유지 (기호·숫자 없음) */
 /* v0.9.2: 👆 추천 칸 — 가장 많이 뒤집히는 + 칸 1개만 부드러운 펄스 글로우 + 통통 튀는 손가락 (글자 없음) */
 .cell.tapcopy.hintbest,.cell.tapcopy.tapgold.hintbest{animation:hintBestPulse 1.05s ease-in-out infinite;z-index:4}
 @keyframes hintBestPulse{
@@ -1584,6 +1577,11 @@ header{height:32px;align-items:center;gap:6px;justify-content:space-between}
 #app[data-theme="mix"] .cell.alt{background:linear-gradient(180deg,#EFE0F0 0%,#E4CFE4 100%)}
 #app[data-theme="mix"] .cell.wall{background:linear-gradient(180deg,#D4C3DA 0%,#BFACCA 55%,#AD9ABB 100%);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.78),inset 0 -2px 3px rgba(80,52,96,.3),0 1px 0 rgba(255,255,255,.4)}
 #app[data-theme="mix"] .cell.alt.wall{background:linear-gradient(180deg,#CAB8D0 0%,#B5A2C0 55%,#A490B1 100%)}
+/* v1.1: 착수 가능 칸(tapcopy) 테마별 배경 틴트 — 밝은 하늘빛 = 지금 놓을 수 있는 칸 */
+#app[data-theme="ice"] .cell.tapcopy{background:linear-gradient(180deg,#D2F0FF 0%,#A3D8F5 100%)}
+#app[data-theme="desert"] .cell.tapcopy{background:linear-gradient(180deg,#EAF4FF 0%,#C4E0FB 100%)}
+#app[data-theme="fire"] .cell.tapcopy{background:linear-gradient(180deg,#EAF3FF 0%,#C7E0FA 100%)}
+#app[data-theme="mix"] .cell.tapcopy{background:linear-gradient(180deg,#E9F1FF 0%,#C3DAFA 100%)}
 
 /* ── 얼음에 갇힌 황금 젤리 (ICE2 온전 → ICE1 금 감) ── */
 .jelly.ice{animation:iceFloat 2.4s ease-in-out infinite}
@@ -1687,6 +1685,9 @@ header{height:32px;align-items:center;gap:6px;justify-content:space-between}
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
+   v1.1 (2026-12-27) — 착수 가능 칸 +표시/숫자 제거(배경색·테두리 색만으로 구분) + 난이도 상향
+   · baby 1~2만 · 3~6 easy · 7~10 mid(신규) · 11~20 normal · 21~79 hard(40 보스는 normal) · 80~100 brutal
+   · 1~15스테이지 v0.9.2 +2턴 보너스 제거 · 가이드 문구 "밝게 표시된 칸"으로 정리
    v1.0.1 (2026-12-25) — 🐞 ⚡ 빠른 매칭 카운트다운을 네트워크와 분리(미니앱·오프라인에서 5에서 멈추던 버그 수정) + 취소·연결 정리
    v1.0 (2026-12-25) — BELL BANG!풍 깔끔 로비 + 슬림 인게임 탑바 + 차례 강조 + 팝 피드백 + 😄 이모지 + 2인 대결
    v0.9.3 (2026-12-25) — 보드의 +2/+3 숫자 미리보기 제거: 착수 가능 칸은 깔끔한 + 만, 황금 젤리 원형 숫자 배지 없음(점선 테두리만)
@@ -3180,14 +3181,16 @@ function endReason(b, moveCount){
 /*#AI-BEGIN*/
 function boardDiff(b,p){ return count(b,p) - count(b, other(p)); }
 var ITEM_HOLD = 25;   /* small saving premium: AI uses an item only when it beats the best plain placement */
-/* difficulty knobs, tuned by simulation so that easy → normal → hard is a smooth stair:
-   easy   : one-ply scores get a random handicap of up to EASY_NOISE (one flip = 100), so it still
-            plays sensible moves but often passes over the best combo instead of playing at random
+/* difficulty knobs, tuned by simulation so that baby → easy → mid → normal → hard → brutal is a smooth stair
+   (v1.1 2026-12-27 — baby only 1~2, then easy 3~6 → mid 7~10 → normal 11~20 → hard 21~79 → brutal 80~100):
+   baby   : warm-up — 40% any legal action, else a very noisy one-ply pick up to BABY_NOISE (one flip = 100)
+   easy   : 30% a weak 0~1-flip move (lower half), else one-ply scores + random handicap up to EASY_NOISE
+   mid    : same as easy with a 10% weak slip — bridges easy to normal
    normal : best move 70% of the time, else one of the next two
    hard   : top-5 candidates + one-ply search; takes the search-best HARD_BEST_P of the time, else
             one of the top HARD_PICK search results (keeps it beatable instead of near-perfect) */
 var EASY_NOISE = 380;
-var BABY_NOISE = 900;   /* stage 1~15: very gentle AI */
+var BABY_NOISE = 900;   /* stage 1~2: warm-up AI */
 var HARD_BEST_P = .75;
 var HARD_PICK = 3;
 
@@ -3242,42 +3245,29 @@ function pickAIAction(b, p, diff){
   }
   if(!scored.length) return null;
 
-  /* baby (stage 1~15): v0.9.2 — 아기 AI는 0~1칸 뒤집기(약한 수) 하위 절반 위주로 둔다.
-     3칸 이상 콤보는 피하고, 80%는 최약체 후보 랜덤 / 20%는 전체 랜덤 (후보 없으면 최소 gain 수). */
+  /* baby (stage 1~2): v1.1 — 가벼운 워밍업. 40%는 아무 수나 두고, 나머지는 매우 흐린 눈으로
+     한 수 앞 점수(+BABY_NOISE)를 골라서 콤보를 자주 놓친다. */
   if(diff === 'baby'){
-    var babyWeak = [], babyMinG = 1e9, babyMin = scored[0];
+    if(Math.random() < .4) return acts[(Math.random()*acts.length)|0];
+    var pickB = scored[0].a, pickVB = -1e18;
     for(var eb=0; eb<scored.length; eb++){
-      var eg = (scored[eb].res && typeof scored[eb].res.gain === 'number') ? scored[eb].res.gain : 0;
-      if(scored[eb].s < babyMin.s) babyMin = scored[eb];
-      if(eg < babyMinG) babyMinG = eg;
-      if(eg <= 1) babyWeak.push(scored[eb]);
+      var vb = scored[eb].s + Math.random()*BABY_NOISE;
+      if(vb > pickVB){ pickVB = vb; pickB = scored[eb].a; }
     }
-    if(Math.random() < .8){
-      if(!babyWeak.length){
-        /* 0~1칸 수가 아예 없으면 가장 약한 gain 쪽(후보 없으면 최소 점수 수) */
-        for(var eb2=0; eb2<scored.length; eb2++){
-          var eg2 = (scored[eb2].res && typeof scored[eb2].res.gain === 'number') ? scored[eb2].res.gain : 0;
-          if(eg2 === babyMinG) babyWeak.push(scored[eb2]);
-        }
-        if(!babyWeak.length || babyMinG >= 3) return babyMin.a;
-      }
-      babyWeak.sort(function(x,y){ return x.s - y.s; });
-      return babyWeak[(Math.random() * Math.max(1, Math.ceil(babyWeak.length / 2))) | 0].a;
-    }
-    return acts[(Math.random()*acts.length)|0];
+    return pickB;
   }
 
-  /* easy: same one-ply look as normal, with a random handicap on every score — the AI still
-     goes for good moves but often settles for a lesser one, so easy is no longer a pushover
-     and the step up to normal stays gentle */
-  if(diff === 'easy'){
-    /* v0.9.2: 초반(16~30) 완화 — 35% 확률로 0~1칸 뒤집기(약한 수) 하위 절반에서 고른다 */
-    if(Math.random() < .35){
-      var easyWeak = [];
-      for(var ew=0; ew<scored.length; ew++) if(scored[ew].res && scored[ew].res.gain <= 1) easyWeak.push(scored[ew]);
-      if(easyWeak.length){
-        easyWeak.sort(function(x,y){ return x.s - y.s; });
-        return easyWeak[(Math.random() * Math.max(1, Math.ceil(easyWeak.length / 2))) | 0].a;
+  /* easy (stage 3~6) · mid (stage 7~10): v1.1 — 초반 사다리.
+     easy는 30%, mid는 10% 확률로 0~1칸 뒤집기(약한 수) 하위 절반에서 고르고,
+     나머지는 한 수 앞 점수에 임의의 흔들림(EASY_NOISE)을 줘서 고른다. */
+  if(diff === 'easy' || diff === 'mid'){
+    var slipP = (diff === 'easy') ? .30 : .10;
+    if(Math.random() < slipP){
+      var weakMoves = [];
+      for(var ew=0; ew<scored.length; ew++) if(scored[ew].res && scored[ew].res.gain <= 1) weakMoves.push(scored[ew]);
+      if(weakMoves.length){
+        weakMoves.sort(function(x,y){ return x.s - y.s; });
+        return weakMoves[(Math.random() * Math.max(1, Math.ceil(weakMoves.length / 2))) | 0].a;
       }
     }
     var pick = scored[0].a, pickV = -1e18;
@@ -3492,41 +3482,41 @@ var BOSSES = {
 };
 
 var STAGES = [
-{n:1,map:'heart',goal:{type:'score',turns:12},ai:'baby'},{n:2,map:'heart',goal:{type:'score',turns:12},ai:'baby'},
-{n:3,map:'mini5',goal:{type:'score',turns:10},ai:'baby'},{n:4,map:'heart',goal:{type:'score',turns:10},ai:'baby'},
-{n:5,map:'diamond',goal:{type:'score',turns:11},ai:'baby'},{n:6,map:'heart',goal:{type:'score',turns:11},ai:'baby'},
-{n:7,map:'mini6',goal:{type:'score',turns:11},ai:'baby'},{n:8,map:'diamond',goal:{type:'score',turns:11},ai:'baby'},
-{n:9,map:'mini5',goal:{type:'score',turns:11},ai:'baby'},{n:10,map:'mini6',goal:{type:'score',turns:12},ai:'baby'},
-{n:11,map:'heart',goal:{type:'score',turns:12},ai:'baby'},{n:12,map:'diamond',goal:{type:'neutral',turns:12,need:3},neutral:5,ai:'baby'},
-{n:13,map:'mini5',goal:{type:'score',turns:11},ai:'baby'},{n:14,map:'mini6',goal:{type:'score',turns:12},ai:'baby'},
-{n:15,map:'heart',goal:{type:'score',turns:12},ai:'baby'},{n:16,map:'star',goal:{type:'score',turns:12},ai:'easy'},
-{n:17,map:'cross',goal:{type:'neutral',turns:11,need:3},neutral:5,ai:'easy'},{n:18,map:'donut',goal:{type:'score',turns:10},ai:'easy'},
-{n:19,map:'stepping',goal:{type:'score',turns:10},ai:'easy'},{n:20,map:'donut',goal:{type:'score',turns:14},ai:'normal',boss:'king'},
-{n:21,map:'hourglass',goal:{type:'score',turns:10},ai:'easy'},{n:22,map:'star',goal:{type:'cells',turns:12,cells:12},ai:'easy'},
-{n:23,map:'crossT',goal:{type:'neutral',turns:10,need:3},neutral:5,ai:'easy'},{n:24,map:'fortress',goal:{type:'score',turns:11},ai:'normal'},
-{n:25,map:'cross',goal:{type:'cells',turns:12,cells:12},ai:'normal'},{n:26,map:'donut',goal:{type:'score',turns:11},ai:'normal'},
-{n:27,map:'stepping',goal:{type:'cells',turns:12,cells:10},ai:'normal'},{n:28,map:'hourglass',goal:{type:'neutral',turns:11,need:2},neutral:5,ai:'easy'},
-{n:29,map:'star',goal:{type:'wipe',turns:14},ai:'easy'},{n:30,map:'full',goal:{type:'cells',turns:12,cells:10},ai:'normal'},
-{n:31,map:'fortress',goal:{type:'score',turns:11},ai:'normal'},{n:32,map:'cross',goal:{type:'wipe',turns:14},ai:'normal'},
-{n:33,map:'stepping',goal:{type:'score',turns:11},ai:'normal'},{n:34,map:'donut',goal:{type:'neutral',turns:12,need:3},neutral:5,ai:'normal'},
-{n:35,map:'hourglass',goal:{type:'cells',turns:10,cells:9},ai:'normal'},{n:36,map:'star',goal:{type:'score',turns:12},ai:'easy'},
-{n:37,map:'fortress',goal:{type:'wipe',turns:14},ai:'normal'},{n:38,map:'crossT',goal:{type:'cells',turns:12,cells:11},ai:'normal'},
-{n:39,map:'mini4',goal:{type:'score',turns:10},ai:'easy'},{n:40,map:'cross',goal:{type:'score',turns:12},ai:'baby',boss:'bolt'},
-{n:41,map:'full',goal:{type:'score',turns:10},ai:'easy',items:['shark']},{n:42,map:'diamond',goal:{type:'score',turns:10},ai:'easy',items:['shark']},
-{n:43,map:'cross',goal:{type:'neutral',turns:10,need:3},neutral:5,ai:'easy',items:['shark']},{n:44,map:'heart',goal:{type:'score',turns:11},ai:'normal',items:['shark']},
-{n:45,map:'star',goal:{type:'cells',turns:11,cells:11},ai:'normal',items:['shark']},{n:46,map:'donut',goal:{type:'wipe',turns:14},ai:'easy',items:['shark']},
-{n:47,map:'stepping',goal:{type:'score',turns:11},ai:'easy',items:['shark']},{n:48,map:'hourglass',goal:{type:'score',turns:11},ai:'normal',items:['shark']},
-{n:49,map:'fortress',goal:{type:'neutral',turns:12,need:2},neutral:5,ai:'normal',items:['shark']},{n:50,map:'mini6',goal:{type:'score',turns:10},ai:'easy',items:['shark']},
-{n:51,map:'cross',goal:{type:'cells',turns:12,cells:14},ai:'normal',items:['shark']},{n:52,map:'diamond',goal:{type:'score',turns:11},ai:'easy',items:['shark']},
-{n:53,map:'full',goal:{type:'score',turns:12},ai:'easy',items:['shark','missile']},{n:54,map:'star',goal:{type:'score',turns:12},ai:'normal',items:['shark','missile']},
-{n:55,map:'donut',goal:{type:'score',turns:12},ai:'easy',items:['shark','missile']},{n:56,map:'crossT',goal:{type:'neutral',turns:12,need:5},neutral:7,ai:'normal',items:['shark','missile']},
-{n:57,map:'hourglass',goal:{type:'score',turns:12},ai:'easy',items:['shark','missile']},{n:58,map:'stepping',goal:{type:'score',turns:12},ai:'normal',items:['shark','missile']},
-{n:59,map:'fortress',goal:{type:'score',turns:13},ai:'easy',items:['shark','missile']},{n:60,map:'hourglass',goal:{type:'score',turns:14},ai:'normal',items:['shark'],boss:'sharkking'},
-{n:61,map:'full',goal:{type:'score',turns:12},ai:'easy',items:['shark','missile'],start:{shark:1}},{n:62,map:'star',goal:{type:'neutral',turns:12,need:4},neutral:7,ai:'normal',items:['shark','missile'],start:{missile:1}},
-{n:63,map:'donut',goal:{type:'score',turns:12},ai:'normal',items:['shark','missile'],start:{shark:1,missile:1}},{n:64,map:'fortress',goal:{type:'cells',turns:12,cells:13},ai:'normal',items:['shark','missile'],start:{shark:1}},
-{n:65,map:'cross',goal:{type:'wipe',turns:14},ai:'normal',items:['shark','missile'],start:{missile:1}},{n:66,map:'diamond',goal:{type:'score',turns:12},ai:'normal',items:['shark','missile'],start:{shark:1,missile:1}},
-{n:67,map:'stepping',goal:{type:'score',turns:13},ai:'normal',items:['shark','missile']},{n:68,map:'hourglass',goal:{type:'neutral',turns:13,need:5},neutral:7,ai:'normal',items:['shark','missile'],start:{missile:1}},
-{n:69,map:'full',goal:{type:'score',turns:14},ai:'normal',items:['shark','missile'],start:{shark:1,missile:1}},{n:70,map:'maze',goal:{type:'score',turns:14},ai:'normal',items:['shark','missile']},
+{n:1,map:'heart',goal:{type:'score',turns:10},ai:'baby'},{n:2,map:'heart',goal:{type:'score',turns:10},ai:'baby'},
+{n:3,map:'mini5',goal:{type:'score',turns:8},ai:'easy'},{n:4,map:'heart',goal:{type:'score',turns:8},ai:'easy'},
+{n:5,map:'diamond',goal:{type:'score',turns:9},ai:'easy'},{n:6,map:'heart',goal:{type:'score',turns:9},ai:'easy'},
+{n:7,map:'mini6',goal:{type:'score',turns:9},ai:'mid'},{n:8,map:'diamond',goal:{type:'score',turns:9},ai:'mid'},
+{n:9,map:'mini5',goal:{type:'score',turns:9},ai:'mid'},{n:10,map:'mini6',goal:{type:'score',turns:10},ai:'mid'},
+{n:11,map:'heart',goal:{type:'score',turns:10},ai:'normal'},{n:12,map:'diamond',goal:{type:'neutral',turns:10,need:3},neutral:5,ai:'normal'},
+{n:13,map:'mini5',goal:{type:'score',turns:9},ai:'normal'},{n:14,map:'mini6',goal:{type:'score',turns:10},ai:'normal'},
+{n:15,map:'heart',goal:{type:'score',turns:10},ai:'normal'},{n:16,map:'star',goal:{type:'score',turns:12},ai:'normal'},
+{n:17,map:'cross',goal:{type:'neutral',turns:11,need:3},neutral:5,ai:'normal'},{n:18,map:'donut',goal:{type:'score',turns:10},ai:'normal'},
+{n:19,map:'stepping',goal:{type:'score',turns:10},ai:'normal'},{n:20,map:'donut',goal:{type:'score',turns:14},ai:'normal',boss:'king'},
+{n:21,map:'hourglass',goal:{type:'score',turns:10},ai:'hard'},{n:22,map:'star',goal:{type:'cells',turns:12,cells:12},ai:'hard'},
+{n:23,map:'crossT',goal:{type:'neutral',turns:10,need:3},neutral:5,ai:'hard'},{n:24,map:'fortress',goal:{type:'score',turns:11},ai:'hard'},
+{n:25,map:'cross',goal:{type:'cells',turns:12,cells:12},ai:'hard'},{n:26,map:'donut',goal:{type:'score',turns:11},ai:'hard'},
+{n:27,map:'stepping',goal:{type:'cells',turns:12,cells:10},ai:'hard'},{n:28,map:'hourglass',goal:{type:'neutral',turns:11,need:2},neutral:5,ai:'hard'},
+{n:29,map:'star',goal:{type:'wipe',turns:14},ai:'hard'},{n:30,map:'full',goal:{type:'cells',turns:12,cells:10},ai:'hard'},
+{n:31,map:'fortress',goal:{type:'score',turns:11},ai:'hard'},{n:32,map:'cross',goal:{type:'wipe',turns:14},ai:'hard'},
+{n:33,map:'stepping',goal:{type:'score',turns:11},ai:'hard'},{n:34,map:'donut',goal:{type:'neutral',turns:12,need:3},neutral:5,ai:'hard'},
+{n:35,map:'hourglass',goal:{type:'cells',turns:10,cells:9},ai:'hard'},{n:36,map:'star',goal:{type:'score',turns:12},ai:'hard'},
+{n:37,map:'fortress',goal:{type:'wipe',turns:14},ai:'hard'},{n:38,map:'crossT',goal:{type:'cells',turns:12,cells:11},ai:'hard'},
+{n:39,map:'mini4',goal:{type:'score',turns:10},ai:'hard'},{n:40,map:'cross',goal:{type:'score',turns:12},ai:'normal',boss:'bolt'},
+{n:41,map:'full',goal:{type:'score',turns:10},ai:'hard',items:['shark']},{n:42,map:'diamond',goal:{type:'score',turns:10},ai:'hard',items:['shark']},
+{n:43,map:'cross',goal:{type:'neutral',turns:10,need:3},neutral:5,ai:'hard',items:['shark']},{n:44,map:'heart',goal:{type:'score',turns:11},ai:'hard',items:['shark']},
+{n:45,map:'star',goal:{type:'cells',turns:11,cells:11},ai:'hard',items:['shark']},{n:46,map:'donut',goal:{type:'wipe',turns:14},ai:'hard',items:['shark']},
+{n:47,map:'stepping',goal:{type:'score',turns:11},ai:'hard',items:['shark']},{n:48,map:'hourglass',goal:{type:'score',turns:11},ai:'hard',items:['shark']},
+{n:49,map:'fortress',goal:{type:'neutral',turns:12,need:2},neutral:5,ai:'hard',items:['shark']},{n:50,map:'mini6',goal:{type:'score',turns:10},ai:'hard',items:['shark']},
+{n:51,map:'cross',goal:{type:'cells',turns:12,cells:14},ai:'hard',items:['shark']},{n:52,map:'diamond',goal:{type:'score',turns:11},ai:'hard',items:['shark']},
+{n:53,map:'full',goal:{type:'score',turns:12},ai:'hard',items:['shark','missile']},{n:54,map:'star',goal:{type:'score',turns:12},ai:'hard',items:['shark','missile']},
+{n:55,map:'donut',goal:{type:'score',turns:12},ai:'hard',items:['shark','missile']},{n:56,map:'crossT',goal:{type:'neutral',turns:12,need:5},neutral:7,ai:'hard',items:['shark','missile']},
+{n:57,map:'hourglass',goal:{type:'score',turns:12},ai:'hard',items:['shark','missile']},{n:58,map:'stepping',goal:{type:'score',turns:12},ai:'hard',items:['shark','missile']},
+{n:59,map:'fortress',goal:{type:'score',turns:13},ai:'hard',items:['shark','missile']},{n:60,map:'hourglass',goal:{type:'score',turns:14},ai:'hard',items:['shark'],boss:'sharkking'},
+{n:61,map:'full',goal:{type:'score',turns:12},ai:'hard',items:['shark','missile'],start:{shark:1}},{n:62,map:'star',goal:{type:'neutral',turns:12,need:4},neutral:7,ai:'hard',items:['shark','missile'],start:{missile:1}},
+{n:63,map:'donut',goal:{type:'score',turns:12},ai:'hard',items:['shark','missile'],start:{shark:1,missile:1}},{n:64,map:'fortress',goal:{type:'cells',turns:12,cells:13},ai:'hard',items:['shark','missile'],start:{shark:1}},
+{n:65,map:'cross',goal:{type:'wipe',turns:14},ai:'hard',items:['shark','missile'],start:{missile:1}},{n:66,map:'diamond',goal:{type:'score',turns:12},ai:'hard',items:['shark','missile'],start:{shark:1,missile:1}},
+{n:67,map:'stepping',goal:{type:'score',turns:13},ai:'hard',items:['shark','missile']},{n:68,map:'hourglass',goal:{type:'neutral',turns:13,need:5},neutral:7,ai:'hard',items:['shark','missile'],start:{missile:1}},
+{n:69,map:'full',goal:{type:'score',turns:14},ai:'hard',items:['shark','missile'],start:{shark:1,missile:1}},{n:70,map:'maze',goal:{type:'score',turns:14},ai:'hard',items:['shark','missile']},
 {n:71,map:'heart',goal:{type:'score',turns:12},ai:'hard',rule:'ortho'},{n:72,map:'diamond',goal:{type:'score',turns:11},ai:'hard',rule:'diag'},
 {n:73,map:'star',goal:{type:'score',turns:11},ai:'hard',rule:'diag'},{n:74,map:'donut',goal:{type:'neutral',turns:12,need:5},neutral:7,ai:'hard',rule:'line'},
 {n:75,map:'star',goal:{type:'score',turns:12},ai:'hard',rule:'ortho'},{n:76,map:'cross',goal:{type:'score',turns:12},ai:'hard',rule:'diag'},
@@ -4293,7 +4283,7 @@ function toggleItem(id){
     var canBreak = legalMissiles(bd, LP).length > 0;
     var canValkBreak = legalValkyries(bd, LP).length > 0;
     var canBombBreak = legalBombs(bd, LP).length > 0;
-    toast(canBreak ? '🦈 ＋칸 없음 · 🚀!' : (canValkBreak ? '🦈 ＋칸 없음 · ⚔️!' : (canBombBreak ? '🦈 ＋칸 없음 · 💣!' : '🦈 ＋칸 없음')));
+    toast(canBreak ? '🦈 놓을 칸 없음 · 🚀!' : (canValkBreak ? '🦈 놓을 칸 없음 · ⚔️!' : (canBombBreak ? '🦈 놓을 칸 없음 · 💣!' : '🦈 놓을 칸 없음')));
     if(canBreak) shakeMissileBtn(); else if(canValkBreak) shakeItemBtn('valkyrie'); else if(canBombBreak) shakeItemBtn('bomb');
     return;
   }
@@ -4476,7 +4466,7 @@ function updateAimLayer(center, mode, selDir){
 function updateLegend(){
   if(!legAEl || !legBEl) return;
   if(activeItem === 'shark'){
-    legAEl.className = 'g'; legAEl.innerHTML = '<i>🦈</i>＋칸 탭';
+    legAEl.className = 'g'; legAEl.innerHTML = '<i>🦈</i>밝은 칸 탭';
     legBEl.className = 'g'; legBEl.innerHTML = previewDir ? '<i>✓</i>다시 탭 = 발사' : '<i>→</i>방향 탭';
   }else if(activeItem === 'missile'){
     legAEl.className = 'm'; legAEl.innerHTML = '<i>🚀</i>내 젤리 스와이프';
@@ -4488,7 +4478,7 @@ function updateLegend(){
     legAEl.className = 'm'; legAEl.innerHTML = '<i>⚔️</i>아무 빈 칸 탭';
     legBEl.className = 'm'; legBEl.innerHTML = valkCell ? '<i>✓</i>다시 탭 = 강림!' : '<i>8칸</i>전염';
   }else{
-    legAEl.className = 'g'; legAEl.innerHTML = '<i>+</i>탭해서 착수';
+    legAEl.className = 'g'; legAEl.innerHTML = '<i>🔵</i>밝은 칸 탭해서 착수';
     if(mode === 'stage' && stageRule && ruleRevealed){
       var rr = RULES[stageRule];
       legBEl.className = 'p'; legBEl.innerHTML = '<i>' + rr.icon + '</i>' + rr.name;
@@ -4724,7 +4714,7 @@ function updateScore(){
 }
 
 function isQuietStatus(txt){
-  return txt === '＋ 탭해서 착수' || txt === '🦈 빈 ＋ 칸 탭' || txt === '🚀 내 젤리에서 스와이프!'
+  return txt === GUIDE_PLACE || txt === GUIDE_SHARK_IDLE || txt === '🚀 내 젤리에서 스와이프!'
     || txt === '🦈 방향 화살표 탭' || txt === '🚀 방향 화살표 탭'
     || txt === '⚔️ 강림할 빈 칸 탭' || txt === '💣 터뜨릴 곳 탭' || txt === '🚀 다른 젤리 탭'
     || txt === '결과 확인';
@@ -4750,8 +4740,8 @@ function attackLine(who, res){
   return who + ' 🚀 ' + d.arrow + ' +' + res.gain + fills + capTxt;
 }
 
-var GUIDE_PLACE = '＋ 탭해서 착수';
-var GUIDE_SHARK_IDLE = '🦈 빈 ＋ 칸 탭';
+var GUIDE_PLACE = '밝게 표시된 칸 탭해서 착수';
+var GUIDE_SHARK_IDLE = '🦈 밝게 표시된 칸 탭';
 var GUIDE_MISSILE_IDLE = '🚀 내 젤리에서 스와이프!';
 var GUIDE_SHARK_PICK = '🦈 방향 화살표 탭';
 var GUIDE_MISSILE_PICK = '🚀 방향 화살표 탭';
@@ -6250,7 +6240,7 @@ function newGame(p2){
   chargeStart(ME);                    /* my 1st turn (turnNo 1) */
   syncModeUI();
   updateThemeUI();
-  setLast('＋ 빈 칸 탭 = 착수');
+  setLast('밝은 칸 탭 = 착수');
   render();
   guideForTurn();
   hintArm(450);
@@ -6314,8 +6304,8 @@ function onCellTap(r,c){
       return;
     }
     sfx.nope();
-    if(v === 0 || v === NEUT) toast('🦈 ＋ 칸 탭');
-    else toast('🦈 ＋칸 → 화살표');
+    if(v === 0 || v === NEUT) toast('🦈 밝게 표시된 칸 탭');
+    else toast('🦈 밝은 칸 → 화살표');
     return;
   }
 
@@ -6389,12 +6379,12 @@ function onCellTap(r,c){
       if(a){ play(a); return; }
     }
     sfx.nope();
-    toast(v === NEUT ? '⭐ 내 젤리 옆에서만 착수!' : '＋ 칸에만 착수!');
+    toast(v === NEUT ? '⭐ 내 젤리 옆에서만 착수!' : '밝게 표시된 칸에만 착수!');
     return;
   }
   sfx.nope();
   if(v === LP && itemCountOf(LP, 'missile') > 0) toast('🚀 내 젤리에서 스와이프!');
-  else toast('＋ 칸 탭!');
+  else toast('밝게 표시된 칸 탭!');
 }
 
 /* tap on a direction arrow chip: the first tap previews that direction only
@@ -6631,9 +6621,9 @@ function commitMove(a, res, who){
 }
 
 /* ─────────────────────────── 🛡️ AI 고립 지원 (발키리 우선) ─────────────────────────── */
-/* AI가 ＋칸이 하나도 없어(완전 포위) 착수·상어·미사일 어느 것도 못 쓸 때, 보드에 빈칸/황금칸이
+/* AI가 착수 칸이 하나도 없어(완전 포위) 착수·상어·미사일 어느 것도 못 쓸 때, 보드에 빈칸/황금칸이
    남아 있고 양쪽 젤리가 살아 있으면 상대(빨강)에게 돌파 아이템을 지급해 그 자리에서 쓰게 한다.
-   대표 구원 아이템은 ⚔️ 발키리 — ＋칸 조건 없이 아무 빈칸/황금칸에나 내려앉아 주위 8칸을 빨강으로
+   대표 구원 아이템은 ⚔️ 발키리 — 착수 칸 조건 없이 아무 빈칸/황금칸에나 내려앉아 주위 8칸을 빨강으로
    바꾸므로 완전 포위를 한 번에 뚫는다. 발키리로 판이 살아나지 않는 예외에서만 💣 폭탄으로 폴백.
    보드 가득·전멸·수 상한은 endReason/stageCheck가 먼저 끝내므로 여기까지 오지 않는다. */
 function aiBestValkyrieCell(b, p){
@@ -6646,12 +6636,12 @@ function aiBestValkyrieCell(b, p){
       var rr = r + DIRS[d][0], cc = c + DIRS[d][1];
       if(inB(rr,cc) && b[rr][cc] === 0) open++;
     }
-    /* 상대(파랑)를 많이 뒤집을수록, 황금을 먹을수록, 내려앉은 자리 주변에 빈칸(다음 ＋칸)이 많을수록 좋다 */
+    /* 상대(파랑)를 많이 뒤집을수록, 황금을 먹을수록, 내려앉은 자리 주변에 빈칸(다음 착수 칸)이 많을수록 좋다 */
     var s = o.flips.length*100 + o.captured.length*45 + open*4 + 6;
     if(s > bestS){ bestS = s; best = {r:r, c:c, flips:o.flips.length, captured:o.captured.length, open:open}; }
   }
   if(!best) return null;
-  /* 실제로 판이 살아나는지: 파랑/황금을 바꾸거나, 새 빨강 젤리 옆에 빈칸(다음 ＋칸)이 생겨야 한다 */
+  /* 실제로 판이 살아나는지: 파랑/황금을 바꾸거나, 새 빨강 젤리 옆에 빈칸(다음 착수 칸)이 생겨야 한다 */
   return (best.flips + best.captured > 0 || best.open > 0) ? best : null;
 }
 function aiBestBombCell(b, p){
@@ -6770,7 +6760,7 @@ function advanceTurnCore(){
       if(mode === 'stage'){ finishStage(); } else { finish(); }
       return;
     }
-    /* 🛡️ 상대 고립: AI 차례인데 ＋칸도 미사일도 없어 한 수도 둘 수 없고, 빈칸이 남은 채
+    /* 🛡️ 상대 고립: AI 차례인데 착수 칸도 미사일도 없어 한 수도 둘 수 없고, 빈칸이 남은 채
        양쪽 젤리가 모두 살아 있으면 → 상대(빨강)에게 돌파 아이템(발키리 우선)을 지급해
        바로 쓰게 한다. 발동은 턴당 1회, 한 판 AI_RESCUE_MAX회까지. */
     if(next === AI){
@@ -6862,7 +6852,7 @@ function showResult(){
              : (why === 'limit' ? MAX_MOVES + '수 종료' : ''));
   var sub = (whyTxt ? whyTxt + ' · ' : '') + moves + '수 · 젤리 ' + count(bd,ME) + ':' + count(bd,AI) + ' · Lv.' + vsLevel;
 
-  var rr = '<div class="rr"><div class="rr-row">＋ 착수 · 🦈 상어 · 🚀 미사일 · 💣 폭탄 · ⚔️ 발키리</div></div>';
+  var rr = '<div class="rr"><div class="rr-row">🔵 착수 · 🦈 상어 · 🚀 미사일 · 💣 폭탄 · ⚔️ 발키리</div></div>';
 
   var btns = '';
   var isWin = scMe > scAi, isLose = scMe < scAi;
@@ -7683,7 +7673,7 @@ function closeSheet(){ overlay.hidden = true; sheet.innerHTML = ''; }
 
 function openRules(){
   var cards = [
-    ['＋', '착수', '＋칸 탭 → 놓기'],
+    ['🔵', '착수', '밝게 표시된 칸 탭 → 놓기'],
     ['8칸', '전염', '주위 상대 8칸'],
     ['🦈', '상어', '3턴 충전 · 2탭 발사'],
     ['🚀', '미사일', '5턴 충전 · 내 젤리서 스와이프'],
@@ -8029,7 +8019,7 @@ function tutUpdateSpot(){
   if(!tut){ tutClearSpot(); return; }
   tutClearSpot();
   var step = tut.step, phase = tut.phase;
-  if(step === 1 && phase === 'tap') tutSpotCell(TUT_S1.r, TUT_S1.c, '빛나는 + 칸을 눌러 봐요!', true);
+  if(step === 1 && phase === 'tap') tutSpotCell(TUT_S1.r, TUT_S1.c, '밝게 표시된 칸을 눌러 봐요!', true);
   else if(step === 2 && phase === 'item') tutSpotItem(TUT_REWARD, '아이템이 찼어요! 눌러 써 봐요');
   else if(step === 2 && phase === 'target') tutSpotBlock(TUT_S2.r, TUT_S2.c, '여기 터뜨려 봐요!');
   else if(step === 3 && phase === 'tap') tutSpotCell(TUT_S3.r, TUT_S3.c, '⭐ 황금 젤리는 눌러서 바로 먹어요!', false);
