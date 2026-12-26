@@ -1,0 +1,24 @@
+/* Shared portal header: same design on all hub navigation pages. */
+.dm-header{background:#fff;border-bottom:1px solid #E5E7EB}
+.dm-header .dm-hdr-in{box-sizing:border-box;max-width:1120px;margin:0 auto;padding:0 20px;min-height:64px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.dm-header .dm-brand{display:inline-flex;align-items:center;gap:8px;font-size:19px;font-weight:800;letter-spacing:-.045em;color:#111827;white-space:nowrap;text-decoration:none}
+.dm-header .dm-brand .mark{font-size:15px;color:#111827;line-height:1;transform:none}
+.dm-header .dm-nav{display:flex;align-items:center;gap:4px;margin-left:auto;flex-wrap:wrap}
+.dm-header .dm-nav a{position:relative;font-size:13.5px;font-weight:600;letter-spacing:0;color:#4B5563;padding:22px 12px;white-space:nowrap;line-height:1.2;text-decoration:none}
+.dm-header .dm-nav a:hover,.dm-header .dm-nav a:focus-visible{color:#111827}
+.dm-header .dm-nav a[aria-current="page"]{color:#111827;font-weight:700}
+.dm-header .dm-nav a[aria-current="page"]::after{content:"";position:absolute;left:12px;right:12px;bottom:15px;height:2px;background:#111827}
+.dm-header .dm-nav a.dm-lang{color:#4B5563;font-size:12.5px;letter-spacing:.06em;margin-left:8px;padding-left:16px;border-left:1px solid #E5E7EB}
+.dm-header a:focus-visible{outline:2px solid #1D4ED8;outline-offset:2px}
+@media(max-width:760px){
+ .dm-header .dm-hdr-in{padding:12px 16px 0;min-height:0;gap:0;flex-direction:column;align-items:stretch}
+ .dm-header .dm-brand{font-size:18px;padding-bottom:2px;align-self:flex-start}
+ .dm-header .dm-nav{margin-left:0;width:100%;justify-content:space-between;gap:0;padding:2px 0 0}
+ .dm-header .dm-nav a{box-sizing:border-box;display:flex;align-items:center;min-height:44px;padding:10px 6px 11px;font-size:12.5px}
+ .dm-header .dm-nav a[aria-current="page"]::after{left:6px;right:6px;bottom:4px}
+ .dm-header .dm-nav a.dm-lang{margin-left:0;padding-left:8px;border-left:0;font-size:12px}
+}
+@media(max-width:360px){
+ .dm-header .dm-hdr-in{padding-left:10px;padding-right:10px}
+ .dm-header .dm-nav a{padding-left:4px;padding-right:4px;font-size:12px}
+}

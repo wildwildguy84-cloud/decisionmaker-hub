@@ -28,21 +28,22 @@
 <link rel="sitemap" type="application/xml" href="https://decisionmaker.kr/sitemap.xml">
 <link rel="alternate" type="application/rss+xml" title="엉뚱한 개발자의 작업일지 RSS" href="https://decisionmaker.kr/rss.xml">
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/dm-header.css?v=20261227">
 </head>
 <body>
-<header class="site-header">
-  <a class="brand" href="https://decisionmaker.kr/"><span class="mark" aria-hidden="true">&#10022;</span>DecisionMaker</a>
-</header>
-
-<nav class="gnb" aria-label="주요 메뉴">
-  <div class="gnb-in">
-    <a href="https://decisionmaker.kr/">Home</a>
-    <a href="https://decisionmaker.kr/apps.html">Apps &amp; Games</a>
-    <a href="https://decisionmaker.kr/log.html" aria-current="page">Devlog</a>
-    <a href="https://decisionmaker.kr/about.html">About</a>
-    <a href="https://decisionmaker.kr/faq.html">FAQ</a>
+<header class="dm-header">
+  <div class="dm-hdr-in">
+    <a class="dm-brand" href="/"><span class="mark" aria-hidden="true">&#10022;</span>DecisionMaker</a>
+    <nav class="dm-nav" aria-label="주요 메뉴">
+      <a href="/">Home</a>
+      <a href="/apps.html">Apps &amp; Games</a>
+      <a href="/log.html" aria-current="page">Devlog</a>
+      <a href="/about.html">About</a>
+      <a href="/faq.html">FAQ</a>
+      <a class="dm-lang" href="/en/" hreflang="en" lang="en">EN</a>
+    </nav>
   </div>
-</nav>
+</header>
 
 <main class="wrap">
 
@@ -76,6 +77,7 @@
   </div>
 </footer>
 
+<script src="/devlog-feed.js?v=20261227"></script>
 <script>
 (function(){
 "use strict";
@@ -208,50 +210,8 @@ function renderMD(src){
 var FIXED_CATS = ["About Me", "이커머스 스킬", "생각", "개발일지"];
 /* 정적 HTML(/log/<slug>.html)이 이미 있는 글 — 카드에서 바로 그 파일을 연다.
    정적 파일이 없으면 예전처럼 log.html?post=<slug> 로 연다(admin에서 바로 발행한 새 글). */
-var STATIC_SLUGS = [
-  "why-i-became-indie-dev",
-  "ecommerce-order-to-settlement-terms",
-  "career-compass-vol1-netlify",
-  "ecommerce-settlement-and-fees",
-  "ecommerce-detail-page-5-steps",
-  "ai-team-settok-division-of-labor",
-  "jjanwang-2nd-first-income",
-  "past-life-vol2-tarot-49",
-  "ecommerce-return-cs-claim-defense",
-  "career-compass-vol2-domain-dns-search",
-  "k-life-minhwa-reddit",
-  "past-life-v21-user-feedback",
-  "fortune-2560-paths-v11",
-  "past-life-vol1-birth",
-  "monetization-prologue-ai-cost",
-  "game-platforms-compare-5",
-  "ideal-type-vol1-assets-121",
-  "jelly-battle-one-day-build",
-  "hero-vs-villain-40-originals",
-  "jelly-battle-3d-gummy-cube",
-  "jelly-battle-v06-valkyrie-pvp",
-  "jelly-battle-4themes-sandpit-valkyrie",
-  "career-32-types-4096-combinations",
-  "ideal-type-schedule-to-conversation",
-  "jelly-battle-toss-miniapp-preparation",
-  "layout-framework-five-templates",
-  "whatever-dinner-64-hd-vote",
-  "jelly-battle-7-updates",
-  "whatever-dinner-qa-1737",
-  "saju-140-compat-oracle-45"
-];
-/* DB(posts)에 아직 없는 정적 글 — 목록에 함께 노출한다. DB에 같은 slug가 생기면 DB 쪽을 쓴다. */
-var STATIC_POSTS = [
-  { slug: "career-32-types-4096-combinations", title: "직업 테스트를 32종으로 늘린 날 — 4,096가지 답변을 전부 계산해 보기", summary: "결과가 겹치면 공유할 이유가 사라진다. 직업을 32종으로 늘리고 문항은 12개로 줄인 뒤, 모든 답변 조합 4,096가지를 계산해 32종 전부에 실제로 닿는지 검증한 기록.", category: "개발일지", cover_url: "/career-cover-v2.webp", created_at: "2026-12-24T10:43:00+09:00" },
-  { slug: "ideal-type-schedule-to-conversation", title: "이상형 게임, 스케줄을 버리고 대화를 택한 이유", summary: "선택해도 숫자만 오르는 스케줄 방식을 버리고, 대화하다 사건이 일어나는 구조로 갈아엎은 이유. 돈과 라이벌까지 현실 썸처럼 만든 기록.", category: "개발일지", cover_url: "/idealtype-cover-v3.webp", created_at: "2026-12-24T10:42:00+09:00" },
-  { slug: "jelly-battle-toss-miniapp-preparation", title: "젤리대전, 토스 미니앱 출시를 준비하며 배운 것들", summary: "게임을 만드는 것과 플랫폼에 출시하는 것은 다른 일이었다. 등급분류부터 광고 조건, 번들 업로드까지 토스 미니앱 출시를 준비하며 배운 것들.", category: "개발일지", cover_url: "/jelly-cover-v3.webp", created_at: "2026-12-24T10:41:00+09:00" },
-  { slug: "layout-framework-five-templates", title: "화면이 계속 깨져서 레이아웃 프레임워크를 만든 날", summary: "이미지를 키우면 대사가 잘리고 버튼 아래 빈 공간이 남았다. 장면마다 고치는 대신 레이아웃 다섯 가지 템플릿으로 고정하고, 숫자로 검증하게 된 기록.", category: "개발일지", cover_url: "/idealtype-cover-v3.webp", created_at: "2026-12-24T10:40:00+09:00" }
-];
-function postHref(slug){
-  var s = String(slug || "");
-  if(STATIC_SLUGS.indexOf(s) >= 0) return "/log/" + encodeURIComponent(s) + ".html";
-  return "./log.html?post=" + encodeURIComponent(s);
-}
+/* 정적 글 목록과 공개 게시물 병합은 /devlog-feed.js 에서 공통 관리합니다. */
+function postHref(slug){ return window.DMDevlog.postHref(slug); }
 function catOf(p){ return String((p && p.category) || "").trim(); }
 /* 발행 글(posts)에 실제로 1건 이상 있는 카테고리만 돌려준다 — 빈 카테고리 탭은 만들지 않음 */
 function categories(){
@@ -390,13 +350,9 @@ function boot(){
     return;
   }
   $("feed").innerHTML = '<div class="state"><div class="spin"></div><p>작업일지를 불러오는 중…</p></div>';
-  api("posts?select=" + encodeURIComponent(LIST_FIELDS) + "&published=eq.true&order=created_at.desc&limit=100")
+  Promise.resolve().then(function(){return window.DMDevlog.load();})
     .then(function(rows){
-      state.posts = Array.isArray(rows) ? rows : [];
-      STATIC_POSTS.forEach(function(sp){
-        if(!state.posts.some(function(p){ return p.slug === sp.slug; })) state.posts.push(sp);
-      });
-      state.posts.sort(function(a,b){ return String(b.created_at||"").localeCompare(String(a.created_at||"")); });
+      state.posts = rows;
       renderFilters();
       renderList();
     })
