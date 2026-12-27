@@ -1227,7 +1227,7 @@ html body .screen{min-height:calc(100dvh - 28px - env(safe-area-inset-top,0px))}
       el.popKicker.textContent = roundWord + " · 퍼펙트";
       el.popNum.textContent = "100";
       el.popTitle.textContent = "100점 퍼펙트! 🎯";
-      el.popSub.textContent = "정확히 100을 맞췄어요";
+      el.popSub.textContent = "정확히 100을 맞췄어요" + (isLast ? " · 내일 다시 도전!" : "");
       el.popPill.textContent = "+100점";
       el.popNext.textContent = isLast ? "오늘 결과 보기 →" : "다음 라운드 →";
       spawnConfetti();
@@ -1236,14 +1236,14 @@ html body .screen{min-height:calc(100dvh - 28px - env(safe-area-inset-top,0px))}
       el.popKicker.textContent = roundWord + " · 버스트";
       el.popNum.textContent = String(r.sum);
       el.popTitle.textContent = r.sum + " 버스트! 💥";
-      el.popSub.textContent = "100을 넘었어요 · 이번 라운드는 0점";
-      el.popPill.textContent = "0점";
+      el.popSub.textContent = (r.sum - 100) + "점 초과 · 이번 라운드는 0점" + (isLast ? " · 내일 다시 도전!" : "");
+      el.popPill.textContent = "0점 · " + (r.sum - 100) + "점 초과";
       el.popNext.textContent = isLast ? "오늘 결과 보기 →" : "다음 라운드 →";
     } else {
       el.popKicker.textContent = roundWord + " · " + r.sum + "점";
       el.popNum.textContent = String(r.sum);
       el.popTitle.textContent = r.sum + "점! " + (100 - r.sum) + "점 아쉬워";
-      el.popSub.textContent = "딱 100이었는데… 다음 라운드에서 만회하자";
+      el.popSub.textContent = (100 - r.sum) + "점 아쉬워요" + (isLast ? " · 내일 다시 도전!" : " · 다음 라운드에서 만회하자");
       el.popPill.textContent = "+" + r.sum + "점";
       el.popNext.textContent = isLast ? "오늘 결과 보기 →" : (S.mode === "daily" ? "다음 라운드 →" : "다음 문제 →");
     }
@@ -1269,13 +1269,14 @@ html body .screen{min-height:calc(100dvh - 28px - env(safe-area-inset-top,0px))}
   /* ── 최종 결과 ──────────────────────────────────────────── */
   function finishDaily() {
     var scores = S.rounds.map(function (r) { return r.score; });
+    var sums = S.rounds.map(function (r) { return r.sum; });
     var total = scores.reduce(function (a, b) { return a + b; }, 0);
     var tr = tierOf(total);
-    S.result = { scores: scores, total: total, title: tr.title, emoji: tr.emoji, ids: DAILY_IDS.slice() };
+    S.result = { scores: scores, sums: sums, total: total, title: tr.title, emoji: tr.emoji, ids: DAILY_IDS.slice() };
     var best = storageGet(K_BEST);
     if (!best || total > best.total) storageSet(K_BEST, { total: total, title: tr.title, date: LABELS.chip });
     var prev = storageGet(K_DAILY + DATE_KEY);
-    if (!prev || total > prev.total) storageSet(K_DAILY + DATE_KEY, { total: total, scores: scores });
+    if (!prev || total > prev.total) storageSet(K_DAILY + DATE_KEY, { total: total, scores: scores, sums: sums });
     S.streak = updateStreak(DATE_KEY);
     renderResult();
     setScreen("result");
@@ -1332,7 +1333,8 @@ html body .screen{min-height:calc(100dvh - 28px - env(safe-area-inset-top,0px))}
       var t = TOPIC[ids[i]];
       var cls = sc === 100 ? " is-perfect" : (sc === 0 ? " is-burst" : "");
       var w = sc === 0 ? 4 : Math.max(6, Math.min(100, sc));
-      var tag = sc === 100 ? ' <em aria-label="퍼펙트">🎯</em>' : (sc === 0 ? ' <em aria-label="버스트">💥</em>' : "");
+      var over = (sc === 0 && res.sums && res.sums[i] > 100) ? ' <em aria-label="버스트">💥 +' + (res.sums[i] - 100) + ' 초과</em>' : null;
+      var tag = sc === 100 ? ' <em aria-label="퍼펙트">🎯</em>' : (sc === 0 ? (over || ' <em aria-label="버스트">💥</em>') : "");
       return '<li class="round-row' + cls + '">' +
         '<span class="rr-emoji" aria-hidden="true">' + t.emoji + '</span>' +
         '<div class="rr-mid">' +
