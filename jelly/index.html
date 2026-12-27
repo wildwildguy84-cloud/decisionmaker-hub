@@ -47,6 +47,7 @@
 <link rel="preload" as="image" type="image/webp" href="assets/ui/gauge-fill.webp?v=20261225-v101">
 <!-- v1.2 (2026-12-27): Jua 폰트 + 캔디 월드 스킨(기본 피치) 조기 적용 -->
 <!-- v1.2.5 (2026-12-27): 3D 젤리 모양(말) 스킨 5종 추가 — 기본 + 곰돌이 구미 · 고양이 젤리 · 마카롱 푸딩 · 별빛 젤리 -->
+<!-- v1.2.7 (2026-12-27): 최상단 28px 공통 상단바(시안 B) — ‹ DecisionMaker · 다른 게임 › · 5스킨 톤 자동(기본 웜 라이트 · 스타라이트 다크) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
@@ -2713,9 +2714,43 @@ html[data-skin="night"] #app .pvpturn .pt-strikes.warn i.on{background:#FFFFFF}
 html[data-skin="night"] #app .pvpturn .pt-strikes.warn b{color:#FFFFFF}
 html[data-skin="night"] #app .pvpturn .pt-note{color:#FFE9C8}
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   v1.2.7 (2026-12-27) — 최상단 28px 공통 상단바 (시안 B)
+   · 모든 화면 위 고정: 좌 ‹ DecisionMaker → https://decisionmaker.kr/ · 우 다른 게임 › → https://decisionmaker.kr/apps.html
+   · 높이 28px + env(safe-area-inset-top) · z-index 9999 · 기본 웜 라이트 · data-skin="night"(스타라이트)면 다크 자동
+   · 풀스크린(#app · 타이틀 · 배너) 내용을 28px 아래로 밀어 겹침 0 · 하단 잘림 0
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root{--dm-hb-h:28px;--dm-hb-safe:env(safe-area-inset-top,0px)}
+.dm-hubbar{position:fixed;top:0;left:0;right:0;z-index:9999;
+  height:calc(var(--dm-hb-h) + var(--dm-hb-safe));padding:var(--dm-hb-safe) 18px 0;
+  display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;
+  background:#fbfaf7;color:#20222a;box-shadow:inset 0 -1px 0 rgba(18,20,30,.11);
+  font-size:11.5px;font-weight:800;line-height:1;letter-spacing:.01em;
+  -webkit-tap-highlight-color:transparent}
+.dm-hubbar a{display:inline-flex;align-items:center;gap:3px;height:var(--dm-hb-h);min-height:var(--dm-hb-h);
+  color:inherit;text-decoration:none;white-space:nowrap;letter-spacing:inherit}
+.dm-hubbar a:active{opacity:.62}
+.dm-hubbar .dm-hb-r{color:#585c68}
+.dm-hubbar .dm-hb-chev{font-size:13px;line-height:1;opacity:.75;font-weight:700}
+.dm-hubbar a:focus-visible{outline:2px solid #FF8A2B;outline-offset:-2px;border-radius:4px}
+html[data-skin="night"] .dm-hubbar{background:#12141b;color:rgba(255,255,255,.95);box-shadow:inset 0 -1px 0 rgba(255,255,255,.10)}
+html[data-skin="night"] .dm-hubbar .dm-hb-r{color:rgba(255,255,255,.72)}
+/* 내용 28px 아래로 — 풀스크린 고정 레이아웃 보정 */
+#app{padding-top:calc(var(--dm-hb-h) + var(--dm-hb-safe) + 6px)}
+.banner{top:calc(var(--dm-hb-h) + var(--dm-hb-safe) + 78px)}
+.reward-banner{top:calc(var(--dm-hb-h) + var(--dm-hb-safe) + 6px)}
+.lobby{padding-top:calc(var(--dm-hb-h) + var(--dm-hb-safe) + 12px)}
+.overlay{padding:calc(var(--dm-hb-h) + var(--dm-hb-safe) + 16px) 20px 20px}
+.lobby-hero{height:clamp(150px,calc(34vh - 28px),268px)}
+@media (max-height:700px){.lobby-hero{height:150px}}
+
 </style>
 </head>
 <body>
+<nav class="dm-hubbar" id="dmHubbar" aria-label="DecisionMaker 공통 상단바">
+  <a class="dm-hb-l" href="https://decisionmaker.kr/"><span class="dm-hb-chev" aria-hidden="true">‹</span>DecisionMaker</a>
+  <a class="dm-hb-r" href="https://decisionmaker.kr/apps.html">다른 게임<span class="dm-hb-chev" aria-hidden="true">›</span></a>
+</nav>
 <div id="app">
   <header>
     <button type="button" class="menu-btn" id="btnHome" aria-label="메뉴"><span class="mb-arr" aria-hidden="true">&lt;</span> 메뉴</button>
