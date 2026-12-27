@@ -1,5 +1,5 @@
 /* ────────────────────────────────────────────────────────────────────────
-   신비 오라클 45 — 화면·카드 선택·3D 공개·해석·공유 (v=20261226-3)
+   신비 오라클 45 — 화면·카드 선택·3D 공개·해석·공유 (v=20261227-1)
    100% 브라우저 안에서만 동작합니다. 입력 칸도, 회원 정보도 없습니다.
    브라우저 저장(localStorage): 연속 출석 · 오늘 뽑은 카드(번호) · 심층 해석 횟수/로컬 캐시/익명 id.
    서버로 보내는 것: ✦ 심층 3장 조합 해석을 열 때 카드 번호 3개 + 기간 + 주제 (+ 익명 랜덤 X-Client-Id) 뿐.
@@ -1316,6 +1316,31 @@
     });
   }
 
+  /* 서버가 끝내 응답하지 않을 때의 로컬 폴백 — 카드 데이터만으로 조합 해석을 만들어
+     오류 화면 없이 열린다. 횟수 차감·캐시 저장 없음(다음엔 다시 AI 해석을 시도). */
+  function deepLocalFallback(r) {
+    var c1 = r.cards[0], c2 = r.cards[1], c3 = r.cards[2];
+    function per(c) { return (c.period && (c.period[r.period] || c.period.today)) || ""; }
+    function top(c) { return (c.topic && (c.topic[r.topic] || c.topic.all)) || ""; }
+    return {
+      headline: c2.essence || c2.name,
+      synergy: "**흐름 — " + c1.name + "** " + per(c1) +
+        " **현재 — " + c2.name + "** " + per(c2) +
+        " **조언 — " + c3.name + "** " + per(c3) +
+        " 세 장을 이으면, " + (c1.essence || c1.name) + "에서 출발해 " +
+        (c2.essence || c2.name) + "을 지나 " + (c3.essence || c3.name) + "으로 닿는 흐름이에요.",
+      action: top(c3),
+      pitfall: top(c2),
+      tags: ["#" + c2.name.replace(/\s+/g, ""), "#" + c3.name.replace(/\s+/g, "")]
+    };
+  }
+  function deepShowFallback(r, comboAtStart, meta, reason) {
+    if (deep.combo !== comboAtStart) return;
+    deep.busy = false;
+    deepShowOpen(deepLocalFallback(r), false);
+    track("deep_open_ok", null, { period: meta.period, topic: meta.topic, cached: false, fallback: reason });
+  }
+
   function deepOpen(rewardToken) {
     if (deep.busy || !state.res) return;
     var r = state.res;
@@ -1348,19 +1373,40 @@
     var payload = { period: r.period, topic: r.topic, cards: r.cards.map(function (c) { return c.id; }) };
     var headers = { "Content-Type": "application/json", "X-Client-Id": deepClientId() };
     if (isReward) { payload.rewardToken = rewardToken; headers["X-Reward-Token"] = rewardToken; }
-    var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 27000) : null;
-
-    fetch(url, {
-      method: "POST", headers: headers, body: JSON.stringify(payload),
-      mode: "cors", credentials: "omit", cache: "no-store",
-      signal: ctrl ? ctrl.signal : undefined
-    })
-      .then(function (res) {
-        return res.json().catch(function () { return null; }).then(function (data) { return { status: res.status, data: data }; });
-      })
-      .then(function (out) {
+    /* 자동 재시도: 시도당 12초 제한, 최대 3회(간격 0.8초·1.6초).
+       네트워크 끊김·타임아웃·서버 5xx만 재시도하고, 한도(429) 등은 바로 처리한다. */
+    function deepFetchOnce() {
+      var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 12000) : null;
+      return fetch(url, {
+        method: "POST", headers: headers, body: JSON.stringify(payload),
+        mode: "cors", credentials: "omit", cache: "no-store",
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (res) {
         if (timer) clearTimeout(timer);
+        return res.json().catch(function () { return null; }).then(function (data) { return { status: res.status, data: data }; });
+      }, function (err) { if (timer) clearTimeout(timer); throw err; });
+    }
+    function deepFetchRetry(attempt) {
+      return deepFetchOnce().then(function (out) {
+        var code = out.data && out.data.error;
+        var retryable = out.status >= 500 || code === "upstream_timeout";
+        if (retryable && attempt < 3) {
+          return new Promise(function (res) { setTimeout(res, attempt * 800); })
+            .then(function () { return deepFetchRetry(attempt + 1); });
+        }
+        return out;
+      }, function (err) {
+        if (attempt < 3) {
+          return new Promise(function (res) { setTimeout(res, attempt * 800); })
+            .then(function () { return deepFetchRetry(attempt + 1); });
+        }
+        throw err;
+      });
+    }
+
+    deepFetchRetry(1)
+      .then(function (out) {
         var data = out.data;
         if (out.status === 200 && data && data.ok && data.result) {
           if (typeof data.remaining === "number") deepSaveUsed((data.limit || DEEP_DAILY_LIMIT) - data.remaining);
@@ -1378,16 +1424,17 @@
         var code = (data && data.error) || ("http_" + out.status);
         if (out.status === 429) deepSaveUsed(DEEP_DAILY_LIMIT);
         else if (data && typeof data.remaining === "number") deepSaveUsed((data.limit || DEEP_DAILY_LIMIT) - data.remaining);
-        var msg = DEEP_ERRORS[code] || (data && data.message) || DEEP_FAIL_DEFAULT;
-        deepFail(msg, out.status !== 429);
+        if (out.status !== 429) { /* 서버 실패는 오류 화면 대신 로컬 폴백으로 연다 */
+          deepShowFallback(r, comboAtStart, meta, code);
+          return;
+        }
+        deepFail(DEEP_ERRORS[code] || DEEP_ERRORS.daily_limit, false);
         track("deep_open_fail", null, { period: meta.period, topic: meta.topic, reason: code });
       })
       .catch(function (err) {
-        if (timer) clearTimeout(timer);
         if (deep.combo !== comboAtStart) return;
         var reason = (err && err.name === "AbortError") ? "timeout" : "network";
-        deepFail(reason === "timeout" ? DEEP_ERRORS.upstream_timeout : DEEP_FAIL_NETWORK, true);
-        track("deep_open_fail", null, { period: meta.period, topic: meta.topic, reason: reason });
+        deepShowFallback(r, comboAtStart, meta, reason);
       });
   }
 
