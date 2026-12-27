@@ -270,10 +270,10 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .cell.sp-missile .barrow{color:#E0561C}
 .cell.sp-missile .barrow.ai{color:#E02355}
 /* missile item ON: my jellies that can fire (pick one) */
-.cell.shootable{animation:pickPulse 1.5s ease-in-out infinite}
+.cell.shootable{box-shadow:inset 0 0 0 2.5px rgba(255,138,43,.86),0 0 13px -2px rgba(255,138,43,.86);animation:pickPulse 1.5s ease-in-out infinite}
 @keyframes pickPulse{
-  0%,100%{box-shadow:inset 0 0 0 2px rgba(255,138,43,.45),0 0 8px -3px rgba(255,138,43,.6)}
-  50%{box-shadow:inset 0 0 0 3px rgba(255,138,43,.95),0 0 14px -2px rgba(255,138,43,.9)}
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.022,.982)}
 }
 /* missile item ON: the chosen my jelly */
 .cell.shot-center{box-shadow:inset 0 0 0 2.5px #E0561C,inset 0 0 0 5px rgba(255,255,255,.85),0 0 14px -2px rgba(224,86,28,.85)}
@@ -299,8 +299,7 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .dirchip .cnt.zero{color:#9A86AA}
 /* direction chip picked once: that direction is previewed; tap the same chip again to fire */
 .dirchip.sel{background:linear-gradient(180deg,#63F7D8,#0CC0A0);color:#043B33;
-  box-shadow:0 0 0 2.5px #FFFFFF,0 0 0 4.5px #0C9C82,0 6px 14px -4px rgba(12,156,130,.85);
-  animation:chipSelPulse .8s ease-in-out infinite}
+  box-shadow:0 0 0 2.5px #FFFFFF,0 0 0 4.5px #0C9C82,0 6px 14px -4px rgba(12,156,130,.85)}
 .dirchip.missile.sel{background:linear-gradient(180deg,#FFD29C,#FF8A2B);color:#481600;
   box-shadow:0 0 0 2.5px #FFFFFF,0 0 0 4.5px #E0561C,0 6px 14px -4px rgba(224,86,28,.85)}
 .dirchip.sel .arr{color:inherit}
@@ -343,10 +342,10 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 @keyframes aimBombPulse{0%,100%{opacity:.55}50%{opacity:1}}
 .jelly.willflip.aimbomb::after{border-color:#FF7A2C;box-shadow:0 0 10px rgba(255,122,44,.95),inset 0 0 8px rgba(255,122,44,.6)}
 /* ── valkyrie item: every playable empty / gold cell glows with gold-sky wing light ── */
-.cell.vktarget{animation:vkTargetPulse 1.8s ease-in-out infinite;z-index:1}
+.cell.vktarget{box-shadow:inset 0 0 0 2px rgba(255,180,30,.90),0 0 12px -1px rgba(124,200,255,.76),0 0 10px -2px rgba(255,180,40,.80);animation:vkTargetPulse 1.8s ease-in-out infinite;z-index:1}
 @keyframes vkTargetPulse{
-  0%,100%{box-shadow:inset 0 0 0 1.5px rgba(255,196,60,.68),0 0 8px -2px rgba(124,200,255,.55)}
-  50%{box-shadow:inset 0 0 0 2.5px rgba(255,170,0,.98),0 0 13px 0 rgba(124,200,255,.85),0 0 10px -2px rgba(255,190,60,.85)}
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.018,.985)}
 }
 .cell.vktarget::after{content:"✦";position:absolute;inset:8%;display:grid;place-items:center;line-height:1;border-radius:50%;pointer-events:none;
   font-family:Jua,Pretendard,sans-serif;font-size:calc(var(--cs)*.34);color:#FFF9D6;text-shadow:0 0 6px #FFC83D,0 0 10px rgba(124,200,255,.95);
@@ -423,7 +422,7 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 
 .jelly{
   position:absolute;inset:4%;display:block;pointer-events:none;
-  transform-origin:50% 84%;will-change:transform;
+  transform-origin:50% 84%;
 }
 .jelly::before{
   content:"";position:absolute;left:16%;right:16%;bottom:1%;height:12%;border-radius:50%;z-index:0;
@@ -516,7 +515,7 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0))}
 .goldcube .gc-spark{inset:auto;width:22%;height:22%;background:#FFFFFF;
   clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
-  filter:drop-shadow(0 0 3px #FFF3A0);animation:gcSpark 1.4s ease-in-out infinite}
+  animation:gcSpark 1.4s ease-in-out infinite}
 .goldcube .gc-spark.s1{right:-8%;top:-6%}
 .goldcube .gc-spark.s2{left:-6%;bottom:2%;width:15%;height:15%;animation-delay:.7s}
 @keyframes gcSpark{0%,100%{opacity:.35;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(20deg)}}
@@ -664,12 +663,10 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   background:radial-gradient(circle at 50% 32%,#FFF8CC,#FFD34E 62%,#FFA51F 100%);
   box-shadow:0 0 0 2px #FFF,0 2px 4px rgba(140,80,0,.35),inset 0 1px 0 rgba(255,255,255,.85);
   animation:fgGiftPulse 1.7s ease-in-out infinite}
-@keyframes fgGiftPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 2px #FFF,0 2px 4px rgba(140,80,0,.35),0 0 0 0 rgba(255,186,40,0),inset 0 1px 0 rgba(255,255,255,.85)}
-  50%{transform:scale(1.12) rotate(-5deg);box-shadow:0 0 0 2px #FFF,0 2px 4px rgba(140,80,0,.35),0 0 0 5px rgba(255,186,40,.22),inset 0 1px 0 rgba(255,255,255,.85)}}
+@keyframes fgGiftPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12) rotate(-5deg)}}
 .flipgauge.near{box-shadow:0 2px 0 #E0B04A,inset 0 1px 0 #FFF,0 0 0 2px #FFB020,0 0 18px -2px rgba(255,166,30,.85)}
 .flipgauge.near .fg-gift{animation:fgGiftNear .5s ease-in-out infinite;background:radial-gradient(circle at 50% 32%,#FFFDE4,#FFE168 55%,#FF8A1F 100%)}
-@keyframes fgGiftNear{0%,100%{transform:scale(1.05) rotate(-10deg);box-shadow:0 0 0 2px #FFF,0 0 0 1px rgba(255,150,20,.8),0 0 10px rgba(255,166,30,.75),inset 0 1px 0 rgba(255,255,255,.85)}
-  50%{transform:scale(1.34) rotate(9deg);box-shadow:0 0 0 2px #FFF,0 0 0 7px rgba(255,150,20,0),0 0 22px 3px rgba(255,166,30,.98),inset 0 1px 0 rgba(255,255,255,.85)}}
+@keyframes fgGiftNear{0%,100%{transform:scale(1.05) rotate(-10deg)}50%{transform:scale(1.34) rotate(9deg)}}
 .flipgauge.near .fg-bar{box-shadow:inset 0 1.5px 3px rgba(96,70,24,.34),inset 0 0 0 1px #FFB020,0 0 10px rgba(255,176,32,.55)}
 .flipgauge.near .fg-num{color:#C23A10}
 .flipgauge .fg-num{flex:0 0 auto;min-width:30px;text-align:right;font-family:Barlow Condensed,Pretendard,sans-serif;font-size:16px;font-weight:800;line-height:1;color:#7A5A12;font-variant-numeric:tabular-nums}
@@ -834,7 +831,6 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   box-shadow:0 3px 0 #E4C57E,0 0 0 2px #FFC02E,0 0 16px -2px rgba(255,186,40,.9),0 8px 14px -10px rgba(74,27,94,.5),inset 0 1px 0 #FFF;
 }
 .item.usable[data-item="valkyrie"] .isub small{color:#8A5600}
-.item.usable .icnt{animation:cntGlow 1.6s ease-in-out infinite}
 @keyframes cntGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
 /* charged but not usable right now (shark with no + cell): visibly greyed out */
 .item.stalled{filter:saturate(.35);opacity:.66}
@@ -844,7 +840,6 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .item.blocked[data-item="missile"]{
   z-index:2;background:linear-gradient(180deg,#FFF6EA,#FFDDB8);
   box-shadow:0 3px 0 #D07A35,0 0 0 3px #FF8A2B,0 0 12px 0 rgba(255,120,30,.6),inset 0 1px 0 #FFF;
-  animation:blockedPulse .8s ease-in-out infinite;
 }
 .item.blocked[data-item="missile"]::after{
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
@@ -863,7 +858,6 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .item.blocked[data-item="bomb"]{
   z-index:2;background:linear-gradient(180deg,#FFF0E8,#FFD4C0);
   box-shadow:0 3px 0 #C4502A,0 0 0 3px #FF7A3C,0 0 12px 0 rgba(255,90,40,.6),inset 0 1px 0 #FFF;
-  animation:blockedPulseB .8s ease-in-out infinite;
 }
 .item.blocked[data-item="bomb"]::after{
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
@@ -881,7 +875,6 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .item.blocked[data-item="valkyrie"]{
   z-index:2;background:linear-gradient(180deg,#FFFBE6,#FFE59A);
   box-shadow:0 3px 0 #C8901A,0 0 0 3px #FFC02E,0 0 12px 0 rgba(255,180,30,.65),inset 0 1px 0 #FFF;
-  animation:blockedPulseV .8s ease-in-out infinite;
 }
 .item.blocked[data-item="valkyrie"]::after{
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
@@ -964,7 +957,7 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 
 /* ── sheet ──────────────────────────────── */
 .overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
-  padding:20px;background:rgba(52,16,72,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  padding:20px;background:rgba(44,16,62,.72)}
 .overlay[hidden]{display:none}
 .sheet{width:100%;max-width:340px;padding:19px 18px 15px;border-radius:26px;
   max-height:100%;overflow-y:auto;overscroll-behavior:contain;
@@ -1034,8 +1027,7 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 /* ── v5: boss card ───────────────────── */
 .bosscard{flex:0 0 auto;display:flex;align-items:center;gap:7px;min-width:0;padding:4px 9px;border-radius:12px;
   background:linear-gradient(100deg,#3B1259 0%,#6D22C0 55%,#B4460A 100%);
-  box-shadow:0 3px 0 #2A0B42,0 8px 16px -8px rgba(60,10,100,.7),inset 0 1px 0 rgba(255,255,255,.28);
-  animation:bossGlow 2.2s ease-in-out infinite}
+  box-shadow:0 3px 0 #2A0B42,0 8px 16px -8px rgba(60,10,100,.7),inset 0 1px 0 rgba(255,255,255,.28)}
 @keyframes bossGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
 .bosscard .bemoji{flex:0 0 auto;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:21px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
 .bosscard .bemojiImg{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
@@ -1223,7 +1215,7 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .item .tut-finger{font-size:24px;bottom:calc(100% + 1px)}
 
 .tut-complete{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:22px;
-  background:rgba(36,14,60,.52);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:titleFade .25s ease both}
+  background:rgba(30,14,52,.70);animation:titleFade .25s ease both}
 .tut-complete[hidden]{display:none!important}
 .tc-card{position:relative;width:100%;max-width:324px;padding:24px 20px 20px;border-radius:28px;text-align:center;
   background:linear-gradient(180deg,#FFFFFF,#FFF6E4);
@@ -1399,8 +1391,7 @@ header{height:32px;align-items:center;gap:6px;justify-content:space-between}
 .item.stalled{filter:saturate(.72);opacity:.86}
 .item.stalled.ready .icnt{background:#EFE9F6;color:#65547A;box-shadow:inset 0 0 0 1.5px #CDBFDF}
 .item.stalled .isub small{color:#7A6B88}
-.item.usable{box-shadow:0 4px 0 var(--itb),0 0 0 2.5px var(--itl),0 0 20px 0 var(--itgl),0 10px 16px -10px rgba(74,27,94,.5),inset 0 1px 0 #FFF;
-  animation:itemUsablePulse 1.35s ease-in-out infinite}
+.item.usable{box-shadow:0 4px 0 var(--itb),0 0 0 2.5px var(--itl),0 0 20px 0 var(--itgl),0 10px 16px -10px rgba(74,27,94,.5),inset 0 1px 0 #FFF}
 .item.usable .iemo.im{transform:scale(1.06)}
 @keyframes itemUsablePulse{
   0%,100%{box-shadow:0 4px 0 var(--itb),0 0 0 2.5px var(--itl),0 0 14px 0 var(--itgl),0 10px 16px -10px rgba(74,27,94,.5),inset 0 1px 0 #FFF}
@@ -1761,7 +1752,6 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
   transform:translateX(-50%) translateY(-4px);display:flex;align-items:center;gap:6px;
   height:26px;min-height:0;max-width:calc(100% - 28px);padding:0 12px;border-radius:99px;
   background:rgba(255,255,255,.95);box-shadow:0 6px 18px -8px rgba(25,15,50,.32),0 0 0 1px rgba(25,22,40,.06);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s ease,transform .16s ease,visibility .16s}
 .banner:not(.quiet){opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
 .banner .brow{gap:6px}
@@ -1872,7 +1862,7 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
 .lvlbar.max .lvlabel{color:#D9730A}
 
 /* 8) 시트·모달 — 깔끔한 화이트 라운드 카드 + 여백 + 단정한 버튼 */
-.overlay{padding:20px;background:rgba(22,18,32,.44);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.overlay{padding:20px;background:rgba(20,16,30,.66)}
 .sheet{max-width:342px;padding:22px 20px 18px;border-radius:24px;background:#FFFFFF;box-shadow:0 24px 56px -18px rgba(20,10,40,.45)}
 .sheet.wide{max-width:356px;padding:20px 14px 14px}
 .sheet h2{margin:0 0 12px;font-family:Pretendard,system-ui,sans-serif;font-weight:800;font-size:19px;color:#1F1C2B;letter-spacing:-.35px;text-shadow:none}
@@ -2070,8 +2060,8 @@ header .ico:active{transform:scale(.94);background:#fff;box-shadow:0 0 0 1px rgb
 .hudrow .score .side{position:relative;gap:3px;padding:3px 5px;border-radius:99px;transition:background .2s ease,box-shadow .2s ease}
 .hudrow .score .side.me{margin-left:-5px}
 .hudrow .score .side.ai{margin-right:-5px}
-.hudrow .score .side.on{background:rgba(47,125,246,.10);box-shadow:0 0 0 2px rgba(47,125,246,.88),0 0 14px rgba(47,125,246,.55);animation:turnGlowMe 1.25s ease-in-out infinite}
-.hudrow .score .side.ai.on{background:rgba(240,67,106,.10);box-shadow:0 0 0 2px rgba(240,67,106,.88),0 0 14px rgba(240,67,106,.5);animation:turnGlowAi 1.25s ease-in-out infinite}
+.hudrow .score .side.on{background:rgba(47,125,246,.10);box-shadow:0 0 0 2px rgba(47,125,246,.88),0 0 14px rgba(47,125,246,.55)}
+.hudrow .score .side.ai.on{background:rgba(240,67,106,.10);box-shadow:0 0 0 2px rgba(240,67,106,.88),0 0 14px rgba(240,67,106,.5)}
 @keyframes turnGlowMe{0%,100%{box-shadow:0 0 0 2px rgba(47,125,246,.88),0 0 10px rgba(47,125,246,.40)}50%{box-shadow:0 0 0 2.5px rgba(47,125,246,1),0 0 18px rgba(47,125,246,.78)}}
 @keyframes turnGlowAi{0%,100%{box-shadow:0 0 0 2px rgba(240,67,106,.88),0 0 10px rgba(240,67,106,.40)}50%{box-shadow:0 0 0 2.5px rgba(240,67,106,1),0 0 18px rgba(240,67,106,.78)}}
 .hudrow .score .side .sme.me{background:#2F7DF6;color:#FFFFFF}
@@ -2137,6 +2127,8 @@ header .ico:active{transform:scale(.94);background:#fff;box-shadow:0 0 0 1px rgb
    · 스킨은 <html data-skin="..."> 로 전환 · localStorage('jelly_skin') 저장
    · 외곽선 0px · `+` 기호/숫자 content 0건
    ══════════════════════════════════════════════════════════════════════════ */
+/* v1.2.1 (2026-12-27) 모바일 퍼포먼스 핫픽스 — 실시간 배경 흐림 필터 전면 제거(미리 계산한 프로스티드 그라데이션),
+   젤리 도트 호흡 애니메이션은 transform/opacity 전용(box-shadow 애니메이션 금지). */
 
 /* ── 1) Jua 폰트 — 동글동글 캐주얼 게임 톤 ── */
 body, body *{font-family:Jua,'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif!important}
@@ -2148,7 +2140,7 @@ body{letter-spacing:-.05px}
   --sk-base:#FFEDE2;
   --sk-ink:#5A3E36;
   --sk-ink-soft:#7A5A4E;
-  --sk-board-bg:linear-gradient(180deg, rgba(255,251,246,.80) 0%, rgba(255,243,232,.72) 48%, rgba(249,223,203,.66) 100%);
+  --sk-board-bg:linear-gradient(180deg, rgba(255,251,246,.93) 0%, rgba(255,243,232,.90) 48%, rgba(250,225,206,.88) 100%);
   --sk-board-shadow:inset 0 1.5px 0 rgba(255,255,255,.96), inset 0 -6px 10px -6px rgba(190,120,90,.22), inset 0 0 0 1px rgba(255,250,244,.66), 0 22px 34px -20px rgba(120,72,44,.50), 0 10px 22px -12px rgba(255,170,140,.42);
   --sk-bed-bg:linear-gradient(180deg, rgba(246,216,196,.58) 0%, rgba(252,232,216,.44) 100%);
   --sk-bed-shadow:inset 0 3px 6px rgba(158,96,70,.16), inset 0 -1px 0 rgba(255,253,248,.55);
@@ -2172,17 +2164,17 @@ body{letter-spacing:-.05px}
   --sk-gold-shadow-hi:inset 0 -5px 7px -1px rgba(150,92,12,.36), inset 0 2px 2px rgba(255,255,250,.90), 0 4px 6px -2px rgba(150,92,12,.36), 0 0 18px 3px rgba(255,186,66,.72);
   --sk-gold-hint-bg:radial-gradient(circle at 33% 25%, rgba(255,253,238,.98) 0%, rgba(255,248,220,.76) 9%, rgba(255,248,220,0) 27%), radial-gradient(ellipse 58% 28% at 50% 96%, rgba(255,255,250,.52) 0%, rgba(255,255,250,0) 72%), radial-gradient(circle at 50% 42%, #FFF3C8 0%, #FFD46A 46%, #F2A522 100%);
   --sk-gold-hint-shadow:inset 0 -6px 8px -1px rgba(150,92,12,.32), inset 0 2px 2px rgba(255,255,250,.86), 0 4px 7px -2px rgba(150,92,12,.32), 0 0 16px 3px rgba(255,204,104,.70);
-  --sk-pill-bg:rgba(255,250,245,.86);
-  --sk-pill-shadow:0 0 0 1px rgba(255,255,255,.55), 0 5px 12px -6px rgba(120,72,44,.42);
-  --sk-itemoff-bg:rgba(255,250,245,.56);
-  --sk-itemoff-shadow:0 0 0 1px rgba(255,255,255,.50), 0 5px 12px -8px rgba(120,72,44,.34);
+  --sk-pill-bg:linear-gradient(180deg,rgba(255,253,249,.97) 0%,rgba(255,246,236,.93) 100%);
+  --sk-pill-shadow:inset 0 1px 0 rgba(255,255,255,.92), 0 0 0 1px rgba(255,255,255,.55), 0 5px 12px -6px rgba(120,72,44,.42);
+  --sk-itemoff-bg:linear-gradient(180deg,rgba(255,252,247,.90) 0%,rgba(255,244,233,.84) 100%);
+  --sk-itemoff-shadow:inset 0 1px 0 rgba(255,255,255,.78), 0 0 0 1px rgba(255,255,255,.50), 0 5px 12px -8px rgba(120,72,44,.34);
 }
 
 /* 🍯 허니 크림 (시안 D) */
 :root[data-skin="honey"]{
   --sk-img:url(assets/candy-world-d.webp);
   --sk-base:#FFF2DF;
-  --sk-board-bg:linear-gradient(180deg, rgba(255,252,246,.80) 0%, rgba(255,247,236,.72) 48%, rgba(249,231,208,.66) 100%);
+  --sk-board-bg:linear-gradient(180deg, rgba(255,252,246,.93) 0%, rgba(255,247,236,.90) 48%, rgba(250,233,212,.88) 100%);
   --sk-board-shadow:inset 0 1.5px 0 rgba(255,255,255,.96), inset 0 -6px 10px -6px rgba(186,132,72,.24), inset 0 0 0 1px rgba(255,250,240,.66), 0 22px 34px -20px rgba(116,68,30,.52), 0 10px 22px -12px rgba(255,180,110,.42);
   --sk-bed-bg:linear-gradient(180deg, rgba(245,220,190,.58) 0%, rgba(252,236,216,.44) 100%);
   --sk-bed-shadow:inset 0 3px 6px rgba(150,100,48,.16), inset 0 -1px 0 rgba(255,253,246,.55);
@@ -2194,17 +2186,17 @@ body{letter-spacing:-.05px}
   --sk-wall-shadow:inset 0 2px 1px rgba(255,253,246,.80), inset 0 -3px 4px rgba(132,90,46,.26), 0 2px 2px rgba(120,80,44,.16);
   --sk-wall-aft-bg:linear-gradient(160deg,rgba(255,253,246,.70) 0%,rgba(255,250,238,.14) 46%,rgba(128,84,42,.10) 100%);
   --sk-wall-aft-shadow:inset 0 -2px 3px rgba(132,90,46,.20), inset 0 1.5px 1.5px rgba(255,253,246,.92);
-  --sk-pill-bg:rgba(255,251,243,.86);
-  --sk-pill-shadow:0 0 0 1px rgba(255,255,255,.55), 0 5px 12px -6px rgba(110,64,28,.42);
-  --sk-itemoff-bg:rgba(255,250,243,.56);
-  --sk-itemoff-shadow:0 0 0 1px rgba(255,255,255,.50), 0 5px 12px -8px rgba(110,64,28,.34);
+  --sk-pill-bg:linear-gradient(180deg,rgba(255,253,248,.97) 0%,rgba(255,246,235,.93) 100%);
+  --sk-pill-shadow:inset 0 1px 0 rgba(255,255,255,.92), 0 0 0 1px rgba(255,255,255,.55), 0 5px 12px -6px rgba(110,64,28,.42);
+  --sk-itemoff-bg:linear-gradient(180deg,rgba(255,252,246,.90) 0%,rgba(255,243,232,.84) 100%);
+  --sk-itemoff-shadow:inset 0 1px 0 rgba(255,255,255,.78), 0 0 0 1px rgba(255,255,255,.50), 0 5px 12px -8px rgba(110,64,28,.34);
 }
 
 /* 🍵 말차 소다 */
 :root[data-skin="matcha"]{
   --sk-img:url(assets/candy-world-matcha.webp);
   --sk-base:#EEF4E4;
-  --sk-board-bg:linear-gradient(180deg, rgba(246,251,241,.82) 0%, rgba(235,245,225,.74) 48%, rgba(217,234,200,.68) 100%);
+  --sk-board-bg:linear-gradient(180deg, rgba(246,251,241,.93) 0%, rgba(235,245,225,.90) 48%, rgba(218,235,202,.88) 100%);
   --sk-board-shadow:inset 0 1.5px 0 rgba(255,255,252,.96), inset 0 -6px 10px -6px rgba(112,140,88,.26), inset 0 0 0 1px rgba(250,254,244,.68), 0 22px 34px -20px rgba(72,96,48,.50), 0 10px 22px -12px rgba(160,206,130,.42);
   --sk-bed-bg:linear-gradient(180deg, rgba(210,230,188,.58) 0%, rgba(232,244,218,.44) 100%);
   --sk-bed-shadow:inset 0 3px 6px rgba(96,128,72,.16), inset 0 -1px 0 rgba(253,255,248,.55);
@@ -2228,17 +2220,17 @@ body{letter-spacing:-.05px}
   --sk-gold-shadow-hi:inset 0 -5px 7px -1px rgba(140,90,14,.38), inset 0 2px 2px rgba(255,255,244,.90), 0 4px 6px -2px rgba(140,90,14,.36), 0 0 18px 3px rgba(255,190,66,.72);
   --sk-gold-hint-bg:radial-gradient(circle at 33% 25%, rgba(255,255,238,.98) 0%, rgba(255,250,214,.76) 9%, rgba(255,250,214,0) 27%), radial-gradient(ellipse 58% 28% at 50% 96%, rgba(255,255,244,.52) 0%, rgba(255,255,244,0) 72%), radial-gradient(circle at 50% 42%, #FFF9D6 0%, #FFDA5F 46%, #F2A822 100%);
   --sk-gold-hint-shadow:inset 0 -6px 8px -1px rgba(140,90,14,.34), inset 0 2px 2px rgba(255,255,244,.86), 0 4px 7px -2px rgba(140,90,14,.32), 0 0 16px 3px rgba(255,214,110,.70);
-  --sk-pill-bg:rgba(250,254,244,.86);
-  --sk-pill-shadow:0 0 0 1px rgba(255,255,255,.55), 0 5px 12px -6px rgba(72,96,48,.44);
-  --sk-itemoff-bg:rgba(250,254,244,.56);
-  --sk-itemoff-shadow:0 0 0 1px rgba(255,255,255,.50), 0 5px 12px -8px rgba(72,96,48,.34);
+  --sk-pill-bg:linear-gradient(180deg,rgba(252,254,247,.97) 0%,rgba(239,247,230,.93) 100%);
+  --sk-pill-shadow:inset 0 1px 0 rgba(255,255,255,.92), 0 0 0 1px rgba(255,255,255,.55), 0 5px 12px -6px rgba(72,96,48,.44);
+  --sk-itemoff-bg:linear-gradient(180deg,rgba(251,254,246,.90) 0%,rgba(238,246,229,.84) 100%);
+  --sk-itemoff-shadow:inset 0 1px 0 rgba(255,255,255,.78), 0 0 0 1px rgba(255,255,255,.50), 0 5px 12px -8px rgba(72,96,48,.34);
 }
 
 /* 🫐 베리 라벤더 */
 :root[data-skin="berry"]{
   --sk-img:url(assets/candy-world-berry.webp);
   --sk-base:#F1E8FA;
-  --sk-board-bg:linear-gradient(180deg, rgba(250,246,255,.82) 0%, rgba(241,232,251,.74) 48%, rgba(223,209,244,.68) 100%);
+  --sk-board-bg:linear-gradient(180deg, rgba(250,246,255,.93) 0%, rgba(241,232,251,.90) 48%, rgba(224,210,245,.88) 100%);
   --sk-board-shadow:inset 0 1.5px 0 rgba(255,255,255,.96), inset 0 -6px 10px -6px rgba(128,96,160,.24), inset 0 0 0 1px rgba(252,248,255,.68), 0 22px 34px -20px rgba(86,56,120,.50), 0 10px 22px -12px rgba(196,160,240,.42);
   --sk-bed-bg:linear-gradient(180deg, rgba(216,204,238,.58) 0%, rgba(240,232,250,.44) 100%);
   --sk-bed-shadow:inset 0 3px 6px rgba(108,80,140,.16), inset 0 -1px 0 rgba(253,251,255,.55);
@@ -2262,10 +2254,10 @@ body{letter-spacing:-.05px}
   --sk-gold-shadow-hi:inset 0 -5px 7px -1px rgba(150,92,12,.36), inset 0 2px 2px rgba(255,254,244,.90), 0 4px 6px -2px rgba(150,92,12,.36), 0 0 18px 3px rgba(255,186,66,.72);
   --sk-gold-hint-bg:radial-gradient(circle at 33% 25%, rgba(255,254,240,.98) 0%, rgba(255,250,222,.76) 9%, rgba(255,250,222,0) 27%), radial-gradient(ellipse 58% 28% at 50% 96%, rgba(255,254,244,.52) 0%, rgba(255,254,244,0) 72%), radial-gradient(circle at 50% 42%, #FFF3C8 0%, #FFD46A 46%, #F2A522 100%);
   --sk-gold-hint-shadow:inset 0 -6px 8px -1px rgba(150,92,12,.32), inset 0 2px 2px rgba(255,254,244,.86), 0 4px 7px -2px rgba(150,92,12,.32), 0 0 16px 3px rgba(255,204,104,.70);
-  --sk-pill-bg:rgba(252,249,255,.86);
-  --sk-pill-shadow:0 0 0 1px rgba(255,255,255,.55), 0 5px 12px -6px rgba(86,56,120,.44);
-  --sk-itemoff-bg:rgba(252,249,255,.56);
-  --sk-itemoff-shadow:0 0 0 1px rgba(255,255,255,.50), 0 5px 12px -8px rgba(86,56,120,.34);
+  --sk-pill-bg:linear-gradient(180deg,rgba(253,251,255,.97) 0%,rgba(242,235,252,.93) 100%);
+  --sk-pill-shadow:inset 0 1px 0 rgba(255,255,255,.92), 0 0 0 1px rgba(255,255,255,.55), 0 5px 12px -6px rgba(86,56,120,.44);
+  --sk-itemoff-bg:linear-gradient(180deg,rgba(253,250,255,.90) 0%,rgba(241,234,252,.84) 100%);
+  --sk-itemoff-shadow:inset 0 1px 0 rgba(255,255,255,.78), 0 0 0 1px rgba(255,255,255,.50), 0 5px 12px -8px rgba(86,56,120,.34);
 }
 
 /* 🌙 스타라이트 캔디 (다크 플럼 글래스 · HUD 밝은 크림 화이트) */
@@ -2274,7 +2266,7 @@ body{letter-spacing:-.05px}
   --sk-base:#241B40;
   --sk-ink:#FFF3E6;
   --sk-ink-soft:#E6D6F6;
-  --sk-board-bg:linear-gradient(180deg, rgba(62,48,102,.74) 0%, rgba(45,34,78,.70) 50%, rgba(34,25,60,.74) 100%);
+  --sk-board-bg:linear-gradient(180deg, rgba(62,48,102,.90) 0%, rgba(45,34,78,.88) 50%, rgba(34,25,60,.90) 100%);
   --sk-board-shadow:inset 0 1.5px 0 rgba(255,238,250,.26), inset 0 -6px 10px -6px rgba(10,6,24,.60), inset 0 0 0 1px rgba(220,196,255,.24), 0 22px 34px -20px rgba(6,4,18,.72), 0 10px 22px -12px rgba(140,110,230,.38);
   --sk-bed-bg:linear-gradient(180deg, rgba(28,20,52,.62) 0%, rgba(54,42,92,.42) 100%);
   --sk-bed-shadow:inset 0 3px 6px rgba(8,5,20,.55), inset 0 -1px 0 rgba(230,214,255,.18);
@@ -2298,10 +2290,10 @@ body{letter-spacing:-.05px}
   --sk-gold-shadow-hi:inset 0 -5px 7px -1px rgba(110,62,10,.46), inset 0 2px 2px rgba(255,254,236,.92), 0 4px 6px -2px rgba(4,4,20,.54), 0 0 18px 3px rgba(255,192,74,.80);
   --sk-gold-hint-bg:radial-gradient(circle at 33% 25%, rgba(255,255,238,.99) 0%, rgba(255,250,218,.78) 9%, rgba(255,250,218,0) 27%), radial-gradient(ellipse 58% 28% at 50% 96%, rgba(255,254,236,.46) 0%, rgba(255,254,236,0) 72%), radial-gradient(circle at 50% 42%, #FFFBE0 0%, #FFD866 46%, #F2A822 100%);
   --sk-gold-hint-shadow:inset 0 -6px 8px -1px rgba(110,62,10,.42), inset 0 2px 2px rgba(255,254,236,.88), 0 4px 7px -2px rgba(4,4,20,.50), 0 0 18px 3px rgba(255,214,120,.74);
-  --sk-pill-bg:rgba(40,31,70,.78);
-  --sk-pill-shadow:0 0 0 1px rgba(255,240,230,.22), 0 5px 12px -6px rgba(4,2,14,.60);
-  --sk-itemoff-bg:rgba(44,34,78,.66);
-  --sk-itemoff-shadow:0 0 0 1px rgba(255,240,230,.18), 0 5px 12px -8px rgba(4,2,14,.55);
+  --sk-pill-bg:linear-gradient(180deg,rgba(54,42,88,.94) 0%,rgba(38,30,66,.92) 100%);
+  --sk-pill-shadow:inset 0 1px 0 rgba(255,240,230,.22), 0 0 0 1px rgba(255,240,230,.22), 0 5px 12px -6px rgba(4,2,14,.60);
+  --sk-itemoff-bg:linear-gradient(180deg,rgba(56,44,92,.92) 0%,rgba(40,30,72,.88) 100%);
+  --sk-itemoff-shadow:inset 0 1px 0 rgba(255,240,230,.24), 0 0 0 1px rgba(255,240,230,.18), 0 5px 12px -8px rgba(4,2,14,.55);
 }
 
 /* ── 3) 타이틀 배경도 같은 캔디 월드 ── */
@@ -2317,8 +2309,6 @@ html[data-skin] .title-screen{
 #app[data-theme] .board{
   transform:scale(.865);
   background:var(--sk-board-bg);
-  -webkit-backdrop-filter:blur(10px) saturate(1.12);
-  backdrop-filter:blur(10px) saturate(1.12);
   box-shadow:var(--sk-board-shadow);
 }
 #app[data-theme] .board::before{
@@ -2371,15 +2361,11 @@ html[data-skin] .title-screen{
 #app[data-theme] .topmid .stagebar,
 #app[data-theme] header .ico{
   background:var(--sk-pill-bg);
-  -webkit-backdrop-filter:blur(8px);
-  backdrop-filter:blur(8px);
   box-shadow:var(--sk-pill-shadow);
 }
 #app[data-theme] .item.off,
 #app[data-theme] .item.empty{
   background:var(--sk-itemoff-bg);
-  -webkit-backdrop-filter:blur(6px);
-  backdrop-filter:blur(6px);
   box-shadow:var(--sk-itemoff-shadow);
 }
 
@@ -2426,8 +2412,8 @@ html:not([data-skin="honey"]) #app[data-theme] .cell.tapcopy::after{
   animation:jDotBreathe 2.8s ease-in-out infinite;
 }
 @keyframes jDotBreathe{
-  0%,100%{transform:translate(-50%,-50%) scale(1,1);box-shadow:var(--sk-dot-shadow)}
-  50%{transform:translate(-50%,-50%) scale(1.05,.96);box-shadow:var(--sk-dot-shadow-hi)}
+  0%,100%{transform:translate(-50%,-50%) scale(1,1)}
+  50%{transform:translate(-50%,-50%) scale(1.055,.955)}
 }
 /* 황금 젤리 착수 칸 = 호박·유자 젤리 도트 (파란 점선 제거) */
 html:not([data-skin="honey"]) #app[data-theme] .cell.tapcopy.tapgold::before{display:none}
@@ -2437,8 +2423,8 @@ html:not([data-skin="honey"]) #app[data-theme] .cell.tapcopy.tapgold::after{
   animation:jGoldBreathe 1.8s ease-in-out infinite;
 }
 @keyframes jGoldBreathe{
-  0%,100%{transform:translate(-50%,-50%) scale(1,1);box-shadow:var(--sk-gold-shadow)}
-  50%{transform:translate(-50%,-50%) scale(1.05,.96);box-shadow:var(--sk-gold-shadow-hi)}
+  0%,100%{transform:translate(-50%,-50%) scale(1,1)}
+  50%{transform:translate(-50%,-50%) scale(1.055,.955)}
 }
 /* 추천 힌트 = 도트가 더 크고 따뜻한 꿀빛 후광 (👆 숨김) */
 #app[data-theme] .cell.tapcopy .hint-hand{display:none}
@@ -2488,74 +2474,41 @@ html[data-skin="honey"] #app[data-theme] .cell.alt.tapcopy{
   animation:dWellBreathe 2.8s ease-in-out infinite;
 }
 @keyframes dWellBreathe{
-  0%,100%{
-    box-shadow:
-      inset 0 6px 9px -2px rgba(14,114,102,.32),
-      inset 0 2px 3px -1px rgba(14,114,102,.20),
-      inset 0 -2px 0 rgba(255,255,250,.96),
-      inset 0 0 20px rgba(110,238,214,.34),
-      0 1px 0 rgba(255,252,246,.85),
-      0 0 12px -4px rgba(80,214,196,.34);
-  }
-  50%{
-    box-shadow:
-      inset 0 6px 9px -2px rgba(14,114,102,.36),
-      inset 0 2px 3px -1px rgba(14,114,102,.24),
-      inset 0 -2px 0 rgba(255,255,250,.96),
-      inset 0 0 26px rgba(110,238,214,.56),
-      0 1px 0 rgba(255,252,246,.85),
-      0 0 18px -3px rgba(80,214,196,.56);
-  }
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.018,.982)}
 }
 html[data-skin="honey"] #app[data-theme] .cell.tapcopy.tapgold{
   background:
     radial-gradient(58% 16% at 34% 12%, rgba(255,255,250,.96) 0%, rgba(255,255,250,0) 72%),
     linear-gradient(128deg, rgba(255,255,250,.56) 0%, rgba(255,255,250,.18) 18%, rgba(255,255,250,0) 40%),
     linear-gradient(180deg,#FFE7A6 0%,#FFF2C8 46%,#FFFCEE 100%);
+  box-shadow:
+    inset 0 6px 9px -2px rgba(158,104,14,.30),
+    inset 0 -2px 0 rgba(255,255,250,.96),
+    inset 0 0 25px rgba(255,204,88,.56),
+    0 1px 0 rgba(255,252,246,.85),
+    0 0 16px -3px rgba(255,190,66,.56);
   animation:dGoldBreathe 1.8s ease-in-out infinite;
 }
 @keyframes dGoldBreathe{
-  0%,100%{
-    box-shadow:
-      inset 0 6px 9px -2px rgba(158,104,14,.28),
-      inset 0 -2px 0 rgba(255,255,250,.96),
-      inset 0 0 22px rgba(255,214,110,.44),
-      0 1px 0 rgba(255,252,246,.85),
-      0 0 14px -4px rgba(255,196,80,.44);
-  }
-  50%{
-    box-shadow:
-      inset 0 6px 9px -2px rgba(158,104,14,.32),
-      inset 0 -2px 0 rgba(255,255,250,.96),
-      inset 0 0 28px rgba(255,196,70,.66),
-      0 1px 0 rgba(255,252,246,.85),
-      0 0 18px -3px rgba(255,184,60,.62);
-  }
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.024,.980)}
 }
 html[data-skin="honey"] #app[data-theme] .cell.tapcopy.tapgold::before{display:none}
 html[data-skin="honey"] #app[data-theme] .cell.tapcopy.hintbest{
+  box-shadow:
+    inset 0 6px 9px -2px rgba(14,114,102,.33),
+    inset 0 2px 3px -1px rgba(14,114,102,.21),
+    inset 0 -2px 0 rgba(255,255,250,.96),
+    inset 0 0 26px rgba(255,226,144,.60),
+    0 1px 0 rgba(255,252,246,.85),
+    0 0 19px -1px rgba(255,196,84,.54);
   animation:dHintBreathe 1.6s ease-in-out infinite;
   z-index:4;
 }
 @keyframes dHintBreathe{
-  0%,100%{
-    box-shadow:
-      inset 0 6px 9px -2px rgba(14,114,102,.32),
-      inset 0 2px 3px -1px rgba(14,114,102,.20),
-      inset 0 -2px 0 rgba(255,255,250,.96),
-      inset 0 0 24px rgba(255,234,164,.52),
-      0 1px 0 rgba(255,252,246,.85),
-      0 0 16px -2px rgba(255,200,90,.46);
-  }
-  50%{
-    box-shadow:
-      inset 0 6px 9px -2px rgba(14,114,102,.34),
-      inset 0 2px 3px -1px rgba(14,114,102,.22),
-      inset 0 -2px 0 rgba(255,255,250,.96),
-      inset 0 0 28px rgba(255,218,120,.70),
-      0 1px 0 rgba(255,252,246,.85),
-      0 0 22px 0 rgba(255,192,72,.62);
-  }
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.03,.98)}
 }
 html[data-skin="honey"] #app[data-theme] .cell.tapcopy.hintbest::after{
   content:"";position:absolute;left:50%;top:50%;
@@ -2573,24 +2526,18 @@ html[data-skin="honey"] #app[data-theme] .cell.tapcopy.hintbest::after{
   0%,100%{transform:translate(-50%,-50%) scale(1)}
   50%{transform:translate(-50%,-50%) scale(1.12)}
 }
-html[data-skin="honey"] #app[data-theme] .cell.tapcopy.tapgold.hintbest{animation:dHintGoldBreathe 1.6s ease-in-out infinite}
+html[data-skin="honey"] #app[data-theme] .cell.tapcopy.tapgold.hintbest{
+  box-shadow:
+    inset 0 6px 9px -2px rgba(158,104,14,.29),
+    inset 0 -2px 0 rgba(255,255,250,.96),
+    inset 0 0 28px rgba(255,220,122,.72),
+    0 1px 0 rgba(255,252,246,.85),
+    0 0 21px 0 rgba(255,190,70,.63);
+  animation:dHintGoldBreathe 1.6s ease-in-out infinite;
+}
 @keyframes dHintGoldBreathe{
-  0%,100%{
-    box-shadow:
-      inset 0 6px 9px -2px rgba(158,104,14,.28),
-      inset 0 -2px 0 rgba(255,255,250,.96),
-      inset 0 0 26px rgba(255,226,140,.62),
-      0 1px 0 rgba(255,252,246,.85),
-      0 0 18px -1px rgba(255,196,80,.56);
-  }
-  50%{
-    box-shadow:
-      inset 0 6px 9px -2px rgba(158,104,14,.30),
-      inset 0 -2px 0 rgba(255,255,250,.96),
-      inset 0 0 30px rgba(255,214,104,.82),
-      0 1px 0 rgba(255,252,246,.85),
-      0 0 24px 1px rgba(255,184,60,.70);
-  }
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.034,.978)}
 }
 
 /* ── 9) 🌙 스타라이트 캔디 — 다크 플럼 글래스 위 밝은 크림 화이트 HUD ── */
@@ -2607,7 +2554,7 @@ html[data-skin="night"] #app .hudrow .score .side b.ai{color:#FF9DB4;text-shadow
 html[data-skin="night"] #app .hudrow .score .side .sme{font-size:11px;text-shadow:0 1px 1px rgba(20,10,40,.4)}
 html[data-skin="night"] #app .hudrow .score .side .turnpill{font-size:10.5px;text-shadow:0 1px 1px rgba(20,10,40,.4)}
 html[data-skin="night"] #app .gauge{background:rgba(255,245,232,.22);box-shadow:inset 0 1px 2px rgba(6,4,20,.5)}
-html[data-skin="night"] #app[data-theme] .banner{background:rgba(38,30,66,.78);box-shadow:0 0 0 1px rgba(255,240,230,.20),0 6px 14px -10px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html[data-skin="night"] #app[data-theme] .banner{background:linear-gradient(180deg,rgba(52,41,88,.94),rgba(38,30,66,.92));box-shadow:0 0 0 1px rgba(255,240,230,.20),0 6px 14px -10px rgba(0,0,0,.6)}
 html[data-skin="night"] #app .banner #statusText{color:#FFF3E6;font-size:13px}
 html[data-skin="night"] #app .banner #lastText{color:#DCCBF2}
 html[data-skin="night"] #app .banner.ai-t #statusText{color:#FFB8C8}
@@ -2615,7 +2562,7 @@ html[data-skin="night"] #app .banner.pv #statusText{color:#FFE0A8}
 html[data-skin="night"] #app .banner.blocked #statusText,
 html[data-skin="night"] #app .banner.rescue #statusText{color:#FFE0A8}
 html[data-skin="night"] #app .flipgauge .fg-num{color:#5A3E36;font-size:19px;text-shadow:0 1px 0 rgba(255,255,255,.7)}
-html[data-skin="night"] #app[data-theme] .item{background:rgba(42,33,70,.74);color:#FFF3E6;box-shadow:0 3px 0 rgba(20,14,38,.85),0 8px 14px -10px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,240,230,.26)}
+html[data-skin="night"] #app[data-theme] .item{background:linear-gradient(180deg,rgba(58,46,96,.94) 0%,rgba(42,33,70,.92) 100%);color:#FFF3E6;box-shadow:0 3px 0 rgba(20,14,38,.85),0 8px 14px -10px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,240,230,.26)}
 html[data-skin="night"] #app .item .itop b{color:#FFF3E6;font-size:12.5px}
 html[data-skin="night"] #app .item.empty .itop b{color:#DCCBF2}
 html[data-skin="night"] #app .item .isub small{color:#D8C8EE}
@@ -2657,9 +2604,8 @@ html[data-skin="night"] #app .emoji-fab{background:rgba(40,31,70,.78);color:#FFF
 .skchip{
   height:36px;padding:0 2px;border:0;border-radius:12px;cursor:pointer;
   font-family:inherit;font-size:12px;font-weight:400;line-height:1;letter-spacing:-.3px;white-space:nowrap;
-  color:#6B4636;background:rgba(255,251,245,.88);
-  box-shadow:0 2px 0 rgba(196,160,130,.55),inset 0 1px 0 rgba(255,255,255,.9);
-  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  color:#6B4636;background:linear-gradient(180deg,rgba(255,253,249,.97) 0%,rgba(255,247,238,.93) 100%);
+  box-shadow:0 2px 0 rgba(196,160,130,.55),inset 0 1px 0 rgba(255,255,255,.95);
   -webkit-tap-highlight-color:transparent;
   transition:transform .1s ease,box-shadow .12s ease,background .12s ease;
 }
@@ -2677,14 +2623,13 @@ html[data-skin="night"] #app .emoji-fab{background:rgba(40,31,70,.78);color:#FFF
   display:flex;align-items:center;justify-content:center;gap:5px;height:36px;padding:0 6px;
   border-radius:12px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   font-size:12px;color:#5A3E36;letter-spacing:-.2px;
-  background:rgba(255,251,245,.88);
-  box-shadow:0 2px 0 rgba(196,160,130,.55),inset 0 1px 0 rgba(255,255,255,.9);
-  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  background:linear-gradient(180deg,rgba(255,253,249,.97) 0%,rgba(255,247,238,.93) 100%);
+  box-shadow:0 2px 0 rgba(196,160,130,.55),inset 0 1px 0 rgba(255,255,255,.95);
   -webkit-tap-highlight-color:transparent;transition:transform .1s ease;
 }
 .llink:active{transform:scale(.96)}
-.lobby-util{flex:0 0 auto;align-self:center;margin-top:auto;padding:2px 8px;height:36px;border-radius:999px;background:rgba(255,251,245,.82);box-shadow:0 2px 0 rgba(196,160,130,.45),inset 0 1px 0 rgba(255,255,255,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.lobby-privacy{align-self:center;margin-top:4px;padding:5px 12px;border-radius:999px;background:rgba(255,251,245,.68);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#7A5A4E}
+.lobby-util{flex:0 0 auto;align-self:center;margin-top:auto;padding:2px 8px;height:36px;border-radius:999px;background:linear-gradient(180deg,rgba(255,253,249,.95) 0%,rgba(255,247,238,.90) 100%);box-shadow:0 2px 0 rgba(196,160,130,.45),inset 0 1px 0 rgba(255,255,255,.95)}
+.lobby-privacy{align-self:center;margin-top:4px;padding:5px 12px;border-radius:999px;background:rgba(255,251,245,.90);color:#7A5A4E}
 
 /* 타이틀 모드 카드·유틸 — 따뜻한 크림 */
 .lcard{background:linear-gradient(180deg,#FFFDF9,#FFF6EA);box-shadow:0 1px 0 rgba(255,255,255,.9),0 2px 0 #EBD9C6,0 12px 22px -16px rgba(120,72,44,.42)}
