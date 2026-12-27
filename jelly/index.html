@@ -2921,6 +2921,13 @@ html[data-skin="night"] #app .pvpturn .pt-note{color:#FFE9C8}
 (function(){
 'use strict';
 
+/* v1.2.6 (2026-12-27) PvP 대기실 유지 + 방장/게스트 구분 제거(1:1 대등 자동 매칭)
+   · 카톡 공유·확인하려고 앱을 잠깐 전환(pagehide)해도 대기실 방을 폭파하지 않는다(실제 대전 중에만 leave).
+   · pageshow / visibilitychange(visible 복귀) 시 웹소켓이 끊겼으면 같은 방 코드로 조용히 재연결·presence 재등록.
+   · 방 코드를 만든 사람/링크로 들어온 사람 구분 없이, 방 안에 서로 다른 2명(cid)이 보이면
+     cid 사전순으로 작은 쪽이 P1(선공)이 되어 자동으로 start를 보낸다(교착·중복 start 없음).
+   · 방 나가기/취소 버튼을 직접 눌렀을 때만 pvpLeaveRoom(true, true). */
+
 /* v1.2.5 (2026-12-27) 3D 젤리 모양(말) 스킨 5종 — 메뉴 드로어의 🍮 젤리 모양 선택
    · 배경 스킨(jelly_skin)과 독립된 localStorage('jelly_piece_skin').
    · 기본값 default(기존 라이브와 동일) · 내 편(ME)=쿨(me) / 상대(AI)=웜(opp) 이미지 쌍.
@@ -9232,6 +9239,11 @@ var pvpNet = {
     if(this.ws && this.ws.readyState === 1){ cb(true); return; }
     if(this.connecting){ this.waiters.push(cb); return; }
     if(typeof WebSocket === 'undefined'){ cb(false); return; }
+    /* v1.2.6: 끊긴 옛 소켓이 남아 있으면 먼저 정리 — 옛 onclose가 새 채널의 joined를 지우지 않게 */
+    if(this.ws && this.ws.readyState !== 1){
+      var dead = this.ws; this.ws = null;
+      try{ dead.onopen = null; dead.onmessage = null; dead.onerror = null; dead.onclose = null; dead.close(); }catch(e){}
+    }
     this.waiters.push(cb);
     this.connecting = true;
     var ws;
@@ -9339,9 +9351,9 @@ var pvpNet = {
     if(m.event === 'broadcast' && m.payload){
       if(ch.handlers.broadcast) ch.handlers.broadcast(m.payload.event, m.payload.payload || {});
     } else if(m.event === 'presence_state'){
-      if(ch.handlers.presence) ch.handlers.presence(m.payload || {}, {});
+      if(ch.handlers.presence) ch.handlers.presence(m.payload || {}, {}, true);
     } else if(m.event === 'presence_diff'){
-      if(ch.handlers.presence) ch.handlers.presence((m.payload && m.payload.joins) || {}, (m.payload && m.payload.leaves) || {});
+      if(ch.handlers.presence) ch.handlers.presence((m.payload && m.payload.joins) || {}, (m.payload && m.payload.leaves) || {}, false);
     }
   }
 };
@@ -9865,7 +9877,7 @@ function pvpDoRematch(){
     pvpStartMatch({ role: 'p1', ai: false, boardFlat: flat, p1: p1, p2: p2, code: pvp.code, topic: pvpConn && pvpConn.topic, mid: mid });
   } else {
     openSheet('<div class="shead"><h2>🔄 재대결</h2><span class="sprog">새 판 준비</span></div>'
-      + '<div class="pvp-searchbox"><div class="pvp-spinner"></div><div class="pvp-searchtxt">방장이 새 판을 준비하고 있어요…</div></div>'
+      + '<div class="pvp-searchbox"><div class="pvp-spinner"></div><div class="pvp-searchtxt">상대가 새 판을 준비하고 있어요…</div></div>'
       + '<div class="pvp-note">잠시만 기다리면 새 대전이 시작돼요.</div>'
       + '<button type="button" class="btn ghost" data-act="pvp-leave-room">방 나가기</button>');
   }
@@ -9974,10 +9986,11 @@ function pvpConnectRoom(code, role, opts){
   if(pvpConn) pvpLeaveRoom(true, true);
   if(pvp) pvpLeaveRoom(true, true);
   var topic = 'jelly-pvp-room-' + code;
-  pvpConn = { mode: 'room', topic: topic, code: code, role: role, fromQuick: !!opts.fromQuick, hostStarting: false, played: false };
+  /* v1.2.6: 방장/게스트 구분 없음 — role은 presence 메타 호환용 라벨일 뿐, 매칭은 cid 사전순이 결정한다 */
+  pvpConn = { mode: 'room', topic: topic, code: code, role: role, fromQuick: !!opts.fromQuick, hostStarting: false, played: false, peers: {}, nudgeTimer: null };
   var connRef = pvpConn;
-  if(role === 'guest') openPvpWaitSheet(code, opts.fromQuick ? '방에 들어가는 중…' : '방장을 기다리는 중…');
-  else openPvpRoomSheet(code);
+  openPvpRoomSheet(code);
+  if(!opts.fromQuick) pvpSetUrlRoom(code);     /* v1.2.6: 새로고침·링크 재진입에도 같은 방으로 돌아오게 주소에 방 코드 유지 */
   pvpNet.joinChannelWithMeta(topic, role === 'host' ? 'p1' : 'p2', null,
     { broadcast: pvpRoomBroadcast, presence: pvpRoomPresence },
     function(ok){
@@ -9991,22 +10004,24 @@ function pvpConnectRoom(code, role, opts){
           pvpStartAiMatch();
         } else {
           pvpConn = null;
+          pvpSetUrlRoom(null);
           openPvpSheet('⚠️ 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.');
         }
         return;
       }
-      if(role === 'guest') setTimeout(function(){ if(pvpConn === connRef) pvpGuestAnnounce(); }, 180);
+      /* v1.2.6: 방을 만든 쪽·링크로 들어온 쪽 모두 입장 직후 presence + join 공지를 보낸다 */
+      setTimeout(function(){ if(pvpConn === connRef) pvpRoomAnnounce(); }, 180);
     });
   return true;
 }
-function pvpGuestAnnounce(){
-  if(!pvpConn || pvpConn.role !== 'guest') return;
+function pvpRoomAnnounce(){
+  if(!pvpConn) return;
   pvpNet.trackPresence(pvpConn.topic);
   pvpSend('join', { cid: pvpCid, nick: pvpNickSafe(), rating: pvpProfile.rating, tier: pvpTier(pvpProfile.rating) });
 }
-function pvpRoomPresence(joins, leaves){
+function pvpRoomPresence(joins, leaves, isState){
   if(!pvpConn) return;
-  var role = pvpConn.role;
+  if(isState || !pvpConn.peers) pvpConn.peers = {};      /* presence_state = 채널의 현재 전체 목록 */
   for(var key in joins){
     if(key === pvpCid) continue;
     var metas = (joins[key] && joins[key].metas) || [];
@@ -10014,16 +10029,7 @@ function pvpRoomPresence(joins, leaves){
     var mcid = meta.cid || key;
     if(mcid === pvpCid) continue;
     if(pvp) pvp.presRev = (pvp.presRev || 0) + 1;     /* opponent presence seen again → cancel any leave re-check */
-    if(role === 'host' && meta.role === 'p1' && pvpInGame()) continue;
-    if(role === 'host' && (meta.role === 'p2' || meta.role === 'guest')){
-      if(pvpInGame() || pvpConn.hostStarting || pvpConn.played) continue;
-      pvpHostStartMatch({ cid: mcid, nick: meta.nick || '젤리', rating: meta.rating || 1000, tier: meta.tier || pvpTier(meta.rating || 1000) });
-      return;
-    }
-    if(role === 'guest' && meta.role === 'p1'){
-      if(pvpOn()) continue;
-      pvpGuestAnnounce();
-    }
+    pvpConn.peers[mcid] = { cid: mcid, nick: meta.nick || '젤리', rating: meta.rating || 1000, tier: meta.tier || pvpTier(meta.rating || 1000) };
   }
   for(var key2 in leaves){
     if(key2 === pvpCid) continue;
@@ -10032,8 +10038,77 @@ function pvpRoomPresence(joins, leaves){
     var m2 = metas2[metas2.length - 1] || {};
     var mcid2 = m2.cid || key2;
     if(mcid2 === pvpCid) continue;
+    if(pvpConn.peers) delete pvpConn.peers[mcid2];
     pvpRoomOppGone(mcid2);
   }
+  pvpRoomEvaluate();
+}
+/* v1.2.6: 방 안에 서로 다른 2명(cid)이 보이면 자동 매칭 — cid 사전순으로 작은 쪽이 P1(선공)이 되어 start를 보낸다 */
+function pvpRoomEvaluate(){
+  if(!pvpConn) return;
+  if(pvpInGame() || pvpConn.hostStarting || pvpConn.played) return;
+  var best = null;
+  if(pvpConn.peers){
+    for(var id in pvpConn.peers){
+      if(id === pvpCid) continue;
+      if(!best || id < best.cid) best = pvpConn.peers[id];
+    }
+  }
+  if(!best) return;
+  pvpRoomPeerSeen(best);
+}
+function pvpRoomPeerSeen(peer){
+  if(!pvpConn || !peer || !peer.cid || peer.cid === pvpCid) return;
+  if(pvpInGame() || pvpConn.hostStarting || pvpConn.played) return;
+  if(pvpCid < peer.cid){
+    pvpHostStartMatch(peer);
+  } else {
+    pvpRoomNudge();                   /* 내 cid가 크면 — 작은 쪽이 나를 볼 수 있게 presence·join 공지를 다시 보낸다 */
+  }
+}
+function pvpRoomNudge(){
+  if(!pvpConn) return;
+  var connRef = pvpConn;
+  if(connRef.nudgeTimer) return;
+  var tries = 0;
+  var tick = function(){
+    connRef.nudgeTimer = null;
+    if(pvpConn !== connRef || pvpInGame() || connRef.played) return;
+    pvpRoomAnnounce();
+    tries++;
+    if(tries < 3) connRef.nudgeTimer = setTimeout(tick, 1200);
+  };
+  connRef.nudgeTimer = setTimeout(tick, 400);
+}
+/* v1.2.6: 대기실이 열려 있는데 웹소켓이 끊겼으면 같은 방 코드로 조용히 재연결·presence 재등록 */
+function pvpRoomResume(){
+  if(!pvpConn || pvpConn.mode !== 'room') return;
+  if(pvpInGame()) return;
+  var connRef = pvpConn;
+  var topic = connRef.topic;
+  var ch = pvpNet.chans[topic];
+  var wsOpen = !!(pvpNet.ws && pvpNet.ws.readyState === 1);
+  if(wsOpen && ch && ch.joined){
+    pvpRoomAnnounce();
+    pvpRoomEvaluate();
+    return;
+  }
+  if(pvpNet.connecting) return;                      /* 이미 붙는 중이면 그 결과를 기다린다 */
+  pvpNet.joinChannelWithMeta(topic, connRef.role === 'host' ? 'p1' : 'p2', null,
+    { broadcast: pvpRoomBroadcast, presence: pvpRoomPresence },
+    function(ok){
+      if(pvpConn !== connRef) return;
+      if(ok) pvpRoomAnnounce();
+    });
+}
+function pvpSetUrlRoom(code){
+  try{
+    if(location.protocol === 'file:' || !window.history || !history.replaceState) return;
+    var u = new URL(location.href);
+    if(code) u.searchParams.set('room', code); else u.searchParams.delete('room');
+    var q = u.searchParams.toString();
+    history.replaceState(null, '', u.pathname + (q ? '?' + q : '') + (u.hash || ''));
+  }catch(e){}
 }
 function pvpRoomOppGone(cid){
   if(pvpInGame()){
@@ -10055,7 +10130,7 @@ function pvpRoomOppGone(cid){
       var note = document.getElementById('pvpRematchWait');
       if(note) note.textContent = '상대가 방을 나가서 재대결할 수 없어요';
     }
-  } else if(pvpConn && pvpConn.role === 'host'){
+  } else if(pvpConn && !pvpInGame()){
     var wl = document.getElementById('pvpWaitLine');
     if(wl) wl.innerHTML = '상대가 나갔어요 · 다시 들어오길 기다리는 중…';
   }
@@ -10063,13 +10138,11 @@ function pvpRoomOppGone(cid){
 function pvpRoomBroadcast(evt, data){
   data = data || {};
   if(evt === 'join'){
-    if(pvpConn && pvpConn.role === 'host' && !pvpInGame() && !pvpConn.hostStarting && !pvpConn.played && data.cid && data.cid !== pvpCid){
-      pvpHostStartMatch({ cid: data.cid, nick: data.nick || '젤리', rating: data.rating || 1000, tier: data.tier || pvpTier(data.rating || 1000) });
-    }
+    if(data.cid && data.cid !== pvpCid) pvpRoomPeerSeen({ cid: data.cid, nick: data.nick || '젤리', rating: data.rating || 1000, tier: data.tier || pvpTier(data.rating || 1000) });
     return;
   }
   if(evt === 'start'){
-    if(pvpConn && pvpConn.role === 'guest') pvpGuestStartMatch(data);
+    pvpGuestStartMatch(data);
     return;
   }
   if(evt === 'gauge_reward'){ pvpHandleGaugeReward(data); return; }
@@ -10082,10 +10155,13 @@ function pvpRoomBroadcast(evt, data){
   if(evt === 'leave'){ pvpHandleOppLeave(data); return; }
 }
 function pvpHostStartMatch(guest){
-  if(!pvpConn || pvpConn.role !== 'host' || pvpConn.hostStarting) return;
+  /* v1.2.6: 방장 전용 조건 제거 — cid가 작은 쪽이 누구든 P1(선공)로 start를 보낸다 */
+  if(!pvpConn || pvpConn.hostStarting) return;
   if(pvpInGame() || pvpOn() || pvpConn.played) return;
+  if(!guest || !guest.cid || guest.cid === pvpCid) return;
   pvpConn.hostStarting = true;
   pvpConn.played = true;
+  if(pvpConn.nudgeTimer){ clearTimeout(pvpConn.nudgeTimer); pvpConn.nudgeTimer = null; }
   var p1 = pvpInfoOf(pvpProfile, pvpCid);
   var p2 = { cid: guest.cid, nick: guest.nick || '젤리', rating: guest.rating || 1000, tier: guest.tier || pvpTier(guest.rating || 1000) };
   var flat = pvpFlatten(placeStart());
@@ -10098,10 +10174,14 @@ function pvpHostStartMatch(guest){
   if(pvpConn) pvpConn.hostStarting = false;
 }
 function pvpGuestStartMatch(data){
-  if(!pvpConn || pvpConn.role !== 'guest') return;
+  /* v1.2.6: 게스트 전용 조건 제거 — 방에 있고 start의 p2가 나면 누구든 P2로 시작 */
+  if(!pvpConn) return;
   if(!data || !data.bd || !data.p1 || !data.p2) return;
   if(data.p2.cid && data.p2.cid !== pvpCid) return;
+  if(pvp && (data.mid || 1) <= (pvp.mid || 1)) return;   /* 중복·이전 start 무시(재대결은 mid가 커져 통과) */
   var code = pvpConn.code, topic = pvpConn.topic;
+  pvpConn.played = true;
+  if(pvpConn.nudgeTimer){ clearTimeout(pvpConn.nudgeTimer); pvpConn.nudgeTimer = null; }
   pvpStopQuick(false);
   pvpStartMatch({ role: 'p2', ai: false, boardFlat: data.bd, p1: data.p1, p2: data.p2, code: code, topic: topic, mid: data.mid || 1 });
 }
@@ -10216,6 +10296,7 @@ function pvpLeaveRoom(sendLeave, silent){
   var wasPlaying = !!(pvp && pvp.phase === 'playing' && !over && !pvp.ai);
   pvpStopAllTimers();
   pvpStopQuick(true);
+  if(pvpConn && pvpConn.nudgeTimer){ clearTimeout(pvpConn.nudgeTimer); pvpConn.nudgeTimer = null; }   /* v1.2.6 */
   if(pvpConn && pvp && !pvp.ai){
     if(sendLeave !== false){ try{ pvpSend('leave', { cid: pvpCid, ts: Date.now() }); }catch(e){} }
   }
@@ -10225,6 +10306,7 @@ function pvpLeaveRoom(sendLeave, silent){
   try{ if(pvpConn && pvpNet) pvpNet.leaveChannel(pvpConn.topic); }catch(e){}
   try{ pvpNet.closeAll(); }catch(e){}
   pvpConn = null;
+  pvpSetUrlRoom(null);                              /* v1.2.6: 나간 방 코드를 주소에서도 지운다 */
   pvp = null;
   pvpLastResult = null;
   pvpTimeouts = { p1: 0, p2: 0 };
@@ -10241,13 +10323,7 @@ function pvpQuickSheetHTML(sec){
     + '<div class="pvp-note">5초 안에 상대가 잡히면 <b>실시간 PvP</b>가 시작돼요!<br>안 잡히면 🤖 <b>AI 대타</b>로 바로 이어져요.</div>'
     + '<button type="button" class="btn ghost" data-act="pvp-quick-cancel">취소</button>';
 }
-function pvpWaitSheetHTML(code, txt){
-  return '<div class="shead"><h2>🌐 방 참가</h2><span class="sprog">방 코드 ' + pvpEsc(code) + '</span></div>'
-    + '<div class="pvp-searchbox"><div class="pvp-spinner" aria-hidden="true"></div><div class="pvp-searchtxt" id="pvpWaitTxt">' + pvpEsc(txt || '방장을 기다리는 중…') + '</div></div>'
-    + '<div class="pvp-note">방 코드 <b>' + pvpEsc(code) + '</b> · 방장이 시작하면 바로 대전이 열려요.</div>'
-    + '<button type="button" class="btn ghost" data-act="pvp-room-cancel">나가기</button>';
-}
-function openPvpWaitSheet(code, txt){ openSheet(pvpWaitSheetHTML(code, txt)); }
+/* v1.2.6: 방장/게스트 구분 제거 — 방을 만든 쪽·링크로 들어온 쪽 모두 같은 초대 방 시트(방 코드·초대 링크)를 본다 */
 function openPvpRoomSheet(code){
   var base = '';
   try{ if(location.protocol !== 'file:' && location.origin && location.origin !== 'null') base = location.origin + location.pathname; }catch(e){}
@@ -10255,9 +10331,9 @@ function openPvpRoomSheet(code){
   openSheet('<div class="shead"><h2>🔗 친구 초대 방</h2><span class="sprog">1:1 실시간</span></div>'
     + '<div class="pvp-codebox"><small>방 코드</small><div class="pvp-code" id="pvpRoomCode">' + pvpEsc(code) + '</div></div>'
     + '<div class="pvp-linkrow"><input class="pvp-linkin" id="pvpInviteLink" readonly value="' + pvpEsc(link) + '" aria-label="초대 링크"><button type="button" class="pvp-copybtn" data-act="pvp-copy">복사</button></div>'
-    + '<div class="pvp-waitline" id="pvpWaitLine"><i class="pvp-spin"></i> 친구가 들어오길 기다리는 중…</div>'
-    + '<div class="pvp-note">링크를 보내거나 방 코드 <b>' + pvpEsc(code) + '</b>를 알려 주세요.<br>들어오면 바로 <b>파랑(나) vs 빨강(친구)</b> 대전이 시작돼요.</div>'
-    + '<button type="button" class="btn ghost" data-act="pvp-room-cancel">방 닫기</button>');
+    + '<div class="pvp-waitline" id="pvpWaitLine"><i class="pvp-spin"></i> 상대를 기다리는 중…</div>'
+    + '<div class="pvp-note">링크를 보내거나 방 코드 <b>' + pvpEsc(code) + '</b>를 알려 주세요.<br>상대가 들어오면 바로 <b>1:1 대전</b>이 시작돼요.</div>'
+    + '<button type="button" class="btn ghost" data-act="pvp-room-cancel">나가기</button>');
 }
 function openPvpSheet(msg){
   pvpEnsureProfile();
@@ -10348,6 +10424,7 @@ function pvpOpenOnline(){
   pvpEnsureProfile();
   if(!pvpNetAvailable()){ openPvpOfflineSheet(); return; }
   if(pvpOn()){ toast('이미 대전 중이에요!'); return; }
+  if(pvpConn && !pvpInGame()){ openPvpRoomSheet(pvpConn.code); return; }   /* v1.2.6: 대기 중인 방이 있으면 그 방 시트로 돌아가기 */
   openPvpSheet(null);
 }
 
@@ -10549,7 +10626,12 @@ sheet.addEventListener('click', function(e){
   startStage(n);
 });
 
-window.addEventListener('pagehide', function(){ if(pvp || pvpConn) pvpLeaveRoom(true, true); });
+window.addEventListener('pagehide', function(){
+  /* v1.2.6: 카톡 공유·확인하려고 앱을 잠깐 전환해도 대기실 방은 폭파하지 않는다 — 실제 대전 중(pvpInGame)에만 leave */
+  if(pvpInGame()) pvpLeaveRoom(true, true);
+});
+window.addEventListener('pageshow', function(){ if(pvpConn) pvpRoomResume(); });
+document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible' && pvpConn) pvpRoomResume(); });
 window.addEventListener('resize', fit);
 window.addEventListener('orientationchange', function(){ setTimeout(fit, 120); });
 if(window.ResizeObserver){ new ResizeObserver(fit).observe(bwrap); }
