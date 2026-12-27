@@ -2889,6 +2889,12 @@ html[data-skin="night"] #app .pvpturn .pt-note{color:#FFE9C8}
 (function(){
 'use strict';
 
+/* v1.2.4 (2026-12-27) 대전 모드 패스 전면 제거 — 「막히면 새 젤리 등장」
+   · 1:1 AI 대전 · 2인 대결 · 온라인 대전(AI 대타 포함)에서 패스·턴 넘김·'둘 곳 없음' 종료를 없앤다.
+   · 차례인 쪽이 둘 수 있는 수가 하나도 없으면 패스하지 않고, 빈 칸에 그 쪽 젤리를 새로 내려앉혀
+     그 차례를 그대로 이어 간다(상대에게서 가장 먼, 놓는 즉시 착수 칸이 생기는 빈 칸).
+   · 빈 칸이 다 찬(보드 가득) 경우에만 정상 종료. 도전 모드(스테이지)의 자동 마무리·구원은 그대로. */
+
 /* v1.2.2 (2026-12-27) 공정성 패치 — 아이템 잠금(unlockedItems) 단일 기준
    · 잠긴 아이템은 뒤집기 게이지 보상으로 절대 나오지 않는다(해금 아이템이 0개인 스테이지는 게이지 숨김).
    · AI도 플레이어와 같은 unlockedItems 풀 밖의 아이템(상어·미사일·폭탄·발키리)은 쓰지 못한다.
@@ -3830,10 +3836,63 @@ function settleAfter(b, mover){
 
 function endReason(b, moveCount){
   if(isFull(b)) return 'full';
-  /* a side with a missile (or a missile charge due at the start of its turn) can always break through */
-  if(!actionsAfterCharge(b, ME).length && !actionsAfterCharge(b, AI).length) return 'stuck';
+  /* v1.2.4: 'stuck'(둘 곳 없음) 종료 삭제 — 막힌 쪽은 새 젤리를 받아 계속 두고, 보드 가득일 때만 끝난다 */
   if(moveCount >= MAX_MOVES) return 'limit';
   return null;
+}
+/* ── v1.2.4: 새 젤리 구원(대전 모드 패스 없음) ──
+   차례인 쪽이 둘 수 있는 수가 0개인데 빈 칸이 남아 있으면, 패스 대신 빈 칸에 그 쪽 젤리를 새로 내려앉힌다.
+   ① 옆에 빈칸/황금이 있어 놓는 즉시 착수 칸이 생기는 빈 칸을 고른다 — 상대 젤리에서 가장 먼 곳, 같으면 열린 이웃이 많은 곳.
+   ② 그런 칸이 없으면(상대에게 둘러싸인 외딴 빈칸뿐) 가장 먼 빈 칸부터 계속 채운다 — 빈칸이 0개(보드 가득)가 되면 정상 종료. */
+function spawnCellFor(b, p){
+  var opp = other(p), r, c, d, rr, cc, r2, c2, r3, c3;
+  var best = [], far = -1, bestOpen = -1;
+  for(r=0;r<ROWS;r++) for(c=0;c<COLS;c++){
+    if(b[r][c] !== 0) continue;
+    var open = 0;
+    for(d=0; d<DIRS.length; d++){
+      rr = r + DIRS[d][0]; cc = c + DIRS[d][1];
+      if(inB(rr,cc) && (b[rr][cc] === 0 || b[rr][cc] === NEUT)) open++;
+    }
+    if(open === 0) continue;                      /* 놓아도 착수 칸이 안 생기는 외딴 구멍 */
+    var dist = 99;
+    for(r2=0;r2<ROWS;r2++) for(c2=0;c2<COLS;c2++){
+      if(b[r2][c2] !== opp) continue;
+      var dd = cheb(r, c, r2, c2);
+      if(dd < dist) dist = dd;
+    }
+    if(dist > far || (dist === far && open > bestOpen)){ far = dist; bestOpen = open; best = [[r,c]]; }
+    else if(dist === far && open === bestOpen) best.push([r,c]);
+  }
+  if(!best.length){
+    for(r=0;r<ROWS;r++) for(c=0;c<COLS;c++){
+      if(b[r][c] !== 0) continue;
+      var dist2 = 99;
+      for(r3=0;r3<ROWS;r3++) for(c3=0;c3<COLS;c3++){
+        if(b[r3][c3] !== opp) continue;
+        var dd2 = cheb(r, c, r3, c3);
+        if(dd2 < dist2) dist2 = dd2;
+      }
+      if(dist2 > far){ far = dist2; best = [[r,c]]; }
+      else if(dist2 === far) best.push([r,c]);
+    }
+  }
+  return best.length ? best[(Math.random()*best.length)|0] : null;
+}
+/* 막힌 쪽 p에게 빈 칸에 새 젤리를 내려앉힌다. 놓을 수 있는 수가 생기거나 보드가 가득 찰 때까지 반복. */
+function spawnBlockedJellies(b, p){
+  var out = [];
+  if(!b) return out;
+  for(var guard=0; guard<ROWS*COLS; guard++){
+    if(actionsAfterCharge(b, p).length > 0) break;
+    if(isFull(b)) break;
+    if(count(b, p) <= 0 || count(b, other(p)) <= 0) break;
+    var cell = spawnCellFor(b, p);
+    if(!cell) break;
+    b[cell[0]][cell[1]] = p;
+    out.push([cell[0], cell[1]]);
+  }
+  return out;
 }
 /*#ENGINE-CORE-END*/
 
@@ -6566,6 +6625,36 @@ function reviveNote(cell, mover, delayed){
   setTimeout(show, delayed ? 2450 : 280);
 }
 
+/* v1.2.4: 패스 대신 새 젤리 등장 — 판을 다시 그리고 새 칸에 반짝 링 + 스파크, 골드 토스트 */
+function spawnWhoTxt(p){
+  if(P2_ON) return p === ME ? 'P1' : 'P2';
+  return p === ME ? '내' : '상대';
+}
+function spawnToastText(p, n){
+  return '✨ ' + spawnWhoTxt(p) + ' 새 젤리 ' + (n > 1 ? n + '개 ' : '') + '등장!';
+}
+function showSpawnFx(p, cellsList){
+  if(!bd || !cellsList || !cellsList.length) return;
+  render();
+  for(var i=0;i<cellsList.length;i++){
+    var rr = cellsList[i][0], cc = cellsList[i][1];
+    var cell = cells[rr] && cells[rr][cc];
+    if(cell){
+      if(cell._justT){ clearTimeout(cell._justT); cell._justT = null; }
+      cell.classList.remove('justflip', 'justnew', 'aiwho', 'icehit');
+      void cell.offsetWidth;
+      cell.classList.add('justnew');
+      if(p === AI) cell.classList.add('aiwho');
+      (function(ce){
+        ce._justT = setTimeout(function(){ ce.classList.remove('justflip', 'justnew', 'aiwho', 'icehit'); ce._justT = null; }, 1200);
+      })(cell);
+    }
+    try{ burst(rr, cc, true); }catch(e){}
+  }
+  toast(spawnToastText(p, cellsList.length), true);
+  try{ if(sfx && sfx.copy) sfx.copy(); }catch(e){}
+}
+
 /* ─────────────────────────── game flow ─────────────────────────── */
 
 /* ─────────────────────────── result banner / title ─────────────────────────── */
@@ -7394,9 +7483,10 @@ function advanceTurnCore(){
     /* v1.0 2인 대결: AI 없음 — 한 기기에서 P1(파랑) ↔ P2(빨강) 번갈아 두기 */
     var nx2 = other(turn);
     if(actionsAfterCharge(bd, nx2).length === 0){
-      if(actionsAfterCharge(bd, other(nx2)).length === 0){ finish(); return; }
-      toast(nx2 === ME ? 'P1 패스' : 'P2 패스'); sfx.pass();
-      nx2 = other(nx2);
+      /* v1.2.4 대전 모드: 패스 없음 — 놓을 곳이 없으면 빈 칸에 새 젤리가 나와 그 차례를 그대로 잇는다 */
+      var spc2 = spawnBlockedJellies(bd, nx2);
+      if(spc2.length) showSpawnFx(nx2, spc2);
+      if(actionsAfterCharge(bd, nx2).length === 0){ finish(); return; }   /* 빈 칸이 다 찬 보드 가득일 때만 정상 종료 */
     }
     turn = nx2;
     chargeStart(turn);
@@ -7433,35 +7523,44 @@ function advanceTurnCore(){
     return;
   }
   var next  = other(turn);
+  var spawnTxt = '';                 /* v1.2.4: 새 젤리 등장 안내 — AI 차례 배너에도 같은 문구를 띄운다 */
   /* count the item charge next receives at the start of its turn: blocked with 0 + cells is fine
      as long as a missile (already held or charged now) can break through — never pass/end it */
   if(actionsAfterCharge(bd, next).length === 0){
-    if(actionsAfterCharge(bd, other(next)).length === 0){
-      if(mode === 'stage'){ finishStage(); } else { finish(); }
-      return;
-    }
-    /* 🛡️ 상대 고립: AI 차례인데 착수 칸도 미사일도 없어 한 수도 둘 수 없고, 빈칸이 남은 채
-       양쪽 젤리가 모두 살아 있으면 → 상대(빨강)에게 돌파 아이템(발키리 우선)을 지급해
-       바로 쓰게 한다. 발동은 턴당 1회, 한 판 AI_RESCUE_MAX회까지. */
-    if(next === AI){
-      var rescueAct = pickAiRescueAction(bd, AI);
-      if(rescueAct){
-        turn = AI;
-        chargeStart(AI);            /* AI의 자기 턴 카운트 + 턴 충전은 평소대로 */
-        updateClasses();
-        startAiRescue(rescueAct);
+    if(mode === 'stage'){
+      /* 도전 모드(스테이지): 기존 확정 규칙 그대로 — 🛡️ AI 고립 지원(발키리·폭탄) /
+         플레이어 막힘 자동 마무리 / 패스 */
+      if(actionsAfterCharge(bd, other(next)).length === 0){ finishStage(); return; }
+      /* 🛡️ 상대 고립: AI 차례인데 착수 칸도 미사일도 없어 한 수도 둘 수 없고, 빈칸이 남은 채
+         양쪽 젤리가 모두 살아 있으면 → 상대(빨강)에게 돌파 아이템(발키리 우선)을 지급해
+         바로 쓰게 한다. 발동은 턴당 1회, 한 판 AI_RESCUE_MAX회까지. */
+      if(next === AI){
+        var rescueAct = pickAiRescueAction(bd, AI);
+        if(rescueAct){
+          turn = AI;
+          chargeStart(AI);            /* AI의 자기 턴 카운트 + 턴 충전은 평소대로 */
+          updateClasses();
+          startAiRescue(rescueAct);
+          return;
+        }
+      }
+      /* Player has no + cell and no immediate/pending missile, while AI can still place:
+         cascade the remaining AI + placements quickly instead of passing turn after turn. */
+      if(next === ME && legalPlacements(bd, AI).length > 0){
+        startAutoFinish();
         return;
       }
+      toast(next === AI ? 'AI 패스' : '내 패스');
+      sfx.pass();
+      next = other(next);
+    }else{
+      /* v1.2.4 대전 모드(1:1 AI 대전 · 온라인 AI 대타): 패스 없음 —
+         놓을 곳이 없으면 빈 칸에 새 젤리를 내려앉혀 그 차례를 그대로 이어 간다.
+         빈 칸이 다 찬(보드 가득) 경우에만 정상 종료한다. */
+      var spc = spawnBlockedJellies(bd, next);
+      if(spc.length){ showSpawnFx(next, spc); spawnTxt = spawnToastText(next, spc.length); }
+      if(actionsAfterCharge(bd, next).length === 0){ finish(); return; }
     }
-    /* Player has no + cell and no immediate/pending missile, while AI can still place:
-       cascade the remaining AI + placements quickly instead of passing turn after turn. */
-    if(next === ME && legalPlacements(bd, AI).length > 0){
-      startAutoFinish();
-      return;
-    }
-    toast(next === AI ? 'AI 패스' : '내 패스');
-    sfx.pass();
-    next = other(next);
   }
   turn = next;
   var beforeS = itemCountOf(turn, 'shark'), beforeM = itemCountOf(turn, 'missile');
@@ -7483,7 +7582,7 @@ function advanceTurnCore(){
     hintArm(HINT_IDLE_MS);
     if(pvpOn()){ pvpStopClock(); pvpBeginMyTurn(); }
   }else{
-    setStatus('AI 차례…', true);
+    setStatus(spawnTxt || 'AI 차례…', true);
     statusEl.classList.toggle('missile', false);
     statusEl.classList.toggle('bomb', false);
     busy = true;
@@ -7495,7 +7594,7 @@ function advanceTurnCore(){
 function finish(){
   if(over) return;
   hintClear();
-  if(pvpOn()){ pvpFinishBoard('stuck'); return; }
+  if(pvpOn()){ pvpFinishBoard(pvpEndCheck() || 'full'); return; }
   cancelAutoFinish();
   clearResultPresentation();
   over = true; busy = true;
@@ -7515,7 +7614,7 @@ function showResult(){
   if(P2_ON){
     var t2 = scMe > scAi ? '🏆 P1 승리!' : (scMe < scAi ? '🏆 P2 승리!' : '무승부!');
     var why2 = endReason(bd, moves);
-    var whyT2 = why2 === 'full' ? '보드 가득' : (why2 === 'stuck' ? '둘 곳 없음' : (why2 === 'limit' ? MAX_MOVES + '수 종료' : ''));
+    var whyT2 = why2 === 'full' ? '보드 가득' : (why2 === 'limit' ? MAX_MOVES + '수 종료' : '');
     openSheet(
       '<div class="res-title ' + cls + '">' + t2 + '</div>'
       + '<div class="res-score"><i class="me">' + scMe + '</i><span>:</span><i class="ai">' + scAi + '</i></div>'
@@ -7528,8 +7627,7 @@ function showResult(){
   var title = scMe>scAi ? '승리!' : (scMe<scAi ? '패배' : '무승부!');
   var why = endReason(bd, moves);
   var whyTxt = why === 'full' ? '보드 가득'
-             : (why === 'stuck' ? '둘 곳 없음'
-             : (why === 'limit' ? MAX_MOVES + '수 종료' : ''));
+             : (why === 'limit' ? MAX_MOVES + '수 종료' : '');
   var sub = (whyTxt ? whyTxt + ' · ' : '') + moves + '수 · 젤리 ' + count(bd,ME) + ':' + count(bd,AI) + ' · Lv.' + vsLevel;
 
   var rr = '<div class="rr"><div class="rr-row">🔵 착수 · 🦈 상어 · 🚀 미사일 · 💣 폭탄 · ⚔️ 발키리</div></div>';
@@ -8912,6 +9010,7 @@ var pvpPendingTimeout = 0;        /* >0: the next broadcast carries timeout:true
 var pvpReviveCell = null;         /* forced revive cell while applying the opponent's move */
 var pvpLastRevive = null;         /* revive cell produced by my last local move */
 var pvpRemoteInv = null, pvpRemoteTurnNo = null;
+var pvpPendingSpawn = null;       /* v1.2.4: 내가 막혀서 새로 내려앉힌 젤리 칸([[r,c]…]) — 다음 수 메시지에 실어 보낸다 */
 var pvpLastResult = null;
 var pvpMyDeadline = 0, pvpMyTimerId = null, pvpOppDeadline = 0;
 var pvpOppGraceTimer = null, pvpOppLeftTimer = null, pvpUiTimer = null;
@@ -9268,7 +9367,11 @@ function pvpBeginMyTurn(){
   if(!pvpOn()) return;
   pvpStopOppWatch();
   pvpStopMyTimer();
-  if(!pvp.ai && !legalActions(bd, ME).length){ pvpAutoPass(); return; }
+  if(!pvp.ai && !legalActions(bd, ME).length){
+    /* v1.2.4: 패스 없음 — 놓을 곳이 없으면 빈 칸에 새 젤리가 나오고 그 차례를 그대로 이어 간다 */
+    pvpSpawnRescue();
+    if(!legalActions(bd, ME).length){ pvpFinishBoard(pvpEndCheck() || 'full'); return; }
+  }
   if(pvpClockEl) pvpClockEl.classList.remove('opp', 'low', 'pause');
   var wait = PVP_TURN_SEC * 1000;
   pvpAimGraceLeft = PVP_AIM_GRACE_MS;      /* v1.2.3: 이번 턴 아이템 조준 여유(최대 5초 · 턴당 1회) */
@@ -9324,17 +9427,24 @@ function pvpOnMyTurnTimeout(){
   toast('⏱ 시간 초과 ' + n + '/' + PVP_TIMEOUT_MAX + ' · 자동 착수!', true);
   updateClasses();
   var acts = legalPlacements(bd, ME);
+  if(!acts.length) acts = legalActions(bd, ME);     /* v1.2.4: 착수 칸이 없으면 아이템이라도 자동으로 */
   if(acts.length){
     var a = acts[(Math.random() * acts.length) | 0];
     pvpPendingTimeout = n;
     play(a);
     return;
   }
-  /* no + cell: pass with the timeout flag */
-  pvpPendingTimeout = n;
-  if(pvp.ai){ advanceTurn(); return; }
-  pvpSendPass();
-  advanceTurn();
+  /* v1.2.4: 아무 수도 없으면 새 젤리로 구원하고, 빈 칸까지 다 찼을 때만 정상 종료 */
+  pvpSpawnRescue();
+  acts = legalPlacements(bd, ME);
+  if(!acts.length) acts = legalActions(bd, ME);
+  if(acts.length){
+    var a2 = acts[(Math.random() * acts.length) | 0];
+    pvpPendingTimeout = n;
+    play(a2);
+    return;
+  }
+  pvpFinishBoard(pvpEndCheck() || 'full');
 }
 
 /* ── action serialisation / remote application ── */
@@ -9358,22 +9468,48 @@ function pvpSendMove(a){
     inv: pvpInvOf(ME),
     turnNo: turnNo[ME],
     rv: pvpLastRevive || null,
+    sp: pvpPendingSpawn || null,
     moves: moves,
     ts: Date.now()
   };
   pvpPendingTimeout = 0;
+  pvpPendingSpawn = null;
   pvpSend(evt, msg);
 }
-function pvpSendPass(){
-  if(!pvp || pvp.ai || !pvpConn) return;
-  var msg = {
-    seq: ++pvp.seq, kind: 'pass',
-    timeout: pvpPendingTimeout || 0,
-    timeouts: { p1: pvpTimeouts.p1, p2: pvpTimeouts.p2 },
-    inv: pvpInvOf(ME), turnNo: turnNo[ME], rv: null, moves: moves, ts: Date.now()
-  };
-  pvpPendingTimeout = 0;
-  pvpSend('pass', msg);
+/* v1.2.4: 온라인 PvP 새 젤리 스폰 동기화 — 내가 막혀 새로 내려앉힌 칸을 상대에게도 알린다 */
+function pvpSendSpawn(cells){
+  if(!pvp || pvp.ai || !pvpConn || !cells || !cells.length) return;
+  pvpSend('spawn', { seq: ++pvp.seq, cells: cells, turnNo: turnNo[ME], ts: Date.now() });
+}
+function pvpSpawnRescue(){
+  var cells = spawnBlockedJellies(bd, ME);
+  if(cells.length){
+    pvpPendingSpawn = cells;          /* 다음 수 메시지에도 실어 보내는 백업 */
+    showSpawnFx(ME, cells);
+    pvpSendSpawn(cells);
+  }
+  return cells;
+}
+function pvpApplyRemoteSpawn(cells){
+  if(!bd || !cells || !cells.length) return 0;
+  var added = [];
+  for(var i=0;i<cells.length;i++){
+    var r = (cells[i] && typeof cells[i][0] === 'number') ? (cells[i][0] | 0) : -1;
+    var c = (cells[i] && typeof cells[i][1] === 'number') ? (cells[i][1] | 0) : -1;
+    if(inB(r,c) && bd[r][c] === 0){ bd[r][c] = AI; added.push([r,c]); }
+  }
+  if(added.length) showSpawnFx(AI, added);
+  return added.length;
+}
+function pvpHandleSpawn(msg){
+  if(!pvpOn() || !msg || !msg.cells || !msg.cells.length) return;
+  if(msg.seq && msg.seq <= pvp.oppSeq) return;
+  if(msg.seq) pvp.oppSeq = msg.seq;
+  pvpApplyRemoteSpawn(msg.cells);
+  if(!pvpOn()) return;
+  var w = pvpEndCheck();
+  if(w){ pvpFinishBoard(w); return; }
+  updateClasses(); updatePvpBar();
 }
 function pvpSendGaugeReward(rewards){
   if(!pvp || pvp.ai || !pvpConn || !rewards || !rewards.length) return;
@@ -9382,13 +9518,6 @@ function pvpSendGaugeReward(rewards){
 function pvpSendForfeitTimeout(){
   if(!pvp || pvp.ai || !pvpConn) return;
   pvpSend('forfeit_timeout', { seq: ++pvp.seq, seat: pvp.mySeat, timeouts: { p1: pvpTimeouts.p1, p2: pvpTimeouts.p2 }, ts: Date.now() });
-}
-function pvpAutoPass(){
-  if(!pvpOn() || turn !== ME || over) return;
-  pvpStopMyTimer(); pvpStopClock();
-  toast('둘 곳이 없어요 · 턴 넘김');
-  if(!pvp.ai){ pvpSendPass(); }
-  advanceTurn();
 }
 function pvpHandleGaugeReward(data){
   if(!pvpOn() || pvp.ai) return;
@@ -9422,6 +9551,7 @@ function pvpHandleRemoteMove(msg){
   pvpRemoteInv = msg.inv || null;
   pvpRemoteTurnNo = (typeof msg.turnNo === 'number') ? msg.turnNo : null;
   pvpReviveCell = (msg.rv && msg.rv.length === 2) ? [msg.rv[0] | 0, msg.rv[1] | 0] : null;
+  if(msg.sp && msg.sp.length) pvpApplyRemoteSpawn(msg.sp);   /* v1.2.4: 새 젤리 스폰 백업(이미 받았으면 0칸 추가) */
   var a;
   if(msg.kind === 'place') a = { p: AI, kind: 'place', r: msg.r, c: msg.c };
   else if(msg.kind === 'shark') a = { p: AI, kind: 'shark', r: msg.r, c: msg.c, dir: msg.dir };
@@ -9432,7 +9562,7 @@ function pvpHandleRemoteMove(msg){
   var res = applyAction(bd, a);
   if(!res){
     pvpRemoteInv = null; pvpRemoteTurnNo = null; pvpReviveCell = null;
-    toast('상대 수를 받지 못했어요 · 턴 넘김');
+    toast('⚠️ 상대 수를 받지 못했어요');
     advanceTurn();
     return;
   }
@@ -9457,16 +9587,9 @@ function pvpHandleRemoteMove(msg){
 }
 
 /* ── end / result / rating ── */
-function pvpBasicActions(b, p){
-  var pend = pendingChargeIds(p);
-  for(var i = 0; i < pend.length; i++) itemCount[p][pend[i]]++;
-  var acts = legalPlacements(b, p).concat(legalSharks(b, p), legalMissiles(b, p));
-  for(var j = 0; j < pend.length; j++) itemCount[p][pend[j]]--;
-  return acts;
-}
 function pvpEndCheck(){
+  /* v1.2.4: 'stuck'(둘 곳 없음) 종료 삭제 — 막힌 쪽은 새 젤리를 받아 계속 두고, 보드 가득·48수일 때만 끝난다 */
   if(isFull(bd)) return 'full';
-  if(!pvpBasicActions(bd, ME).length && !pvpBasicActions(bd, AI).length) return 'stuck';
   if(moves >= MAX_MOVES) return 'limit';
   return null;
 }
@@ -9530,7 +9653,7 @@ function pvpResultSub(res){
   if(res.reason === 'timeout_forfeit') return '5초 제한을 3회 초과했어요';
   if(res.reason === 'opp_timeout_forfeit') return '상대가 5초 제한을 3회 초과했어요';
   if(res.reason === 'opp_left') return '상대 연결이 끊겨 승리 처리됐어요';
-  var w = res.why === 'full' ? '보드 가득' : (res.why === 'stuck' ? '둘 곳 없음' : (res.why === 'limit' ? MAX_MOVES + '수 종료' : ''));
+  var w = res.why === 'full' ? '보드 가득' : (res.why === 'limit' ? MAX_MOVES + '수 종료' : '');
   return (w ? w + ' · ' : '') + res.moves + '수 · 젤리 ' + count(bd, ME) + ':' + count(bd, AI) + (pvp.ai ? ' · Lv.' + vsLevel : '');
 }
 function pvpEndMatch(opts){
@@ -9675,7 +9798,7 @@ function pvpStartMatch(opt){
   pvpStopAllTimers();
   pvpAimGraceLeft = 0; pvpAimTickLast = 0; pvpAimWarned = false;
   pvpTimeouts = { p1: 0, p2: 0 };
-  pvpPendingTimeout = 0; pvpReviveCell = null; pvpLastRevive = null; pvpRemoteInv = null; pvpRemoteTurnNo = null;
+  pvpPendingTimeout = 0; pvpPendingSpawn = null; pvpReviveCell = null; pvpLastRevive = null; pvpRemoteInv = null; pvpRemoteTurnNo = null;
   pvp = {
     phase: 'playing', ai: !!opt.ai, role: opt.role || 'p1',
     mySeat: isP2 ? 'p2' : 'p1', oppSeat: isP2 ? 'p1' : 'p2',
@@ -9832,6 +9955,7 @@ function pvpRoomBroadcast(evt, data){
   if(evt === 'gauge_reward'){ pvpHandleGaugeReward(data); return; }
   if(evt === 'move' || evt === 'place' || evt === 'item_shark' || evt === 'item_missile' || evt === 'item_bomb' || evt === 'item_valkyrie'){ pvpHandleRemoteMove(data); return; }
   if(evt === 'pass'){ pvpHandlePass(data); return; }
+  if(evt === 'spawn'){ pvpHandleSpawn(data); return; }
   if(evt === 'forfeit_timeout'){ pvpHandleOppTimeoutForfeit(data); return; }
   if(evt === 'emoji'){ if(data && data.e && (data.cid || '') !== pvpCid) showEmojiBubble(data.e, AI); return; }
   if(evt === 'rematch'){ pvpHandleOppRematch(data); return; }
@@ -9984,7 +10108,7 @@ function pvpLeaveRoom(sendLeave, silent){
   pvp = null;
   pvpLastResult = null;
   pvpTimeouts = { p1: 0, p2: 0 };
-  pvpPendingTimeout = 0; pvpReviveCell = null; pvpLastRevive = null; pvpRemoteInv = null; pvpRemoteTurnNo = null;
+  pvpPendingTimeout = 0; pvpPendingSpawn = null; pvpReviveCell = null; pvpLastRevive = null; pvpRemoteInv = null; pvpRemoteTurnNo = null;
   if(appEl){ appEl.dataset.pvp = ''; appEl.dataset.pvpPhase = ''; }
   if(pvpBar) pvpBar.hidden = true;
   if(!titleVisible && mode === 'vs'){ syncModeUI(); }
