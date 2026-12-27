@@ -36,7 +36,8 @@ var STATIC_SLUGS = [
   "whatever-dinner-64-hd-vote",
   "jelly-battle-7-updates",
   "whatever-dinner-qa-1737",
-  "saju-140-compat-oracle-45"
+  "saju-140-compat-oracle-45",
+  "jelly-battle-v127-candy-world"
 ];
 /* DB(posts)에 아직 없는 정적 글 — 목록에 함께 노출한다. DB에 같은 slug가 생기면 DB 쪽을 쓴다. */
 var STATIC_POSTS = [
