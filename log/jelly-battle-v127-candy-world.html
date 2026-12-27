@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>젤리대전 v1.2.7 — 캔디 월드·3D 스킨·방장 없는 PvP</title>
+<meta name="description" content="「젤리대전」이 하루 만에 v1.1에서 v1.2.7까지 아홉 판을 갈아엎었다. '밤티'라는 혹평에 캔디 월드 배경과 주아체, 3D 젤리 스킨 4종, 블러를 걷어낸 속도 개선, 방장 없는 자동 PvP, 28px 공통 상단바까지.">
+<meta name="author" content="엉뚱한 개발자">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://decisionmaker.kr/log/jelly-battle-v127-candy-world.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DecisionMaker">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="「젤리대전」 v1.2.7 대격변기 — '밤티'를 벗고 캔디 월드·3D 스킨·방장 없는 PvP까지">
+<meta property="og:description" content="「젤리대전」이 하루 만에 v1.1에서 v1.2.7까지 아홉 판을 갈아엎었다. '밤티'라는 혹평에 캔디 월드 배경과 주아체, 3D 젤리 스킨 4종, 블러를 걷어낸 속도 개선, 방장 없는 자동 PvP, 28px 공통 상단바까지.">
+<meta property="og:url" content="https://decisionmaker.kr/log/jelly-battle-v127-candy-world.html">
+<meta property="og:image" content="https://decisionmaker.kr/log/img/jelly27-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="「젤리대전」 v1.2.7 라이브 보드 — 피치 젤리 캔디 월드와 최상단 28px 공통 상단바(‹ DecisionMaker · 다른 게임 ›)">
+<meta property="article:published_time" content="2026-12-28T07:40:00+09:00">
+<meta property="article:modified_time" content="2026-12-28T07:40:00+09:00">
+<meta property="article:section" content="개발일지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="「젤리대전」 v1.2.7 대격변기 — '밤티'를 벗고 캔디 월드·3D 스킨·방장 없는 PvP까지">
+<meta name="twitter:description" content="「젤리대전」이 하루 만에 v1.1에서 v1.2.7까지 아홉 판을 갈아엎었다. '밤티'라는 혹평에 캔디 월드 배경과 주아체, 3D 젤리 스킨 4종, 블러를 걷어낸 속도 개선, 방장 없는 자동 PvP, 28px 공통 상단바까지.">
+<meta name="twitter:image" content="https://decisionmaker.kr/log/img/jelly27-og.jpg">
+
+<link rel="alternate" type="application/rss+xml" title="엉뚱한 개발자의 작업일지 RSS" href="https://decisionmaker.kr/rss.xml">
+<link rel="sitemap" type="application/xml" href="https://decisionmaker.kr/sitemap.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f8f9fb'/%3E%3Cpath d='M16 5l3.2 7.5 8.1.7-6.1 5.4 1.8 7.9-7-4.2-7 4.2 1.8-7.9-6.1-5.4 8.1-.7z' fill='%230f172a'/%3E%3C/svg%3E">
+
+<!-- 애드센스 사이트 코드 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6250048545024645" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "「젤리대전」 v1.2.7 대격변기 — '밤티'를 벗고 캔디 월드·3D 스킨·방장 없는 PvP까지",
+  "description": "「젤리대전」이 하루 만에 v1.1에서 v1.2.7까지 아홉 판을 갈아엎었다. '밤티'라는 혹평에 캔디 월드 배경과 주아체, 3D 젤리 스킨 4종, 블러를 걷어낸 속도 개선, 방장 없는 자동 PvP, 28px 공통 상단바까지.",
+  "datePublished": "2026-12-28T07:40:00+09:00",
+  "dateModified": "2026-12-28T07:40:00+09:00",
+  "inLanguage": "ko-KR",
+  "articleSection": "개발일지",
+  "keywords": "젤리대전, 캔디 월드, 3D 젤리 스킨, 실시간 PvP, 방장 없는 PvP, 28px 공통 상단바, 캐주얼 게임, 웹게임, 1인 개발, 작업일지, decisionmaker",
+  "author": {
+    "@type": "Person",
+    "name": "엉뚱한 개발자",
+    "url": "https://decisionmaker.kr/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DecisionMaker",
+    "url": "https://decisionmaker.kr/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://decisionmaker.kr/log/jelly-battle-v127-candy-world.html"
+  },
+  "image": "https://decisionmaker.kr/log/img/jelly27-og.jpg"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "decisionmaker.kr", "item": "https://decisionmaker.kr/" },
+    { "@type": "ListItem", "position": 2, "name": "엉뚱한 개발자의 작업일지", "item": "https://decisionmaker.kr/log.html" },
+    { "@type": "ListItem", "position": 3, "name": "「젤리대전」 v1.2.7 대격변기 — '밤티'를 벗고 캔디 월드·3D 스킨·방장 없는 PvP까지", "item": "https://decisionmaker.kr/log/jelly-battle-v127-candy-world.html" }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="https://decisionmaker.kr/"><span class="mark" aria-hidden="true">&#10022;</span>DecisionMaker</a>
+</header>
+
+<nav class="gnb" aria-label="주요 메뉴">
+  <div class="gnb-in">
+    <a href="https://decisionmaker.kr/">Home</a>
+    <a href="https://decisionmaker.kr/apps.html">Apps &amp; Games</a>
+    <a href="https://decisionmaker.kr/log.html" aria-current="page">Devlog</a>
+    <a href="https://decisionmaker.kr/about.html">About</a>
+    <a href="https://decisionmaker.kr/faq.html">FAQ</a>
+  </div>
+</nav>
+
+<div class="wrap wrap-article">
+
+<main>
+<article class="detail">
+  <div class="d-head">
+    <span class="badge">개발일지</span>
+    <h1>「젤리대전」 v1.2.7 대격변기 — '밤티'를 벗고 캔디 월드·3D 스킨·방장 없는 PvP까지</h1>
+    <div class="d-meta">2026.12.28 · 엉뚱한 개발자의 작업일지</div>
+  </div>
+
+  <div class="article">
+    <p>12월 27일 하루 만에 「젤리대전」은 v1.1에서 v1.2.7까지 아홉 판을 갈아엎었다. 아침 디자인, 점심 속도, 오후 규칙, 저녁 방장 없는 PvP.</p>
+
+    <p>출발은 아침의 한마디였다.</p>
+
+    <blockquote>"약간 밤티임.. 디자인 개선안즘 줘봐"</blockquote>
+
+    <p>v1.1 보드는 연하늘 칸에 파랑 테두리, 엑셀 칸 같았다.</p>
+
+    <hr>
+
+    <h2>'약간 밤티임..' — 캔디 월드와 3D 젤리 스킨 (v1.2 · v1.2.5)</h2>
+
+    <p>시안 셋 중 추천한 포슬린 화이트는 한마디에 접혔다.</p>
+
+    <blockquote>"너무 차가운 느낌인데"</blockquote>
+
+    <blockquote>"그리고 넘 깔끔해 캔디크러시사가처럼 쥬변에 맛있는거 배경에 깔던가"</blockquote>
+
+    <p>3D 디저트 월드 배경을 화면 뒤에 깔고, 보드를 줄여 좌우와 아래로 마카롱·롤리팝이 보이게 했다. 허니 크림과 피치 젤리 중 고른 건 피치(E)였다.</p>
+
+    <p>폰트도 지적이 왔다. <code>근데 폰트가 좀</code>, <code>안어울려</code>. 전체를 주아체로 바꾸고, 스킨은 피치·허니·말차 소다·베리 라벤더·스타라이트 캔디 다섯 가지가 됐다.</p>
+
+    <figure style="width:100%;max-width:340px;margin:0 auto 12px">
+    <img src="https://decisionmaker.kr/log/img/jelly27-01-candy-world-compare.jpg" alt="캔디 월드 배경 풀화면 비교 — 왼쪽 지금 v1.1, 가운데 시안 D 허니 크림, 오른쪽 시안 E 피치 젤리 (390×844 DPR2)" width="1000" height="1028" style="width:100%;max-width:340px;height:auto;display:block;margin:0 auto 8px">
+    <figcaption>캔디 월드 배경 풀화면 비교 — 왼쪽 지금 v1.1, 가운데 시안 D <code>허니 크림</code>, 오른쪽 시안 E <code>피치 젤리</code> (390×844 DPR2)</figcaption>
+    </figure>
+
+    <p>배경만 바꾸면 큐브 젤리 둘은 그대로라 스킨도 뽑았다. 곰돌이 구미·고양이 젤리·마카롱 푸딩·별빛 젤리. 내 편은 블루·민트, 상대는 레드·코랄.</p>
+
+    <p>곰 모양을 보자마자 상표권부터 물었다. 브랜드 이름·로고만 피하면 오리지널 곰 젤리는 괜찮다. 48px에서도 구분되는지 확인해 256px 투명 이미지 여덟 장(13~17KB)으로 뽑아 메뉴 <code>🍮 젤리 모양</code>에 넣었다.</p>
+
+    <figure style="width:100%;max-width:340px;margin:0 auto 12px">
+    <img src="https://decisionmaker.kr/log/img/jelly27-02-jelly-skins.jpg" alt="「젤리대전」 3D 젤리 스킨 4종 시안 — 기본 구미 큐브와 곰돌이 구미·고양이 젤리·마카롱 푸딩·별빛 젤리, 왼쪽 내 젤리(쿨)·오른쪽 상대 젤리(웜)" width="1000" height="1348" style="width:100%;max-width:340px;height:auto;display:block;margin:0 auto 8px">
+    <figcaption>3D 젤리 스킨 4종 시안 — 기본 구미 큐브와 곰돌이 구미·고양이 젤리·마카롱 푸딩·별빛 젤리. 왼쪽이 내 젤리(쿨), 오른쪽이 상대 젤리(웜), 맨 오른편이 실제 48px 크기</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2>'젤리 속도가 느려졌어' — 블러 24곳을 걷어내다 (v1.2.1)</h2>
+
+    <p>새 옷 입자마자 한마디가 왔다.</p>
+
+    <blockquote>"젤리 속도가 느려졌어"</blockquote>
+
+    <p>범인은 보드 뒤의 반투명 유리였다. 실시간 흐림이 보드·HUD·아이템·타이틀 스물네 곳에 걸렸고, 젤리 도트는 매 프레임 그림자를 다시 그렸다.</p>
+
+    <p>겉모습은 두고 흐림을 미리 계산한 그라데이션으로 바꿨다. 흐림 24건은 0건, 도트 호흡은 가벼운 움직임만 남겼다. 화면 그리는 시간은 451.1ms→18.6ms로 95.9% 줄었다.</p>
+
+    <div class="tip">
+      <span class="tip-t">💡 잠깐! 실시간 흐림이 뭐야?</span>
+      뒤 화면을 비쳐 보이게 흐리는 CSS 기능이다. 예쁘지만 프레임마다 다시 계산해야 해서, 넓게 걸면 폰 체감 속도가 뚝 떨어진다.
+    </div>
+
+    <hr>
+
+    <h2>억울함 세 판 — 잠긴 아이템·갑자기 패배·AI 패스 (v1.2.2~1.2.4)</h2>
+
+    <p>점심때 규칙 얘기가 왔다.</p>
+
+    <blockquote>"스테이지에서는 아이템 못쓰는거면 주지를마 그리고 ai도 못쓰게해"</blockquote>
+
+    <p>아이템이 잠긴 64개 스테이지인데 게이지가 해금을 무시하고 상어·미사일을 줬고, AI가 둔 수에도 게이지가 차 보상이 AI로 갔다. 2,000판에 플레이어 3,674건, AI 4,741건. 해금 목록 하나로 막으니 4,000판 시뮬 0건, 41탄 승률은 8.3%→40.0%로 돌아왔다.</p>
+
+    <blockquote>"5초이상 3번되면 패배는 알겠는데 미사일이나 아이템쓰는데 시간이 걸리는데 카운트다운이라도 넣던가 갑자기 패배떠버리네"</blockquote>
+
+    <p>온라인 대전에만 5초 세 번 제한이 걸렸는데, 미사일을 조준하다 패배가 뜨면 억울하다. <code>내 차례</code> 아래에 5→1 카운트다운 바와 경고 점을 넣고, 아이템 조준 중엔 턴당 한 번 5초까지 시계를 멈췄다.</p>
+
+    <blockquote>"ai패스인거 잘 모르겠고 대전모드에서 패스 없애 패스 다 없애고 새로 나오기로 한거 같은데"</blockquote>
+
+    <p><code>AI 패스</code>는 둘 곳이 없을 때 AI를 구해 주던 규칙이 온라인 대전에서 꺼져 떴다. v1.2.3 시뮬 77판 중 40판에서 패스가 떴다. 패스와 턴 넘김을 없애고, 막히면 상대와 먼 빈 칸에 새 젤리가 반짝 등장해 차례를 잇는다. 640판·고착 180회에서 패스 0건.</p>
+
+    <hr>
+
+    <h2>'카톡에서 누르면 방장이 풀리는데' — 방장 없는 PvP와 마름모 보류</h2>
+
+    <p>오후엔 초대 링크 얘기.</p>
+
+    <blockquote>"pvp대전 카톡에서 누르면 방장이 풀리는데"</blockquote>
+
+    <p>카톡으로 넘어가며 페이지가 숨는 순간 대기실 방을 폭파했고, 초대 링크로 들어오면 게스트가 돼 방장 권한을 덮어썼다. 여기서 <code>어차피 1대1이라 둘다 게스트라도 상관없는거 아님</code>이라는 답이 왔다. 방장·게스트 역할을 없애고, 둘 중 cid가 작은 쪽이 자동으로 선공(P1)이다.</p>
+
+    <div class="tip">
+      <span class="tip-t">💡 잠깐! cid가 뭐야?</span>
+      페이지를 열 때마다 무작위로 붙는 임시 이름표다. 두 이름표를 사전순으로 비교해 작은 쪽이 선공을 잡는다.
+    </div>
+
+    <p>그사이 친구가 보낸 카톡 캡처엔 문자 마름모 블록(13칸), 한 줄 밀기, 점프 탈출, 오리지널전·아이템전 분리가 있었다. 점프는 이미 발키리, 한 줄 밀기는 미사일, 남는 건 마름모. 지금 폭탄 2×2의 3.25배다. 시안까지 그려 보였다.</p>
+
+    <blockquote>"지금 유지해 마름모 별로임"</blockquote>
+
+    <p>기존 4종(상어·미사일·폭탄·발키리)을 유지했다. 이유는 이랬다.</p>
+
+    <blockquote>"마름모 너무 게임 체인지라 고민"</blockquote>
+
+    <hr>
+
+    <h2>11번째 앱 28px 상단바와 다음 목표 (v1.2.7)</h2>
+
+    <p>아침 11개 앱 점검에서 「젤리대전」만 메인·앱 목록 링크가 없었다. v1.2에서 타이틀과 메뉴에 링크를 넣고, 저녁엔 11개 앱을 같은 모양으로 맞췄다. 최상단 28px 바, 왼쪽 <code>‹ DecisionMaker</code>, 오른쪽 <code>다른 게임 ›</code>. 어두운 스킨에선 바도 어둡다. 마지막 판 v1.2.7이다.</p>
+
+    <figure style="width:100%;max-width:340px;margin:0 auto 12px">
+    <img src="https://decisionmaker.kr/log/img/jelly27-03-live-board-topbar.jpg" alt="「젤리대전」 v1.2.7 라이브 보드 — 최상단 28px 공통 상단바(‹ DecisionMaker · 다른 게임 ›)와 피치 젤리 캔디 월드" width="780" height="1688" style="width:100%;max-width:340px;height:auto;display:block;margin:0 auto 8px">
+    <figcaption>v1.2.7 라이브 보드 — 최상단 28px 공통 상단바(<code>‹ DecisionMaker</code> · <code>다른 게임 ›</code>)와 피치 젤리 캔디 월드</figcaption>
+    </figure>
+
+    <p>하루를 한 줄로 물었다.</p>
+
+    <blockquote>"캔디월드 좀 귀엽다. 더 추가해야데 근데"</blockquote>
+
+    <p>스킨은 더 늘릴 생각이다. 다음 목표도 물었다.</p>
+
+    <blockquote>"광고붙이기지.."</blockquote>
+
+    <p>테스트용 광고 빌드는 이미 만들어 뒀다. 다음 판에 광고를 붙여 안드로이드로 출시한다.</p>
+
+    <hr>
+
+    <div class="link-box"><p>👉 「젤리대전」 — <a href="https://decisionmaker.kr/jelly/" target="_blank" rel="noopener">decisionmaker.kr/jelly/</a> · 작업일지 — <a href="https://decisionmaker.kr/log.html" target="_blank" rel="noopener">decisionmaker.kr/log.html</a></p></div>
+
+    <p>아침엔 밤티라던 판이 저녁엔 11번째 앱이 됐다.</p>
+  </div>
+
+  <div class="back">
+    <a class="btn-line" href="https://decisionmaker.kr/log.html">← 작업일지 목록으로</a>
+    <a class="btn-ghost" href="https://decisionmaker.kr/">메인으로</a>
+  </div>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-in">
+    <nav class="foot-nav" aria-label="사이트 정보">
+      <a href="/">홈</a>
+      <a href="/log.html">작업일지</a>
+      <a href="/about.html">About</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="https://pastlife.decisionmaker.kr/">나의 전생은?</a>
+      <a href="https://career.decisionmaker.kr/">나의 직업은?</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="mailto:sk@decisionmaker.kr">문의 sk@decisionmaker.kr</a>
+      <a class="support" href="https://buymeacoffee.com/beingwell" target="_blank" rel="noopener noreferrer">☕ 후원하기</a>
+    </nav>
+    <p class="foot-copy">© 2026 DecisionMaker · 엉뚱한 개발자의 작업일지</p>
+  </div>
+</footer>
+</div>
+<script defer src="/site-track.js"></script>
+</body>
+</html>
