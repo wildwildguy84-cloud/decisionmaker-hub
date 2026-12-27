@@ -46,6 +46,7 @@
 <link rel="preload" as="image" type="image/webp" href="assets/ui/gauge-track.webp?v=20261225-v101">
 <link rel="preload" as="image" type="image/webp" href="assets/ui/gauge-fill.webp?v=20261225-v101">
 <!-- v1.2 (2026-12-27): Jua 폰트 + 캔디 월드 스킨(기본 피치) 조기 적용 -->
+<!-- v1.2.5 (2026-12-27): 3D 젤리 모양(말) 스킨 5종 추가 — 기본 + 곰돌이 구미 · 고양이 젤리 · 마카롱 푸딩 · 별빛 젤리 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
@@ -55,6 +56,16 @@
     var s = 'peach';
     try { var v = localStorage.getItem('jelly_skin'); if (v === 'peach' || v === 'honey' || v === 'matcha' || v === 'berry' || v === 'night') s = v; } catch (e) {}
     try { document.documentElement.setAttribute('data-skin', s); } catch (e) {}
+    /* v1.2.5: 젤리 모양(말) 스킨 — 선택된 스킨만 가볍게 preload (기본값은 기존 blue/red preload 그대로) */
+    var ps = 'default';
+    try { var pv = localStorage.getItem('jelly_piece_skin'); if (pv === 'gummy_bear' || pv === 'cat_jelly' || pv === 'macaron_cream' || pv === 'starlight') ps = pv; } catch (e) {}
+    try { document.documentElement.setAttribute('data-piece-skin', ps); } catch (e) {}
+    if (ps !== 'default') {
+      try {
+        var pm = document.createElement('link'); pm.rel = 'preload'; pm.as = 'image'; pm.type = 'image/webp'; pm.href = 'assets/sprites/' + ps + '-me.webp?v=20261227-v125'; document.head.appendChild(pm);
+        var po = document.createElement('link'); po.rel = 'preload'; po.as = 'image'; po.type = 'image/webp'; po.href = 'assets/sprites/' + ps + '-opp.webp?v=20261227-v125'; document.head.appendChild(po);
+      } catch (e) {}
+    }
   })();
 </script>
 <!-- GA4 · Clarity (?notrack · dm_track_off 이면 전송하지 않음) -->
@@ -2615,7 +2626,28 @@ html[data-skin="night"] #app .emoji-fab{background:rgba(40,31,70,.78);color:#FFF
   background:linear-gradient(180deg,#FFE9B8 0%,#FFC56A 100%);
   box-shadow:0 2px 0 #D98A2B,0 0 0 2px rgba(255,255,255,.88),0 4px 12px -6px rgba(200,110,20,.6),inset 0 1px 0 rgba(255,255,255,.85);
 }
-.skchip:focus-visible,.llink:focus-visible,.menu-link:focus-visible{outline:3px solid #FF9A3C;outline-offset:2px}
+.skchip:focus-visible,.pchip:focus-visible,.llink:focus-visible,.menu-link:focus-visible{outline:3px solid #FF9A3C;outline-offset:2px}
+/* v1.2.5 젤리 모양(말) 스킨 5종 — 메뉴 드로어 · 미니 썸네일 + 라벨 (3+2 두 줄) */
+.skinsheet-lbl.piece-lbl{margin-top:8px}
+.piecesheet{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
+.pchip{
+  flex:1 1 calc(33.333% - 4px);min-width:0;
+  display:flex;align-items:center;justify-content:center;gap:4px;
+  height:38px;padding:0 4px;border:0;border-radius:12px;cursor:pointer;
+  font-family:inherit;font-size:11px;font-weight:400;line-height:1;letter-spacing:-.4px;white-space:nowrap;
+  color:#6B4636;background:linear-gradient(180deg,rgba(255,253,249,.97) 0%,rgba(255,247,238,.93) 100%);
+  box-shadow:0 2px 0 rgba(196,160,130,.55),inset 0 1px 0 rgba(255,255,255,.95);
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .1s ease,box-shadow .12s ease,background .12s ease;
+}
+.pchip:active{transform:scale(.95)}
+.pchip.on{
+  color:#5A2E12;
+  background:linear-gradient(180deg,#FFE9B8 0%,#FFC56A 100%);
+  box-shadow:0 2px 0 #D98A2B,0 0 0 2px rgba(255,255,255,.88),0 4px 12px -6px rgba(200,110,20,.6),inset 0 1px 0 rgba(255,255,255,.85);
+}
+.pchip img{width:18px;height:18px;object-fit:contain;flex:0 0 auto;display:block;pointer-events:none;-webkit-user-drag:none}
+.pchip span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 
 /* 타이틀 하단 — 홈·다른 게임 링크 */
 .lobby-links{flex:0 0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
@@ -2736,9 +2768,9 @@ html[data-skin="night"] #app .pvpturn .pt-note{color:#FFE9C8}
 
   <div class="hudrow">
   <div class="score">
-    <div class="side me" id="sideMe"><img class="sico" src="assets/sprites/jelly-blue.webp?v=20261225-v101" width="32" height="32" alt="" decoding="async" draggable="false"><em class="sme me" id="meTag">● 나</em><span class="turnpill" id="turnPillMe">내 차례</span><b class="mine" id="scoreMe">0</b><small id="boardMe">젤리 2개</small></div>
+    <div class="side me" id="sideMe"><img class="sico" id="meSico" src="assets/sprites/jelly-blue.webp?v=20261225-v101" width="32" height="32" alt="" decoding="async" draggable="false"><em class="sme me" id="meTag">● 나</em><span class="turnpill" id="turnPillMe">내 차례</span><b class="mine" id="scoreMe">0</b><small id="boardMe">젤리 2개</small></div>
     <div class="gauge"><i class="me" id="gaugeMe" style="width:50%"></i><i class="ai"></i></div>
-    <div class="side ai" id="sideAi"><b class="ai" id="scoreAi">0</b><em class="sme ai" id="aiTag">● 다람이</em><span class="turnpill" id="turnPillAi">다람이 차례</span><img class="sico" src="assets/sprites/jelly-red.webp?v=20261225-v101" width="32" height="32" alt="" decoding="async" draggable="false"><small id="boardAi">젤리 3개</small></div>
+    <div class="side ai" id="sideAi"><b class="ai" id="scoreAi">0</b><em class="sme ai" id="aiTag">● 다람이</em><span class="turnpill" id="turnPillAi">다람이 차례</span><img class="sico" id="aiSico" src="assets/sprites/jelly-red.webp?v=20261225-v101" width="32" height="32" alt="" decoding="async" draggable="false"><small id="boardAi">젤리 3개</small></div>
   </div>
   </div>
 
@@ -2889,6 +2921,11 @@ html[data-skin="night"] #app .pvpturn .pt-note{color:#FFE9C8}
 (function(){
 'use strict';
 
+/* v1.2.5 (2026-12-27) 3D 젤리 모양(말) 스킨 5종 — 메뉴 드로어의 🍮 젤리 모양 선택
+   · 배경 스킨(jelly_skin)과 독립된 localStorage('jelly_piece_skin').
+   · 기본값 default(기존 라이브와 동일) · 내 편(ME)=쿨(me) / 상대(AI)=웜(opp) 이미지 쌍.
+   · 보드 모든 젤리(ME/AI/P1/P2·미리보기)와 HUD 미니 아이콘 즉시 반영 · 선택된 스킨만 가볍게 preload. */
+
 /* v1.2.4 (2026-12-27) 대전 모드 패스 전면 제거 — 「막히면 새 젤리 등장」
    · 1:1 AI 대전 · 2인 대결 · 온라인 대전(AI 대타 포함)에서 패스·턴 넘김·'둘 곳 없음' 종료를 없앤다.
    · 차례인 쪽이 둘 수 있는 수가 하나도 없으면 패스하지 않고, 빈 칸에 그 쪽 젤리를 새로 내려앉혀
@@ -2977,7 +3014,11 @@ var RUSH_BASE = { shark: 180, missile: -64 };   /* 스프라이트 이미지가 
 function goldCubeHTML(){
   return '<span class="goldcube" aria-hidden="true"><i class="gc-back"></i><i class="gc-top"></i><i class="gc-left"></i><i class="gc-right"></i><i class="gc-gloss"></i><i class="gc-spark s1"></i><i class="gc-spark s2"></i></span>';
 }
-function spriteOfJelly(p){ return p === ME ? SPRITES.blue : ((isGold(p)) ? '' : SPRITES.red); }
+function spriteOfJelly(p){
+  if(isGold(p)) return '';
+  var ps = pieceSkinObj(pieceSkin);
+  return p === ME ? ps.me : ps.opp;
+}
 function jellyImgHTML(p){
   if(isGold(p)) return goldCubeHTML() + (isIce(p) ? '<img class="iceimg" src="' + (p === ICE2 ? SPRITES.iceIntact : SPRITES.iceCracked) + '" width="128" height="128" alt="" decoding="async" draggable="false">' : '');
   return '<img class="jimg" src="' + spriteOfJelly(p) + '" width="128" height="128" alt="" decoding="async" draggable="false">';
@@ -3126,6 +3167,83 @@ document.addEventListener('click', function(e){
   var t = e.target && e.target.closest ? e.target.closest('#titleScreen [data-skinpick]') : null;
   if (t) applySkin(t.getAttribute('data-skinpick'));
 });
+
+/* ── 🐻🐱🧁⭐ 젤리 모양(말) 스킨 5종 (v1.2.5) — localStorage('jelly_piece_skin') ──
+   배경 스킨(jelly_skin)과 독립. 스킨은 각자 화면 표시용(상대 데이터 포맷 변경 없음). */
+var PIECE_KEY = 'jelly_piece_skin';
+var PIECE_SPRITE_V = '?v=20261227-v125';
+var PIECE_SKINS = [
+  {id:'default',       label:'기본 젤리',   me:SPRITES.blue, opp:SPRITES.red},
+  {id:'gummy_bear',    label:'곰돌이 구미', me:'assets/sprites/gummy_bear-me.webp' + PIECE_SPRITE_V, opp:'assets/sprites/gummy_bear-opp.webp' + PIECE_SPRITE_V},
+  {id:'cat_jelly',     label:'고양이 젤리', me:'assets/sprites/cat_jelly-me.webp' + PIECE_SPRITE_V, opp:'assets/sprites/cat_jelly-opp.webp' + PIECE_SPRITE_V},
+  {id:'macaron_cream', label:'마카롱 푸딩', me:'assets/sprites/macaron_cream-me.webp' + PIECE_SPRITE_V, opp:'assets/sprites/macaron_cream-opp.webp' + PIECE_SPRITE_V},
+  {id:'starlight',     label:'별빛 젤리',   me:'assets/sprites/starlight-me.webp' + PIECE_SPRITE_V, opp:'assets/sprites/starlight-opp.webp' + PIECE_SPRITE_V}
+];
+var pieceSkin = 'default';
+try {
+  var _pieceSaved = localStorage.getItem(PIECE_KEY);
+  for (var _pi = 0; _pi < PIECE_SKINS.length; _pi++) { if (PIECE_SKINS[_pi].id === _pieceSaved) pieceSkin = _pieceSaved; }
+} catch (e) {}
+function pieceSkinObj(id){
+  for (var i = 0; i < PIECE_SKINS.length; i++) { if (PIECE_SKINS[i].id === id) return PIECE_SKINS[i]; }
+  return PIECE_SKINS[0];
+}
+function pieceSkinPickHTML(){
+  var h = '<div class="piecesheet" role="group" aria-label="젤리 모양 선택">';
+  for (var i = 0; i < PIECE_SKINS.length; i++) {
+    var on = PIECE_SKINS[i].id === pieceSkin;
+    h += '<button type="button" class="pchip' + (on ? ' on' : '') + '" data-act="piece-skin" data-piecepick="' + PIECE_SKINS[i].id + '" aria-pressed="' + (on ? 'true' : 'false') + '"><img src="' + PIECE_SKINS[i].me + '" width="18" height="18" alt="" loading="lazy" decoding="async" draggable="false"><span>' + PIECE_SKINS[i].label + '</span></button>';
+  }
+  return h + '</div>';
+}
+function syncPieceSkinButtons(){
+  var els = document.querySelectorAll('[data-piecepick]');
+  for (var i = 0; i < els.length; i++) {
+    var on = els[i].getAttribute('data-piecepick') === pieceSkin;
+    if (on) els[i].classList.add('on'); else els[i].classList.remove('on');
+    els[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+}
+function preloadPieceSkin(id){
+  if (id === 'default') return;
+  try {
+    for (var k = 0; k < 2; k++) {
+      var href = 'assets/sprites/' + id + (k ? '-opp' : '-me') + '.webp' + PIECE_SPRITE_V;
+      var ex = document.querySelectorAll('link[rel="preload"]'), found = false;
+      for (var x = 0; x < ex.length; x++) { if (ex[x].getAttribute('href') === href) { found = true; break; } }
+      if (found) continue;
+      var lk = document.createElement('link'); lk.rel = 'preload'; lk.as = 'image'; lk.type = 'image/webp'; lk.href = href; document.head.appendChild(lk);
+    }
+  } catch (e) {}
+}
+function applyPieceSkin(id, silent){
+  var ok = false;
+  for (var i = 0; i < PIECE_SKINS.length; i++) { if (PIECE_SKINS[i].id === id) ok = true; }
+  if (!ok) return;
+  pieceSkin = id;
+  var ps = pieceSkinObj(id);
+  try { document.documentElement.setAttribute('data-piece-skin', id); } catch (e) {}
+  try { localStorage.setItem(PIECE_KEY, id); } catch (e) {}
+  /* 보드 위 모든 젤리(ME/AI/P1/P2) — 황금·얼음 칸은 그대로, 일반 젤리만 즉시 교체 */
+  try {
+    var jells = document.querySelectorAll('#board .jelly');
+    for (var j = 0; j < jells.length; j++) {
+      var p = +jells[j].dataset.p;
+      if (p === ME || p === AI) setJellySprite(jells[j], p);
+    }
+    var pvs = document.querySelectorAll('#board .pjelly .jimg');
+    var lpSrc = spriteOfJelly(localP());
+    for (var q = 0; q < pvs.length; q++) { pvs[q].src = lpSrc; }
+  } catch (e) {}
+  /* HUD 좌우 미니 젤리 아이콘도 같은 스킨으로 */
+  try {
+    var meI = document.getElementById('meSico'); if (meI) meI.src = ps.me;
+    var aiI = document.getElementById('aiSico'); if (aiI) aiI.src = ps.opp;
+  } catch (e) {}
+  preloadPieceSkin(id);
+  syncPieceSkinButtons();
+  if (!silent) { try { if (sfx && sfx.sel) sfx.sel(); } catch (e) {} }
+}
 var board   = document.getElementById('board');
 var bwrap   = document.getElementById('bwrap');
 var statusEl= document.getElementById('status');
@@ -8504,6 +8622,8 @@ function openMenu(){
     '<h2>메뉴</h2>'
     + '<div class="skinsheet-lbl">🍬 스킨</div>'
     + skinPickHTML()
+    + '<div class="skinsheet-lbl piece-lbl">🍮 젤리 모양</div>'
+    + pieceSkinPickHTML()
     + '<button class="btn" data-act="close">계속하기</button>'
     + (pvpInGame() ? '' : '<button class="btn ghost" data-act="restart">' + againLbl + '</button>')
     + '<button class="btn ghost" data-act="rules">게임 방법</button>'
@@ -10361,6 +10481,7 @@ overlay.addEventListener('click', function(e){
   if(t){
     var act = t.dataset.act;
     if(act === 'skin'){ applySkin(t.getAttribute('data-skinpick')); return; }
+    if(act === 'piece-skin'){ applyPieceSkin(t.getAttribute('data-piecepick')); return; }
     if(act === 'close') closeSheet();
     else if(act === 'tutorial'){ sfx.sel(); closeSheet(); startTutorial(); }
     else if(act === 'again'){ if(mode === 'stage') startStage(stageNo); else newGame(P2_ON); }
@@ -10442,6 +10563,7 @@ fit();
 loadProgress();
 updateThemeUI();
 applySkin(skin, true);
+applyPieceSkin(pieceSkin, true);
 var urlStage = null, urlMode = null, urlRoom = null;
 try{
   var qs = new URLSearchParams(location.search);
