@@ -2641,6 +2641,46 @@ html[data-skin="night"] #app .emoji-fab{background:rgba(40,31,70,.78);color:#FFF
 .lobby-privacy{color:#8A6A58}
 .menu-link{font-size:14px}
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   v1.2.3 (2026-12-27) ⏱ 턴 카운트다운 바 + 조준 여유 — 「내 차례」 배지 바로 아래
+   · #pvpClock(⏱ 5→4→…→1) + 줄어드는 진행 바(scaleX) + 경고 점 3개(1/3·2/3)
+   · ≤2초: 코랄 레드 #FF5A5F + transform 맥박(pvpClockPulse, box-shadow 애니 금지)
+   · 아이템 조준 중: 호박색 '멈춤 N' 칩 + “조준 중 · 여유 N.N초” (최대 5초, 턴당 1회)
+   ═══════════════════════════════════════════════════════════════════════════ */
+.pvpturn{flex:0 0 auto;display:flex;align-items:center;gap:5px;min-width:0;height:24px;padding:0 3px;border-radius:999px;
+  background:rgba(255,255,255,.82);box-shadow:0 0 0 1px rgba(25,22,40,.05)}
+.pvpturn[hidden]{display:none!important}
+.pvpturn .pvp-clock{min-width:64px;height:22px;padding:0 7px;font-family:Jua,Pretendard,sans-serif;font-size:16px;font-weight:400;
+  letter-spacing:0;line-height:1;color:#1565C0;background:#EAF4FF;box-shadow:inset 0 0 0 1.5px #9CCBF6}
+.pvpturn .pvp-clock.opp{color:#C41E4B;background:#FFE9EE;box-shadow:inset 0 0 0 1.5px #FFB3C4}
+.pvpturn .pvp-clock.low{color:#FFF;background:#FF5A5F;box-shadow:inset 0 0 0 1.5px #FFB9BB;animation:pvpClockPulse .44s ease-in-out infinite}
+.pvpturn .pvp-clock.pause{color:#8A4B00;background:#FFF1D6;box-shadow:inset 0 0 0 1.5px #F0BE63;animation:none}
+.pvpturn .pt-track{position:relative;flex:1 1 auto;min-width:0;height:13px;border-radius:99px;overflow:hidden;background:#DCE8F6;box-shadow:inset 0 1px 2px rgba(20,40,80,.12)}
+.pvpturn .pt-fill{position:absolute;inset:0;border-radius:99px;transform-origin:left center;transform:scaleX(1);background:linear-gradient(90deg,#7CC8FF 0%,#2F7DF6 100%)}
+.pvpturn .pt-fill.opp{background:linear-gradient(90deg,#FFB3C4 0%,#F0436A 100%)}
+.pvpturn .pt-fill.low{background:#FF5A5F}
+.pvpturn .pt-fill.pause{background:#FFB020}
+.pvpturn .pt-note{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:10px;font-weight:800;line-height:1;letter-spacing:-.2px;color:#4A2600;white-space:nowrap;pointer-events:none}
+.pvpturn .pt-note[hidden]{display:none!important}
+.pvpturn .pt-strikes{flex:0 0 auto;display:inline-flex;align-items:center;gap:2px;height:22px;padding:0 6px;border-radius:99px;background:rgba(25,22,40,.06);white-space:nowrap}
+.pvpturn .pt-strikes i{display:block;width:5.5px;height:5.5px;border-radius:50%;background:rgba(25,22,40,.18)}
+.pvpturn .pt-strikes i.on{background:#FF5A5F}
+.pvpturn .pt-strikes b{margin-left:2px;font-size:10.5px;font-weight:800;line-height:1;color:#6F6B7C;font-variant-numeric:tabular-nums;letter-spacing:0}
+.pvpturn .pt-strikes.warn{background:#FF5A5F}
+.pvpturn .pt-strikes.warn i{background:rgba(255,255,255,.45)}
+.pvpturn .pt-strikes.warn i.on{background:#FFFFFF}
+.pvpturn .pt-strikes.warn b{color:#FFFFFF}
+html[data-skin="night"] #app .pvpturn{background:rgba(36,28,64,.62);box-shadow:0 0 0 1px rgba(255,240,230,.16)}
+html[data-skin="night"] #app .pvpturn .pt-track{background:rgba(255,245,232,.20);box-shadow:inset 0 1px 2px rgba(6,4,20,.45)}
+html[data-skin="night"] #app .pvpturn .pt-strikes{background:rgba(255,245,232,.14)}
+html[data-skin="night"] #app .pvpturn .pt-strikes i{background:rgba(255,240,230,.30)}
+html[data-skin="night"] #app .pvpturn .pt-strikes b{color:#E8DCFA}
+html[data-skin="night"] #app .pvpturn .pt-strikes.warn{background:#FF5A5F}
+html[data-skin="night"] #app .pvpturn .pt-strikes.warn i{background:rgba(255,255,255,.45)}
+html[data-skin="night"] #app .pvpturn .pt-strikes.warn i.on{background:#FFFFFF}
+html[data-skin="night"] #app .pvpturn .pt-strikes.warn b{color:#FFFFFF}
+html[data-skin="night"] #app .pvpturn .pt-note{color:#FFE9C8}
+
 </style>
 </head>
 <body>
@@ -2682,7 +2722,6 @@ html[data-skin="night"] #app .emoji-fab{background:rgba(40,31,70,.78);color:#FFF
       <div class="pvp-nameline"><span class="pvp-name" id="pvpMeName">—</span></div>
       <div class="pvp-metaline"><span class="pvp-warn" id="pvpMeWarn" hidden>⏳ 1/3</span><span class="pvp-mt"><b id="pvpMeRating">1,000점</b> · <span id="pvpMeTier">브론즈</span></span></div>
     </div>
-    <div class="pvp-mid"><span class="pvp-clock" id="pvpClock">⏱ 5초</span></div>
     <div class="pvp-side ai" id="pvpOppSide">
       <div class="pvp-nameline"><span class="pvp-ai-tag" id="pvpAiBadge" hidden>AI</span><span class="pvp-name" id="pvpAiName">—</span></div>
       <div class="pvp-metaline"><span class="pvp-mt"><b id="pvpAiRating">1,000점</b> · <span id="pvpAiTier">브론즈</span></span><span class="pvp-warn" id="pvpAiWarn" hidden>⏳ 1/3</span></div>
@@ -2701,6 +2740,12 @@ html[data-skin="night"] #app .emoji-fab{background:rgba(40,31,70,.78);color:#FFF
     <div class="gauge"><i class="me" id="gaugeMe" style="width:50%"></i><i class="ai"></i></div>
     <div class="side ai" id="sideAi"><b class="ai" id="scoreAi">0</b><em class="sme ai" id="aiTag">● 다람이</em><span class="turnpill" id="turnPillAi">다람이 차례</span><img class="sico" src="assets/sprites/jelly-red.webp?v=20261225-v101" width="32" height="32" alt="" decoding="async" draggable="false"><small id="boardAi">젤리 3개</small></div>
   </div>
+  </div>
+
+  <div class="pvpturn" id="pvpTurn" hidden role="timer" aria-label="턴 남은 시간">
+    <span class="pvp-clock" id="pvpClock">⏱ 5</span>
+    <span class="pt-track"><i class="pt-fill" id="pvpTurnFill"></i><em class="pt-note" id="pvpTurnNote" hidden>조준 중 · 여유</em></span>
+    <span class="pt-strikes" id="pvpStrikes" aria-label="내 시간 초과 경고"><i></i><i></i><i></i><b id="pvpStrikeTxt">0/3</b></span>
   </div>
 
   <div class="banner quiet" id="status">
@@ -8870,6 +8915,10 @@ var pvpRemoteInv = null, pvpRemoteTurnNo = null;
 var pvpLastResult = null;
 var pvpMyDeadline = 0, pvpMyTimerId = null, pvpOppDeadline = 0;
 var pvpOppGraceTimer = null, pvpOppLeftTimer = null, pvpUiTimer = null;
+var PVP_AIM_GRACE_MS = 5000;      /* v1.2.3: 아이템 조준 중 턴 타이머 일시정지 상한(턴당 1회 · 최대 5초) */
+var pvpAimGraceLeft = 0;          /* 이번 내 턴에 남은 조준 여유(ms) */
+var pvpAimTickLast = 0;           /* 조준 여유 계산용 마지막 tick 시각 */
+var pvpAimWarned = false;         /* 조준 여유 소진 안내 1회 */
 
 var pvpBar = document.getElementById('pvpBar');
 var pvpMeSide = document.getElementById('pvpMeSide');
@@ -8884,6 +8933,11 @@ var pvpAiTierEl = document.getElementById('pvpAiTier');
 var pvpAiWarnEl = document.getElementById('pvpAiWarn');
 var pvpAiBadgeEl = document.getElementById('pvpAiBadge');
 var pvpClockEl = document.getElementById('pvpClock');
+var pvpTurnEl = document.getElementById('pvpTurn');
+var pvpTurnFillEl = document.getElementById('pvpTurnFill');
+var pvpTurnNoteEl = document.getElementById('pvpTurnNote');
+var pvpStrikesEl = document.getElementById('pvpStrikes');
+var pvpStrikeTxtEl = document.getElementById('pvpStrikeTxt');
 var titleOnlineBtn = document.getElementById('titleOnlineBtn');
 var btnOnlineSmall = document.getElementById('btnOnlineSmall');
 
@@ -9097,8 +9151,9 @@ function pvpLobbySend(evt, data){
 /* ── PvP HUD (names · ratings · tier · timeout badge · 5s clock) ── */
 function updatePvpBar(){
   if(!pvpBar) return;
-  if(!pvpInGame() || titleVisible || tutOn()){ pvpBar.hidden = true; return; }
+  if(!pvpInGame() || titleVisible || tutOn()){ pvpBar.hidden = true; if(pvpTurnEl) pvpTurnEl.hidden = true; return; }
   pvpBar.hidden = false;
+  if(pvpTurnEl) pvpTurnEl.hidden = !pvpOn();          /* v1.2.3: 내 차례 배지 바로 아래 턴 카운트다운 바(대전 중에만) */
   var me = pvp.myInfo || {}, op = pvp.oppInfo || {};
   if(pvpMeNameEl) pvpMeNameEl.textContent = me.nick || '—';
   if(pvpMeRatingEl) pvpMeRatingEl.textContent = pvpFmt(me.rating) + '점';
@@ -9110,6 +9165,13 @@ function updatePvpBar(){
   var mt = pvpTimeouts[pvp.mySeat] | 0, ot = pvpTimeouts[pvp.oppSeat] | 0;
   if(pvpMeWarnEl){ pvpMeWarnEl.hidden = mt < 1; pvpMeWarnEl.textContent = '⏳ ' + mt + '/' + PVP_TIMEOUT_MAX; }
   if(pvpAiWarnEl){ pvpAiWarnEl.hidden = ot < 1; pvpAiWarnEl.textContent = '⏳ ' + ot + '/' + PVP_TIMEOUT_MAX; }
+  if(pvpStrikesEl){                            /* v1.2.3: 3회 경고를 점 3개 + n/3 으로 또렷하게 */
+    var mw = Math.min(PVP_TIMEOUT_MAX, Math.max(0, mt));
+    var pips = pvpStrikesEl.querySelectorAll('i');
+    for(var pi = 0; pi < pips.length; pi++) pips[pi].classList.toggle('on', pi < mw);
+    pvpStrikesEl.classList.toggle('warn', mw >= 1);
+    if(pvpStrikeTxtEl) pvpStrikeTxtEl.textContent = mw + '/' + PVP_TIMEOUT_MAX;
+  }
   var playing = pvpOn() && !over;
   if(pvpMeSide) pvpMeSide.classList.toggle('turn', playing && turn === ME);
   if(pvpOppSide) pvpOppSide.classList.toggle('turn', playing && turn === AI);
@@ -9130,31 +9192,88 @@ function pvpStopOppWatch(){
   pvpOppDeadline = 0;
 }
 function pvpStopAllTimers(){ pvpStopMyTimer(); pvpStopOppWatch(); pvpStopClock(); }
+/* v1.2.3: 아이템을 골라 조준/드래그하는 동안 턴 타이머가 최대 5초 멈춘다(턴당 여유 5초, 재선택으로 연장 불가). */
+function pvpAimPausing(){
+  if(!pvpOn() || over || busy || turn !== ME || !pvpMyDeadline) return false;
+  if(activeItem === 'shark' || activeItem === 'missile' || activeItem === 'bomb' || activeItem === 'valkyrie') return true;
+  if(swipe && swipe.dir) return true;           /* 미사일 스와이프 조준 */
+  return false;
+}
+function pvpSetClockUI(txt, low, opp, pause, frac, graceLeft){
+  if(pvpClockEl){
+    if(pvpClockEl.textContent !== txt) pvpClockEl.textContent = txt;
+    pvpClockEl.classList.toggle('low', !!low);
+    pvpClockEl.classList.toggle('opp', !!opp && !low);
+    pvpClockEl.classList.toggle('pause', !!pause);
+  }
+  if(pvpTurnFillEl){
+    var f = Math.max(0, Math.min(1, frac));
+    pvpTurnFillEl.style.transform = 'scaleX(' + (Math.round(f * 1000) / 1000) + ')';
+    pvpTurnFillEl.classList.toggle('low', !!low);
+    pvpTurnFillEl.classList.toggle('opp', !!opp && !low);
+    pvpTurnFillEl.classList.toggle('pause', !!pause);
+  }
+  if(pvpTurnNoteEl){
+    if(pause){
+      var nt = '조준 중 · 여유 ' + (Math.max(0, graceLeft) / 1000).toFixed(1) + '초';
+      if(pvpTurnNoteEl.textContent !== nt) pvpTurnNoteEl.textContent = nt;
+      if(pvpTurnNoteEl.hidden) pvpTurnNoteEl.hidden = false;
+    } else if(!pvpTurnNoteEl.hidden){
+      pvpTurnNoteEl.hidden = true;
+    }
+  }
+  if(appEl){
+    appEl.dataset.pvpLow = low ? '1' : '0';
+    appEl.dataset.pvpPaused = pause ? '1' : '0';
+    appEl.dataset.pvpGraceMs = String(Math.max(0, Math.round(graceLeft || 0)));
+  }
+}
 function pvpTickClock(){
   if(!pvpOn() || !pvpClockEl) return;
-  var now = Date.now(), txt = null, low = false, opp = false;
+  var now = Date.now(), txt = null, low = false, opp = false, pause = false, frac = 0, graceLeft = 0;
   if(turn === ME && pvpMyDeadline){
+    var dt = pvpAimTickLast ? Math.max(0, Math.min(250, now - pvpAimTickLast)) : 0;
+    pvpAimTickLast = now;
+    if(pvpAimPausing() && pvpAimGraceLeft > 0){
+      /* 조준 중 타이머 정지: 흐른 시간만큼 마감을 뒤로 미루고 여유에서 차감 */
+      var useG = Math.min(pvpAimGraceLeft, dt);
+      pvpAimGraceLeft -= useG;
+      pvpMyDeadline += useG;
+      pause = true;
+      if(pvpAimGraceLeft <= 0 && !pvpAimWarned){
+        pvpAimWarned = true;
+        toast('⏰ 조준 여유 5초 끝! 이제 시간이 흘러요', true);
+      }
+    }
+    graceLeft = pvpAimGraceLeft;            /* dataset.pvpGraceMs = 이번 턴 남은 조준 여유(조준 중이 아니어도 유지) */
     var rem = Math.max(0, pvpMyDeadline - now);
-    txt = '⏱ ' + Math.ceil(rem / 1000) + '초';
+    txt = (pause ? '멈춤 ' : '⏱ ') + Math.ceil(rem / 1000);
     low = rem <= 2000;
+    frac = rem / (PVP_TURN_SEC * 1000);
+    if(appEl) appEl.dataset.pvpRemMs = String(Math.round(rem));
   } else if(turn === AI && pvpOppDeadline){
     var rem2 = Math.max(0, pvpOppDeadline - now);
-    txt = '상대 턴 · ' + Math.ceil(rem2 / 1000) + '초';
+    txt = '상대 ' + Math.ceil(rem2 / 1000);
+    low = rem2 <= 2000;
     opp = true;
-    if(!pvp.ai && now > pvpOppDeadline + PVP_GRACE_MS) txt = '상대 확인…';
+    frac = rem2 / (PVP_TURN_SEC * 1000);
+    /* 실시간 상대도 아이템 조준 여유(최대 5초)를 쓸 수 있으니 '상대 확인…'은 그 뒤로 */
+    if(!pvp.ai && now > pvpOppDeadline + PVP_AIM_GRACE_MS + PVP_GRACE_MS){ txt = '상대 확인…'; low = false; }
+    if(appEl) appEl.dataset.pvpRemMs = String(Math.round(rem2));
   }
   if(txt === null) return;
-  if(pvpClockEl.textContent !== txt) pvpClockEl.textContent = txt;
-  pvpClockEl.classList.toggle('low', low);
-  pvpClockEl.classList.toggle('opp', opp);
+  pvpSetClockUI(txt, low, opp, pause, frac, graceLeft);
 }
 function pvpBeginMyTurn(){
   if(!pvpOn()) return;
   pvpStopOppWatch();
   pvpStopMyTimer();
   if(!pvp.ai && !legalActions(bd, ME).length){ pvpAutoPass(); return; }
-  if(pvpClockEl) pvpClockEl.classList.remove('opp', 'low');
+  if(pvpClockEl) pvpClockEl.classList.remove('opp', 'low', 'pause');
   var wait = PVP_TURN_SEC * 1000;
+  pvpAimGraceLeft = PVP_AIM_GRACE_MS;      /* v1.2.3: 이번 턴 아이템 조준 여유(최대 5초 · 턴당 1회) */
+  pvpAimTickLast = Date.now();
+  pvpAimWarned = false;
   pvpMyDeadline = Date.now() + wait;
   pvpMyTimerId = setTimeout(pvpOnMyTurnTimeout, wait);
   pvpStartClock();
@@ -9165,7 +9284,7 @@ function pvpBeginOppTurn(){
   if(!pvpOn()) return;
   pvpStopMyTimer();
   pvpStopOppWatch();
-  if(pvpClockEl){ pvpClockEl.classList.remove('low'); }
+  if(pvpClockEl){ pvpClockEl.classList.remove('low', 'pause'); }
   pvpOppDeadline = Date.now() + PVP_TURN_SEC * 1000;
   pvpStartClock();
   updatePvpBar();
@@ -9175,7 +9294,7 @@ function pvpBeginOppTurn(){
   pvpOppGraceTimer = setTimeout(function(){
     if(pvp !== tok || !pvpOn() || turn !== AI) return;
     if(pvpClockEl) pvpClockEl.textContent = '상대 확인…';
-  }, PVP_TURN_SEC * 1000 + PVP_GRACE_MS);
+  }, PVP_TURN_SEC * 1000 + PVP_AIM_GRACE_MS + PVP_GRACE_MS);
   pvpOppLeftTimer = setTimeout(function(){
     if(pvp !== tok || !pvpOn() || turn !== AI) return;
     pvpOpponentLeft('timeout');
@@ -9188,6 +9307,8 @@ function pvpOnMyTurnTimeout(){
   pvpMyTimerId = null;
   if(!pvpOn() || over || turn !== ME) return;
   if(busy){ pvpMyTimerId = setTimeout(pvpOnMyTurnTimeout, 120); return; }
+  var waitLeft = pvpMyDeadline - Date.now();
+  if(waitLeft > 20){ pvpMyTimerId = setTimeout(pvpOnMyTurnTimeout, waitLeft); return; }   /* v1.2.3: 조준 여유로 미뤄진 마감 재예약 */
   pvpStopMyTimer();
   pvpStopClock();
   pvpCancelTargeting();
@@ -9432,7 +9553,7 @@ function pvpEndMatch(opts){
   pvp.resultShown = true;
   if(pvp.presLeaveTimer){ clearTimeout(pvp.presLeaveTimer); pvp.presLeaveTimer = null; }
   pvpBrakeOppWatch();
-  if(appEl) appEl.dataset.pvpPhase = 'over';
+  if(appEl){ appEl.dataset.pvpPhase = 'over'; appEl.dataset.pvpPaused = '0'; appEl.dataset.pvpLow = '0'; appEl.dataset.pvpGraceMs = '0'; }
   updatePvpBar();
   var cls = opts.outcome === 'win' ? 'win' : (opts.outcome === 'lose' ? 'lose' : 'draw');
   showResultBanner(pvpResultTitle(res), cls, { sub: opts.reason === 'board' ? '' : pvpResultBannerSub(res) });
@@ -9552,6 +9673,7 @@ function pvpStartMatch(opt){
   for(var k4 in itemBtn){ if(itemBtn[k4]) itemBtn[k4].classList.remove('on', 'hintshake', 'receiving'); }
   clearBoardVisuals();
   pvpStopAllTimers();
+  pvpAimGraceLeft = 0; pvpAimTickLast = 0; pvpAimWarned = false;
   pvpTimeouts = { p1: 0, p2: 0 };
   pvpPendingTimeout = 0; pvpReviveCell = null; pvpLastRevive = null; pvpRemoteInv = null; pvpRemoteTurnNo = null;
   pvp = {
@@ -9906,7 +10028,7 @@ function openPvpSheet(msg){
   html += '<button type="button" class="btn pvp-quickbtn" data-act="pvp-quick">⚡ 빠른 매칭 <span>5초</span></button>'
     + '<button type="button" class="btn ghost" data-act="pvp-create">🔗 친구 초대 방 만들기</button>'
     + '<div class="pvp-joinrow"><input id="pvpJoinCode" inputmode="numeric" maxlength="6" placeholder="방 코드" autocomplete="off" aria-label="방 코드"><button type="button" class="pvp-joinbtn" data-act="pvp-join">참가</button></div>'
-    + '<div class="pvp-note">5초 안에 상대가 없으면 🤖 <b>AI 대타</b>로 시작해요.<br>한 수 <b>5초</b> 제한 · 3회 초과하면 기권패!<br>승리 <b>+25점</b> · 기권승 +20점 · 패배 -15점 · 무승부 +5점</div>'
+    + '<div class="pvp-note">5초 안에 상대가 없으면 🤖 <b>AI 대타</b>로 시작해요.<br>한 수 <b>5초</b> 제한 · 3회 초과하면 기권패!<br>아이템을 조준하는 동안엔 <b>최대 5초</b> 시간이 멈춰요!<br>승리 <b>+25점</b> · 기권승 +20점 · 패배 -15점 · 무승부 +5점</div>'
     + '<div class="pvp-mecard"><div class="pm-top"><span>내 기록 · 티어</span><b>' + pvpTier(p.rating) + ' · ' + pvpFmt(p.rating) + '점</b></div>'
     + '<div class="pm-grid"><span><i>승리</i><b>' + p.wins + '</b></span><span><i>패배</i><b>' + p.losses + '</b></span><span><i>무승부</i><b>' + p.draws + '</b></span><span><i>연승</i><b>' + (p.streak | 0) + '</b></span><span><i>최고 연승</i><b>' + (p.bestStreak | 0) + '</b></span></div></div>'
     + '<div class="pvp-note">내 승점·전적은 이 기기에 저장돼요</div>'
