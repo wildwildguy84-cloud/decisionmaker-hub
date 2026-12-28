@@ -28,7 +28,6 @@
 <link rel="preload" as="image" type="image/webp" href="assets/sprites/jelly-blue.webp?v=20261225-v101">
 <link rel="preload" as="image" type="image/webp" href="assets/sprites/jelly-red.webp?v=20261225-v101">
 <link rel="preload" as="image" type="image/webp" href="assets/sprites/item-shark.webp?v=20261225-v101">
-<link rel="preload" as="image" type="image/webp" href="assets/sprites/item-missile.webp?v=20261225-v101">
 <link rel="preload" as="image" type="image/webp" href="assets/item-bomb.webp?v=20261225-v101">
 <link rel="preload" as="image" type="image/webp" href="assets/sprites/item-valkyrie.webp?v=20261225-v101">
 <link rel="preload" as="image" type="image/webp" href="assets/sprites/boss-king.webp?v=20261225-v101">
@@ -52,6 +51,7 @@
 <!-- v1.2.9 (2026-12-28): 🎨 스킨 꾸미기 — 타이틀·메뉴 큰 버튼 + 하단 바텀시트 2탭(배경 스킨 5 · 젤리 모양 5) -->
 <!-- v1.3.0-s1 (2026-12-28): Step 1 — 홈 스와이프 카드(승인 2안: 도전↔AI 스와이프 · PvP:2인 2:1 분할 · 스킨 꾸미기 56px) + 아래→위(1→100) 꼬불꼬불 모험 월드맵(zone-*.webp 5장) -->
 <!-- v1.3.0-s2 (2026-12-28): Step 2 — 홈 스킨 버튼을 PvP·2인 아래로 · 스테이지 테마는 보드 안쪽에만(theme-art 4장) · 보스 등장 컷인(cutin 5장 · 대사 0) -->
+<!-- v1.3.0-s3 (2026-12-28): Step 3 — 5보스=5아이템(냠냠·번개·상어·폭탄·발키리 · 미사일 제거) · 각 보스는 자기 아이템만 · 도전 모드 노템 + 실패 시 광고 보고 아이템 받아 재도전(window.__rewardedAdHook) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
@@ -193,6 +193,10 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .banner:not(.ai-t).missile #statusText{color:#B4460A}
 .banner.bomb #statusText{color:#B4300A}
 .banner.valkyrie #statusText{color:#8A5600}
+.banner.yum #statusText{color:#B0125B}
+.banner:not(.ai-t).yum #statusText{color:#B0125B}
+.banner.bolt #statusText{color:#3B2FA0}
+.banner:not(.ai-t).bolt #statusText{color:#3B2FA0}
 .banner.valkyrie.blocked{background:linear-gradient(180deg,#FFFBE6,#FFE9A6);
   box-shadow:0 2px 0 #E8B74A,0 6px 14px -10px rgba(224,150,20,.65),inset 0 1px 0 #FFF}
 .banner.valkyrie.blocked .dot{background:#F5A91E;box-shadow:0 0 0 2px rgba(245,169,30,.32)}
@@ -751,8 +755,8 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   text-shadow:0 1px 0 #FFF,0 0 6px rgba(255,210,120,.9);animation:plusPop .95s cubic-bezier(.2,1.4,.4,1) forwards}
 @keyframes plusPop{0%{opacity:0;transform:translate(-50%,8px) scale(.6)}22%{opacity:1;transform:translate(-50%,-8px) scale(1.2)}100%{opacity:0;transform:translate(-50%,-28px) scale(1)}}
 
-/* ── items: 4 equal bottom slots (shark · missile · bomb · valkyrie) ── */
-.items{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;min-width:0}
+/* ── items: 5 equal bottom slots (yum · bolt · shark · bomb · valkyrie) — v1.3.0-s3 ── */
+.items{flex:0 0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;min-width:0}
 .items.locked .item{filter:saturate(.45);opacity:.72}
 .items.locked .item.receiving{filter:none;opacity:1}
 .item{
@@ -771,7 +775,8 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .item .isub small{font-size:9px;font-weight:800;color:#8A7560;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
 .item .ibar{flex:1;min-width:10px;height:5px;border-radius:99px;background:#EFE6D6;box-shadow:inset 0 1px 1px rgba(110,85,55,.20);overflow:hidden;display:block}
 .item .ibar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#8FDCCB,#2ED8B6);transition:width .25s}
-.item[data-item="missile"] .ibar i{background:linear-gradient(90deg,#FFC28F,#FF8A2B)}
+.item[data-item="yum"] .ibar i{background:linear-gradient(90deg,#FFB3D1,#FF5C9A)}
+.item[data-item="bolt"] .ibar i{background:linear-gradient(90deg,#C9C0FF,#6C4DFF)}
 .item[data-item="bomb"] .ibar i{background:linear-gradient(90deg,#FFB59C,#FF5A36)}
 .item[data-item="valkyrie"] .ibar i{background:linear-gradient(90deg,#FFE9A8,#F2A81C)}
 .item .icnt{
@@ -782,7 +787,8 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   box-shadow:0 2px 5px rgba(74,27,94,.26);
 }
 .item.ready .icnt{color:#07695A;background:#CFF5EA;box-shadow:inset 0 0 0 1.5px #8FE1CF}
-.item[data-item="missile"].ready .icnt{color:#8E3404;background:#FFE2C8;box-shadow:inset 0 0 0 1.5px #FFB37A}
+.item[data-item="yum"].ready .icnt{color:#8E0B45;background:#FFE0EC;box-shadow:inset 0 0 0 1.5px #FFA8C8}
+.item[data-item="bolt"].ready .icnt{color:#2C1F8A;background:#E7E3FF;box-shadow:inset 0 0 0 1.5px #B8ADFF}
 .item[data-item="bomb"].ready .icnt{color:#9B1C12;background:#FFDAD0;box-shadow:inset 0 0 0 1.5px #FF9E8A}
 .item[data-item="valkyrie"].ready .icnt{color:#6B4300;background:#FFF0BF;box-shadow:inset 0 0 0 1.5px #FFD35C}
 .item.empty .iemo{filter:grayscale(.5);opacity:.78}
@@ -792,7 +798,8 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .item.off .iemo{filter:grayscale(.35)}
 .item.on .ibar{background:rgba(255,255,255,.45)}
 .item.on .ibar i{background:#06302A}
-.item.on[data-item="missile"] .ibar i{background:#481600}
+.item.on[data-item="yum"] .ibar i{background:#5A0A2A}
+.item.on[data-item="bolt"] .ibar i{background:#1E1560}
 .item.on[data-item="bomb"] .ibar{background:rgba(255,255,255,.45)}
 .item.on[data-item="bomb"] .ibar i{background:#4A0E00}
 .item.on .isub small{color:inherit}
@@ -800,10 +807,14 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .item.on[data-item="shark"]{background:linear-gradient(180deg,#63F7D8,#0CC0A0);color:#06302A}
 .item.on[data-item="shark"] .isub small{color:#075344}
 .item.on[data-item="shark"] .icnt{background:rgba(255,255,255,.88);color:#06302A;box-shadow:none}
-.item.on[data-item="missile"]{background:linear-gradient(180deg,#FFD29C,#FF8A2B);color:#481600;
-  box-shadow:0 3px 0 #C4630E,0 0 0 2.5px #FFFFFF,0 8px 18px -4px rgba(255,138,43,.8)}
-.item.on[data-item="missile"] .isub small{color:#6E2C00}
-.item.on[data-item="missile"] .icnt{background:rgba(255,255,255,.88);color:#481600;box-shadow:none}
+.item.on[data-item="yum"]{background:linear-gradient(180deg,#FFC2DA,#FF6FA5);color:#5A0A2A;
+  box-shadow:0 3px 0 #C43A78,0 0 0 2.5px #FFFFFF,0 8px 18px -4px rgba(255,111,165,.8)}
+.item.on[data-item="yum"] .isub small{color:#7A1245}
+.item.on[data-item="yum"] .icnt{background:rgba(255,255,255,.88);color:#5A0A2A;box-shadow:none}
+.item.on[data-item="bolt"]{background:linear-gradient(180deg,#CFC8FF,#7C6BFF);color:#1E1560;
+  box-shadow:0 3px 0 #4B3BC4,0 0 0 2.5px #FFFFFF,0 8px 18px -4px rgba(124,107,255,.8)}
+.item.on[data-item="bolt"] .isub small{color:#2A1E7A}
+.item.on[data-item="bolt"] .icnt{background:rgba(255,255,255,.88);color:#1E1560;box-shadow:none}
 .item.on[data-item="bomb"]{background:linear-gradient(180deg,#FFCAB4,#FF5A36);color:#4A0E00;
   box-shadow:0 3px 0 #B93A12,0 0 0 2.5px #FFFFFF,0 8px 18px -4px rgba(255,90,54,.8)}
 .item.on[data-item="bomb"] .isub small{color:#6E1A00}
@@ -824,9 +835,13 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
   background:linear-gradient(180deg,#FFFFFF,#E6FCF5);
   box-shadow:0 3px 0 #9FDCCF,0 0 0 2px #5FE0C4,0 0 16px -2px rgba(46,216,182,.8),0 8px 14px -10px rgba(74,27,94,.5),inset 0 1px 0 #FFF;
 }
-.item.usable[data-item="missile"]{
-  background:linear-gradient(180deg,#FFFFFF,#FFF0E2);
-  box-shadow:0 3px 0 #E8B48F,0 0 0 2px #FFA45C,0 0 16px -2px rgba(255,138,43,.85),0 8px 14px -10px rgba(74,27,94,.5),inset 0 1px 0 #FFF;
+.item.usable[data-item="yum"]{
+  background:linear-gradient(180deg,#FFFFFF,#FFEAF2);
+  box-shadow:0 3px 0 #F0A2C2,0 0 0 2px #FF6FA5,0 0 16px -2px rgba(255,111,165,.85),0 8px 14px -10px rgba(74,27,94,.5),inset 0 1px 0 #FFF;
+}
+.item.usable[data-item="bolt"]{
+  background:linear-gradient(180deg,#FFFFFF,#EFECFF);
+  box-shadow:0 3px 0 #A79CF2,0 0 0 2px #7C6BFF,0 0 16px -2px rgba(124,107,255,.88),0 8px 14px -10px rgba(74,27,94,.5),inset 0 1px 0 #FFF;
 }
 .item.usable[data-item="bomb"]{
   background:linear-gradient(180deg,#FFFFFF,#FFEDE4);
@@ -840,7 +855,8 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 }
 @keyframes itemSheen{0%{background-position:170% 0}100%{background-position:-70% 0}}
 .item.usable .isub small{color:#0C7E6A}
-.item.usable[data-item="missile"] .isub small{color:#B4460A}
+.item.usable[data-item="yum"] .isub small{color:#B0125B}
+.item.usable[data-item="bolt"] .isub small{color:#3B2FA0}
 .item.usable[data-item="bomb"] .isub small{color:#B4460A}
 .item.usable[data-item="valkyrie"]{
   background:linear-gradient(180deg,#FFFFFF,#FFF6D9);
@@ -853,24 +869,33 @@ header{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-b
 .item.stalled.ready .icnt{background:#EDE7F5;color:#8B7899;box-shadow:inset 0 0 0 1.5px #D6C9E6}
 .item.stalled .isub small{color:#8B7899}
 /* blocked: no + cell, missile ready → strong pulse + bubble pointing at the missile slot */
-.item.blocked[data-item="missile"]{
-  z-index:2;background:linear-gradient(180deg,#FFF6EA,#FFDDB8);
-  box-shadow:0 3px 0 #D07A35,0 0 0 3px #FF8A2B,0 0 12px 0 rgba(255,120,30,.6),inset 0 1px 0 #FFF;
+.item.blocked[data-item="yum"]{
+  z-index:2;background:linear-gradient(180deg,#FFF1F7,#FFD3E4);
+  box-shadow:0 3px 0 #C43A78,0 0 0 3px #FF6FA5,0 0 12px 0 rgba(255,111,165,.65),inset 0 1px 0 #FFF;
 }
-.item.blocked[data-item="missile"]::after{
+.item.blocked[data-item="yum"]::after{
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
   background:linear-gradient(100deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.9) 48%,rgba(255,255,255,.2) 58%,rgba(255,255,255,0) 72%);
   background-size:240% 100%;background-repeat:no-repeat;
   animation:itemSheen 1.4s linear infinite;
 }
-@keyframes blockedPulse{
-  0%,100%{box-shadow:0 3px 0 #D07A35,0 0 0 3px #FF9E4D,0 0 10px 0 rgba(255,120,30,.55),inset 0 1px 0 #FFF}
-  50%{box-shadow:0 3px 0 #D07A35,0 0 0 4.5px #FF6A00,0 0 26px 5px rgba(255,110,20,.95),inset 0 1px 0 #FFF}
-}
-.item.blocked[data-item="missile"] .iemo{animation:rocketBob .55s ease-in-out infinite}
+.item.blocked[data-item="yum"] .iemo{animation:rocketBob .55s ease-in-out infinite}
 @keyframes rocketBob{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-4px) rotate(-8deg)}}
-.item.blocked[data-item="missile"] .isub small{color:#B4460A}
-.item.blocked[data-item="missile"] .icnt{background:#FFD9B0;color:#7A2E00;box-shadow:inset 0 0 0 1.5px #FF9E4D}
+.item.blocked[data-item="yum"] .isub small{color:#B0125B}
+.item.blocked[data-item="yum"] .icnt{background:#FFD3E4;color:#7A0B3A;box-shadow:inset 0 0 0 1.5px #FF8FBB}
+.item.blocked[data-item="bolt"]{
+  z-index:2;background:linear-gradient(180deg,#F3F1FF,#DAD4FF);
+  box-shadow:0 3px 0 #4B3BC4,0 0 0 3px #7C6BFF,0 0 12px 0 rgba(124,107,255,.68),inset 0 1px 0 #FFF;
+}
+.item.blocked[data-item="bolt"]::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.9) 48%,rgba(255,255,255,.2) 58%,rgba(255,255,255,0) 72%);
+  background-size:240% 100%;background-repeat:no-repeat;
+  animation:itemSheen 1.4s linear infinite;
+}
+.item.blocked[data-item="bolt"] .iemo{animation:rocketBob .55s ease-in-out infinite}
+.item.blocked[data-item="bolt"] .isub small{color:#3B2FA0}
+.item.blocked[data-item="bolt"] .icnt{background:#DCD6FF;color:#231A6E;box-shadow:inset 0 0 0 1.5px #A79CF2}
 .item.blocked[data-item="bomb"]{
   z-index:2;background:linear-gradient(180deg,#FFF0E8,#FFD4C0);
   box-shadow:0 3px 0 #C4502A,0 0 0 3px #FF7A3C,0 0 12px 0 rgba(255,90,40,.6),inset 0 1px 0 #FFF;
@@ -1390,7 +1415,8 @@ header{height:32px;align-items:center;gap:6px;justify-content:space-between}
 .item .isub small{font-size:9.5px}
 .item .icnt{top:-6px;right:-4px;min-width:28px;padding:2px 6px 0;border-radius:10px;font-size:14px;border-width:2px}
 .item[data-item="shark"]{--itc:#07695A;--itl:#2ED8B6;--itb:#8FDCCB;--itbg:#E9FBF6;--itgl:rgba(46,216,182,.85)}
-.item[data-item="missile"]{--itc:#8E3404;--itl:#FF8A2B;--itb:#F2B185;--itbg:#FFF1E4;--itgl:rgba(255,138,43,.85)}
+.item[data-item="yum"]{--itc:#B0125B;--itl:#FF6FA5;--itb:#F5A9C4;--itbg:#FFF0F5;--itgl:rgba(255,111,165,.85)}
+.item[data-item="bolt"]{--itc:#3B2FA0;--itl:#7C6BFF;--itb:#B4AAFF;--itbg:#F3F1FF;--itgl:rgba(124,107,255,.88)}
 .item[data-item="bomb"]{--itc:#9B1C12;--itl:#FF5A36;--itb:#F0A890;--itbg:#FFEDE6;--itgl:rgba(255,90,54,.85)}
 .item[data-item="valkyrie"]{--itc:#6B4300;--itl:#F5B12A;--itb:#E4C57E;--itbg:#FFF7DC;--itgl:rgba(245,177,42,.88)}
 .items.locked .item{filter:saturate(.68);opacity:.84}
@@ -1836,7 +1862,8 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
   color:#FFFFFF;background:#B9B5C2;box-shadow:none;font-variant-numeric:tabular-nums}
 .item.empty .icnt,.item.off .icnt{display:none}
 .item[data-item="shark"]{--itd:#12B596}
-.item[data-item="missile"]{--itd:#F07B1D}
+.item[data-item="yum"]{--itd:#F0508E}
+.item[data-item="bolt"]{--itd:#6C4DFF}
 .item[data-item="bomb"]{--itd:#E8482B}
 .item[data-item="valkyrie"]{--itd:#D99A0E}
 .item.off,.item.empty{background:rgba(255,255,255,.46);box-shadow:0 0 0 1px rgba(25,22,40,.04);filter:none;opacity:1}
@@ -1851,7 +1878,7 @@ header{height:30px;align-items:center;gap:6px;justify-content:space-between}
 .item.ready{background:#FFFFFF;box-shadow:0 0 0 1.5px var(--itl),0 6px 14px -10px rgba(40,30,60,.26)}
 .item.ready .icnt{background:var(--itd);color:#FFFFFF}
 .item.ready .itop b{color:#2E2B3A}
-.item.usable,.item.usable[data-item="shark"],.item.usable[data-item="missile"],.item.usable[data-item="bomb"],.item.usable[data-item="valkyrie"]{
+.item.usable,.item.usable[data-item="yum"],.item.usable[data-item="bolt"],.item.usable[data-item="shark"],.item.usable[data-item="bomb"],.item.usable[data-item="valkyrie"]{
   background:#FFFFFF;box-shadow:0 0 0 2px var(--itl),0 4px 16px -6px var(--itgl);animation:none}
 .item.usable::after{content:none}
 .item.usable .isub small{color:#77737F}
@@ -2454,7 +2481,8 @@ html[data-skin="night"] #app .item .isub small{color:#D8C8EE}
 html[data-skin="night"] #app .item .ibar{background:rgba(255,245,232,.20)}
 html[data-skin="night"] #app .item .icnt{color:#FFF3E6;background:rgba(28,20,52,.88);box-shadow:0 2px 5px rgba(0,0,0,.4)}
 html[data-skin="night"] #app .item.ready .icnt{color:#06302A;background:#CFF5EA}
-html[data-skin="night"] #app .item[data-item="missile"].ready .icnt{color:#8E3404;background:#FFE2C8}
+html[data-skin="night"] #app .item[data-item="yum"].ready .icnt{color:#FFD3E4;background:#8E0B45}
+html[data-skin="night"] #app .item[data-item="bolt"].ready .icnt{color:#DCD6FF;background:#2C1F8A}
 html[data-skin="night"] #app .item[data-item="bomb"].ready .icnt{color:#9B1C12;background:#FFDAD0}
 html[data-skin="night"] #app .item[data-item="valkyrie"].ready .icnt{color:#6B4300;background:#FFF0BF}
 html[data-skin="night"] #app .item.ready{background:linear-gradient(180deg, rgba(70,56,110,.92), var(--itbg));box-shadow:0 3px 0 var(--itb),0 0 0 1.5px var(--itl),0 8px 14px -10px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,240,230,.3)}
@@ -3619,6 +3647,65 @@ html[data-skin] #app[data-theme] .cell.tapcopy.tapgold::before{display:none}
   #bossIntro.bi .bi-rays{ display:none; }
 }
 
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   v1.3.0-s3 (2026-12-28) Step 3 — 5보스 5아이템(냠냠·번개) + 5칸 아이템 바 + 광고 재도전
+   · 냠냠: 상대 젤리 1칸 탭 → 미리보기(핑크) → 다시 탭 = 냠! (8칸 같이 먹기)
+   · 번개: 상대 젤리 1칸 탭 → 체인(보라) 미리보기 → 다시 탭 = 번쩍! (최대 3개)
+   · 흐림 필터(backdrop) 0건
+   ═══════════════════════════════════════════════════════════════════════════ */
+.cell.picktarget{z-index:1;box-shadow:inset 0 0 0 2px rgba(190,60,130,.90),0 0 12px -1px rgba(255,111,165,.76),0 0 10px -2px rgba(124,107,255,.70);animation:vkTargetPulse 1.8s ease-in-out infinite}
+/* 이모지 아이콘(냠냠 😋 · 번개 ⚡)을 22px 스프라이트 아이콘과 같은 시각 크기로 */
+.item .iemo:not(.im){display:grid;place-items:center;width:22px;height:22px;font-size:24px;line-height:1}
+.cell.picktarget::after{content:"";position:absolute;inset:12%;display:grid;place-items:center;line-height:1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,240,247,.85) 0%,rgba(255,143,187,.45) 46%,rgba(124,107,255,0) 76%);
+  animation:vkWingGlow 1.8s ease-in-out infinite}
+.cell.yum-center{z-index:2;box-shadow:inset 0 0 0 2.5px #FF5C9A,inset 0 0 0 5px rgba(255,255,255,.88),0 0 16px -2px rgba(255,111,165,.95)}
+.cell.bolt-center{z-index:2;box-shadow:inset 0 0 0 2.5px #6C4DFF,inset 0 0 0 5px rgba(255,255,255,.88),0 0 16px -2px rgba(124,107,255,.95)}
+.cell.aim-yum{box-shadow:inset 0 0 0 2px rgba(255,92,154,var(--aimA)),inset 0 0 0 100px rgba(255,143,187,calc(var(--aimA)*.28));z-index:2}
+.cell.aim-bolt{box-shadow:inset 0 0 0 2px rgba(124,107,255,var(--aimA)),inset 0 0 0 100px rgba(160,148,255,calc(var(--aimA)*.30));z-index:2}
+.jelly.willflip.aimyum::after{border-color:#FF6FA5;box-shadow:0 0 10px rgba(255,111,165,.95),inset 0 0 8px rgba(255,143,187,.6)}
+.jelly.willflip.aimbolt::after{border-color:#7C6BFF;box-shadow:0 0 10px rgba(124,107,255,.95),inset 0 0 8px rgba(255,226,74,.6)}
+.aimtag.yum{background:linear-gradient(180deg,#FF8FBB,#E02D7A);box-shadow:0 0 0 2px #FFFFFF,0 4px 10px -3px rgba(224,45,122,.85)}
+.aimtag.bolt{background:linear-gradient(180deg,#9C8DFF,#5B45E0);box-shadow:0 0 0 2px #FFFFFF,0 4px 10px -3px rgba(91,69,224,.85)}
+/* 😋 냠냠: 큰 냠냠 얼굴이 톡! */
+.yumchomp{position:absolute;z-index:14;pointer-events:none;line-height:1;opacity:0;transform:translate(-50%,-50%) scale(.4);
+  filter:drop-shadow(0 3px 3px rgba(150,30,90,.35)) drop-shadow(0 0 10px rgba(255,143,187,.95));
+  animation:yumPop .58s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes yumPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-18deg)}
+  32%{opacity:1;transform:translate(-50%,-64%) scale(1.3) rotate(7deg)}
+  62%{opacity:1;transform:translate(-50%,-50%) scale(.9) rotate(-3deg)}
+  100%{opacity:0;transform:translate(-50%,-34%) scale(1.08) rotate(0)}}
+/* ⚡ 번개 체인라이트닝: 지그재그 아크 + 번쩍인 칸 */
+.boltarc{position:absolute;left:0;top:0;z-index:13;pointer-events:none;overflow:visible}
+.boltarc .zap{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:10 8;animation:zapDash .22s linear infinite, zapFade .56s ease forwards}
+.boltarc .glow{stroke:#7C6BFF;stroke-width:9;stroke-opacity:.55}
+.boltarc .core{stroke:#FFF7B0;stroke-width:3.4}
+@keyframes zapDash{0%{stroke-dashoffset:18}100%{stroke-dashoffset:0}}
+@keyframes zapFade{0%{opacity:0}14%{opacity:1}74%{opacity:1}100%{opacity:0}}
+.cell.zapped{z-index:3;animation:zapHit .52s ease-out}
+@keyframes zapHit{0%{box-shadow:inset 0 0 0 3px #FFE24A,inset 0 0 0 100px rgba(180,170,255,.62),0 0 20px rgba(124,107,255,.95)}
+  100%{box-shadow:inset 0 0 0 0 rgba(255,226,74,0),inset 0 0 0 100px rgba(180,170,255,0),0 0 0 rgba(124,107,255,0)}}
+/* 이모지 아이콘(보상 배너 · 비행 스프라이트) */
+.reward-banner .rb-emo{display:grid;place-items:center;width:48px;height:48px;font-size:42px;line-height:1;pointer-events:none;
+  animation:rbImgBob .5s ease-in-out infinite alternate;filter:drop-shadow(0 3px 3px rgba(120,60,0,.35))}
+.fx-fly .fx-emo{display:block;width:100%;height:100%;text-align:center;font-size:56px;line-height:74px;pointer-events:none;
+  filter:drop-shadow(0 5px 6px rgba(90,44,0,.4)) drop-shadow(0 0 8px rgba(255,214,90,.85))}
+/* 실패 결과 시트 — 🎬 광고 보고 아이템 받아 재도전 */
+.btn.ad-retry{background:linear-gradient(180deg,#FFE066,#FFB020);color:#5C2600;font-weight:900;
+  box-shadow:0 3px 0 #D08A12,0 10px 18px -10px rgba(255,166,30,.8),inset 0 1px 0 rgba(255,255,255,.85)}
+.btn.ad-retry:active{transform:translateY(2px);box-shadow:0 1px 0 #D08A12,inset 0 1px 0 rgba(255,255,255,.85)}
+.btn.ad-retry[disabled]{opacity:.72;filter:saturate(.7)}
+@media (max-width:374px){
+  .items{gap:4px}
+  .item{padding:3px 2px 7px}
+  .item .iemo{font-size:18px}
+  .item .iemo:not(.im){width:20px;height:20px;font-size:21px}
+  .item .iemo.im{width:20px;height:20px}
+  .item .itop b{font-size:9.5px;letter-spacing:-.3px}
+  .item .icnt{min-width:16px;height:16px;font-size:9px;top:3px;right:3px}
+}
+
 </style>
 </head>
 <body>
@@ -3719,24 +3806,29 @@ html[data-skin] #app[data-theme] .cell.tapcopy.tapgold::before{display:none}
   </div>
 
   <div class="items" id="items" role="group" aria-label="아이템">
+    <button class="item" id="itemYum" data-item="yum" type="button" aria-pressed="false">
+      <span class="ibubble" id="bubbleYum" aria-hidden="true">😋 냠냠!</span>
+      <span class="itop"><span class="iemo" aria-hidden="true">😋</span><b>냠냠</b><span class="icnt" id="cntYum">×0</span></span>
+      <span class="isub"><span class="ibar"><i id="barYum"></i></span><small id="subYum">4턴</small></span>
+    </button>
+    <button class="item" id="itemBolt" data-item="bolt" type="button" aria-pressed="false">
+      <span class="ibubble" id="bubbleBolt" aria-hidden="true">⚡ 번개!</span>
+      <span class="itop"><span class="iemo" aria-hidden="true">⚡</span><b>번개</b><span class="icnt" id="cntBolt">×0</span></span>
+      <span class="isub"><span class="ibar"><i id="barBolt"></i></span><small id="subBolt">5턴</small></span>
+    </button>
     <button class="item" id="itemShark" data-item="shark" type="button" aria-pressed="false">
       <span class="itop"><img class="iemo im" src="assets/sprites/item-shark.webp?v=20261225-v101" width="128" height="128" alt="" decoding="async" draggable="false"><b>상어</b><span class="icnt" id="cntShark">×0</span></span>
-      <span class="isub"><span class="ibar"><i id="barShark"></i></span><small id="subShark">2턴</small></span>
-    </button>
-    <button class="item" id="itemMissile" data-item="missile" type="button" aria-pressed="false">
-      <span class="ibubble" id="bubbleMissile" aria-hidden="true">🚀 미사일!</span>
-      <span class="itop"><img class="iemo im" src="assets/sprites/item-missile.webp?v=20261225-v101" width="128" height="128" alt="" decoding="async" draggable="false"><b>미사일</b><span class="icnt" id="cntMissile">×0</span></span>
-      <span class="isub"><span class="ibar"><i id="barMissile"></i></span><small id="subMissile">4턴</small></span>
+      <span class="isub"><span class="ibar"><i id="barShark"></i></span><small id="subShark">3턴</small></span>
     </button>
     <button class="item" id="itemBomb" data-item="bomb" type="button" aria-pressed="false">
       <span class="ibubble" id="bubbleBomb" aria-hidden="true">💣 폭탄!</span>
       <span class="itop"><img class="iemo im" src="assets/item-bomb.webp?v=20261225-v101" width="128" height="128" alt="" decoding="async" draggable="false"><b>폭탄</b><span class="icnt" id="cntBomb">×0</span></span>
-      <span class="isub"><span class="ibar"><i id="barBomb"></i></span><small id="subBomb">게이지</small></span>
+      <span class="isub"><span class="ibar"><i id="barBomb"></i></span><small id="subBomb">6턴</small></span>
     </button>
     <button class="item" id="itemValkyrie" data-item="valkyrie" type="button" aria-pressed="false">
       <span class="ibubble" id="bubbleValkyrie" aria-hidden="true">⚔️ 발키리!</span>
       <span class="itop"><img class="iemo im" src="assets/sprites/item-valkyrie.webp?v=20261225-v101" width="128" height="128" alt="" decoding="async" draggable="false"><b>발키리</b><span class="icnt" id="cntValkyrie">×0</span></span>
-      <span class="isub"><span class="ibar"><i id="barValkyrie"></i></span><small id="subValkyrie">게이지</small></span>
+      <span class="isub"><span class="ibar"><i id="barValkyrie"></i></span><small id="subValkyrie">6턴</small></span>
     </button>
   </div>
 
@@ -3896,54 +3988,99 @@ var ICE2 = 11;  /* 얼음에 갇힌 황금 젤리 — 온전한 얼음(Hit 0): �
 var DIRS  = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
 
 /*
-  Tap-only rules:
+  Tap-only rules (v1.3.0-s3 — 5보스 = 5아이템 · 미사일 제거):
    - place : tap an empty + cell (8-adjacent to one of my jellies) → my jelly
              goes there and every opponent jelly in the 8 cells around it turns
-   - items : two charged items in the bottom slots. Each side starts with 0 and
-             gains +1 every `every` of its own turns (max `cap`).
-       shark   : place on a + cell, then pick a direction → the 8 cells around
-                 PLUS up to 3 cells straight that way turn (opponents only;
-                 empty cells and my own jellies in the line are passed over)
-       missile : from an already-placed jelly, pick a direction → straight to the
-                 board edge; opponent jellies turn and empty cells fill with mine
+   - items : five slots in unlock order — yum · bolt · shark · bomb · valkyrie.
+       yum      : tap ONE opponent jelly → it is eaten (becomes mine) and the 8 cells
+                  around it also turn to mine (opponents flip, golden captured). 20단계 보스 해금
+       bolt     : tap ONE opponent jelly → chain lightning hops to a random connected
+                  opponent jelly up to 3 cells in total, all become mine. 40단계 보스 해금
+       shark    : place on a + cell, then pick a direction → the 8 cells around
+                  PLUS up to 3 cells straight that way turn. 60단계 보스 해금
+       bomb     : 2×2 block becomes mine. 80단계 보스 해금
+       valkyrie : lands on any empty / golden cell, the 8 cells around it turn. 100단계 보스 해금
+   - 도전 모드는 기본 노템(시작 0 · 턴 충전 0 · 게이지 숨김). 패배 시트의 광고 재도전으로
+     해금 아이템 1개(미해금이면 냠냠 체험 1회)를 받아 그 스테이지를 다시 시작한다.
 */
 var ITEMS = {
+  yum:     {id:'yum',     icon:'😋', name:'냠냠',   every:4, cap:1},
+  bolt:    {id:'bolt',    icon:'⚡', name:'번개',   every:5, cap:1},
   shark:   {id:'shark',   icon:'🦈', name:'상어',   every:3, cap:2},
-  missile: {id:'missile', icon:'🚀', name:'미사일', every:5, cap:2},
-  bomb:    {id:'bomb',    icon:'💣', name:'폭탄',   every:0, cap:99, gaugeOnly:true},  /* gauge reward only */
-  valkyrie:{id:'valkyrie',icon:'⚔️', name:'발키리', every:0, cap:99, gaugeOnly:true}   /* gauge reward only, player only */
+  bomb:    {id:'bomb',    icon:'💣', name:'폭탄',   every:6, cap:1},
+  valkyrie:{id:'valkyrie',icon:'⚔️', name:'발키리', every:6, cap:1}
 };
-var ITEM_IDS = ['shark', 'missile', 'bomb', 'valkyrie'];
+var ITEM_IDS = ['yum', 'bolt', 'shark', 'bomb', 'valkyrie'];   /* 하단 아이템 바 순서 = 보스 해금 순서 */
 var GAUGE_GOAL = 5;                          /* flip opponent jellies 5 → 1 random item */
-var GAUGE_POOL = ['shark', 'missile', 'bomb', 'valkyrie'];
-/* v1.2.2 — 아이템 잠금의 유일한 기준(unlockedItems · 플레이어와 AI가 같은 풀).
-   · 스테이지 모드: stageCfg.items 로 해금된 충전 아이템(상어·미사일)만 열리고, 게이지 전용 특수 아이템
-     (폭탄·발키리)은 아이템이 하나라도 열린 스테이지에서만 함께 열린다.
-   · 아이템이 없는 스테이지(1~40, 71~79, 81~83 등)는 4종 모두 잠금 → 게이지도 숨긴다.
-   · 1:1 대전·PvP·2인 대결은 4종 모두 개방, 튜토리얼은 대본용 폭탄만. */
+var ITEM_UNLOCK_STAGE = { yum:20, bolt:40, shark:60, bomb:80, valkyrie:100 };   /* 해당 보스를 깨면 해금 */
+var BOSS_ITEM = { king:'yum', bolt:'bolt', sharkking:'shark', bomber:'bomb', final:'valkyrie' };   /* 각 보스가 쓰는 전용 아이템 1종 */
+var BOSS_ITEM_EVERY = { king:8, bolt:8, sharkking:5, bomber:10, final:12 };   /* v1.3.0-s3 최종 지시: 보스는 본인 아이템만·횟수 제한 없이(재고 누적 상한 없음) 쿨다운마다 반복 사용 */
+var BOLT_CHAIN_MAX = 3;                      /* 번개 체인라이트닝 최대 연속 3개 */
+function zeroItemCounts(){ return {yum:0, bolt:0, shark:0, bomb:0, valkyrie:0}; }
+/* v1.3.0-s3: 해금 진행도(보스 클리어) — stageStars[20·40·60·80·100] 이 있으면 그 아이템이 열린다. */
+function progressionUnlockedItems(){
+  var out = [];
+  for(var pi=0; pi<ITEM_IDS.length; pi++){
+    var pid = ITEM_IDS[pi], pst = ITEM_UNLOCK_STAGE[pid];
+    if(pst && stageStars[pst] > 0) out.push(pid);
+  }
+  return out;
+}
+function stageBossItemId(){
+  if(mode !== 'stage' || tutOn() || !stageCfg || !stageCfg.boss) return null;
+  return BOSS_ITEM[stageCfg.boss] || null;
+}
+/* v1.3.0-s3 — 사람 플레이어가 쓸 수 있는 아이템 풀(단일 기준 · v1.2.2 공정성 규칙 계승)
+   · 튜토리얼: 대본용 폭탄 1개
+   · 도전 모드: 기본 [] (노템). 광고 재도전으로 받은 1회 아이템이 아직 남아 있을 때만 그 1종
+   · AI 대전 · 2인 대결 · 온라인 PvP: 보스를 깨서 해금한 아이템(진행도) */
 function unlockedItems(){
   if(tutOn()) return ['bomb'];                 /* 튜토리얼: 대본용 폭탄 1개(TUT_REWARD)만 */
-  if(mode === 'stage' && stageNo > 0){
-    var base = (stageCfg && stageCfg.items) ? stageCfg.items : [];
-    var out = [];
-    for(var ui=0; ui<ITEM_IDS.length; ui++){
-      var uid = ITEM_IDS[ui];
-      if(base.indexOf(uid) >= 0) out.push(uid);
-      else if(base.length && (uid === 'bomb' || uid === 'valkyrie')) out.push(uid);
-    }
-    return out;
+  if(mode === 'stage'){
+    if(stageAdGrant && itemCountOf(ME, stageAdGrant) > 0) return [stageAdGrant];
+    return [];
   }
-  return ITEM_IDS.slice();
+  return progressionUnlockedItems();
 }
 function itemUnlocked(id){ return unlockedItems().indexOf(id) >= 0; }
-function gaugeRewardPool(){ return unlockedItems(); }
+/* 판 전체의 공정성 풀 — 보스 AI만 예외로 자기 아이템 1종을 쓴다. */
+function itemAllowedFor(p, id){
+  if(mode === 'stage' && !tutOn() && p === AI) return stageBossItemId() === id;
+  return unlockedItems().indexOf(id) >= 0;
+}
+/* 턴마다 충전되는 아이템 풀(플레이어 쪽 / AI 쪽) */
+function chargePool(p){
+  if(tutOn()) return [];
+  if(mode === 'stage'){
+    if(p === AI){ var bi = stageBossItemId(); return bi ? [bi] : []; }
+    return [];                               /* 도전 모드 플레이어: 노템(턴 충전 없음) */
+  }
+  return progressionUnlockedItems();
+}
+/* v1.3.0-s3 최종 지시 — 보스 AI는 본인 아이템 1종만·무제한: 체크 쿨다운(BOSS_ITEM_EVERY)마다 1개씩
+   재고 상한 없이 쌓이고(사용해도 소진 상한 없음), 나머지 4종은 충전·사용 모두 불가. */
+function itemChargeEvery(p, id){
+  if(mode === 'stage' && !tutOn() && p === AI && stageCfg && stageCfg.boss && BOSS_ITEM[stageCfg.boss] === id){
+    return BOSS_ITEM_EVERY[stageCfg.boss] || ITEMS[id].every;
+  }
+  return ITEMS[id].every;
+}
+function itemChargeCap(p, id){
+  if(mode === 'stage' && !tutOn() && p === AI && stageCfg && stageCfg.boss && BOSS_ITEM[stageCfg.boss] === id) return 99;   /* 무제한 */
+  return ITEMS[id].cap;
+}
+/* 뒤집기 게이지 보상 풀 — 도전 모드는 노템이라 게이지를 숨긴다 */
+function gaugeRewardPool(){
+  if(tutOn()) return ['bomb'];
+  if(mode === 'stage') return [];
+  return progressionUnlockedItems();
+}
 
 /* 3D 스프라이트 (128x128 WebP). 미니앱 빌드는 이 경로들을 data URI로 치환한다. */
 var SPRITES = {
   blue:    'assets/sprites/jelly-blue.webp?v=20261225-v101',
   red:     'assets/sprites/jelly-red.webp?v=20261225-v101',
   shark:   'assets/sprites/item-shark.webp?v=20261225-v101',
-  missile: 'assets/sprites/item-missile.webp?v=20261225-v101',
   bomb:    'assets/item-bomb.webp?v=20261225-v101',
   valkyrie:'assets/sprites/item-valkyrie.webp?v=20261225-v101',
   iceIntact: 'assets/sprites/ice-intact.webp?v=20261225-v101',
@@ -3958,7 +4095,7 @@ var BOSS_SPRITES = {
   bomber:    'assets/sprites/boss-bomber.webp?v=20261225-v101',
   final:     'assets/sprites/boss-final-king.webp?v=20261225-v101'
 };
-var RUSH_BASE = { shark: 180, missile: -64 };   /* 스프라이트 이미지가 가리키는 방향(도, 화면 좌표 기준) */
+var RUSH_BASE = { shark: 180 };   /* 스프라이트 이미지가 가리키는 방향(도, 화면 좌표 기준) */
 function goldCubeHTML(){
   return '<span class="goldcube" aria-hidden="true"><i class="gc-back"></i><i class="gc-top"></i><i class="gc-left"></i><i class="gc-right"></i><i class="gc-gloss"></i><i class="gc-spark s1"></i><i class="gc-spark s2"></i></span>';
 }
@@ -3994,13 +4131,15 @@ var SHARK_LINE = 3;
 /* ─────────────────────────── state ─────────────────────────── */
 var bd, turn, over, busy, lastMove;
 var sharkCell = null;    /* shark item ON: {r,c} chosen + cell showing the 4 direction arrows */
-var selected = null;     /* missile item ON: {r,c} chosen my jelly showing the 4 direction arrows */
+var yumCell = null;      /* yum item ON: {r,c} chosen opponent jelly (1st tap previews, 2nd tap chomps) */
+var boltCell = null;     /* bolt item ON: {r,c} chosen opponent jelly (1st tap rolls the chain preview, 2nd tap zaps) */
+var boltChain = null;    /* bolt item ON: rolled chain keys [start, ...] shown in the preview */
 var previewDir = null;   /* direction chip picked once: null | 'up' | 'down' | 'left' | 'right'; a second tap fires */
-var activeItem = null;   /* null | 'shark' | 'missile' | 'bomb' | 'valkyrie' — item switched ON for this turn */
+var activeItem = null;   /* null | 'yum' | 'bolt' | 'shark' | 'bomb' | 'valkyrie' — item switched ON for this turn */
 var bombCell = null;     /* bomb item ON: {r,c} top-left anchor of the 2x2 block (clamped inside board) */
 var valkCell = null;     /* valkyrie item ON: {r,c} chosen landing cell (1st tap previews the 8-around wave, 2nd tap descends) */
 var flipGauge = 0, gaugeRewards = 0, lastRewardId = null;   /* flip gauge → random item reward */
-var pendingRewardCount = {shark:0, missile:0, bomb:0, valkyrie:0};   /* reward +1s whose sprite is still flying to its slot */
+var pendingRewardCount = zeroItemCounts();   /* reward +1s whose sprite is still flying to its slot */
 var rewardFxTimers = [];                                  /* timers of the reward FX sequence, cleared on reset */
 var REWARD_FLASH_MS = 440;                                /* gauge flashes 5/5 before the reward pops */
 var gaugeFlashUntil = 0;                                  /* while set, renderFlipGauge keeps the full 5/5 flash on screen */
@@ -4020,7 +4159,8 @@ try{ REDUCE_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced
 var mode = 'stage';
 var stageNo = 1, stageCfg = null, stageRule = null, ruleRevealed = true;
 var bossPos = null, bossEl = null, moveLimit = 0, skillCd = 0;
-var itemsEnabled = {shark:true, missile:true, bomb:false, valkyrie:false};
+var stageAdGrant = null;  /* v1.3.0-s3: 도전 모드 광고 재도전으로 지급된 1회 아이템(해당 판 한정) */
+var stageAdNext = null;   /* v1.3.0-s3: 광고 재도전 버튼 → 다음 startStage(stageNo) 가 집어 갈 지급 아이템 */
 var unlocked = 1, stageStars = {};
 var stageLastResult = null;
 var modeSnapshots = { stage: null, vs: null };
@@ -4046,10 +4186,6 @@ var THEME_ORDER = ['cream', 'ice', 'desert', 'fire'];
 var theme = 'cream';
 var evLastMoves = 0, evCount = 0, evInFlight = false;   /* 사막 모래구덩이 · 불 용암 이벤트 상태 */
 var lastEv = null;                                      /* 마지막으로 발동한 테마 이벤트 기록(테스트·디버깅용) */
-/* 🚀 미사일 스와이프 직발사 상태 */
-var swipe = null;
-var swipeClickBlock = 0;
-var SWIPE_START_PX = 18, SWIPE_FIRE_PX = 36;
 var resultTimer = null;
 var resultBannerEl = null;
 var RESULT_BANNER_MS = 1050;
@@ -4342,10 +4478,10 @@ var legAEl  = document.getElementById('legA');
 var legBEl  = document.getElementById('legB');
 var itemsEl = document.getElementById('items');
 var legendEl = document.querySelector('.legend');
-var itemBtn = { shark: document.getElementById('itemShark'), missile: document.getElementById('itemMissile'), bomb: document.getElementById('itemBomb'), valkyrie: document.getElementById('itemValkyrie') };
-var itemCntEl = { shark: document.getElementById('cntShark'), missile: document.getElementById('cntMissile'), bomb: document.getElementById('cntBomb'), valkyrie: document.getElementById('cntValkyrie') };
-var itemSubEl = { shark: document.getElementById('subShark'), missile: document.getElementById('subMissile'), bomb: document.getElementById('subBomb'), valkyrie: document.getElementById('subValkyrie') };
-var itemBarEl = { shark: document.getElementById('barShark'), missile: document.getElementById('barMissile'), bomb: document.getElementById('barBomb'), valkyrie: document.getElementById('barValkyrie') };
+var itemBtn = { yum: document.getElementById('itemYum'), bolt: document.getElementById('itemBolt'), shark: document.getElementById('itemShark'), bomb: document.getElementById('itemBomb'), valkyrie: document.getElementById('itemValkyrie') };
+var itemCntEl = { yum: document.getElementById('cntYum'), bolt: document.getElementById('cntBolt'), shark: document.getElementById('cntShark'), bomb: document.getElementById('cntBomb'), valkyrie: document.getElementById('cntValkyrie') };
+var itemSubEl = { yum: document.getElementById('subYum'), bolt: document.getElementById('subBolt'), shark: document.getElementById('subShark'), bomb: document.getElementById('subBomb'), valkyrie: document.getElementById('subValkyrie') };
+var itemBarEl = { yum: document.getElementById('barYum'), bolt: document.getElementById('barBolt'), shark: document.getElementById('barShark'), bomb: document.getElementById('barBomb'), valkyrie: document.getElementById('barValkyrie') };
 var flipGaugeEl = document.getElementById('flipGauge');
 var flipGaugeFill = document.getElementById('flipGaugeFill');
 var flipGaugeNum = document.getElementById('flipGaugeNum');
@@ -4461,29 +4597,29 @@ function isIce(v){ return v === ICE1 || v === ICE2; }
 function isGold(v){ return v === NEUT || v === ICE1 || v === ICE2; }
 
 /* per-side item inventory and own-turn counter (index 1 = ME, 2 = AI) */
-var itemCount = [null, {shark:0, missile:0, bomb:0, valkyrie:0}, {shark:0, missile:0, bomb:0, valkyrie:0}];
+var itemCount = [null, zeroItemCounts(), zeroItemCounts()];
 var turnNo = [0, 0, 0];
 
 function resetItems(){
-  itemCount[ME] = {shark:0, missile:0, bomb:0, valkyrie:0};
-  itemCount[AI] = {shark:0, missile:0, bomb:0, valkyrie:0};
+  itemCount[ME] = zeroItemCounts();
+  itemCount[AI] = zeroItemCounts();
   turnNo[ME] = 0; turnNo[AI] = 0;
   flipGauge = 0; gaugeRewards = 0; lastRewardId = null; gaugeFlashUntil = 0;
   nMe = 0; nAi = 0;
-  pendingRewardCount = {shark:0, missile:0, bomb:0, valkyrie:0};
+  pendingRewardCount = zeroItemCounts();
   aiRescueCount = 0; aiRescueLast = '';
   evLastMoves = 0; evCount = 0; evInFlight = false;
   lastEv = null;
-  swipe = null;
   clearRewardFx();
 }
-/* v1.2.2: 이 스테이지에서 잠긴 아이템은 양쪽 모두 보유할 수 없다(스냅샷 복원·옛 상태 방어). */
+/* v1.3.0-s3 (v1.2.2 계승): 잠긴 아이템은 보유할 수 없다(스냅샷 복원·옛 상태 방어).
+   플레이어는 unlockedItems(), 보스 AI는 자기 아이템 1종만 허용(itemAllowedFor). */
 function enforceUnlockedItems(){
-  var keep = unlockedItems();
   for(var ep=ME; ep<=AI; ep++){
     if(!itemCount[ep]) continue;
-    for(var ei=0; ei<ITEM_IDS.length; ei++){ var eid = ITEM_IDS[ei]; if(keep.indexOf(eid) < 0) itemCount[ep][eid] = 0; }
+    for(var ei=0; ei<ITEM_IDS.length; ei++){ var eid = ITEM_IDS[ei]; if(!itemAllowedFor(ep, eid)) itemCount[ep][eid] = 0; }
   }
+  var keep = unlockedItems();
   for(var ej=0; ej<ITEM_IDS.length; ej++){ var rid = ITEM_IDS[ej]; if(keep.indexOf(rid) < 0) pendingRewardCount[rid] = 0; }
   if(!keep.length) flipGauge = 0;
 }
@@ -4492,11 +4628,13 @@ function itemCountOf(p, id){ return itemCount[p] ? itemCount[p][id] : 0; }
 function chargeStart(p){
   turnNo[p]++;
   var n = turnNo[p];
+  var pool = chargePool(p);
   for(var i=0;i<ITEM_IDS.length;i++){
     var it = ITEMS[ITEM_IDS[i]];
-    if(!it.every) continue;                     /* gauge-only items (bomb) never charge by turn */
-    if(!itemsEnabled[it.id] || !itemUnlocked(it.id)) continue;   /* v1.2.2: 잠긴 아이템은 충전도 안 된다 */
-    if(n % it.every === 0 && itemCount[p][it.id] < it.cap) itemCount[p][it.id]++;
+    if(!it.every) continue;
+    if(pool.indexOf(it.id) < 0) continue;      /* 해금 풀 밖(도전 모드 노템·다른 보스 아이템)은 충전도 안 된다 */
+    var ev = itemChargeEvery(p, it.id), cp = itemChargeCap(p, it.id);
+    if(n % ev === 0 && (cp > 90 || itemCount[p][it.id] < cp)) itemCount[p][it.id]++;
   }
   return turnNo[p];
 }
@@ -4572,6 +4710,56 @@ function sharkOutcome(b, p, r, c, dir){
   if(b[r][c] === NEUT) captured.push(r*COLS + c);   /* placed right on a golden jelly → absorbed too */
   return {aura:aura, line:line, all:all, flips:flips, captured:captured, beam:sharkBeam(b, p, r, c, dir), fills:[]};
 }
+/* 😋 냠냠: tap one opponent jelly → it is eaten (becomes mine) and every opponent / golden jelly
+   in the 8 cells around it also turns to mine (same 8-way aura as shark / valkyrie). */
+function yumOutcome(b, p, r, c){
+  var opp = other(p), flips = [], captured = [];
+  if(!inB(r,c) || b[r][c] !== opp) return {flips:flips, captured:captured, all:[], fills:[]};
+  flips.push(r*COLS + c);
+  var aura = auraCells(b, p, r, c);
+  for(var i=0;i<aura.length;i++){
+    var k = aura[i], v = b[(k/COLS)|0][k%COLS];
+    if(isGold(v)) captured.push(k); else if(v === opp) flips.push(k);
+  }
+  return {flips:flips, captured:captured, all:flips.concat(captured), fills:[]};
+}
+/* ⚡ 번개 체인라이트닝: starting at opponent jelly (r,c), hop to a randomly chosen 8-adjacent
+   opponent jelly (random direction among the connected ones) up to BOLT_CHAIN_MAX (=3) cells total. */
+function rollBoltChain(b, p, r, c, rnd){
+  var opp = other(p), rand = (typeof rnd === 'function') ? rnd : Math.random;
+  var chain = [r*COLS + c], seen = {}; seen[r*COLS + c] = 1;
+  var cr = r, cc = c;
+  while(chain.length < BOLT_CHAIN_MAX){
+    var cands = [];
+    for(var d=0; d<DIRS.length; d++){
+      var nr = cr + DIRS[d][0], nc = cc + DIRS[d][1];
+      if(!inB(nr,nc) || b[nr][nc] !== opp) continue;
+      var k = nr*COLS + nc;
+      if(seen[k]) continue;
+      cands.push([nr, nc, k]);
+    }
+    if(!cands.length) break;
+    var pick = cands[(rand() * cands.length) | 0];
+    chain.push(pick[2]); seen[pick[2]] = 1; cr = pick[0]; cc = pick[1];
+  }
+  return chain;
+}
+/* keep only a valid chain: starts at (r,c), each next cell is opponent jelly 8-adjacent to the previous, no repeats, max 3 */
+function sanitizeBoltChain(b, p, r, c, chain){
+  var opp = other(p), out = [];
+  if(!inB(r,c) || b[r][c] !== opp) return out;
+  out.push(r*COLS + c);
+  if(!chain || !chain.length) return out;
+  for(var i=1; i<chain.length && out.length < BOLT_CHAIN_MAX; i++){
+    var k = chain[i] | 0, rr = (k/COLS)|0, cc = k%COLS;
+    if(!inB(rr,cc) || b[rr][cc] !== opp || out.indexOf(k) >= 0) continue;
+    var pr = (out[out.length-1]/COLS)|0, pc = out[out.length-1]%COLS;
+    if(Math.max(Math.abs(pr-rr), Math.abs(pc-cc)) !== 1) continue;
+    out.push(k);
+  }
+  return out;
+}
+/* missile (v1.2.x) removed in v1.3.0-s3 */
 /* plain-placement flips: 8-around, or the stage's hidden rule when one is active */
 var RULES = {
   ortho: {icon:'✚', name:'직교 전염', short:'상하좌우 4칸', desc:'주위 8칸이 아니라 상하좌우 4칸만 전염돼요!'},
@@ -4633,41 +4821,32 @@ function placeOutcome(b, p, r, c){
   var flips = placeFlips(b, p, r, c);
   return {aura:flips.slice(), flips:flips, beam:[], fills:[]};
 }
-/* missile from (r,c) toward dir: cells to the board edge; opponent → flips, neutral → captured, empty → fills (wall / boss stop it) */
-function rayOutcome(b, p, r, c, dir){
-  var d = ATK_BY_ID[dir], out = {beam:[], flips:[], fills:[], captured:[]};
-  if(!d) return out;
-  var opp = other(p);
-  for(var i=1;i<=Math.max(ROWS,COLS);i++){
-    var rr = r + d.dr*i, cc = c + d.dc*i;
-    if(!inB(rr,cc) || b[rr][cc]===WALL || b[rr][cc]===BOSS) break;
-    var k = rr*COLS + cc;
-    out.beam.push(k);
-    if(b[rr][cc] === opp) out.flips.push(k);
-    else if(isGold(b[rr][cc])) out.captured.push(k);
-    else if(b[rr][cc] === 0) out.fills.push(k);
-  }
-  return out;
-}
-
 /* ── action constructors (validate) ── */
 function placeAction(b, p, r, c){
   if(!inB(r,c) || (b[r][c] !== 0 && b[r][c] !== NEUT) || !plusSource(b, p, r, c)) return null;
   return {kind:'place', p:p, r:r, c:c};
 }
 function sharkActionAt(b, p, r, c, dir){
-  if(itemCountOf(p, 'shark') <= 0) return null;
+  if(itemCountOf(p, 'shark') <= 0 || !itemAllowedFor(p, 'shark')) return null;
   if(!ATK_BY_ID[dir] || !inB(r,c) || (b[r][c] !== 0 && b[r][c] !== NEUT) || !plusSource(b, p, r, c)) return null;
   var so = sharkOutcome(b, p, r, c, dir);
   if(!(so.flips.length + so.captured.length)) return null;   /* never burn a shark for nothing */
   return {kind:'shark', p:p, r:r, c:c, dir:dir};
 }
-function missileActionAt(b, p, fr, fc, dir){
-  if(itemCountOf(p, 'missile') <= 0) return null;
-  if(!ATK_BY_ID[dir] || !inB(fr,fc) || b[fr][fc] !== p) return null;
-  var o = rayOutcome(b, p, fr, fc, dir);
-  if(!(o.flips.length + o.fills.length + o.captured.length)) return null;   /* nothing in the line to hit */
-  return {kind:'missile', p:p, fr:fr, fc:fc, dir:dir};
+function yumActionAt(b, p, r, c){
+  if(itemCountOf(p, 'yum') <= 0 || !itemAllowedFor(p, 'yum')) return null;
+  if(!inB(r,c)) return null;
+  var o = yumOutcome(b, p, r, c);
+  if(!o.flips.length) return null;
+  return {kind:'yum', p:p, r:r, c:c};
+}
+/* bolt: chain may be pre-rolled (preview / AI choice); otherwise rolled here. */
+function boltActionAt(b, p, r, c, chain, rnd){
+  if(itemCountOf(p, 'bolt') <= 0 || !itemAllowedFor(p, 'bolt')) return null;
+  if(!inB(r,c) || b[r][c] !== other(p)) return null;
+  var ch = chain ? sanitizeBoltChain(b, p, r, c, chain) : rollBoltChain(b, p, r, c, rnd);
+  if(!ch.length) return null;
+  return {kind:'bolt', p:p, r:r, c:c, chain:ch};
 }
 /* bomb: anchor the 2x2 block so it always stays inside the board (tap the last row/col → shifted up/left) */
 function bombBlockOf(r, c){
@@ -4695,7 +4874,7 @@ function bombOutcome(b, p, ar, ac){
   return {keys:keys, flips:flips, captured:captured, fills:fills, n:flips.length + captured.length + fills.length};
 }
 function bombActionAt(b, p, r, c){
-  if(p !== ME || itemCountOf(p, 'bomb') <= 0) return null;
+  if(itemCountOf(p, 'bomb') <= 0 || !itemAllowedFor(p, 'bomb')) return null;
   if(!inB(r,c)) return null;
   var bl = bombBlockOf(r, c);
   if(!bombOutcome(b, p, bl.r, bl.c).n) return null;
@@ -4717,7 +4896,7 @@ function valkyrieOutcome(b, p, r, c){
   return {aura:aura, flips:flips, captured:captured, fills:fills};
 }
 function valkyrieActionAt(b, p, r, c){
-  if(p !== ME || itemCountOf(p, 'valkyrie') <= 0) return null;   /* player-only item */
+  if(itemCountOf(p, 'valkyrie') <= 0 || !itemAllowedFor(p, 'valkyrie')) return null;
   if(!inB(r,c) || b[r][c] === WALL || b[r][c] === BOSS) return null;
   if(b[r][c] !== 0 && b[r][c] !== NEUT) return null;
   return {kind:'valkyrie', p:p, r:r, c:c};
@@ -4734,7 +4913,7 @@ function legalPlacements(b, p){
 }
 function legalSharks(b, p){
   var out = [];
-  if(!itemUnlocked('shark') || itemCountOf(p, 'shark') <= 0) return out;   /* v1.2.2: 잠긴 아이템은 아무도 못 쓴다 */
+  if(!itemAllowedFor(p, 'shark') || itemCountOf(p, 'shark') <= 0) return out;   /* 잠긴 아이템은 아무도 못 쓴다 */
   for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++){
     if((b[r][c] !== 0 && b[r][c] !== NEUT) || !plusSource(b, p, r, c)) continue;
     for(var d=0;d<ATK.length;d++){
@@ -4744,22 +4923,28 @@ function legalSharks(b, p){
   }
   return out;
 }
-function legalMissiles(b, p){
+function legalYums(b, p){
   var out = [];
-  if(!itemUnlocked('missile') || itemCountOf(p, 'missile') <= 0) return out;   /* v1.2.2: 잠긴 아이템은 아무도 못 쓴다 */
+  if(!itemAllowedFor(p, 'yum') || itemCountOf(p, 'yum') <= 0) return out;
+  var opp = other(p);
+  for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++) if(b[r][c] === opp) out.push({kind:'yum', p:p, r:r, c:c});
+  return out;
+}
+function legalBolts(b, p){
+  var out = [];
+  if(!itemAllowedFor(p, 'bolt') || itemCountOf(p, 'bolt') <= 0) return out;
+  var opp = other(p);
   for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++){
-    if(b[r][c] !== p) continue;
-    for(var d=0;d<ATK.length;d++){
-      var a = missileActionAt(b, p, r, c, ATK[d].id);
-      if(a) out.push(a);
-    }
+    if(b[r][c] !== opp) continue;
+    var a = boltActionAt(b, p, r, c);
+    if(a) out.push(a);
   }
   return out;
 }
 /* bombs and valkyries are a player-only tool (gauge reward) — AI never holds one */
 function legalBombs(b, p){
   var out = [];
-  if(p !== ME || !itemUnlocked('bomb') || itemCountOf(p, 'bomb') <= 0) return out;
+  if(!itemAllowedFor(p, 'bomb') || itemCountOf(p, 'bomb') <= 0) return out;
   for(var r=0; r<=ROWS-2; r++) for(var c=0; c<=COLS-2; c++){
     if(bombOutcome(b, p, r, c).n) out.push({kind:'bomb', p:p, r:r, c:c});
   }
@@ -4767,30 +4952,30 @@ function legalBombs(b, p){
 }
 function legalValkyries(b, p){
   var out = [];
-  if(p !== ME || !itemUnlocked('valkyrie') || itemCountOf(p, 'valkyrie') <= 0) return out;
+  if(!itemAllowedFor(p, 'valkyrie') || itemCountOf(p, 'valkyrie') <= 0) return out;
   for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++){
     if(b[r][c] === 0 || b[r][c] === NEUT) out.push({kind:'valkyrie', p:p, r:r, c:c});
   }
   return out;
 }
 function legalActions(b, p){
-  return legalPlacements(b, p).concat(legalSharks(b, p), legalMissiles(b, p), legalBombs(b, p), legalValkyries(b, p));
+  return legalPlacements(b, p).concat(legalYums(b, p), legalBolts(b, p), legalSharks(b, p), legalBombs(b, p), legalValkyries(b, p));
 }
 
 /* items p will be granted at the start of its next own turn (pending charge) */
 function pendingChargeIds(p){
-  var n = turnNo[p] + 1, out = [];
+  var n = turnNo[p] + 1, out = [], pool = chargePool(p);
   for(var i=0;i<ITEM_IDS.length;i++){
     var it = ITEMS[ITEM_IDS[i]];
     if(!it.every) continue;
-    if(!itemsEnabled[it.id] || !itemUnlocked(it.id)) continue;   /* v1.2.2: 잠긴 아이템은 충전 예약도 없다 */
-    if(n % it.every === 0 && itemCount[p][it.id] < it.cap) out.push(it.id);
+    if(pool.indexOf(it.id) < 0) continue;
+    if(n % itemChargeEvery(p, it.id) === 0 && itemCount[p][it.id] < itemChargeCap(p, it.id)) out.push(it.id);
   }
   return out;
 }
 /* legal actions p will have once its next turn starts and the pending charge lands.
    Used for pass / game-over checks so a player blocked with 0 + cells is never skipped
-   or ended when the missile charge due this turn would let them break through. */
+   or ended when an item charge due this turn would let them break through. */
 function actionsAfterCharge(b, p){
   var pend = pendingChargeIds(p);
   if(!pend.length) return legalActions(b, p);
@@ -4814,8 +4999,9 @@ function applyGoldHit(nb, b, k, p, out){
 function applyAction(b, a){
   if(!a) return null;
   if(a.kind === 'place') return applyPlace(b, a);
+  if(a.kind === 'yum') return applyYum(b, a);
+  if(a.kind === 'bolt') return applyBolt(b, a);
   if(a.kind === 'shark') return applyShark(b, a);
-  if(a.kind === 'missile') return applyMissile(b, a);
   if(a.kind === 'bomb') return applyBomb(b, a);
   if(a.kind === 'valkyrie') return applyValkyrie(b, a);
   return null;
@@ -4864,23 +5050,41 @@ function applyShark(b, a){
   };
 }
 
-/* missile item: from an already-placed jelly straight to the edge; flips opponents, fills empties, captures neutral gold */
-function applyMissile(b, a){
+/* 😋 냠냠 item: eat the chosen opponent jelly — it and the 8-around opponent jellies become mine */
+function applyYum(b, a){
   var p = a.p;
   if(p !== ME && p !== AI) return null;
-  if(itemCountOf(p, 'missile') <= 0) return null;
-  if(!inB(a.fr, a.fc) || b[a.fr][a.fc] !== p) return null;
-  if(!ATK_BY_ID[a.dir]) return null;
-  var o = rayOutcome(b, p, a.fr, a.fc, a.dir);
-  if(!(o.flips.length + o.fills.length + o.captured.length)) return null;
+  if(itemCountOf(p, 'yum') <= 0) return null;
+  if(!inB(a.r, a.c) || b[a.r][a.c] !== other(p)) return null;
+  var o = yumOutcome(b, p, a.r, a.c);
+  if(!o.flips.length) return null;
   var nb = cloneBoard(b);
   for(var i=0;i<o.flips.length;i++) nb[(o.flips[i]/COLS)|0][o.flips[i]%COLS] = p;
   var capOut = {captured:[], iceHit:[], iceBreak:[]};
   for(var j=0;j<o.captured.length;j++) applyGoldHit(nb, b, o.captured[j], p, capOut);
-  for(var k=0;k<o.fills.length;k++) nb[(o.fills[k]/COLS)|0][o.fills[k]%COLS] = p;
   return {
-    board:nb, flipped:o.flips, captured:capOut.captured, iceHit:capOut.iceHit, iceBreak:capOut.iceBreak, aura:[], line:[], beam:o.beam, filled:o.fills,
-    gain:o.flips.length, kind:'missile', item:'missile', dir:a.dir, r:a.fr, c:a.fc, fr:a.fr, fc:a.fc
+    board:nb, flipped:o.flips, captured:capOut.captured, iceHit:capOut.iceHit, iceBreak:capOut.iceBreak, aura:o.flips.slice(), line:[], beam:[], filled:[],
+    gain:o.flips.length, kind:'yum', item:'yum', dir:null, r:a.r, c:a.c, ate:a.r*COLS + a.c
+  };
+}
+
+/* ⚡ 번개 item: chain lightning — the chosen opponent jelly plus up to 2 connected ones (rolled chain) */
+function applyBolt(b, a){
+  var p = a.p;
+  if(p !== ME && p !== AI) return null;
+  if(itemCountOf(p, 'bolt') <= 0) return null;
+  var ch = sanitizeBoltChain(b, p, a.r, a.c, a.chain);
+  if(!ch.length) return null;
+  var nb = cloneBoard(b), flips = [];
+  for(var i=0;i<ch.length;i++){
+    var rr = (ch[i]/COLS)|0, cc = ch[i]%COLS;
+    if(b[rr][cc] !== other(p)) continue;
+    nb[rr][cc] = p; flips.push(ch[i]);
+  }
+  if(!flips.length) return null;
+  return {
+    board:nb, flipped:flips, captured:[], iceHit:[], iceBreak:[], aura:flips.slice(), line:[], beam:[], filled:[],
+    gain:flips.length, kind:'bolt', item:'bolt', dir:null, r:a.r, c:a.c, chain:flips.slice()
   };
 }
 
@@ -5203,11 +5407,9 @@ function pickAIAction(b, p, diff){
   var top = [], seenKey = {};
   for(var q=0;q<scored.length && top.length<topN;q++){
     var sa = scored[q].a;
-    if(sa.kind !== 'missile'){
-      var ck = sa.kind + ':' + sa.r*COLS + sa.c;
-      if(seenKey[ck]) continue;
-      seenKey[ck] = 1;
-    }
+    var ck = sa.kind + ':' + sa.r*COLS + sa.c;
+    if(seenKey[ck]) continue;
+    seenKey[ck] = 1;
     top.push(scored[q]);
   }
   var cand = [];
@@ -5274,7 +5476,7 @@ function distinctTopActions(scored, k){
   var top = [], seenKey = {};
   for(var q=0;q<scored.length && top.length<k;q++){
     var sa = scored[q].a;
-    if(sa.kind !== 'missile' && sa.kind !== 'shark' && sa.kind !== 'valkyrie'){
+    if(sa.kind !== 'shark' && sa.kind !== 'valkyrie' && sa.kind !== 'bolt'){
       var ck = sa.kind + ':' + sa.r*COLS + sa.c;
       if(seenKey[ck]) continue;
       seenKey[ck] = 1;
@@ -5383,11 +5585,11 @@ var MAPS = {};
 })();
 
 var BOSSES = {
-  king:      {id:'king',      emoji:'👑', name:'먹보 젤리킹', taunt:'냠냠, 다 내 거야!',      roam:true,  steps:2, skillEvery:0, desc:'보드를 돌아다니며 내 젤리를 1개씩 먹어치워요. 아이템 없이 정공법으로!'},
-  bolt:      {id:'bolt',      emoji:'⚡', name:'번개 젤리',   taunt:'번쩍! 사라져라!',        roam:false, steps:0, skillEvery:2, skillRemove:1, skillIcon:'⚡', skillName:'번개 소환', desc:'2턴마다 번개를 떨어뜨려 내 젤리 1개를 갑자기 없애버려요!'},
-  sharkking: {id:'sharkking', emoji:'🦈', name:'상어 대장',   taunt:'내 바다에 온 걸 환영해!', roam:true,  steps:2, skillEvery:0, desc:'돌아다니며 내 젤리를 먹어치우고, 둘 다 🦈 상어를 충전해 싸워요!'},
-  bomber:    {id:'bomber',    emoji:'💥', name:'폭격 마왕',   taunt:'폭격을 피할 순 없어!',    roam:false, steps:0, skillEvery:3, skillRemove:2, skillIcon:'💥', skillName:'융단 폭격', desc:'3턴마다 융단 폭격으로 내 젤리 2개를 날려버려요! 🚀 미사일로 맞서세요!'},
-  final:     {id:'final',     emoji:'👑', name:'킹 오브 젤리', taunt:'내가 젤리 세계의 왕이다!', roam:true,  steps:2, skillEvery:3, skillRemove:1, skillIcon:'⚡', skillName:'왕의 심판', desc:'돌아다니며 먹어치우고 3턴마다 내 젤리 1개를 없애는 최종 보스!'}
+  king:      {id:'king',      emoji:'👑', name:'먹보 젤리킹', taunt:'냠냠, 다 내 거야!',      roam:false, steps:0, skillEvery:0, desc:'😋 냠냠을 불러내 내 젤리를 한꺼번에 먹어치워요!'},
+  bolt:      {id:'bolt',      emoji:'⚡', name:'번개 젤리',   taunt:'번쩍! 사라져라!',        roam:false, steps:0, skillEvery:0, desc:'⚡ 번개 체인라이트닝으로 이어진 내 젤리를 한 번에 3개까지 빼앗아요!'},
+  sharkking: {id:'sharkking', emoji:'🦈', name:'상어 대장',   taunt:'내 바다에 온 걸 환영해!', roam:true,  steps:2, skillEvery:0, desc:'돌아다니며 내 젤리를 먹어치우고 🦈 상어를 불러요!'},
+  bomber:    {id:'bomber',    emoji:'💥', name:'폭격 마왕',   taunt:'폭격을 피할 순 없어!',    roam:false, steps:0, skillEvery:0, desc:'💣 폭탄으로 내 젤리를 2×2째 가져가버려요!'},
+  final:     {id:'final',     emoji:'👑', name:'킹 오브 젤리', taunt:'내가 젤리 세계의 왕이다!', roam:false, steps:0, skillEvery:0, desc:'⚔️ 발키리를 불러내 내 젤리를 한 번에 8칸 휩쓸어요!'}
 };
 
 var STAGES = [
@@ -5411,36 +5613,36 @@ var STAGES = [
 {n:35,map:'hourglass',goal:{type:'cells',turns:10,cells:9},ai:'hard'},{n:36,map:'star',goal:{type:'score',turns:12},ai:'hard'},
 {n:37,map:'fortress',goal:{type:'wipe',turns:14},ai:'hard'},{n:38,map:'crossT',goal:{type:'cells',turns:12,cells:11},ai:'hard'},
 {n:39,map:'mini4',goal:{type:'score',turns:10},ai:'hard'},{n:40,map:'cross',goal:{type:'score',turns:12},ai:'normal',boss:'bolt'},
-{n:41,map:'full',goal:{type:'score',turns:10},ai:'hard',items:['shark']},{n:42,map:'diamond',goal:{type:'score',turns:10},ai:'hard',items:['shark']},
-{n:43,map:'cross',goal:{type:'neutral',turns:10,need:3},neutral:5,ai:'hard',items:['shark']},{n:44,map:'heart',goal:{type:'score',turns:11},ai:'hard',items:['shark']},
-{n:45,map:'star',goal:{type:'cells',turns:11,cells:11},ai:'hard',items:['shark']},{n:46,map:'donut',goal:{type:'wipe',turns:14},ai:'hard',items:['shark']},
-{n:47,map:'stepping',goal:{type:'score',turns:11},ai:'hard',items:['shark']},{n:48,map:'hourglass',goal:{type:'score',turns:11},ai:'hard',items:['shark']},
-{n:49,map:'fortress',goal:{type:'neutral',turns:12,need:2},neutral:5,ai:'hard',items:['shark']},{n:50,map:'mini6',goal:{type:'score',turns:10},ai:'hard',items:['shark']},
-{n:51,map:'cross',goal:{type:'cells',turns:12,cells:14},ai:'hard',items:['shark']},{n:52,map:'diamond',goal:{type:'score',turns:11},ai:'hard',items:['shark']},
-{n:53,map:'full',goal:{type:'score',turns:12},ai:'hard',items:['shark','missile']},{n:54,map:'star',goal:{type:'score',turns:12},ai:'hard',items:['shark','missile']},
-{n:55,map:'donut',goal:{type:'score',turns:12},ai:'hard',items:['shark','missile']},{n:56,map:'crossT',goal:{type:'neutral',turns:12,need:5},neutral:7,ai:'hard',items:['shark','missile']},
-{n:57,map:'hourglass',goal:{type:'score',turns:12},ai:'hard',items:['shark','missile']},{n:58,map:'stepping',goal:{type:'score',turns:12},ai:'hard',items:['shark','missile']},
-{n:59,map:'fortress',goal:{type:'score',turns:13},ai:'hard',items:['shark','missile']},{n:60,map:'hourglass',goal:{type:'score',turns:14},ai:'hard',items:['shark'],boss:'sharkking'},
-{n:61,map:'full',goal:{type:'score',turns:12},ai:'hard',items:['shark','missile'],start:{shark:1}},{n:62,map:'star',goal:{type:'neutral',turns:12,need:4},neutral:7,ai:'hard',items:['shark','missile'],start:{missile:1}},
-{n:63,map:'donut',goal:{type:'score',turns:12},ai:'hard',items:['shark','missile'],start:{shark:1,missile:1}},{n:64,map:'fortress',goal:{type:'cells',turns:12,cells:13},ai:'hard',items:['shark','missile'],start:{shark:1}},
-{n:65,map:'cross',goal:{type:'wipe',turns:14},ai:'hard',items:['shark','missile'],start:{missile:1}},{n:66,map:'diamond',goal:{type:'score',turns:12},ai:'hard',items:['shark','missile'],start:{shark:1,missile:1}},
-{n:67,map:'stepping',goal:{type:'score',turns:13},ai:'hard',items:['shark','missile']},{n:68,map:'hourglass',goal:{type:'neutral',turns:13,need:5},neutral:7,ai:'hard',items:['shark','missile'],start:{missile:1}},
-{n:69,map:'full',goal:{type:'score',turns:14},ai:'hard',items:['shark','missile'],start:{shark:1,missile:1}},{n:70,map:'maze',goal:{type:'score',turns:14},ai:'hard',items:['shark','missile']},
+{n:41,map:'full',goal:{type:'score',turns:10},ai:'hard'},{n:42,map:'diamond',goal:{type:'score',turns:10},ai:'hard'},
+{n:43,map:'cross',goal:{type:'neutral',turns:10,need:3},neutral:5,ai:'hard'},{n:44,map:'heart',goal:{type:'score',turns:11},ai:'hard'},
+{n:45,map:'star',goal:{type:'cells',turns:11,cells:11},ai:'hard'},{n:46,map:'donut',goal:{type:'wipe',turns:14},ai:'hard'},
+{n:47,map:'stepping',goal:{type:'score',turns:11},ai:'hard'},{n:48,map:'hourglass',goal:{type:'score',turns:11},ai:'hard'},
+{n:49,map:'fortress',goal:{type:'neutral',turns:12,need:2},neutral:5,ai:'hard'},{n:50,map:'mini6',goal:{type:'score',turns:10},ai:'hard'},
+{n:51,map:'cross',goal:{type:'cells',turns:12,cells:14},ai:'hard'},{n:52,map:'diamond',goal:{type:'score',turns:11},ai:'hard'},
+{n:53,map:'full',goal:{type:'score',turns:12},ai:'hard'},{n:54,map:'star',goal:{type:'score',turns:12},ai:'hard'},
+{n:55,map:'donut',goal:{type:'score',turns:12},ai:'hard'},{n:56,map:'crossT',goal:{type:'neutral',turns:12,need:5},neutral:7,ai:'hard'},
+{n:57,map:'hourglass',goal:{type:'score',turns:12},ai:'hard'},{n:58,map:'stepping',goal:{type:'score',turns:12},ai:'hard'},
+{n:59,map:'fortress',goal:{type:'score',turns:13},ai:'hard'},{n:60,map:'hourglass',goal:{type:'score',turns:14},ai:'hard',boss:'sharkking'},
+{n:61,map:'full',goal:{type:'score',turns:12},ai:'hard'},{n:62,map:'star',goal:{type:'neutral',turns:12,need:4},neutral:7,ai:'hard'},
+{n:63,map:'donut',goal:{type:'score',turns:12},ai:'hard'},{n:64,map:'fortress',goal:{type:'cells',turns:12,cells:13},ai:'hard'},
+{n:65,map:'cross',goal:{type:'wipe',turns:14},ai:'hard'},{n:66,map:'diamond',goal:{type:'score',turns:12},ai:'hard'},
+{n:67,map:'stepping',goal:{type:'score',turns:13},ai:'hard'},{n:68,map:'hourglass',goal:{type:'neutral',turns:13,need:5},neutral:7,ai:'hard'},
+{n:69,map:'full',goal:{type:'score',turns:14},ai:'hard'},{n:70,map:'maze',goal:{type:'score',turns:14},ai:'hard'},
 {n:71,map:'heart',goal:{type:'score',turns:12},ai:'hard',rule:'ortho'},{n:72,map:'diamond',goal:{type:'score',turns:11},ai:'hard',rule:'diag'},
 {n:73,map:'star',goal:{type:'score',turns:11},ai:'hard',rule:'diag'},{n:74,map:'donut',goal:{type:'neutral',turns:12,need:5},neutral:7,ai:'hard',rule:'line'},
 {n:75,map:'star',goal:{type:'score',turns:12},ai:'hard',rule:'ortho'},{n:76,map:'cross',goal:{type:'score',turns:12},ai:'hard',rule:'diag'},
 {n:77,map:'donut',goal:{type:'score',turns:12},ai:'hard',rule:'chain'},{n:78,map:'fortress',goal:{type:'score',turns:12},ai:'hard',rule:'line'},
-{n:79,map:'stepping',goal:{type:'score',turns:12},ai:'hard',rule:'ortho'},{n:80,map:'fortress',goal:{type:'score',turns:12},ai:'brutal',items:['missile'],rule:'line',boss:'bomber'},
+{n:79,map:'stepping',goal:{type:'score',turns:12},ai:'hard',rule:'ortho'},{n:80,map:'fortress',goal:{type:'score',turns:12},ai:'brutal',rule:'line',boss:'bomber'},
 {n:81,map:'crossT',goal:{type:'score',turns:10},ai:'brutal',rule:'diag'},{n:82,map:'star',goal:{type:'score',turns:10},ai:'brutal',rule:'line'},
-{n:83,map:'heart',goal:{type:'neutral',turns:12,need:5},neutral:7,ai:'brutal',rule:'chain'},{n:84,map:'heart',goal:{type:'score',turns:10},ai:'brutal',items:['shark','missile'],rule:'ortho'},
+{n:83,map:'heart',goal:{type:'neutral',turns:12,need:5},neutral:7,ai:'brutal',rule:'chain'},{n:84,map:'heart',goal:{type:'score',turns:10},ai:'brutal',rule:'ortho'},
 {n:85,map:'cross',goal:{type:'score',turns:11},ai:'brutal',rule:'diag'},{n:86,map:'fortress',goal:{type:'score',turns:11},ai:'brutal',rule:'line'},
 {n:87,map:'fortress',goal:{type:'score',turns:11},ai:'brutal',rule:'line'},{n:88,map:'maze',goal:{type:'score',turns:11},ai:'brutal',rule:'chain'},
-{n:89,map:'star',goal:{type:'neutral',turns:12,need:4},neutral:7,ai:'brutal',items:['shark','missile'],rule:'ortho'},{n:90,map:'donut',goal:{type:'score',turns:12},ai:'brutal',rule:'ortho'},
+{n:89,map:'star',goal:{type:'neutral',turns:12,need:4},neutral:7,ai:'brutal',rule:'ortho'},{n:90,map:'donut',goal:{type:'score',turns:12},ai:'brutal',rule:'ortho'},
 {n:91,map:'star',goal:{type:'score',turns:12},ai:'brutal',rule:'line'},{n:92,map:'star',goal:{type:'score',turns:11},ai:'brutal',rule:'ortho'},
-{n:93,map:'cross',goal:{type:'score',turns:11},ai:'brutal',rule:'diag'},{n:94,map:'diamond',goal:{type:'score',turns:12},ai:'brutal',items:['shark','missile'],rule:'diag'},
+{n:93,map:'cross',goal:{type:'score',turns:11},ai:'brutal',rule:'diag'},{n:94,map:'diamond',goal:{type:'score',turns:12},ai:'brutal',rule:'diag'},
 {n:95,map:'maze',goal:{type:'neutral',turns:13,need:3},neutral:7,ai:'brutal',rule:'ortho'},{n:96,map:'crossT',goal:{type:'score',turns:12},ai:'brutal',rule:'line'},
-{n:97,map:'cross',goal:{type:'score',turns:12},ai:'brutal',rule:'diag'},{n:98,map:'fortress',goal:{type:'score',turns:12},ai:'brutal',items:['shark','missile'],rule:'chain'},
-{n:99,map:'full',goal:{type:'score',turns:13},ai:'brutal',rule:'diag'},{n:100,map:'full',goal:{type:'score',turns:13},ai:'brutal',items:['shark','missile'],start:{shark:1,missile:1},boss:'final'}
+{n:97,map:'cross',goal:{type:'score',turns:12},ai:'brutal',rule:'diag'},{n:98,map:'fortress',goal:{type:'score',turns:12},ai:'brutal',rule:'chain'},
+{n:99,map:'full',goal:{type:'score',turns:13},ai:'brutal',rule:'diag'},{n:100,map:'full',goal:{type:'score',turns:13},ai:'brutal',boss:'final'}
 ];
 
 /* ─────────────────────────── 🗺️ 4테마 맵 + 하드코어 80~100 ─────────────────────────── */
@@ -5580,7 +5782,7 @@ function startThemeEvent(kind, ev){
   evInFlight = true;
   lastEv = {kind:kind, r:ev.r, c:ev.c, changed:ev.changed.slice(), cracked:ev.cracked.slice(), freed:ev.freed.slice(), moves:moves};
   busy = true;
-  statusEl.classList.remove('pv','blocked','missile','bomb','valkyrie','rescue');
+  statusEl.classList.remove('pv','blocked','yum','bolt','bomb','valkyrie','rescue');
   statusEl.classList.add('theme-ev');
   if(!sand) statusEl.classList.add('lava');
   setStatus(sand ? '🏜️ 모래구덩이! 젤리를 삼킨다' : '🔥 용암 분출!', true, false);
@@ -5782,39 +5984,13 @@ function restartAnim(el, cls, delayMs, hold){
 }
 
 /* ─────────────────────────── item slots ─────────────────────────── */
-/* does my jelly at (r,c) have any direction a missile can hit (flip, fill or capture)? */
-function hasShootDir(r, c, p){
-  p = p || localP();
-  if(!bd || bd[r][c] !== p) return false;
-  for(var i=0;i<ATK.length;i++){
-    var o = rayOutcome(bd, p, r, c, ATK[i].id);
-    if(o.flips.length + o.fills.length + o.captured.length) return true;
-  }
-  return false;
-}
-/* my jelly whose best missile ray changes the most cells (null when none can fire) */
-function bestMissileSource(p){
-  p = p || localP();
-  if(!bd) return null;
-  var best = null, bestScore = 0;
-  for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++){
-    if(bd[r][c] !== p) continue;
-    var score = 0;
-    for(var i=0;i<ATK.length;i++){
-      var o = rayOutcome(bd, p, r, c, ATK[i].id);
-      var v = o.flips.length*2 + o.fills.length + o.captured.length*2;
-      if(v > score) score = v;
-    }
-    if(score > bestScore){ bestScore = score; best = [r, c]; }
-  }
-  return best;
-}
-/* my turn, no empty + cell next to my jellies, but a missile / valkyrie / bomb is ready to break through */
+/* my turn, no empty + cell next to my jellies, but a held item can break through */
 function blockedItemId(){
   if(!bd || over || busy || !(P2_ON || turn === ME)) return null;
   var LP = localP();
   if(legalPlacements(bd, LP).length > 0) return null;
-  if(legalMissiles(bd, LP).length > 0) return 'missile';
+  if(legalYums(bd, LP).length > 0) return 'yum';
+  if(legalBolts(bd, LP).length > 0) return 'bolt';
   if(legalValkyries(bd, LP).length > 0) return 'valkyrie';
   if(legalBombs(bd, LP).length > 0) return 'bomb';
   return null;
@@ -5830,11 +6006,10 @@ function shakeItemBtn(id){
   if(shakeTimer) clearTimeout(shakeTimer);
   shakeTimer = setTimeout(function(){ b.classList.remove('hintshake'); }, 640);
 }
-function shakeMissileBtn(){ shakeItemBtn('missile'); }
 
 /* ── flip gauge → random item reward ── */
-var ITEM_HINT = { shark: '주위 8칸+직진 3칸', missile: '끝까지 직선', bomb: '2×2 내 젤리', valkyrie: '아무 칸 착수+주위 8칸' };
-var ITEM_FX_COLOR = { shark: '#2ED8B6', missile: '#FF9E4D', bomb: '#FF6A3D', valkyrie: '#FFC83D' };
+var ITEM_HINT = { yum: '상대 1칸 냠냠 + 주위 8칸', bolt: '이어진 상대 젤리 체인 3개', shark: '주위 8칸+직진 3칸', bomb: '2×2 내 젤리', valkyrie: '아무 칸 착수+주위 8칸' };
+var ITEM_FX_COLOR = { yum: '#FF6FA5', bolt: '#7C6BFF', shark: '#2ED8B6', bomb: '#FF6A3D', valkyrie: '#FFC83D' };
 function fxLater(fn, ms){
   var t = setTimeout(function(){
     var k = rewardFxTimers.indexOf(t); if(k >= 0) rewardFxTimers.splice(k, 1);
@@ -5881,7 +6056,20 @@ function itemPlusPop(id){
 /* center board banner: "🎁 상어 획득!" + one-line hint */
 function showRewardBanner(id, total){
   if(!rewardBannerEl || !ITEMS[id]) return;
-  if(rewardBannerImg) rewardBannerImg.src = SPRITES[id] || '';
+  var spr = SPRITES[id] || '';
+  if(rewardBannerImg){
+    var wrap = rewardBannerImg.parentNode, emo = wrap ? wrap.querySelector('.rb-emo') : null;
+    if(spr){
+      rewardBannerImg.src = spr; rewardBannerImg.hidden = false;
+      if(emo && emo.parentNode) emo.parentNode.removeChild(emo);
+    }else{
+      rewardBannerImg.hidden = true; rewardBannerImg.removeAttribute('src');
+      if(wrap){
+        if(!emo){ emo = document.createElement('span'); emo.className = 'rb-emo'; wrap.appendChild(emo); }
+        emo.textContent = ITEMS[id].icon || '';
+      }
+    }
+  }
   if(rewardBannerTitle) rewardBannerTitle.textContent = '🎁 ' + ITEMS[id].name + ' 획득!';
   if(rewardBannerHint) rewardBannerHint.textContent = ITEM_HINT[id] || '';
   if(rewardBannerMulti){
@@ -5954,7 +6142,9 @@ function launchRewardSprite(id, total, token){
   var fly = document.createElement('div');
   fly.className = 'fx-fly';
   fly.dataset.item = id;
-  fly.innerHTML = '<img src="' + (SPRITES[id] || '') + '" alt="" width="128" height="128" draggable="false">';
+  fly.innerHTML = SPRITES[id]
+    ? ('<img src="' + SPRITES[id] + '" alt="" width="128" height="128" draggable="false">')
+    : ('<span class="fx-emo">' + (ITEMS[id].icon || '') + '</span>');
   rewardFxLayer.appendChild(fly);
   var flyXY = function(pt, sc, rot){
     return 'translate(' + (pt.x - SIZE/2).toFixed(1) + 'px,' + (pt.y - SIZE/2).toFixed(1) + 'px) scale(' + sc.toFixed(3) + ') rotate(' + rot.toFixed(1) + 'deg)';
@@ -6079,11 +6269,14 @@ function updateItemUI(){
   var LP = localP();
   var idle = humanCanTap();
   var plusN = bd ? legalPlacements(bd, LP).length : 0;
+  var chargeOn = chargePool(LP);
+  var canYum = idle && itemUnlocked('yum') && itemCountOf(LP, 'yum') > 0 && bd && legalYums(bd, LP).length > 0;
+  var canBolt = idle && itemUnlocked('bolt') && itemCountOf(LP, 'bolt') > 0 && bd && legalBolts(bd, LP).length > 0;
   var canShark = idle && itemUnlocked('shark') && plusN > 0 && itemCountOf(LP, 'shark') > 0;
-  var canMissile = idle && itemUnlocked('missile') && itemCountOf(LP, 'missile') > 0 && legalMissiles(bd, LP).length > 0;
-  var canBomb = idle && itemUnlocked('bomb') && itemCountOf(LP, 'bomb') > 0 && legalBombs(bd, LP).length > 0;
-  var canValkyrie = idle && itemUnlocked('valkyrie') && itemCountOf(LP, 'valkyrie') > 0 && legalValkyries(bd, LP).length > 0;
-  var blockedId = (!idle || activeItem || plusN > 0) ? null : (canMissile ? 'missile' : (canValkyrie ? 'valkyrie' : (canBomb ? 'bomb' : null)));
+  var canBomb = idle && itemUnlocked('bomb') && itemCountOf(LP, 'bomb') > 0 && bd && legalBombs(bd, LP).length > 0;
+  var canValkyrie = idle && itemUnlocked('valkyrie') && itemCountOf(LP, 'valkyrie') > 0 && bd && legalValkyries(bd, LP).length > 0;
+  var canMap = { yum:canYum, bolt:canBolt, shark:canShark, bomb:canBomb, valkyrie:canValkyrie };
+  var blockedId = (!idle || activeItem || plusN > 0) ? null : (canYum ? 'yum' : (canBolt ? 'bolt' : (canValkyrie ? 'valkyrie' : (canBomb ? 'bomb' : null))));
   var blockedHint = !!blockedId;
   renderFlipGauge(false);
   for(var i=0;i<ITEM_IDS.length;i++){
@@ -6092,21 +6285,20 @@ function updateItemUI(){
     btn.hidden = false;
     var n = itemCountOf(LP, id);
     var visN = Math.max(0, n - (pendingRewardCount[id] || 0));   /* gauge reward +1 appears once its sprite lands */
-    var enabled = !!itemsEnabled[id];
-    /* ×0 dimmed: a turn-charged item on a locked stage, or a gauge-only item (bomb) before any reward */
-    if(visN <= 0 && (!enabled || it.gaugeOnly)){
+    var enabled = chargeOn.indexOf(id) >= 0;
+    var canNow = !!canMap[id];
+    if(visN <= 0 && !enabled){
       btn.classList.remove('on','ready','usable','stalled','blocked','empty');
       btn.classList.add('off');
       btn.setAttribute('aria-pressed','false');
       if(itemCntEl[id]) itemCntEl[id].textContent = '×0';
       if(itemBarEl[id]) itemBarEl[id].style.width = '0%';
-      /* v0.9.2: 잠김/미보유 = 작은 자물쇠만 · v1.2.2: 이 스테이지에서 게이지로 얻을 수 있는 게이지 전용 아이템은 🎁 */
-      if(itemSubEl[id]) itemSubEl[id].textContent = (itemUnlocked(id) && it.gaugeOnly) ? '🎁' : '🔒';
+      /* 잠김 = 🔒 (진행도 해금 전 · 도전 모드 노템) */
+      if(itemSubEl[id]) itemSubEl[id].textContent = '🔒';
       continue;
     }
     btn.classList.remove('off');
     var isOn = activeItem === id;
-    var canNow = id === 'shark' ? canShark : (id === 'missile' ? canMissile : (id === 'bomb' ? canBomb : canValkyrie));
     var isBlocked = blockedId === id;
     var usable = idle && visN > 0 && !isOn && canNow && !isBlocked;
     var stalled = idle && visN > 0 && !isOn && !canNow && !isBlocked;
@@ -6118,20 +6310,18 @@ function updateItemUI(){
     btn.classList.toggle('empty', visN <= 0);
     btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
     if(itemCntEl[id]) itemCntEl[id].textContent = '×' + visN;
-    var full, pct;
-    if(it.gaugeOnly){
-      full = visN > 0;
-      pct = visN > 0 ? 100 : 0;
-    }else{
-      full = visN >= it.cap;
+    var full = visN >= it.cap;
+    var pct = 0;
+    if(visN > 0){ pct = 100; }
+    else if(enabled && it.every){
       var until = turnsToCharge(LP, id);
-      pct = full ? 100 : Math.round((it.every - until) / it.every * 100);
+      pct = Math.round((it.every - until) / it.every * 100);
     }
     if(itemBarEl[id]) itemBarEl[id].style.width = pct + '%';
     if(itemSubEl[id]){
       if(isBlocked) itemSubEl[id].textContent = '돌파!';
-      else if(it.gaugeOnly || !enabled || full || stalled || visN > 0) itemSubEl[id].textContent = '';
-      else itemSubEl[id].textContent = turnsToCharge(LP, id) + '턴';
+      else if(!enabled || full || stalled || visN > 0) itemSubEl[id].textContent = '';
+      else itemSubEl[id].textContent = (it.every ? turnsToCharge(LP, id) : 0) + '턴';
     }
   }
   if(itemsEl) itemsEl.classList.toggle('locked', !idle);
@@ -6142,26 +6332,28 @@ function updateItemUI(){
     appEl.dataset.item = activeItem || '';
     appEl.dataset.turnMe = String(turnNo[ME]);
     appEl.dataset.turnAi = String(turnNo[AI]);
+    appEl.dataset.yum = String(itemCountOf(LP, 'yum'));
+    appEl.dataset.bolt = String(itemCountOf(LP, 'bolt'));
     appEl.dataset.shark = String(itemCountOf(LP, 'shark'));
-    appEl.dataset.missile = String(itemCountOf(LP, 'missile'));
     appEl.dataset.bomb = String(itemCountOf(LP, 'bomb'));
     appEl.dataset.valkyrie = String(itemCountOf(LP, 'valkyrie'));
     appEl.dataset.flipGauge = String(flipGauge);
     appEl.dataset.gaugeGoal = String(GAUGE_GOAL);
     appEl.dataset.gaugeRewards = String(gaugeRewards);
     appEl.dataset.lastReward = lastRewardId || '';
-    appEl.dataset.rewardPending = String((pendingRewardCount.shark||0) + (pendingRewardCount.missile||0) + (pendingRewardCount.bomb||0) + (pendingRewardCount.valkyrie||0));
+    var pendSum = 0; for(var pk in pendingRewardCount) pendSum += (pendingRewardCount[pk] || 0);
+    appEl.dataset.rewardPending = String(pendSum);
     appEl.dataset.neutralMe = String(nMe);
     appEl.dataset.neutralAi = String(nAi);
     appEl.dataset.neutralLeft = bd ? String(count(bd, NEUT)) : '0';
     appEl.dataset.plus = String(plusN);
     appEl.dataset.blocked = blockedHint ? '1' : '0';
     appEl.dataset.blockedItem = blockedId || '';
+    appEl.dataset.usableYum = (idle && canYum) ? '1' : '0';
+    appEl.dataset.usableBolt = (idle && canBolt) ? '1' : '0';
     appEl.dataset.usableShark = (idle && canShark) ? '1' : '0';
-    appEl.dataset.usableMissile = (idle && canMissile) ? '1' : '0';
     appEl.dataset.usableBomb = (idle && canBomb) ? '1' : '0';
     appEl.dataset.usableValkyrie = (idle && canValkyrie) ? '1' : '0';
-    appEl.dataset.enabledValkyrie = '1';
     appEl.dataset.mode = mode;
     appEl.dataset.stage = (mode === 'stage') ? String(stageNo) : '';
     appEl.dataset.moves = String(moves);
@@ -6170,9 +6362,15 @@ function updateItemUI(){
     appEl.dataset.bossR = bossPos ? String(bossPos.r) : '';
     appEl.dataset.bossC = bossPos ? String(bossPos.c) : '';
     appEl.dataset.skillCd = String(skillCd);
-    appEl.dataset.enabledShark = itemsEnabled.shark ? '1' : '0';
-    appEl.dataset.enabledMissile = itemsEnabled.missile ? '1' : '0';
+    appEl.dataset.enabledYum = (chargeOn.indexOf('yum') >= 0) ? '1' : '0';
+    appEl.dataset.enabledBolt = (chargeOn.indexOf('bolt') >= 0) ? '1' : '0';
+    appEl.dataset.enabledShark = (chargeOn.indexOf('shark') >= 0) ? '1' : '0';
+    appEl.dataset.enabledBomb = (chargeOn.indexOf('bomb') >= 0) ? '1' : '0';
+    appEl.dataset.enabledValkyrie = (chargeOn.indexOf('valkyrie') >= 0) ? '1' : '0';
     appEl.dataset.unlockedItems = unlockedItems().join(',');
+    appEl.dataset.progressionItems = progressionUnlockedItems().join(',');
+    appEl.dataset.bossItem = stageBossItemId() || '';
+    appEl.dataset.adItem = stageAdGrant || '';
     appEl.dataset.gaugeHidden = (gaugeRewardPool().length === 0) ? '1' : '0';
     appEl.dataset.aiRescue = String(aiRescueCount);
     appEl.dataset.aiRescueItem = aiRescueLast || '';
@@ -6186,37 +6384,44 @@ function toggleItem(id){
   if(tutOn() && !(tut.step === 2 && tut.phase === 'item' && id === TUT_REWARD)){ tutNudge(); return; }
   var it = ITEMS[id];
   if(!it) return;
-  if(!itemUnlocked(id)){                      /* v1.2.2: 이 스테이지에서 잠긴 아이템은 쓸 수 없다 */
+  if(!itemUnlocked(id)){
     sfx.nope();
-    toast('🔒 이 스테이지에서는 잠긴 아이템이에요');
+    if(mode === 'stage' && !tutOn()) toast('🔒 도전 모드는 노템! 실패하면 광고로 1개 획득');
+    else toast('🔒 아직 잠긴 아이템이에요 · 보스를 깨면 해금!');
     return;
   }
   hideBlockedHelp();
   hintClear();
   if(activeItem === id){
-    activeItem = null; sharkCell = null; selected = null; previewDir = null; bombCell = null; valkCell = null;
+    activeItem = null; sharkCell = null; previewDir = null; bombCell = null; valkCell = null; yumCell = null; boltCell = null; boltChain = null;
     sfx.sel(); updateClasses(); guideForTurn(); hintArm(HINT_IDLE_MS); return;
   }
   if(itemCountOf(LP, id) <= 0){
     sfx.nope();
-    if(itemsEnabled[id] && it.every) toast(it.icon + ' ' + turnsToCharge(LP, id) + '턴 뒤 충전');
+    if(chargePool(LP).indexOf(id) >= 0 && it.every) toast(it.icon + ' ' + turnsToCharge(LP, id) + '턴 뒤 충전');
     else if(itemUnlocked(id)) toast('⚡ 게이지를 채우면 획득!');
-    else toast('🔒 이 스테이지에서는 잠긴 아이템이에요');
+    else toast('🔒 아직 잠긴 아이템이에요 · 보스를 깨면 해금!');
     return;
   }
   var plusN = legalPlacements(bd, LP).length;
   if(id === 'shark' && plusN === 0){
     sfx.nope();
-    var canBreak = legalMissiles(bd, LP).length > 0;
+    var canYumB = legalYums(bd, LP).length > 0;
+    var canBoltB = legalBolts(bd, LP).length > 0;
     var canValkBreak = legalValkyries(bd, LP).length > 0;
     var canBombBreak = legalBombs(bd, LP).length > 0;
-    toast(canBreak ? '🦈 놓을 칸 없음 · 🚀!' : (canValkBreak ? '🦈 놓을 칸 없음 · ⚔️!' : (canBombBreak ? '🦈 놓을 칸 없음 · 💣!' : '🦈 놓을 칸 없음')));
-    if(canBreak) shakeMissileBtn(); else if(canValkBreak) shakeItemBtn('valkyrie'); else if(canBombBreak) shakeItemBtn('bomb');
+    toast(canYumB ? '🦈 놓을 칸 없음 · 😋!' : (canBoltB ? '🦈 놓을 칸 없음 · ⚡!' : (canValkBreak ? '🦈 놓을 칸 없음 · ⚔️!' : (canBombBreak ? '🦈 놓을 칸 없음 · 💣!' : '🦈 놓을 칸 없음'))));
+    if(canYumB) shakeItemBtn('yum'); else if(canBoltB) shakeItemBtn('bolt'); else if(canValkBreak) shakeItemBtn('valkyrie'); else if(canBombBreak) shakeItemBtn('bomb');
     return;
   }
-  if(id === 'missile' && legalMissiles(bd, LP).length === 0){
+  if(id === 'yum' && legalYums(bd, LP).length === 0){
     sfx.nope();
-    toast('🚀 대상 없음');
+    toast('😋 먹을 상대 젤리 없음');
+    return;
+  }
+  if(id === 'bolt' && legalBolts(bd, LP).length === 0){
+    sfx.nope();
+    toast('⚡ 번개 칠 상대 젤리 없음');
     return;
   }
   if(id === 'bomb' && legalBombs(bd, LP).length === 0){
@@ -6230,37 +6435,23 @@ function toggleItem(id){
     return;
   }
   activeItem = id;
-  sharkCell = null; selected = null; previewDir = null; bombCell = null; valkCell = null;
-  /* blocked with no + cell: jump straight to a jelly that can fire so the direction arrows show at once */
-  if(id === 'missile' && plusN === 0){
-    var pick = bestMissileSource(LP);
-    if(pick) selected = {r: pick[0], c: pick[1]};
-  }
+  sharkCell = null; previewDir = null; bombCell = null; valkCell = null; yumCell = null; boltCell = null; boltChain = null;
   sfx.sel();
   updateClasses(); guideForTurn();
   if(tutOn()) tutAfterItemToggle(id);
 }
 
 /* ─────────────────────────── board UI ─────────────────────────── */
-/* what the active item does at center in one direction:
-   beam  = cells the ray / shark line travels through (up to 3 for shark, to the edge for missile)
-   flips = opponent jellies that turn into mine (shark also counts the 8 cells around)
-   fills = empty cells a missile fills with mine
-   n     = how many cells change in all */
+/* what the shark item does at center in one direction (8-around + up to 3-line) */
 function dirEffect(mode, center, dir, p){
   p = p || localP();
-  if(mode === 'missile'){
-    var o = rayOutcome(bd, p, center.r, center.c, dir);
-    var allM = o.flips.concat(o.captured);
-    return {beam:o.beam, flips:allM, captured:o.captured, fills:o.fills, n:allM.length + o.fills.length, ok:(allM.length + o.fills.length) > 0};
-  }
   var so = sharkOutcome(bd, p, center.r, center.c, dir);
   var allS = so.flips.concat(so.captured);
   return {beam:so.beam, line:so.line, flips:allS, captured:so.captured, fills:[], n:allS.length, ok:allS.length > 0};
 }
 
-/* 4-way arrow chips around the chosen cell: shark → per-dir 8-around + 3-line count,
-   missile → per-dir flips + fills. First tap previews that direction, a second tap fires. */
+/* 4-way arrow chips around the chosen cell (shark): per-dir 8-around + 3-line count.
+   First tap previews that direction, a second tap fires. */
 function updateChips(center){
   var show = !!(center && (P2_ON || turn === ME) && !over && !busy && bd);
   if(!show){
@@ -6279,23 +6470,20 @@ function updateChips(center){
   var cx = cell.offsetLeft + cw/2, cy = cell.offsetTop + ch/2;
   var bw = board.clientWidth, bh = board.clientHeight;
   var edge = Math.max(cs*.58, 22);
-  var missileMode = center.mode === 'missile';
   for(var i=0;i<ATK.length;i++){
     var d = ATK[i];
     var ef = dirEffect(center.mode, center, d.id);
-    var n = ef.flips.length, f = ef.fills.length, ok = ef.ok;
+    var ok = ef.ok;
     var x = cx + d.dc*cw*1.06, y = cy + d.dr*ch*1.06;
     x = Math.max(edge, Math.min(bw - edge, x));
     y = Math.max(edge, Math.min(bh - edge, y));
     var b = document.createElement('button');
     b.type = 'button';
-    b.className = 'dirchip' + (missileMode ? ' missile' : '') + (ok ? '' : ' zero') + (previewDir === d.id ? ' sel' : '');
+    b.className = 'dirchip' + (ok ? '' : ' zero') + (previewDir === d.id ? ' sel' : '');
     b.dataset.dir = d.id;
     b.style.left = x + 'px';
     b.style.top  = y + 'px';
-    var label = missileMode
-      ? (d.name + ' 방향 미리보기, ' + ef.n + '칸 변함' + (n ? ', 상대 ' + (n - (ef.captured ? ef.captured.length : 0)) + '개 전염' : '') + (f ? ', 빈칸 ' + f + '칸 채움' : '') + '. 한 번 더 탭하면 발사')
-      : (d.name + ' 방향 미리보기, ' + ef.n + '칸 변함 (주변 8칸 + 3칸). 한 번 더 탭하면 발사');
+    var label = d.name + ' 방향 미리보기, ' + ef.n + '칸 변함 (주변 8칸 + 3칸). 한 번 더 탭하면 발사';
     b.setAttribute('aria-label', label);
     b.innerHTML = '<span class="arr">' + d.arrow + '</span><span class="cnt' + (ok ? '' : ' zero') + '">' + ef.n + '</span>';
     chipsEl.appendChild(b);
@@ -6330,7 +6518,7 @@ function updateAimLayer(center, mode, selDir){
     var d = ATK[i];
     if(selDir && d.id !== selDir) continue;
     var ef = dirEffect(mode, center, d.id);
-    var col = ef.ok ? (mode === 'missile' ? '#E0561C' : '#0C9C82') : '#9A8AA8';
+    var col = ef.ok ? '#0C9C82' : '#9A8AA8';
     var sx = c0.x + d.dc*cw*.55, sy = c0.y + d.dr*ch*.55;
     var tipX, tipY;
     if(ef.beam.length){
@@ -6384,7 +6572,7 @@ function updateAimLayer(center, mode, selDir){
       prefPts.push({x: mpT.x + perpX * perpOff, y: mpT.y + perpY * perpOff});
       prefPts.push({x: mpT.x - perpX * perpOff, y: mpT.y - perpY * perpOff});
     }
-    aimTagOutsideKeys(tagKeys, '+' + ef2.n + '칸 변함', (mode === 'missile' ? 'missile' : '') + (ef2.ok ? '' : ' zero'), prefPts);
+    aimTagOutsideKeys(tagKeys, '+' + ef2.n + '칸 변함', (ef2.ok ? '' : 'zero'), prefPts);
   }else{
     aimTag.style.display = 'none';
   }
@@ -6395,9 +6583,12 @@ function updateLegend(){
   if(activeItem === 'shark'){
     legAEl.className = 'g'; legAEl.innerHTML = '<i>🦈</i>밝은 칸 탭';
     legBEl.className = 'g'; legBEl.innerHTML = previewDir ? '<i>✓</i>다시 탭 = 발사' : '<i>→</i>방향 탭';
-  }else if(activeItem === 'missile'){
-    legAEl.className = 'm'; legAEl.innerHTML = '<i>🚀</i>내 젤리 스와이프';
-    legBEl.className = 'm'; legBEl.innerHTML = previewDir ? '<i>✓</i>다시 탭 = 발사' : '<i>→</i>방향 탭';
+  }else if(activeItem === 'yum'){
+    legAEl.className = 'm'; legAEl.innerHTML = '<i>😋</i>상대 젤리 탭';
+    legBEl.className = 'm'; legBEl.innerHTML = yumCell ? '<i>✓</i>다시 탭 = 냠냠!' : '<i>8칸</i>같이 먹기';
+  }else if(activeItem === 'bolt'){
+    legAEl.className = 'm'; legAEl.innerHTML = '<i>⚡</i>상대 젤리 탭';
+    legBEl.className = 'm'; legBEl.innerHTML = boltCell ? '<i>✓</i>다시 탭 = 번쩍!' : '<i>3개</i>체인';
   }else if(activeItem === 'bomb'){
     legAEl.className = 'm'; legAEl.innerHTML = '<i>💣</i>2×2 칸 탭';
     legBEl.className = 'm'; legBEl.innerHTML = bombCell ? '<i>✓</i>다시 탭 = 팡!' : '<i>2×2</i>범위';
@@ -6432,7 +6623,7 @@ function hintValueAt(b, r, c){
 }
 function bestHintCell(){
   if(!bd || over || busy || !(P2_ON || turn === ME) || tutOn() || pvpOn()) return -1;
-  if(activeItem || swipe) return -1;
+  if(activeItem) return -1;
   if(mode !== 'stage' && mode !== 'vs') return -1;
   var bk = -1, bs = -1;
   for(var r=0;r<ROWS;r++) for(var c=0;c<COLS;c++){
@@ -6490,33 +6681,47 @@ function updateClasses(){
   var mode = myTurn ? (activeItem || 'place') : null;
 
   var hints = {};
-  /* 🚀 미사일 스와이프 조준 중: 기존 미사일 미리보기(광선·+N칸 태그)를 그대로 재사용한다 */
-  var swCenter = (myTurn && swipe && swipe.dir && bd[swipe.r][swipe.c] === LP) ? swipe : null;
-  if(myTurn && !swCenter && (mode === 'place' || mode === 'shark')) hints = placeHints(bd, LP);
+  if(myTurn && (mode === 'place' || mode === 'shark')) hints = placeHints(bd, LP);
   var vkTargets = {};
   if(myTurn && mode === 'valkyrie'){
     for(var vr=0;vr<ROWS;vr++)for(var vc=0;vc<COLS;vc++){
       if(bd[vr][vc] === 0 || bd[vr][vc] === NEUT) vkTargets[vr*COLS + vc] = 1;   /* ANY playable empty / golden cell */
     }
   }
+  /* 😋 냠냠 · ⚡ 번개: every opponent jelly is a target */
+  var oppTargets = {};
+  if(myTurn && (mode === 'yum' || mode === 'bolt')){
+    var oppP = other(LP);
+    for(var tr=0;tr<ROWS;tr++)for(var tc=0;tc<COLS;tc++){
+      if(bd[tr][tc] === oppP) oppTargets[tr*COLS + tc] = 1;
+    }
+  }
 
-  /* shark item: chosen + cell; missile item: chosen my jelly; valkyrie: chosen landing cell */
+  /* shark item: chosen + cell; valkyrie: chosen landing cell; yum/bolt: chosen opponent jelly */
   var shCenter = (mode === 'shark' && sharkCell && isPlusCell(bd, LP, sharkCell.r, sharkCell.c)) ? sharkCell : null;
-  var miCenter = (mode === 'missile' && selected && bd[selected.r][selected.c] === LP) ? selected : null;
   var bombCenter = (mode === 'bomb' && bombCell) ? bombCell : null;
   var vkCenter = (mode === 'valkyrie' && valkCell && (bd[valkCell.r][valkCell.c] === 0 || bd[valkCell.r][valkCell.c] === NEUT)) ? valkCell : null;
-  var center = swCenter ? swCenter : (shCenter || miCenter);
-  var amMode = swCenter ? 'missile' : (shCenter ? 'shark' : (miCenter ? 'missile' : null));
-  var selDir = swCenter ? swCenter.dir : ((center && previewDir) ? previewDir : null);
+  var yumCenter = (mode === 'yum' && yumCell && bd[yumCell.r][yumCell.c] === other(LP)) ? yumCell : null;
+  var boltCenter = (mode === 'bolt' && boltCell && bd[boltCell.r][boltCell.c] === other(LP)) ? boltCell : null;
+  var center = shCenter || null;
+  var amMode = shCenter ? 'shark' : null;
+  var selDir = (center && previewDir) ? previewDir : null;
 
-  /* cells the active item would change: with no direction picked yet the four directions
-     are pooled as a faint hint; with one direction picked only that direction is marked */
-  var aimFlip = {}, aimFill = {}, aimPath = {};
+  /* cells the active item would change */
+  var aimFlip = {}, aimPath = {};
   if(vkCenter){
     var vo = valkyrieOutcome(bd, LP, vkCenter.r, vkCenter.c);
     var vkKey = vkCenter.r*COLS + vkCenter.c;
     for(var v1=0;v1<vo.flips.length;v1++) if(vo.flips[v1] !== vkKey) aimFlip[vo.flips[v1]] = 1;
     for(var v2=0;v2<vo.captured.length;v2++) if(vo.captured[v2] !== vkKey) aimFlip[vo.captured[v2]] = 1;
+  }
+  if(yumCenter){
+    var yo = yumOutcome(bd, LP, yumCenter.r, yumCenter.c);
+    for(var y1=0;y1<yo.flips.length;y1++) aimFlip[yo.flips[y1]] = 1;
+    for(var y2=0;y2<yo.captured.length;y2++) aimFlip[yo.captured[y2]] = 1;
+  }
+  if(boltCenter && boltChain && boltChain.length){
+    for(var b1=0;b1<boltChain.length;b1++) aimFlip[boltChain[b1]] = 1;
   }
   if(center){
     var dirs = selDir ? [ATK_BY_ID[selDir]] : ATK;
@@ -6524,7 +6729,6 @@ function updateClasses(){
       var ef = dirEffect(amMode, center, dirs[di].id);
       for(var q1=0;q1<ef.beam.length;q1++) aimPath[ef.beam[q1]] = 1;
       for(var q2=0;q2<ef.flips.length;q2++) aimFlip[ef.flips[q2]] = 1;
-      for(var q3=0;q3<ef.fills.length;q3++) aimFill[ef.fills[q3]] = 1;
     }
     if(selDir && amMode === 'shark'){
       /* the 8 cells around the shark turn whatever direction is chosen */
@@ -6541,44 +6745,46 @@ function updateClasses(){
     var isWall = (v === WALL);
     cell.classList.toggle('wall', isWall);
     if(isWall){
-      cell.classList.remove('tapcopy','tapgold','sp-center','pvc','shot-center','shootable','last','aim-sh','aim-mi','aim-bomb','aim-fill','aim-path-sh','aim-path-mi','vktarget','vk-center','aim-vk');
-      var wj = cell.querySelector('.jelly'); if(wj){ wj.classList.remove('willflip'); wj.classList.remove('aimbomb'); wj.classList.remove('aimvk'); }
+      cell.classList.remove('tapcopy','tapgold','sp-center','pvc','last','aim-sh','aim-bomb','aim-path-sh','vktarget','vk-center','aim-vk','aim-yum','aim-bolt','picktarget','yum-center','bolt-center');
+      var wj = cell.querySelector('.jelly'); if(wj){ wj.classList.remove('willflip'); wj.classList.remove('aimbomb'); wj.classList.remove('aimvk'); wj.classList.remove('aimyum'); wj.classList.remove('aimbolt'); }
       var wpj = cell.querySelector('.pjelly'); if(wpj) wpj.remove();
       continue;
     }
 
     var isSh = !!shCenter && shCenter.r === r && shCenter.c === c;
-    var isMi = (!!miCenter && miCenter.r === r && miCenter.c === c) || (!!swCenter && swCenter.r === r && swCenter.c === c);
     var isVkCenter = !!vkCenter && vkCenter.r === r && vkCenter.c === c;
-    var isCenter = isSh || isMi || isVkCenter;
+    var isYumC = !!yumCenter && yumCenter.r === r && yumCenter.c === c;
+    var isBoltC = !!boltCenter && boltCenter.r === r && boltCenter.c === c;
+    var isCenter = isSh || isVkCenter || isYumC || isBoltC;
     var isBomb = !!bombCenter && r >= bombCenter.r && r <= bombCenter.r + 1 && c >= bombCenter.c && c <= bombCenter.c + 1 && v !== BOSS;
 
     cell.classList.toggle('tapcopy', !!hints[key] && !isCenter);
     cell.classList.toggle('tapgold', !!hints[key] && !isCenter && v === NEUT);
     cell.classList.toggle('vktarget', !!vkTargets[key] && !isVkCenter);
     cell.classList.toggle('vk-center', isVkCenter);
+    cell.classList.toggle('picktarget', !!oppTargets[key] && !isYumC && !isBoltC);
+    cell.classList.toggle('yum-center', isYumC);
+    cell.classList.toggle('bolt-center', isBoltC);
     cell.classList.toggle('sp-center', isSh);
     cell.classList.toggle('pvc', isSh);
-    cell.classList.toggle('shot-center', isMi);
-    cell.classList.toggle('shootable', mode === 'missile' && v === LP && !isMi);
     cell.classList.toggle('last', !!lastMove && lastMove.r === r && lastMove.c === c && v !== 0);
     cell.classList.toggle('aim-bomb', isBomb);
 
-    var fl = !isCenter && !!aimFlip[key], fi = !isCenter && !!aimFill[key], pa = !isCenter && !!aimPath[key];
+    var fl = !isCenter && !!aimFlip[key], pa = !isCenter && !!aimPath[key];
     cell.classList.toggle('aim-sh', fl && amMode === 'shark');
-    cell.classList.toggle('aim-mi', fl && amMode === 'missile');
+    cell.classList.toggle('aim-yum', fl && !!yumCenter);
+    cell.classList.toggle('aim-bolt', fl && !!boltCenter);
     cell.classList.toggle('aim-vk', fl && !!vkCenter);
-    cell.classList.toggle('aim-fill', fi && amMode === 'missile');
-    cell.classList.toggle('aim-path-sh', pa && !fl && !fi && amMode === 'shark');
-    cell.classList.toggle('aim-path-mi', pa && !fl && !fi && amMode === 'missile');
+    cell.classList.toggle('aim-path-sh', pa && !fl && amMode === 'shark');
 
     var j = cell.querySelector('.jelly');
     if(j){
       var bombMark = isBomb && (v === AI || v === NEUT);
       j.classList.toggle('willflip', fl || bombMark);
       j.classList.toggle('aimsh', fl && amMode === 'shark');
-      j.classList.toggle('aimmi', fl && amMode === 'missile');
       j.classList.toggle('aimvk', fl && !!vkCenter);
+      j.classList.toggle('aimyum', fl && !!yumCenter);
+      j.classList.toggle('aimbolt', fl && !!boltCenter);
       j.classList.toggle('aimbomb', bombMark);
     }
 
@@ -6595,11 +6801,12 @@ function updateClasses(){
 
   var chipCenter = null;
   if(shCenter) chipCenter = {mode:'shark', r:shCenter.r, c:shCenter.c};
-  else if(miCenter) chipCenter = {mode:'missile', r:miCenter.r, c:miCenter.c};
-  updateChips(swCenter ? null : chipCenter);
+  updateChips(chipCenter);
   updateAimLayer(center ? {r:center.r, c:center.c} : null, amMode, selDir);
   updateBombAimTag(bombCenter);
   updateValkAimTag(vkCenter);
+  updateYumAimTag(yumCenter);
+  updateBoltAimTag(boltCenter);
   updateLegend();
   updateItemUI();
   hintApplyDom();
@@ -6629,6 +6836,23 @@ function updateValkAimTag(vc){
   aimTagOutsideKeys(keys, '⚔️ ' + (n > 0 ? '+' + n + '칸 변환' : '착수') + ' · 다시 탭!', 'valkyrie');
 }
 
+/* pink preview tag over the 냠냠 target */
+function updateYumAimTag(yc){
+  if(!yc || !bd) return;
+  if(tutOn()){ if(aimTag) aimTag.style.display = 'none'; return; }
+  var yo = yumOutcome(bd, localP(), yc.r, yc.c);
+  var n = yo.flips.length + yo.captured.length;
+  var keys = [yc.r*COLS + yc.c].concat(yo.flips, yo.captured);
+  aimTagOutsideKeys(keys, '😋 +' + n + '칸 냠냠 · 다시 탭!', 'yum');
+}
+/* violet preview tag over the ⚡ chain */
+function updateBoltAimTag(bc){
+  if(!bc || !bd) return;
+  if(tutOn()){ if(aimTag) aimTag.style.display = 'none'; return; }
+  var ch = (boltChain && boltChain.length) ? boltChain : [bc.r*COLS + bc.c];
+  aimTagOutsideKeys(ch.slice(), '⚡ 체인 ' + ch.length + '개 · 다시 탭!', 'bolt');
+}
+
 function updateScore(){
   scoreMe.textContent = scMe;
   scoreAi.textContent = scAi;
@@ -6641,9 +6865,10 @@ function updateScore(){
 }
 
 function isQuietStatus(txt){
-  return txt === GUIDE_PLACE || txt === GUIDE_SHARK_IDLE || txt === '🚀 내 젤리에서 스와이프!'
-    || txt === '🦈 방향 화살표 탭' || txt === '🚀 방향 화살표 탭'
-    || txt === '⚔️ 강림할 빈 칸 탭' || txt === '💣 터뜨릴 곳 탭' || txt === '🚀 다른 젤리 탭'
+  return txt === GUIDE_PLACE || txt === GUIDE_SHARK_IDLE
+    || txt === '🦈 방향 화살표 탭'
+    || txt === '⚔️ 강림할 빈 칸 탭' || txt === '💣 터뜨릴 곳 탭'
+    || txt === '😋 냠냠할 상대 젤리 탭' || txt === '⚡ 번개 칠 상대 젤리 탭'
     || txt === '결과 확인';
 }
 function setStatus(txt, aiTurn, pv){
@@ -6663,24 +6888,43 @@ function attackLine(who, res){
   if(res.kind === 'bomb') return who + ' 💣 +' + res.gain + ((res.filled && res.filled.length) ? ' · +' + res.filled.length : '') + capTxt;
   if(res.kind === 'valkyrie') return who + ' ⚔️ +' + res.gain + ((res.filled && res.filled.length) ? ' · +' + res.filled.length : '') + capTxt;
   if(res.kind === 'shark') return who + ' 🦈 ' + d.arrow + ' +' + res.gain + capTxt;
-  var fills = (res.filled && res.filled.length) ? ' · +' + res.filled.length : '';
-  return who + ' 🚀 ' + d.arrow + ' +' + res.gain + fills + capTxt;
+  if(res.kind === 'yum') return who + ' 😋 +' + res.gain + capTxt;
+  if(res.kind === 'bolt') return who + ' ⚡ +' + res.gain + capTxt;
+  return who + ' ＋ ' + res.gain + capTxt;
 }
 
 var GUIDE_PLACE = '밝게 표시된 칸 탭해서 착수';
 var GUIDE_SHARK_IDLE = '🦈 밝게 표시된 칸 탭';
-var GUIDE_MISSILE_IDLE = '🚀 내 젤리에서 스와이프!';
 var GUIDE_SHARK_PICK = '🦈 방향 화살표 탭';
-var GUIDE_MISSILE_PICK = '🚀 방향 화살표 탭';
 var blockedShown = false;
 function guideForTurn(){
   if(over || !(P2_ON || turn === ME)) return;
   var LP = localP();
-  statusEl.classList.remove('missile');
+  statusEl.classList.remove('yum');
+  statusEl.classList.remove('bolt');
   statusEl.classList.remove('bomb');
   statusEl.classList.remove('valkyrie');
   statusEl.classList.remove('blocked');
   statusEl.classList.remove('rescue');
+  if(activeItem === 'yum'){
+    if(yumCell && bd[yumCell.r][yumCell.c] === other(LP)){
+      var yoG = yumOutcome(bd, LP, yumCell.r, yumCell.c);
+      var ny = yoG.flips.length + yoG.captured.length;
+      setStatus('😋 +' + ny + '칸 냠냠! · 다시 탭!', false, true);
+    }else{
+      setStatus('😋 냠냠할 상대 젤리 탭', false, false);
+    }
+    return;
+  }
+  if(activeItem === 'bolt'){
+    if(boltCell && bd[boltCell.r][boltCell.c] === other(LP)){
+      var chG = (boltChain && boltChain.length) ? boltChain.length : 1;
+      setStatus('⚡ 체인 ' + chG + '개! · 다시 탭!', false, true);
+    }else{
+      setStatus('⚡ 번개 칠 상대 젤리 탭', false, false);
+    }
+    return;
+  }
   if(activeItem === 'valkyrie'){
     statusEl.classList.add('valkyrie');
     if(valkCell && (bd[valkCell.r][valkCell.c] === 0 || bd[valkCell.r][valkCell.c] === NEUT)){
@@ -6717,30 +6961,9 @@ function guideForTurn(){
     }
     return;
   }
-  if(activeItem === 'missile'){
-    statusEl.classList.add('missile');
-    if(selected && bd[selected.r][selected.c] === LP){
-      if(previewDir){
-        var efM = dirEffect('missile', selected, previewDir);
-        var dM = ATK_BY_ID[previewDir];
-        if(efM.ok) setStatus('🚀 ' + dM.arrow + ' +' + efM.n + ' · 다시 탭!', false, true);
-        else setStatus('🚀 ' + dM.arrow + ' 0칸', false, true);
-      }else{
-        var any = false;
-        for(var i=0;i<ATK.length;i++){
-          var efA = dirEffect('missile', selected, ATK[i].id);
-          if(efA.ok){ any = true; break; }
-        }
-        setStatus(any ? GUIDE_MISSILE_PICK : '🚀 다른 젤리 탭', false, true);
-      }
-    }else{
-      setStatus(GUIDE_MISSILE_IDLE, false, false);
-    }
-    return;
-  }
   var bidG = blockedItemId();
   if(bidG){
-    setStatus(bidG === 'missile' ? '🚀 미사일!' : (bidG === 'valkyrie' ? '⚔️ 발키리!' : '💣 폭탄!'), false, false);
+    setStatus(bidG === 'yum' ? '😋 냠냠!' : (bidG === 'bolt' ? '⚡ 번개!' : (bidG === 'valkyrie' ? '⚔️ 발키리!' : '💣 폭탄!')), false, false);
     statusEl.classList.add('blocked');
     if(bidG === 'valkyrie') statusEl.classList.add('valkyrie');
     if(!blockedShown){ blockedShown = true; setTimeout(function(){ shakeItemBtn(bidG); }, 80); }
@@ -6764,7 +6987,7 @@ function fit(){
   var cw = (bw - pad*2 - gap*(COLS-1)) / COLS;
   var ch = (bh - pad*2 - gap*(ROWS-1)) / ROWS;
   board.style.setProperty('--cs', Math.min(cw, ch) + 'px');
-  if(activeItem && (sharkCell || selected || bombCell || valkCell)) updateClasses();
+  if(activeItem && (sharkCell || yumCell || boltCell || bombCell || valkCell)) updateClasses();
   if(mode === 'stage' && bossPos) renderBoss();
   if(tutOn()) tutUpdateSpot();
 }
@@ -6796,7 +7019,7 @@ function showCombo(res, tr, tc, who){
   var filled = (res.filled && res.filled.length) || 0;
   var captured = (res.captured && res.captured.length) || 0;
   var total = flipped + filled;
-  var isItem = (res.kind === 'bomb' || res.kind === 'shark' || res.kind === 'missile' || res.kind === 'valkyrie');
+  var isItem = (res.kind === 'bomb' || res.kind === 'shark' || res.kind === 'valkyrie' || res.kind === 'yum' || res.kind === 'bolt');
   var golden = captured > 0;
   /* v1.0: 3칸 이상 뒤집기 · 폭탄/상어/미사일/발키리 · 황금 젤리일 때만 짧게 팝 (1~2칸 일반 착수는 조용히) */
   if(!(flipped >= 3 || isItem || golden)) return;
@@ -6810,6 +7033,8 @@ function showCombo(res, tr, tc, who){
   el.className = 'combo';
   var big;
   if(res.kind === 'bomb') big = '빵!';
+  else if(res.kind === 'yum') big = '냠냠!';
+  else if(res.kind === 'bolt') big = '번쩍!';
   else if(golden && !isItem) big = '황금!';
   else if(total >= 4 || res.kind === 'valkyrie') big = '싹쓸이!';
   else big = '콤보!';
@@ -6839,7 +7064,7 @@ function showCombo(res, tr, tc, who){
   if(total >= 3 || isItem) sfx.combo();
 }
 
-/* ── shark rush / missile launch animations ── */
+/* ── shark rush animation (+ 냠냠 · 번개 체인 FX) ── */
 function cellCenter(r, c){
   var cell = cells[r][c];
   return {x: cell.offsetLeft + cell.offsetWidth/2, y: cell.offsetTop + cell.offsetHeight/2, w: cell.offsetWidth, h: cell.offsetHeight};
@@ -6891,7 +7116,7 @@ function maxDelayOf(delays){
   return mx;
 }
 /* floating preview tag: never on a cell the preview would change.
-   preferPts = beside-the-ray spots tried first (long missile/shark rays); otherwise above the block
+   preferPts = beside-the-ray spots tried first (long shark rays); otherwise above the block
    (below it when the block touches the top edge). */
 function aimTagOutsideKeys(keys, text, cls, preferPts){
   var b = cellBoundsOfKeys(keys);
@@ -7128,7 +7353,6 @@ function boardShake(){
 /* delays for the flip wave: sorted by distance from the centre, then around the ring */
 function animDelaysFor(res){
   var delays = {}, cx = res.r, cy = res.c;
-  if(res.kind === 'missile'){ cx = res.fr; cy = res.fc; }
   var keys = [];
   for(var i=0;i<(res.flipped||[]).length;i++) keys.push(res.flipped[i]);
   for(var j=0;j<(res.filled||[]).length;j++) keys.push(res.filled[j]);
@@ -7151,7 +7375,6 @@ function animDelaysFor(res){
 /* the flipped cell farthest from the placed/source cell — anchors the "+N 전염!" popup away from the combo */
 function infectAnchor(res){
   var cx = res.r, cy = res.c;
-  if(res.kind === 'missile'){ cx = res.fr; cy = res.fc; }
   var best = null, bd = -1;
   for(var i=0;i<(res.flipped||[]).length;i++){
     var k = res.flipped[i], r=(k/COLS)|0, c=k%COLS;
@@ -7197,23 +7420,19 @@ function playInfectFx(res, who, delays){
 }
 
 /*
-  Fire a shark rush or a missile launch with its 3D sprite animation:
-   - shark  : places on the + cell, the 8 cells around it ripple-turn, then the
-              shark sprite darts over the next 3 cells straight ahead leaving a
-              water spray wake, chomping the opponent jellies on that line
-   - missile: the rocket sprite flies from the chosen jelly to the board edge
-              with a flame tail; opponents flip, empties fill, and the impact
-              pops a shockwave ring + sparks with a micro board-shake
+  Shark rush with its 3D sprite animation (v1.3.0-s3: shark-only):
+   places on the + cell, the 8 cells around it ripple-turn, then the shark sprite
+   darts over the next 3 cells straight ahead leaving a water spray wake, chomping
+   the opponent jellies on that line.
   done() runs when the rush finishes (commitMove handles score/board/turn).
 */
 function rushAttack(a, res, who, done){
   var d = ATK_BY_ID[res.dir];
   if(!d){ done(); return; }
   var myToken = gameToken;
-  var isMissile = (res.kind === 'missile');
   var orig = cloneBoard(bd);
   var beam = res.beam || [];
-  var sr = isMissile ? a.fr : a.r, sc = isMissile ? a.fc : a.c;
+  var sr = a.r, sc = a.c;
   var path = [{r:sr, c:sc}];
   for(var i=0;i<beam.length;i++) path.push({r:(beam[i]/COLS)|0, c:beam[i]%COLS});
   var startP = cellCenter(sr, sc);
@@ -7224,14 +7443,14 @@ function rushAttack(a, res, who, done){
 
   /* 3D sprite facing the travel direction (sprite base angle corrected on .rushW) */
   var dirDeg = d.id === 'right' ? 0 : (d.id === 'left' ? 180 : (d.id === 'up' ? -90 : 90));
-  var spriteDeg = dirDeg - (RUSH_BASE[isMissile ? 'missile' : 'shark'] || 0);
+  var spriteDeg = dirDeg - (RUSH_BASE.shark || 0);
   var el = document.createElement('div');
-  el.className = 'rush ' + (isMissile ? 'missile' : 'shark');
-  el.dataset.weapon = isMissile ? 'missile' : 'shark';
+  el.className = 'rush shark';
+  el.dataset.weapon = 'shark';
   el.dataset.dir = d.id;
   el.innerHTML = '<div class="rushW" style="--rDeg:' + spriteDeg + 'deg">'
-    + '<img class="rushImg" src="' + (isMissile ? SPRITES.missile : SPRITES.shark) + '" width="128" height="128" alt="" decoding="async" draggable="false"></div>';
-  var szPx = Math.round(cs * (isMissile ? 1.5 : 1.62));
+    + '<img class="rushImg" src="' + SPRITES.shark + '" width="128" height="128" alt="" decoding="async" draggable="false"></div>';
+  var szPx = Math.round(cs * 1.62);
   el.style.width = szPx + 'px';
   el.style.height = szPx + 'px';
   el.style.left = startP.x + 'px';
@@ -7244,11 +7463,8 @@ function rushAttack(a, res, who, done){
   var iceHitSet = {}, iceBreakSet = {};
   for(var ihR=0; ihR<(res.iceHit||[]).length; ihR++) iceHitSet[res.iceHit[ihR]] = 1;
   for(var ihB=0; ihB<(res.iceBreak||[]).length; ihB++) iceBreakSet[res.iceBreak[ihB]] = 1;
-  if(isMissile){
-    burst(sr, sc, false);
-  }else{
-    /* shark: placement pops, then the 8 cells around the + cell ripple-turn */
-    placeCellVisual(who, sr, sc);
+  /* shark: placement pops, then the 8 cells around the + cell ripple-turn */
+  placeCellVisual(who, sr, sc);
     var goldHere = (bd[sr][sc] === NEUT);
     bd[sr][sc] = who;
     burst(sr, sc, true);
@@ -7278,14 +7494,13 @@ function rushAttack(a, res, who, done){
         }, 50 + idx * 55);
       })(aura[au], au);
     }
-  }
   sfx.copy();
   if(!REDUCE_MOTION) boardShake();
 
-  var DUR = isMissile ? 520 : 430;
+  var DUR = 430;
   var dx = endP.x - startP.x, dy = endP.y - startP.y;
   var from = base + ' scale(.86)';
-  var to   = base + ' translate(' + dx + 'px,' + dy + 'px) scale(' + (isMissile ? 1.08 : 1.04) + ')';
+  var to   = base + ' translate(' + dx + 'px,' + dy + 'px) scale(1.04)';
   if(el.animate){
     try{ el.animate([{transform:from},{transform:to}], {duration:DUR, easing:'cubic-bezier(.22,.72,.28,1)', fill:'forwards'}); }
     catch(err){ el.style.transform = to; }
@@ -7294,15 +7509,15 @@ function rushAttack(a, res, who, done){
     requestAnimationFrame(function(){ el.style.transform = to; });
   }
 
-  /* wake: shark water spray / missile flame puffs behind the sprite */
+  /* wake: shark water spray behind the sprite */
   var trailTimer = null, t0 = Date.now();
   if(!REDUCE_MOTION) trailTimer = setInterval(function(){
     if(myToken !== gameToken){ clearInterval(trailTimer); return; }
     var f = Math.min(1, (Date.now() - t0) / DUR);
     var bx = startP.x + dx * f - d.dc * cs * 0.48 + (Math.random()-.5) * cs * 0.32;
     var by = startP.y + dy * f - d.dr * cs * 0.48 + (Math.random()-.5) * cs * 0.32;
-    if(isMissile) flamePuff(bx, by); else sprayPuff(bx, by);
-  }, isMissile ? 34 : 38);
+    sprayPuff(bx, by);
+  }, 38);
 
   /* per-cell events as the nose sweeps each cell */
   var flipSet = {}, fillSet = {}, capSet = {};
@@ -7318,7 +7533,7 @@ function rushAttack(a, res, who, done){
       setTimeout(function(){
         if(myToken !== gameToken) return;
         var cell = cells[rr][cc];
-        cell.classList.remove('sp-mark','sp-missile');
+        cell.classList.remove('sp-mark');
         var ar2 = cell.querySelector('.barrow'); if(ar2) ar2.remove();
         var was = orig[rr][cc];
         if(iceHitSet[key] && !flippedDone[key]){
@@ -7328,29 +7543,18 @@ function rushAttack(a, res, who, done){
           iceCrackVisual(rr, cc);
           sfx.flip(1);
         }else if((flipSet[key] || capSet[key]) && !flippedDone[key]){
-          if(isMissile){
-            biteRing(rr, cc, 'boom');
-            splash(rr, cc, true, FLAME_COLORS);
-          }else{
-            restartAnim(el, 'bite');
-            biteRing(rr, cc, ringCls);
-            splash(rr, cc, true, pal);
-          }
+          restartAnim(el, 'bite');
+          biteRing(rr, cc, ringCls);
+          splash(rr, cc, true, pal);
           burst(rr, cc, false);
           flipCellVisual(rr, cc, who);
           bd[rr][cc] = who;
           if(iceBreakSet[key]){ splash(rr, cc, true, ICE_SPLASH); sfx.capture(); }
           else if(capSet[key]) sfx.capture(); else sfx.flip(1);
-        }else if(fillSet[key]){
-          /* missile: empty cell fills with a fresh jelly right under the nose */
-          placeCellVisual(who, rr, cc);
-          bd[rr][cc] = who;
-          splash(rr, cc, false, FLAME_COLORS);
-          biteRing(rr, cc, 'boom');
         }else if(flippedDone[key]){
           burst(rr, cc, false);
         }else if(was === 0){
-          splash(rr, cc, false, isMissile ? FLAME_COLORS : pal);
+          splash(rr, cc, false, pal);
         }else{
           /* own jelly: just a light sparkle as the rush glides over */
           burst(rr, cc, false);
@@ -7362,15 +7566,6 @@ function rushAttack(a, res, who, done){
   setTimeout(function(){
     if(trailTimer) clearInterval(trailTimer);
     if(myToken !== gameToken){ if(el.parentNode) el.remove(); return; }
-    if(isMissile){
-      var last = path[path.length-1];
-      shockRing(last.r, last.c);
-      biteRing(last.r, last.c, 'boom');
-      splash(last.r, last.c, true, FLAME_COLORS);
-      burst(last.r, last.c, true);
-      if(!REDUCE_MOTION) boardShake();
-      tone(110, .16, 'sine', 0, .16);
-    }
     if(el.parentNode) el.remove();
     done();
   }, DUR);
@@ -7581,6 +7776,120 @@ function valkyrieAttack(a, res, who, done){
       done();
     }, baseDelay + keys.length * stepMs + (REDUCE_MOTION ? 0 : 150));
   }, LAND);
+}
+
+/* 😋 냠냠: a big chomp face pops on the eaten jelly, then the 8-around opponents ripple to `who` */
+function yumAttack(a, res, who, done){
+  var myToken = gameToken;
+  var p0 = cellCenter(a.r, a.c);
+  var cs = p0.w;
+  var ringCls = who === ME ? 'me' : 'ai';
+  var pal = ['#FFFFFF','#FFD3E4','#FF8FBB','#FF5C9A','#FFF3B0'];
+  var ateKey = a.r*COLS + a.c;
+  var others = (res.flipped || []).concat(res.captured || []).filter(function(k){ return k !== ateKey; });
+  var BITE = REDUCE_MOTION ? 0 : 240;
+
+  if(!REDUCE_MOTION && board){
+    var chip = document.createElement('div');
+    chip.className = 'yumchomp';
+    chip.textContent = '😋';
+    chip.style.left = p0.x + 'px'; chip.style.top = p0.y + 'px';
+    chip.style.fontSize = Math.round(Math.min(cs, 46) * 0.92) + 'px';
+    board.appendChild(chip);
+    setTimeout(function(){ if(chip.parentNode) chip.remove(); }, 640);
+  }
+  sfx.copy();
+
+  setTimeout(function(){
+    if(myToken !== gameToken) return;
+    var wasGold = (bd[a.r][a.c] === NEUT);
+    biteRing(a.r, a.c, ringCls);
+    splash(a.r, a.c, true, pal);
+    flipCellVisual(a.r, a.c, who);
+    bd[a.r][a.c] = who;
+    burst(a.r, a.c, true);
+    if(wasGold) sfx.capture(); else sfx.flip(1);
+    if(!REDUCE_MOTION) boardShakeTier(1);
+    var stepMs = REDUCE_MOTION ? 0 : 46;
+    var iceHitSet = {}, iceBreakSet = {};
+    for(var ih=0; ih<(res.iceHit||[]).length; ih++) iceHitSet[res.iceHit[ih]] = 1;
+    for(var ib=0; ib<(res.iceBreak||[]).length; ib++) iceBreakSet[res.iceBreak[ib]] = 1;
+    for(var q=0;q<others.length;q++){
+      (function(k, idx){
+        var rr = (k/COLS)|0, cc = k%COLS;
+        setTimeout(function(){
+          if(myToken !== gameToken) return;
+          if(iceHitSet[k]){ iceCrackVisual(rr, cc); bd[rr][cc] = ICE1; sfx.flip(1); return; }
+          var g = (bd[rr][cc] === NEUT);
+          biteRing(rr, cc, ringCls);
+          splash(rr, cc, true, pal);
+          if(iceBreakSet[k]) splash(rr, cc, true, ICE_SPLASH);
+          flipCellVisual(rr, cc, who);
+          bd[rr][cc] = who;
+          burst(rr, cc, false);
+          if(g || iceBreakSet[k]) sfx.capture(); else sfx.flip(1);
+        }, idx * stepMs);
+      })(others[q], q);
+    }
+    setTimeout(function(){
+      if(myToken !== gameToken) return;
+      done();
+    }, others.length * stepMs + (REDUCE_MOTION ? 0 : 130));
+  }, BITE);
+}
+
+/* ⚡ 번개 체인라이트닝: jagged violet-gold arcs hop through the chain cells (max 3) */
+function boltAttack(a, res, who, done){
+  var myToken = gameToken;
+  var chain = (res.chain && res.chain.length) ? res.chain : [a.r*COLS + a.c];
+  var ringCls = who === ME ? 'me' : 'ai';
+  var pal = ['#FFFFFF','#E7E3FF','#C9C0FF','#9C8DFF','#FFE24A'];
+  var STEP = REDUCE_MOTION ? 0 : 140;
+  var TOTAL = (chain.length - 1) * STEP + (REDUCE_MOTION ? 60 : 300);
+
+  if(!REDUCE_MOTION && board){
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    var bwB = board.clientWidth, bhB = board.clientHeight;
+    svg.setAttribute('class', 'boltarc');
+    svg.setAttribute('viewBox', '0 0 ' + bwB + ' ' + bhB);
+    svg.setAttribute('width', bwB); svg.setAttribute('height', bhB);
+    svg.setAttribute('aria-hidden', 'true');
+    var pts = '', prev = null;
+    for(var i=0;i<chain.length;i++){
+      var kr = (chain[i]/COLS)|0, kc = chain[i]%COLS;
+      var pc = cellCenter(kr, kc);
+      pts += (i ? ' ' : '') + pc.x.toFixed(1) + ',' + pc.y.toFixed(1);
+      prev = pc;
+    }
+    svg.innerHTML = '<polyline class="zap glow" points="' + pts + '"/><polyline class="zap core" points="' + pts + '"/>';
+    board.appendChild(svg);
+    setTimeout(function(){ if(svg.parentNode) svg.remove(); }, TOTAL + 320);
+  }
+  if(sfx.combo) sfx.combo();
+
+  for(var n=0;n<chain.length;n++){
+    (function(k, idx){
+      setTimeout(function(){
+        if(myToken !== gameToken) return;
+        var rr = (k/COLS)|0, cc = k%COLS;
+        var cell = cells[rr][cc];
+        cell.classList.remove('zapped'); void cell.offsetWidth; cell.classList.add('zapped');
+        (function(c){ setTimeout(function(){ c.classList.remove('zapped'); }, 560); })(cell);
+        biteRing(rr, cc, ringCls);
+        splash(rr, cc, true, pal);
+        flipCellVisual(rr, cc, who);
+        bd[rr][cc] = who;
+        burst(rr, cc, false);
+        sfx.flip(1);
+        if(!REDUCE_MOTION) shockRing(rr, cc);
+      }, idx * STEP);
+    })(chain[n], n);
+  }
+  setTimeout(function(){
+    if(myToken !== gameToken) return;
+    if(!REDUCE_MOTION) boardShakeTier(chain.length >= 3 ? 2 : 1);
+    done();
+  }, TOTAL);
 }
 
 /* ── capture size tiers: how many opponent jellies one move flipped → 4 distinct feel steps ──
@@ -8057,26 +8366,27 @@ function startAutoFinish(opt){
   if(mode === 'stage' && !stageCfg) return;
   hideBlockedHelp();
   busy = true;
-  sharkCell = null; selected = null; previewDir = null; activeItem = null; bombCell = null; valkCell = null;
+  sharkCell = null; previewDir = null; activeItem = null; bombCell = null; valkCell = null; yumCell = null; boltCell = null; boltChain = null;
   autoFinish = {token: gameToken, timer: null, steps: 0, ignoreItems: !!(opt && opt.ignoreItems)};
   if(appEl) appEl.dataset.autoFinish = '1';
   updateClasses();
-  statusEl.classList.remove('pv', 'blocked', 'missile', 'bomb', 'rescue');
+  statusEl.classList.remove('pv', 'blocked', 'yum', 'bolt', 'bomb', 'valkyrie', 'rescue');
   setStatus('✨ 자동 마무리…', true, false);
   autoFinish.timer = setTimeout(autoFinishStep, 110);
 }
 
 /* ─────────────────────────── blocked breakthrough offer ─────────────────────────── */
-/* No + cell to place on, but a held missile / valkyrie / bomb can break through.
+/* No + cell to place on, but a held 냠냠 / 번개 / valkyrie / bomb can break through.
    Auto-arm the best use on the best cell so ONE tap fires it, with a clear banner and a
    "그냥 마무리" escape that still runs the 55ms auto cascade. With no usable item the
    auto cascade already starts by itself in advanceTurn() (the original behaviour).
    One offer per blocked turn (blockedOfferSig); an online PvP turn keeps its manual flow. */
 var blockedOfferSig = '';
 var blockedHelpText = {
+  yum:      {title: '😋 냠냠으로 뚫어요!',   sub: '착수할 곳이 없어요 · 빛나는 상대 젤리를 톡!'},
+  bolt:     {title: '⚡ 번개로 뚫어요!',     sub: '착수할 곳이 없어요 · 빛나는 상대 젤리를 톡!'},
   bomb:     {title: '💣 폭탄으로 뚫어요!',   sub: '착수할 곳이 없어요 · 빛나는 2×2를 톡!'},
-  valkyrie: {title: '⚔️ 발키리로 뚫어요!', sub: '착수할 곳이 없어요 · 금테 칸을 한 번 더 톡!'},
-  missile:  {title: '🚀 미사일로 뚫어요!',  sub: '착수할 곳이 없어요 · 빛나는 화살표를 톡!'}
+  valkyrie: {title: '⚔️ 발키리로 뚫어요!', sub: '착수할 곳이 없어요 · 금테 칸을 한 번 더 톡!'}
 };
 function blockedSigNow(){ return gameToken + ':' + moves + ':' + turnNo[ME]; }
 function hideBlockedHelp(){
@@ -8089,7 +8399,8 @@ function bestBreakthroughAction(){
   var cands = [], arr, i;
   arr = legalValkyries(bd, ME); for(i=0;i<arr.length;i++) cands.push(arr[i]);
   arr = legalBombs(bd, ME);     for(i=0;i<arr.length;i++) cands.push(arr[i]);
-  arr = legalMissiles(bd, ME);  for(i=0;i<arr.length;i++) cands.push(arr[i]);
+  arr = legalYums(bd, ME);      for(i=0;i<arr.length;i++) cands.push(arr[i]);
+  arr = legalBolts(bd, ME);     for(i=0;i<arr.length;i++) cands.push(arr[i]);
   if(!cands.length) return null;
   var best = null, bestS = -1e18;
   for(i=0;i<cands.length;i++){
@@ -8100,10 +8411,11 @@ function bestBreakthroughAction(){
 }
 function armBreakthrough(a){
   activeItem = a.kind;
-  sharkCell = null; selected = null; previewDir = null; bombCell = null; valkCell = null;
+  sharkCell = null; previewDir = null; bombCell = null; valkCell = null; yumCell = null; boltCell = null; boltChain = null;
   if(a.kind === 'bomb') bombCell = {r:a.r, c:a.c};
   else if(a.kind === 'valkyrie') valkCell = {r:a.r, c:a.c};
-  else if(a.kind === 'missile'){ selected = {r:a.fr, c:a.fc}; previewDir = a.dir; }
+  else if(a.kind === 'yum') yumCell = {r:a.r, c:a.c};
+  else if(a.kind === 'bolt'){ boltCell = {r:a.r, c:a.c}; boltChain = a.chain ? a.chain.slice() : rollBoltChain(bd, ME, a.r, a.c); }
 }
 function offerBlockedBreakthrough(){
   if(!bd || over || busy || turn !== ME || tutOn() || pvpOn()){ hideBlockedHelp(); return; }
@@ -8121,7 +8433,7 @@ function offerBlockedBreakthrough(){
     if(blockedHelpTitleEl) blockedHelpTitleEl.textContent = tx.title;
     if(blockedHelpSubEl) blockedHelpSubEl.textContent = tx.sub;
     /* put the banner on the far side of the board from the highlighted target */
-    var trRow = (a.kind === 'missile') ? a.fr : a.r, trCol = (a.kind === 'missile') ? a.fc : a.c;
+    var trRow = a.r, trCol = a.c;
     var bhNow = board.clientHeight || 1, tyNow = bhNow / 2;
     try{ tyNow = cellCenter(trRow, trCol).y; }catch(e){}
     blockedHelpEl.classList.toggle('at-bottom', tyNow < bhNow / 2);
@@ -8137,13 +8449,12 @@ function skipBlockedFinish(){
   if(legalPlacements(bd, ME).length > 0) return;
   sfx.sel();
   hideBlockedHelp();
-  activeItem = null; sharkCell = null; selected = null; previewDir = null; bombCell = null; valkCell = null;
+  activeItem = null; sharkCell = null; previewDir = null; bombCell = null; valkCell = null; yumCell = null; boltCell = null; boltChain = null;
   startAutoFinish({ignoreItems: true});
 }
 
 function clearBoardVisuals(){
-  swipe = null;
-  var junk = board.querySelectorAll('.rush,.spark,.drop,.bitering,.flamep,.combo,.spray,.shock,.minipop,.bombdrop,.bombflash,.valkdrop,.valkhalo,.valkring,.valkfeather,.gfx-ring,.gfx-drop,.gfx-spark,.gfx-confetti,.gfx-badge,.gfx-jackpot,.gimmick,.sandring,.sandp,.suckfly');
+  var junk = board.querySelectorAll('.rush,.spark,.drop,.bitering,.flamep,.combo,.spray,.shock,.minipop,.bombdrop,.bombflash,.valkdrop,.valkhalo,.valkring,.valkfeather,.gfx-ring,.gfx-drop,.gfx-spark,.gfx-confetti,.gfx-badge,.gfx-jackpot,.gimmick,.sandring,.sandp,.suckfly,.yumchomp,.boltarc');
   for(var q=0;q<junk.length;q++) junk[q].remove();
   board.classList.remove('shake-fx','shake-sm','shake-lg');
   if(chipsEl){ chipsEl.hidden = true; chipsEl.innerHTML = ''; }
@@ -8155,7 +8466,7 @@ function clearBoardVisuals(){
     var pg = cell.querySelector('.pjelly'); if(pg) pg.remove();
     var bg = cell.querySelector('.pvbadge'); if(bg) bg.remove();
     var ar = cell.querySelector('.barrow'); if(ar) ar.remove();
-    cell.classList.remove('ai-src','ai-dst','sp-center','pvc','sp-mark','sp-missile','shot-center','shootable','last','tapcopy','tapgold','willflip','aim-sh','aim-mi','aim-bomb','aim-fill','aim-path-sh','aim-path-mi','wall','struck','boom','bombhit','vktarget','vk-center','aim-vk','justflip','justnew','aiwho','icehit','firehit');
+    cell.classList.remove('ai-src','ai-dst','sp-center','pvc','sp-mark','last','tapcopy','tapgold','willflip','aim-sh','aim-bomb','aim-path-sh','wall','struck','boom','bombhit','vktarget','vk-center','aim-vk','aim-yum','aim-bolt','picktarget','yum-center','bolt-center','zapped','justflip','justnew','aiwho','icehit','firehit');
     if(cell._justT){ clearTimeout(cell._justT); cell._justT = null; }
     if(cell._iceT){ clearTimeout(cell._iceT); cell._iceT = null; }
   }
@@ -8175,10 +8486,9 @@ function newGame(p2){
   mode = 'vs';
   stageCfg = null; stageNo = 0; stageRule = null; ruleRevealed = true;
   bossPos = null; skillCd = 0; moveLimit = 0; stageLastResult = null;
-  itemsEnabled = {shark:true, missile:true, bomb:false, valkyrie:false};
   gameToken++;
   resetItems();
-  enforceUnlockedItems();             /* v1.2.2: 1:1 대전은 4종 모두 개방(변경 없음) */
+  enforceUnlockedItems();             /* v1.3.0-s3: 1:1 대전·2인·온라인은 해금된 아이템 풀(진행도) */
   bd = placeStart();                  /* 2 mine + 3 theirs, spread inside d~f / 4~6 */
   /* ⚔️ 1:1 AI 대전: 매판 크림·얼음·사막·불 4테마 중 랜덤 배정 */
   theme = THEME_ORDER[(Math.random() * THEME_ORDER.length) | 0];
@@ -8187,12 +8497,10 @@ function newGame(p2){
 
   scMe = 0; scAi = 0; moves = 0;
   turn = ME; over = false; busy = false; lastMove = null;
-  sharkCell = null; selected = null; previewDir = null; activeItem = null; bombCell = null; valkCell = null;
+  sharkCell = null; previewDir = null; activeItem = null; bombCell = null; valkCell = null; yumCell = null; boltCell = null; boltChain = null;
   blockedShown = false;
-  statusEl.classList.remove('blocked', 'bomb', 'valkyrie', 'rescue');
-  if(itemBtn.missile) itemBtn.missile.classList.remove('hintshake');
-  if(itemBtn.bomb) itemBtn.bomb.classList.remove('hintshake');
-  if(itemBtn.valkyrie) itemBtn.valkyrie.classList.remove('hintshake');
+  statusEl.classList.remove('blocked', 'yum', 'bolt', 'bomb', 'valkyrie', 'rescue');
+  for(var hbI=0; hbI<ITEM_IDS.length; hbI++){ if(itemBtn[ITEM_IDS[hbI]]) itemBtn[ITEM_IDS[hbI]].classList.remove('hintshake'); }
   closeSheet();
   clearBoardVisuals();
   chargeStart(ME);                    /* my 1st turn (turnNo 1) */
@@ -8253,6 +8561,39 @@ function onCellTap(r,c){
     return;
   }
 
+  /* 😋 냠냠 item ON: tap an opponent jelly → preview (8-around); tap the same jelly again → chomp */
+  if(activeItem === 'yum'){
+    var actY = yumActionAt(bd, LP, r, c);
+    if(!actY){
+      sfx.nope(); toast('😋 상대 젤리 탭');
+      return;
+    }
+    if(yumCell && yumCell.r === r && yumCell.c === c){ play(actY); return; }
+    yumCell = {r:r, c:c};
+    sfx.sel();
+    updateClasses(); guideForTurn();
+    return;
+  }
+
+  /* ⚡ 번개 item ON: tap an opponent jelly → roll the chain (max 3, random direction) preview; tap again → zap */
+  if(activeItem === 'bolt'){
+    if(v !== other(LP)){
+      sfx.nope(); toast('⚡ 상대 젤리 탭');
+      return;
+    }
+    if(boltCell && boltCell.r === r && boltCell.c === c){
+      var actBt = boltActionAt(bd, LP, r, c, boltChain);
+      if(actBt){ play(actBt); return; }
+      sfx.nope(); toast('⚡ 상대 젤리 탭');
+      return;
+    }
+    boltCell = {r:r, c:c};
+    boltChain = rollBoltChain(bd, LP, r, c);
+    sfx.sel();
+    updateClasses(); guideForTurn();
+    return;
+  }
+
   /* 🦈 shark item ON: tap a + cell → 4 direction arrows appear around it */
   if(activeItem === 'shark'){
     if((v === 0 || v === NEUT) && isPlusCell(bd, LP, r, c)){
@@ -8267,65 +8608,37 @@ function onCellTap(r,c){
     return;
   }
 
-  /* 🚀 missile item ON: tap my jelly → 4 direction arrows appear around it */
-  if(activeItem === 'missile'){
-    if(v === LP){
-      if(!(selected && selected.r === r && selected.c === c)){ selected = {r:r, c:c}; previewDir = null; sfx.sel(); }
-      else if(previewDir){ previewDir = null; sfx.sel(); }
-      var anyDir = false;
-      for(var i2=0;i2<ATK.length;i2++){
-        var o2 = rayOutcome(bd, LP, r, c, ATK[i2].id);
-        if(o2.flips.length + o2.fills.length + o2.captured.length){ anyDir = true; break; }
-      }
-      if(!anyDir){ sfx.nope(); toast('🚀 다른 젤리 탭'); }
-      updateClasses(); guideForTurn();
-      return;
-    }
-    if(v === AI && selected){
-      var dr = r - selected.r, dc = c - selected.c, dir = null;
-      if(dr === -1 && dc === 0) dir = 'up';
-      else if(dr === 1 && dc === 0) dir = 'down';
-      else if(dr === 0 && dc === -1) dir = 'left';
-      else if(dr === 0 && dc === 1) dir = 'right';
-      if(dir){
-        /* same two-step as a chip: first tap previews this direction, tapping again fires */
-        onDirChip(dir);
-        return;
-      }
-      sfx.nope(); toast('🚀 화살표 탭');
-      return;
-    }
-    sfx.nope();
-    toast('🚀 내 젤리 탭');
-    return;
-  }
-
-  /* blocked: no + cell to place and a missile / bomb is ready → one tap jumps straight to that item's targeting */
+  /* blocked: no + cell to place and a breakthrough item is ready → one tap jumps straight to that item's targeting */
   if(isBlockedNow()){
     var bidNow = blockedItemId();
-    if(bidNow === 'missile' && v === LP && hasShootDir(r, c, LP)){
-      activeItem = 'missile'; selected = {r:r, c:c}; previewDir = null; sharkCell = null; bombCell = null; valkCell = null;
-      sfx.sel(); updateClasses(); guideForTurn();
+    if(bidNow === 'yum' || bidNow === 'bolt'){
+      activeItem = bidNow; sharkCell = null; previewDir = null; bombCell = null; valkCell = null; yumCell = null; boltCell = null; boltChain = null;
+      if(v === other(LP)){
+        if(bidNow === 'yum') yumCell = {r:r, c:c};
+        else { boltCell = {r:r, c:c}; boltChain = rollBoltChain(bd, LP, r, c); }
+        sfx.sel(); updateClasses(); guideForTurn();
+        return;
+      }
+      sfx.nope(); toast(bidNow === 'yum' ? '😋 상대 젤리 탭' : '⚡ 상대 젤리 탭');
       return;
     }
     if(bidNow === 'valkyrie'){
-      activeItem = 'valkyrie'; valkCell = null; selected = null; previewDir = null; sharkCell = null; bombCell = null;
+      activeItem = 'valkyrie'; valkCell = null; previewDir = null; sharkCell = null; bombCell = null; yumCell = null; boltCell = null; boltChain = null;
       var actBlkV = valkyrieActionAt(bd, LP, r, c);
       if(actBlkV) valkCell = {r:actBlkV.r, c:actBlkV.c};
       sfx.sel(); updateClasses(); guideForTurn();
       return;
     }
     if(bidNow === 'bomb'){
-      activeItem = 'bomb'; bombCell = null; selected = null; previewDir = null; sharkCell = null; valkCell = null;
+      activeItem = 'bomb'; bombCell = null; previewDir = null; sharkCell = null; valkCell = null; yumCell = null; boltCell = null; boltChain = null;
       var actBlk = bombActionAt(bd, LP, r, c);
       if(actBlk) bombCell = {r:actBlk.r, c:actBlk.c};
       sfx.sel(); updateClasses(); guideForTurn();
       return;
     }
     sfx.nope();
-    if(bidNow === 'missile'){ if(v === LP) toast('🚀 다른 젤리 탭'); else toast('🚀 미사일!'); shakeMissileBtn(); }
-    else if(bidNow === 'valkyrie'){ toast('⚔️ 발키리! 빈 칸 탭'); shakeItemBtn('valkyrie'); }
-    else { toast('💣 폭탄!'); shakeItemBtn('bomb'); }
+    if(bidNow === 'valkyrie'){ toast('⚔️ 발키리! 빈 칸 탭'); shakeItemBtn('valkyrie'); }
+    else if(bidNow === 'bomb'){ toast('💣 폭탄!'); shakeItemBtn('bomb'); }
     return;
   }
 
@@ -8341,8 +8654,7 @@ function onCellTap(r,c){
     return;
   }
   sfx.nope();
-  if(v === LP && itemUnlocked('missile') && itemCountOf(LP, 'missile') > 0) toast('🚀 내 젤리에서 스와이프!');
-  else toast('밝게 표시된 칸 탭!');
+  toast('밝게 표시된 칸 탭!');
 }
 
 /* tap on a direction arrow chip: the first tap previews that direction only
@@ -8351,31 +8663,20 @@ function onCellTap(r,c){
 function onDirChip(dir){
   if(over || busy || !(P2_ON || turn === ME) || !bd) return;
   var LP = localP();
-  var center = null, mode = null;
-  if(activeItem === 'shark' && sharkCell){ center = sharkCell; mode = 'shark'; }
-  else if(activeItem === 'missile' && selected){ center = selected; mode = 'missile'; }
-  if(!center) return;
+  if(!(activeItem === 'shark' && sharkCell)) return;
+  var center = sharkCell, mode = 'shark';
   var ef = dirEffect(mode, center, dir);
   if(previewDir !== dir){
     previewDir = dir;
     if(ef.ok){ sfx.sel(); }
-    else {
-      sfx.nope();
-      toast(mode === 'missile' ? '🚀 다른 방향!' : '🦈 다른 방향!');
-    }
+    else { sfx.nope(); toast('🦈 다른 방향!'); }
     updateClasses(); guideForTurn();
     return;
   }
   /* second tap on the same chip = fire */
-  if(mode === 'shark'){
-    var a = sharkActionAt(bd, LP, center.r, center.c, dir);
-    if(a){ play(a); return; }
-    sfx.nope(); toast('🦈 다른 방향!');
-    return;
-  }
-  var m = missileActionAt(bd, LP, center.r, center.c, dir);
-  if(m){ play(m); return; }
-  sfx.nope(); toast('🚀 다른 방향!');
+  var a = sharkActionAt(bd, LP, center.r, center.c, dir);
+  if(a){ play(a); return; }
+  sfx.nope(); toast('🦈 다른 방향!');
 }
 
 function shake(r,c){
@@ -8386,80 +8687,6 @@ function shake(r,c){
   setTimeout(function(){ cell.classList.remove('shake'); }, 360);
 }
 
-/* ─────────────────────────── 🚀 미사일 스와이프 직발사 ─────────────────────────── */
-/* 보드 위 내 젤리 칸에서 상/하/좌/우로 스와이프하면 미사일 버튼을 고르지 않아도 바로 발사.
-   18px 드래그부터 조준 광선(+N칸 태그) 미리보기, 36px 이상 놓으면 발사, 시작 칸 근처로 되돌리면 취소.
-   일반 탭 착수는 기존 click 경로 그대로(스와이프 뒤 따라오는 click만 잠시 무시). */
-function canSwipeNow(){ return !!bd && !over && !busy && (P2_ON || turn === ME) && !tutOn(); }
-function swipeDirOf(dx, dy){
-  var ax = Math.abs(dx), ay = Math.abs(dy);
-  if(Math.max(ax, ay) < 1) return null;
-  if(ax >= ay) return dx > 0 ? 'right' : 'left';
-  return dy > 0 ? 'down' : 'up';
-}
-function updateSwipeStatus(){
-  if(!swipe || !swipe.dir) return;
-  var ef = dirEffect('missile', swipe, swipe.dir, localP());
-  var d = ATK_BY_ID[swipe.dir];
-  statusEl.classList.remove('blocked','bomb','valkyrie','rescue');
-  statusEl.classList.add('missile');
-  if(ef.ok) setStatus('🚀 ' + d.arrow + ' +' + ef.n + ' · 놓으면 발사!', false, true);
-  else setStatus('🚀 ' + d.arrow + ' 0칸 · 다른 방향!', false, true);
-}
-function swipeAbort(){
-  if(!swipe) return;
-  swipe = null;
-  updateClasses(); guideForTurn();
-}
-board.addEventListener('pointerdown', function(e){
-  if(!canSwipeNow()) return;
-  if(e.pointerType === 'mouse' && e.button !== 0) return;
-  if(activeItem && activeItem !== 'missile') return;
-  var cellEl = e.target && e.target.closest ? e.target.closest('.cell') : null;
-  if(!cellEl || !board.contains(cellEl)) return;
-  var r = +cellEl.dataset.r, c = +cellEl.dataset.c;
-  if(bd[r][c] !== localP()) return;                    /* 미사일은 내 젤리 칸에서 출발 */
-  swipe = {id: e.pointerId, r: r, c: c, x0: e.clientX, y0: e.clientY, dir: null};
-});
-window.addEventListener('pointermove', function(e){
-  if(!swipe || e.pointerId !== swipe.id) return;
-  if(!canSwipeNow()){ swipeAbort(); return; }
-  var dx = e.clientX - swipe.x0, dy = e.clientY - swipe.y0;
-  var dist = Math.sqrt(dx*dx + dy*dy);
-  if(dist < SWIPE_START_PX){
-    if(swipe.dir){ swipe.dir = null; updateClasses(); guideForTurn(); }
-    return;
-  }
-  if(e.cancelable) e.preventDefault();                 /* 스크롤·pull-to-refresh로 새지 않게 */
-  var dir = swipeDirOf(dx, dy);
-  if(dir !== swipe.dir){
-    swipe.dir = dir;
-    updateClasses();
-    updateSwipeStatus();
-  }
-}, {passive: false});
-function swipeEnd(e, canceled){
-  if(!swipe) return;
-  if(e && e.pointerId !== undefined && e.pointerId !== swipe.id) return;
-  var sw = swipe;
-  var dx = e ? (e.clientX - sw.x0) : 0, dy = e ? (e.clientY - sw.y0) : 0;
-  var dist = Math.sqrt(dx*dx + dy*dy);
-  var dir = e ? swipeDirOf(dx, dy) : null;
-  var dragged = !!sw.dir || dist >= SWIPE_START_PX;
-  swipe = null;
-  if(dragged) swipeClickBlock = fxNow() + 420;         /* 이 제스처의 뒤따르는 click 무시 */
-  if(!canceled && dragged && sw.dir && dist >= SWIPE_FIRE_PX){
-    if(!itemUnlocked('missile') || itemCountOf(localP(), 'missile') <= 0){
-      sfx.nope(); toast('🚀 미사일 없음 · 5턴마다 충전'); updateClasses(); guideForTurn(); return;
-    }
-    var a = missileActionAt(bd, localP(), sw.r, sw.c, dir);
-    if(a){ hideBlockedHelp(); play(a); return; }
-    sfx.nope(); toast('🚀 그 방향은 0칸!');
-  }
-  updateClasses(); guideForTurn();
-}
-window.addEventListener('pointerup', function(e){ swipeEnd(e, false); });
-window.addEventListener('pointercancel', function(e){ swipeEnd(e, true); });
 
 function animKeysOf(res){
   var anim = {};
@@ -8475,13 +8702,13 @@ function play(a){
   hintClear();
   hideBlockedHelp();
   if(pvpOn()){ pvpStopMyTimer(); pvpStopClock(); }
-  sharkCell = null; selected = null; previewDir = null; bombCell = null; valkCell = null;
+  sharkCell = null; previewDir = null; bombCell = null; valkCell = null; yumCell = null; boltCell = null; boltChain = null;
   activeItem = null;
   if(a.kind === 'place'){
     commitMove(a, res, a.p);
     return;
   }
-  /* lock input, clear the live preview marks, then launch the shark / missile / bomb / valkyrie */
+  /* lock input, clear the live preview marks, then launch the item attack */
   busy = true;
   updateClasses();
   if(a.kind === 'bomb'){
@@ -8496,9 +8723,20 @@ function play(a){
     valkyrieAttack(a, res, a.p, function(){ commitMove(a, res, a.p); });
     return;
   }
+  if(a.kind === 'yum'){
+    setStatus('😋 냠냠!', false, true);
+    statusEl.classList.add('yum');
+    yumAttack(a, res, a.p, function(){ commitMove(a, res, a.p); });
+    return;
+  }
+  if(a.kind === 'bolt'){
+    setStatus('⚡ 번쩍!', false, true);
+    statusEl.classList.add('bolt');
+    boltAttack(a, res, a.p, function(){ commitMove(a, res, a.p); });
+    return;
+  }
   var d = ATK_BY_ID[a.dir];
-  setStatus((res.kind === 'missile' ? '🚀 ' : '🦈 ') + d.arrow + (res.kind === 'missile' ? ' 끝' : ' +' + SHARK_LINE), false, true);
-  statusEl.classList.toggle('missile', res.kind === 'missile');
+  setStatus('🦈 ' + d.arrow + ' +' + SHARK_LINE, false, true);
   rushAttack(a, res, a.p, function(){ commitMove(a, res, a.p); });
 }
 
@@ -8534,7 +8772,7 @@ function commitMove(a, res, who){
     playInfectFx(res, who, delays);
     fxMs = maxDelayOf(delays) + 740;   /* last flip starts at max delay and bounces for .56s (+ class linger) */
   }else{
-    /* shark / missile / bomb / valkyrie: flips were already animated cell by cell during the attack animation */
+    /* yum / bolt / shark / bomb / valkyrie: flips were already animated cell by cell during the attack animation */
     render(animKeysOf(res));
     markChangedCells(res, who, null);
     showCombo(res, res.r, res.c, who);
@@ -8616,15 +8854,15 @@ function pickAiRescueAction(b, p){
   if(!b || over || p !== AI) return null;
   if(pvpOn()) return null;                                         /* online PvP untouched */
   if(tutOn()) return null;                                         /* scripted tutorial untouched */
+  if(mode === 'stage') return null;                                /* v1.3.0-s3: 도전 모드는 노템·보스전용 아이템만 — AI 구원 없음 */
   if(aiRescueCount >= AI_RESCUE_MAX) return null;                  /* 안전 상한 → 기존 패스 규칙 */
-  if(mode === 'stage' && !stageCfg) return null;
   if(count(b, p) <= 0 || count(b, other(p)) <= 0) return null;     /* 전멸 → 정상 종료 */
   if(isFull(b)) return null;                                       /* 보드 가득 → 정상 종료 */
   if(legalPlacements(b, p).length > 0) return null;                /* 고립이 아님 */
-  /* v1.2.2: 플레이어에게 잠긴 아이템은 AI 구원(발키리·폭탄)에도 쓰지 못한다 — 같은 unlockedItems 풀 */
-  var vc = itemUnlocked('valkyrie') ? aiBestValkyrieCell(b, p) : null;
+  /* v1.2.2 계승: 플레이어에게 잠긴 아이템은 AI 구원(발키리·폭탄)에도 쓰지 못한다 — 같은 unlockedItems 풀 */
+  var vc = itemAllowedFor(AI, 'valkyrie') ? aiBestValkyrieCell(b, p) : null;
   if(vc) return {kind:'valkyrie', p:p, r:vc.r, c:vc.c, dir:null};
-  var bc = itemUnlocked('bomb') ? aiBestBombCell(b, p) : null;
+  var bc = itemAllowedFor(AI, 'bomb') ? aiBestBombCell(b, p) : null;
   if(bc) return {kind:'bomb', p:p, r:bc.r, c:bc.c, dir:null};
   return null;
 }
@@ -8645,7 +8883,7 @@ function startAiRescue(a){
   aiRescueLast = kind;
   busy = true;
   updateClasses();
-  statusEl.classList.remove('missile', 'bomb', 'valkyrie', 'blocked', 'pv');
+  statusEl.classList.remove('yum', 'bolt', 'bomb', 'valkyrie', 'blocked', 'pv');
   setStatus(kind === 'valkyrie' ? '상대 고립! ⚔️ 발키리 지원' : '상대 고립! 💣 폭탄 지원', true, false);
   statusEl.classList.add('rescue');
   if(kind === 'valkyrie') statusEl.classList.add('valkyrie'); else statusEl.classList.add('bomb');
@@ -8661,8 +8899,7 @@ function startAiRescue(a){
 }
 
 function advanceTurn(){
-  activeItem = null; sharkCell = null; selected = null; previewDir = null; bombCell = null; valkCell = null;
-  swipe = null;
+  activeItem = null; sharkCell = null; previewDir = null; bombCell = null; valkCell = null; yumCell = null; boltCell = null; boltChain = null;
   /* 🗺️ 테마 기믹 이벤트(모래구덩이/용암)가 이번 수에 발동하면 끝난 뒤 advanceTurnCore()로 이어 간다 */
   if(tryStartThemeEvent()) return;
   advanceTurnCore();
@@ -8681,7 +8918,7 @@ function advanceTurnCore(){
     turn = nx2;
     chargeStart(turn);
     busy = false;
-    statusEl.classList.remove('missile', 'bomb', 'valkyrie', 'blocked', 'pv');
+    statusEl.classList.remove('yum', 'bolt', 'bomb', 'valkyrie', 'blocked', 'pv');
     updateClasses();
     updateVsTurn();
     updateItemUI();
@@ -8695,7 +8932,7 @@ function advanceTurnCore(){
     if(turn === AI){
       chargeStart(AI);
       busy = false;
-      statusEl.classList.remove('missile', 'bomb', 'valkyrie', 'blocked', 'pv');
+      statusEl.classList.remove('yum', 'bolt', 'bomb', 'valkyrie', 'blocked', 'pv');
       setStatus('상대 차례…', true, false);
       updateClasses();
       updateVsTurn();
@@ -8715,7 +8952,7 @@ function advanceTurnCore(){
   var next  = other(turn);
   var spawnTxt = '';                 /* v1.2.4: 새 젤리 등장 안내 — AI 차례 배너에도 같은 문구를 띄운다 */
   /* count the item charge next receives at the start of its turn: blocked with 0 + cells is fine
-     as long as a missile (already held or charged now) can break through — never pass/end it */
+     as long as an item (already held or charged now) can break through — never pass/end it */
   if(actionsAfterCharge(bd, next).length === 0){
     if(mode === 'stage'){
       /* 도전 모드(스테이지): 기존 확정 규칙 그대로 — 🛡️ AI 고립 지원(발키리·폭탄) /
@@ -8734,7 +8971,7 @@ function advanceTurnCore(){
           return;
         }
       }
-      /* Player has no + cell and no immediate/pending missile, while AI can still place:
+      /* Player has no + cell and no immediate item to break through, while AI can still place:
          cascade the remaining AI + placements quickly instead of passing turn after turn. */
       if(next === ME && legalPlacements(bd, AI).length > 0){
         startAutoFinish();
@@ -8753,18 +8990,18 @@ function advanceTurnCore(){
     }
   }
   turn = next;
-  var beforeS = itemCountOf(turn, 'shark'), beforeM = itemCountOf(turn, 'missile');
+  var beforeCharge = {}, bcI;
+  for(bcI=0; bcI<ITEM_IDS.length; bcI++) beforeCharge[ITEM_IDS[bcI]] = itemCountOf(turn, ITEM_IDS[bcI]);
   chargeStart(turn);               /* own-turn counter + item charge */
-  var gotS = itemCountOf(turn, 'shark') > beforeS;
-  var gotM = itemCountOf(turn, 'missile') > beforeM;
+  var gotIds = [];
+  for(bcI=0; bcI<ITEM_IDS.length; bcI++){ var gid = ITEM_IDS[bcI]; if(itemCountOf(turn, gid) > beforeCharge[gid]) gotIds.push(gid); }
   updateClasses();
   if(turn === ME){
     if(mode === 'stage'){ updateStageBar(); updateBossCard(); }
     else updateVsTurn();
-    if(gotS || gotM){
+    if(gotIds.length){
       var msgs = [];
-      if(gotS){ msgs.push('🦈 상어'); restartAnim(itemBtn.shark, 'gain'); }
-      if(gotM){ msgs.push('🚀 미사일'); restartAnim(itemBtn.missile, 'gain'); }
+      for(bcI=0; bcI<gotIds.length; bcI++){ msgs.push(ITEMS[gotIds[bcI]].icon + ' ' + ITEMS[gotIds[bcI]].name); restartAnim(itemBtn[gotIds[bcI]], 'gain'); }
       toast(msgs.join(' · ') + ' +1', true);
     }
     guideForTurn();
@@ -8773,8 +9010,10 @@ function advanceTurnCore(){
     if(pvpOn()){ pvpStopClock(); pvpBeginMyTurn(); }
   }else{
     setStatus(spawnTxt || 'AI 차례…', true);
-    statusEl.classList.toggle('missile', false);
+    statusEl.classList.toggle('yum', false);
+    statusEl.classList.toggle('bolt', false);
     statusEl.classList.toggle('bomb', false);
+    statusEl.classList.toggle('valkyrie', false);
     busy = true;
     aiTurn();
     if(pvpOn()) pvpBeginOppTurn();
@@ -8788,7 +9027,7 @@ function finish(){
   cancelAutoFinish();
   clearResultPresentation();
   over = true; busy = true;
-  sharkCell = null; selected = null; previewDir = null; activeItem = null; bombCell = null; valkCell = null;
+  sharkCell = null; previewDir = null; activeItem = null; bombCell = null; valkCell = null; yumCell = null; boltCell = null; boltChain = null;
   updateClasses();
   statusEl.classList.remove('pv');
   if(toastEl) toastEl.classList.remove('show');
@@ -8820,7 +9059,7 @@ function showResult(){
              : (why === 'limit' ? MAX_MOVES + '수 종료' : '');
   var sub = (whyTxt ? whyTxt + ' · ' : '') + moves + '수 · 젤리 ' + count(bd,ME) + ':' + count(bd,AI) + ' · Lv.' + vsLevel;
 
-  var rr = '<div class="rr"><div class="rr-row">🔵 착수 · 🦈 상어 · 🚀 미사일 · 💣 폭탄 · ⚔️ 발키리</div></div>';
+  var rr = '<div class="rr"><div class="rr-row">🔵 착수 · 😋 냠냠 · ⚡ 번개 · 🦈 상어 · 💣 폭탄 · ⚔️ 발키리</div></div>';
 
   var btns = '';
   var isWin = scMe > scAi, isLose = scMe < scAi;
@@ -9290,23 +9529,18 @@ function startStage(n){
   theme = stageThemeOf(n);
   evLastMoves = 0; evCount = 0; evInFlight = false;
   gameToken++;
-  itemsEnabled = {
-    shark: !!(cfg.items && cfg.items.indexOf('shark') >= 0),
-    missile: !!(cfg.items && cfg.items.indexOf('missile') >= 0),
-    bomb: false,
-    valkyrie: false
-  };
   stageRule = cfg.rule || null;
   ruleRevealed = !stageRule;
   resetItems();
-  if(cfg.start){
-    if(cfg.start.shark && itemsEnabled.shark) itemCount[ME].shark = cfg.start.shark;
-    if(cfg.start.missile && itemsEnabled.missile) itemCount[ME].missile = cfg.start.missile;
-  }
-  enforceUnlockedItems();                     /* v1.2.2: 잠긴 아이템 0개 보장 */
+  /* v1.3.0-s3: 도전 모드는 기본 노템(시작 아이템 0 · 턴 충전 0 · 게이지 숨김).
+     패배 시트의 '🎬 광고 보고 아이템 받아 재도전'으로 받은 1회 아이템(stageAdNext)만 예외 지급. */
+  stageAdGrant = stageAdNext || null;
+  stageAdNext = null;
+  if(stageAdGrant && ITEMS[stageAdGrant]) itemCount[ME][stageAdGrant] = 1;
+  enforceUnlockedItems();                     /* 잠긴 아이템 0개 보장(보스 AI 자기 아이템 1종은 예외) */
   scMe = 0; scAi = 0; moves = 0;
   turn = ME; over = false; busy = false; lastMove = null;
-  sharkCell = null; selected = null; previewDir = null; activeItem = null; bombCell = null; valkCell = null;
+  sharkCell = null; previewDir = null; activeItem = null; bombCell = null; valkCell = null; yumCell = null; boltCell = null; boltChain = null;
   blockedShown = false;
   stageLastResult = null;
   moveLimit = cfg.goal.turns * 2;
@@ -9323,10 +9557,8 @@ function startStage(n){
   var nk = ps.neut || [];
   for(var qn=0; qn<nk.length; qn++) bd[nk[qn][0]][nk[qn][1]] = NEUT;     /* ⭐ neutral golden jellies */
   placeFrozenGolds();                                                   /* ❄️ 얼음맵/복합맵: 얼음에 갇힌 황금 젤리 */
-  statusEl.classList.remove('blocked','missile','bomb','valkyrie','rescue');
-  if(itemBtn.missile) itemBtn.missile.classList.remove('hintshake');
-  if(itemBtn.bomb) itemBtn.bomb.classList.remove('hintshake');
-  if(itemBtn.valkyrie) itemBtn.valkyrie.classList.remove('hintshake');
+  statusEl.classList.remove('blocked','yum','bolt','bomb','valkyrie','rescue');
+  for(var hbS=0; hbS<ITEM_IDS.length; hbS++){ if(itemBtn[ITEM_IDS[hbS]]) itemBtn[ITEM_IDS[hbS]].classList.remove('hintshake'); }
   clearBoardVisuals();
   closeSheet();
   chargeStart(ME);
@@ -9369,11 +9601,8 @@ function syncModeUI(){
   if(pvpBar) pvpBar.hidden = !(pvpInGame() && !isStage && !tutNow);
   if(btnOnlineSmall) btnOnlineSmall.hidden = (isStage || tutNow || pvpInGame());
   if(pvpInGame() && !isStage && !tutNow) updatePvpBar();
-  /* 상어·미사일·폭탄·발키리 버튼은 모든 스테이지·1:1에서 항상 노출 (미보유는 ×0 흐림) */
-  if(itemBtn.shark) itemBtn.shark.hidden = false;
-  if(itemBtn.missile) itemBtn.missile.hidden = false;
-  if(itemBtn.bomb) itemBtn.bomb.hidden = false;
-  if(itemBtn.valkyrie) itemBtn.valkyrie.hidden = false;
+  /* 5종(냠냠·번개·상어·폭탄·발키리) 버튼은 모든 스테이지·1:1에서 항상 노출 (미보유·잠김은 흐림) */
+  for(var si=0; si<ITEM_IDS.length; si++){ if(itemBtn[ITEM_IDS[si]]) itemBtn[ITEM_IDS[si]].hidden = false; }
   if(itemsEl) itemsEl.hidden = false;
   if(subTitle) subTitle.textContent = tutNow ? '🎓 튜토리얼' : (isStage ? '100스테이지' : (pvpInGame() ? (pvp.ai ? '🤖 AI 대타' : '🌐 온라인 대전') : (P2_ON ? '2인 대결' : 'AI 대전')));
   if(emojiFab) emojiFab.style.display = tutNow ? 'none' : '';
@@ -9450,8 +9679,13 @@ function updateBossCard(){
     bossSkillEl.textContent = (bs.roam ? '🍬 -1 · ' : '') + bs.skillIcon + ' ' + (Math.max(0, skillCd) <= 0 ? '지금!' : Math.max(0, skillCd) + '턴');
     bossCard.classList.toggle('skill-soon', skillCd <= 1);
   }else{
-    bossSkillEl.textContent = '🍬 -1';
-    bossCard.classList.remove('skill-soon');
+    /* v1.3.0-s3: 보스 카드에 자기 아이템 준비 상태 표시 (예: 😋 냠냠 8턴 → 😋 냠냠 준비!) */
+    var bitemC = BOSS_ITEM[bs.id], bitC = ITEMS[bitemC];
+    var bHaveC = itemCountOf(AI, bitemC);
+    var bEvC = itemChargeEvery(AI, bitemC);
+    var bRemC = bEvC - (turnNo[AI] % bEvC);
+    bossSkillEl.textContent = (bs.roam ? '🍬 -1 · ' : '') + bitC.icon + ' ' + bitC.name + ' ' + (bHaveC > 0 ? '준비!' : bRemC + '턴');
+    bossCard.classList.toggle('skill-soon', bHaveC > 0 || bRemC <= 1);
   }
   if(appEl){
     appEl.dataset.bossName = bs.name;
@@ -9470,7 +9704,7 @@ function finishStage(){
     r = {win: g.type === 'cells' ? count(bd, ME) >= g.cells : (scMe > scAi), why:'limit'};
   }
   over = true; busy = true;
-  sharkCell = null; selected = null; previewDir = null; activeItem = null; bombCell = null; valkCell = null;
+  sharkCell = null; previewDir = null; activeItem = null; bombCell = null; valkCell = null; yumCell = null; boltCell = null; boltChain = null;
   var stars = 0;
   if(r.win){ stars = calcStars(stageCfg, r); saveStageClear(stageNo, stars); }
   r.stars = stars;
@@ -9500,8 +9734,14 @@ function showStageResult(){
     for(var i=1;i<=3;i++) starsHtml += '<span' + (i <= r.stars ? '' : ' class="off"') + '>★</span>';
   }
   var btns = '';
-  if(r.win && stageNo < 100) btns += '<button class="btn" data-act="next">다음 ' + (stageNo + 1) + ' →</button>';
-  btns += '<button class="btn' + (r.win && stageNo < 100 ? ' ghost' : '') + '" data-act="retry">다시</button>';
+  if(r.win){
+    if(stageNo < 100) btns += '<button class="btn" data-act="next">다음 ' + (stageNo + 1) + ' →</button>';
+    btns += '<button class="btn' + (stageNo < 100 ? ' ghost' : '') + '" data-act="retry">다시</button>';
+  }else{
+    /* v1.3.0-s3: 도전 모드 실패 → 광고 보고 아이템 1개 받아 바로 재도전 (window.__rewardedAdHook) */
+    btns += '<button class="btn ad-retry" data-act="ad-retry">🎬 광고 보고 아이템 받아 재도전</button>';
+    btns += '<button class="btn ghost" data-act="retry">다시</button>';
+  }
   btns += '<button class="btn ghost" data-act="stages">스테이지 목록</button>';
   var extra = '';
   if(cfg.boss || cfg.rule){
@@ -9520,6 +9760,49 @@ function showStageResult(){
   );
 }
 
+
+/* ─────────────────────────── v1.3.0-s3: 보상형 광고 재도전 슬롯 ─────────────────────────── */
+/* 웹에는 아직 AdMob/AdSense 보상형 SDK가 없어 기본은 1.2초 모의 준비 후 지급한다.
+   앱(Capacitor WebView)에서는 이 객체를 교체해 실제 광고 SDK만 끼워 넣는다:
+     window.__rewardedAdHook = { request: function(opt, cb){ adSdk.show(opt, function(ok){ cb(!!ok); }); } }; */
+var REWARDED_AD_WAIT_MS = 1200;
+var rewardedAdBusy = false;
+function rewardedAdPickItem(){
+  var pool = progressionUnlockedItems();           /* 해금된 아이템 중 1개 */
+  if(!pool.length) return 'yum';                   /* 미해금이면 냠냠 1회 체험 지급 */
+  return pool[(Math.random() * pool.length) | 0];
+}
+function rewardedAdDefault(){
+  return {
+    request: function(opt, cb){
+      var btn = sheet ? sheet.querySelector('[data-act="ad-retry"]') : null;
+      if(btn){ btn.disabled = true; btn.textContent = '🎬 광고 준비 중…'; }
+      toast('🎬 광고 보고 아이템 받는 중…', true);
+      setTimeout(function(){ cb(true); }, REWARDED_AD_WAIT_MS);
+    }
+  };
+}
+window.__rewardedAdHook = window.__rewardedAdHook || rewardedAdDefault();
+function requestRewardedAdRetry(){
+  if(rewardedAdBusy || mode !== 'stage' || !stageCfg) return;
+  rewardedAdBusy = true;
+  var hook = window.__rewardedAdHook;
+  if(!hook || typeof hook.request !== 'function'){ hook = rewardedAdDefault(); window.__rewardedAdHook = hook; }
+  var token = gameToken, stg = stageNo;
+  var finish = function(ok){
+    rewardedAdBusy = false;
+    if(token !== gameToken || mode !== 'stage' || stageNo !== stg || !stageCfg) return;
+    if(ok === false){ toast('광고를 끝까지 보면 아이템을 받아요'); return; }
+    var id = rewardedAdPickItem();
+    stageAdNext = id;
+    closeSheet();
+    startStage(stg);                               /* 지급 아이템 1개 갖고 그 스테이지 바로 재시작 */
+    toast('🎬 ' + ITEMS[id].icon + ' ' + ITEMS[id].name + ' 1개 지급! 다시 도전!', true);
+  };
+  try{ hook.request({ placement: 'stage_retry_item', stage: stg }, finish); }
+  catch(e){ finish(false); }
+}
+
 function openStageSelect(){
   /* v1.3.0-s1: 숫자 5×20 그리드 시트 → 아래→위(1→100) 꼬불꼬불 모험 월드맵(#smMap) */
   smOpenMap();
@@ -9530,7 +9813,9 @@ function markAiAim(a){
   var src = null, dst = null;
   function flipRing(keys){
     for(var i=0;i<keys.length;i++){
-      var jj = cells[(keys[i]/COLS)|0][keys[i]%COLS].querySelector('.jelly');
+      var rk = keys[i];
+      if(rk < 0 || rk >= ROWS*COLS) continue;
+      var jj = cells[(rk/COLS)|0][rk%COLS].querySelector('.jelly');
       if(jj) jj.classList.add('willflip');
     }
   }
@@ -9541,21 +9826,28 @@ function markAiAim(a){
       var ar = document.createElement('span'); ar.className = 'barrow ai'; ar.textContent = arrow; cell.appendChild(ar);
     }
   }
-  if(a.kind === 'missile'){
-    var d = ATK_BY_ID[a.dir];
-    src = {r:a.fr, c:a.fc};
-    var nr = a.fr + d.dr, nc = a.fc + d.dc;
-    dst = inB(nr,nc) ? {r:nr, c:nc} : src;
-    var mo = rayOutcome(bd, AI, a.fr, a.fc, a.dir);
-    ray(mo.beam, d.arrow, 'sp-missile');
-    flipRing(mo.flips.concat(mo.captured));
-  }else if(a.kind === 'shark'){
+  if(a.kind === 'shark'){
     var s = plusSource(bd, AI, a.r, a.c);
     if(s) src = {r:s[0], c:s[1]};
     dst = {r:a.r, c:a.c};
     var so = sharkOutcome(bd, AI, a.r, a.c, a.dir);
     ray(so.beam, ATK_BY_ID[a.dir].arrow, 'sp-mark');
     flipRing(so.flips.concat(so.captured));
+  }else if(a.kind === 'bomb'){
+    dst = {r:a.r, c:a.c};
+    var bo = bombOutcome(bd, AI, a.r, a.c);
+    flipRing(bo.flips.concat(bo.captured));
+  }else if(a.kind === 'valkyrie'){
+    dst = {r:a.r, c:a.c};
+    var vo = valkyrieOutcome(bd, AI, a.r, a.c);
+    flipRing(vo.flips.concat(vo.captured));
+  }else if(a.kind === 'yum'){
+    dst = {r:a.r, c:a.c};
+    var yo = yumOutcome(bd, AI, a.r, a.c);
+    flipRing(yo.flips.concat(yo.captured));
+  }else if(a.kind === 'bolt'){
+    dst = {r:a.r, c:a.c};
+    flipRing(a.chain || [a.r*COLS + a.c]);
   }else{
     var s2 = plusSource(bd, AI, a.r, a.c);
     if(s2) src = {r:s2[0], c:s2[1]};
@@ -9570,7 +9862,7 @@ function markAiAim(a){
 function clearAiAim(){
   for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++){
     var cell = cells[r][c];
-    cell.classList.remove('ai-src','ai-dst','sp-mark','sp-missile');
+    cell.classList.remove('ai-src','ai-dst','sp-mark');
     var ar = cell.querySelector('.barrow'); if(ar) ar.remove();
     var j = cell.querySelector('.jelly'); if(j) j.classList.remove('willflip');
   }
@@ -9606,9 +9898,32 @@ function execAI(a){
   }
   busy = true;
   updateClasses();
+  if(a.kind === 'bomb'){
+    setStatus('AI 💣 팡!', true, true);
+    statusEl.classList.add('bomb');
+    bombAttack(a, res, AI, function(){ commitMove(a, res, AI); });
+    return;
+  }
+  if(a.kind === 'valkyrie'){
+    setStatus('AI ⚔️ 강림!', true, true);
+    statusEl.classList.add('valkyrie');
+    valkyrieAttack(a, res, AI, function(){ commitMove(a, res, AI); });
+    return;
+  }
+  if(a.kind === 'yum'){
+    setStatus('AI 😋 냠냠!', true, true);
+    statusEl.classList.add('yum');
+    yumAttack(a, res, AI, function(){ commitMove(a, res, AI); });
+    return;
+  }
+  if(a.kind === 'bolt'){
+    setStatus('AI ⚡ 번쩍!', true, true);
+    statusEl.classList.add('bolt');
+    boltAttack(a, res, AI, function(){ commitMove(a, res, AI); });
+    return;
+  }
   var d = ATK_BY_ID[a.dir];
-  setStatus('AI ' + (res.kind === 'missile' ? '🚀 ' : '🦈 ') + d.arrow + (res.kind === 'missile' ? ' 끝' : ' +' + SHARK_LINE), true, true);
-  statusEl.classList.toggle('missile', res.kind === 'missile');
+  setStatus('AI 🦈 ' + d.arrow + ' +' + SHARK_LINE, true, true);
   rushAttack(a, res, AI, function(){ commitMove(a, res, AI); });
 }
 
@@ -9620,21 +9935,23 @@ function openRules(){
   var cards = [
     ['🔵', '착수', '밝게 표시된 칸 탭 → 놓기'],
     ['8칸', '전염', '주위 상대 8칸'],
-    ['🦈', '상어', '3턴 충전 · 2탭 발사'],
-    ['🚀', '미사일', '5턴 충전 · 내 젤리서 스와이프'],
-    ['💣', '폭탄', '2×2 다 내 꺼'],
-    ['⚔️', '발키리', '아무 빈 칸+주위 8칸'],
+    ['😋', '냠냠', '상대 1칸 먹고 주위 8칸 (20 보스 해금)'],
+    ['⚡', '번개', '이어진 상대 젤리 랜덤 체인 3개 (40 보스 해금)'],
+    ['🦈', '상어', '주위 8칸+직진 3칸 (60 보스 해금)'],
+    ['💣', '폭탄', '2×2 다 내 꺼 (80 보스 해금)'],
+    ['⚔️', '발키리', '아무 빈 칸+주위 8칸 (100 보스 해금)'],
+    ['🎬', '광고 재도전', '도전 실패 시 아이템 1개 받고 재도전'],
     ['❄️', '얼음 황금', '전염 2번에 깨져 획득'],
     ['🏜️', '모래구덩이', '젤리 빨아들여 빈칸'],
     ['🔥', '용암 분출', '십자 태움 · 얼음 1겹 녹임'],
-    ['⚡', '게이지', '5개 뒤집으면 🎁 랜덤 아이템'],
+    ['⚡', '게이지', '5개 뒤집으면 🎁 랜덤 아이템 (대전)'],
     ['⭐', '황금 젤리', '옆에 놓거나 그 칸에 착수해 흡수'],
-    ['👑', '보스', '못 바꿈 · 점수로'],
+    ['👑', '보스', '못 바꿈 · 점수로 · 자기 아이템 사용'],
     ['🧱', '벽', '전염·공격 막힘'],
     ['💧', '전멸', '부활 1개 · +1점'],
     ['❓', '히든 규칙', '71~99 · 첫 수 공개'],
-    ['🎯', '스테이지', '100개 · 보스 5'],
-    ['⚔️', '1:1 대전', '48수 · Lv.1~99']
+    ['🎯', '스테이지', '100개 · 보스 5 · 기본 노템'],
+    ['⚔️', '1:1 대전', '48수 · Lv.1~99 · 해금 아이템전']
   ];
   var html = '<h2>규칙</h2><div class="rules-grid">';
   for(var i=0;i<cards.length;i++){
@@ -9700,8 +10017,6 @@ function splitCell(c){ return c ? {r:c.r, c:c.c} : null; }
 function takeModeSnapshot(){
   var ic = [null, null, null];
   for(var p=1;p<=2;p++){ ic[p] = {}; for(var k in ITEMS){ ic[p][k] = itemCountOf(p, k); } }
-  var ed = {};
-  for(var k2 in itemsEnabled){ ed[k2] = !!itemsEnabled[k2]; }
   var slr = null;
   if(stageLastResult) slr = {win: !!stageLastResult.win, why: stageLastResult.why, stars: stageLastResult.stars || 0};
   return {
@@ -9709,17 +10024,17 @@ function takeModeSnapshot(){
     bd: bd ? cloneBoard(bd) : null,
     turn: turn, over: !!over,
     lastMove: splitCell(lastMove),
-    sharkCell: splitCell(sharkCell), selected: splitCell(selected),
+    sharkCell: splitCell(sharkCell), yumCell: splitCell(yumCell), boltCell: splitCell(boltCell),
     previewDir: previewDir, activeItem: activeItem,
     bombCell: splitCell(bombCell), valkCell: splitCell(valkCell),
     flipGauge: flipGauge, gaugeRewards: gaugeRewards, lastRewardId: lastRewardId,
-    pendingRewardCount: {shark:0, missile:0, bomb:0, valkyrie:0},
+    pendingRewardCount: zeroItemCounts(),
     nMe: nMe, nAi: nAi,
     scMe: scMe, scAi: scAi, moves: moves,
     itemCount: ic, turnNo: [0, turnNo[ME], turnNo[AI]],
     stageNo: stageNo, stageRule: stageRule, ruleRevealed: !!ruleRevealed,
     bossPos: splitCell(bossPos), moveLimit: moveLimit, skillCd: skillCd,
-    itemsEnabled: ed, stageLastResult: slr,
+    stageAdGrant: stageAdGrant, stageLastResult: slr,
     difficulty: difficulty,
     vsLevel: vsLevel,
     lastText: lastText ? lastText.innerHTML : '', lastWarn: lastText ? lastText.classList.contains('warn') : false,
@@ -9748,12 +10063,12 @@ function restoreModeSnapshot(snap){
   bd = snap.bd ? cloneBoard(snap.bd) : emptyBoard();
   turn = snap.turn; over = !!snap.over; busy = false;
   lastMove = splitCell(snap.lastMove);
-  sharkCell = splitCell(snap.sharkCell); selected = splitCell(snap.selected);
+  sharkCell = splitCell(snap.sharkCell); yumCell = splitCell(snap.yumCell); boltCell = splitCell(snap.boltCell); boltChain = null;
   previewDir = snap.previewDir || null; activeItem = snap.activeItem || null;
   bombCell = splitCell(snap.bombCell); valkCell = splitCell(snap.valkCell);
   flipGauge = snap.flipGauge || 0; gaugeRewards = snap.gaugeRewards || 0; lastRewardId = snap.lastRewardId || null;
   gaugeFlashUntil = 0;
-  pendingRewardCount = {shark:0, missile:0, bomb:0, valkyrie:0};
+  pendingRewardCount = zeroItemCounts();
   nMe = snap.nMe || 0; nAi = snap.nAi || 0;
   scMe = snap.scMe || 0; scAi = snap.scAi || 0; moves = snap.moves || 0;
   for(var p=1;p<=2;p++){
@@ -9767,8 +10082,8 @@ function restoreModeSnapshot(snap){
   stageCfg = (mode === 'stage') ? (STAGES[stageNo - 1] || null) : null;
   stageRule = snap.stageRule || null; ruleRevealed = !!snap.ruleRevealed;
   bossPos = splitCell(snap.bossPos); moveLimit = snap.moveLimit || 0; skillCd = snap.skillCd || 0;
-  for(var k3 in itemsEnabled){ itemsEnabled[k3] = !!(snap.itemsEnabled && snap.itemsEnabled[k3]); }
-  enforceUnlockedItems();             /* v1.2.2: 스냅샷에 잠긴 아이템이 남아 있어도 0으로 */
+  stageAdGrant = snap.stageAdGrant || null;
+  enforceUnlockedItems();             /* v1.3.0-s3: 스냅샷에 잠긴 아이템이 남아 있어도 0으로 */
   stageLastResult = snap.stageLastResult ? {win: !!snap.stageLastResult.win, why: snap.stageLastResult.why, stars: snap.stageLastResult.stars || 0} : null;
   difficulty = snap.difficulty || 'normal';
   vsLevel = (snap.vsLevel >= 1 && snap.vsLevel <= 99) ? snap.vsLevel : 1;
@@ -9777,8 +10092,8 @@ function restoreModeSnapshot(snap){
   blockedShown = !!snap.blockedShown;
   aiRescueCount = snap.aiRescueCount || 0; aiRescueLast = snap.aiRescueLast || '';
   theme = snap.theme || ((mode === 'stage' && stageNo) ? stageThemeOf(stageNo) : 'cream');
-  evLastMoves = snap.evLastMoves || 0; evCount = snap.evCount || 0; evInFlight = false; swipe = null;
-  statusEl.classList.remove('pv', 'blocked', 'missile', 'bomb', 'valkyrie', 'rescue');
+  evLastMoves = snap.evLastMoves || 0; evCount = snap.evCount || 0; evInFlight = false;
+  statusEl.classList.remove('pv', 'blocked', 'yum', 'bolt', 'bomb', 'valkyrie', 'rescue');
   for(var k4 in itemBtn){ if(itemBtn[k4]) itemBtn[k4].classList.remove('on', 'hintshake', 'receiving'); }
   clearBoardVisuals();
   syncModeUI();
@@ -10002,7 +10317,7 @@ function startTutorial(){
   mode = 'stage';
   stageNo = 0; stageCfg = null; stageRule = null; ruleRevealed = true;
   bossPos = null; skillCd = 0; moveLimit = 0; stageLastResult = null;
-  itemsEnabled = {shark:false, missile:false, bomb:false, valkyrie:false};
+  stageAdGrant = null; stageAdNext = null;
   theme = 'cream'; evLastMoves = 0; evCount = 0; evInFlight = false;
   resetItems();
   flipGauge = TUT_START_GAUGE;
@@ -10015,13 +10330,11 @@ function startTutorial(){
   }
   scMe = 0; scAi = 0; moves = 0;
   turn = ME; over = false; busy = false; lastMove = null;
-  sharkCell = null; selected = null; previewDir = null; activeItem = null; bombCell = null; valkCell = null;
+  sharkCell = null; previewDir = null; activeItem = null; bombCell = null; valkCell = null; yumCell = null; boltCell = null; boltChain = null;
   blockedShown = false;
-  statusEl.classList.remove('blocked','missile','bomb','valkyrie','pv');
+  statusEl.classList.remove('blocked','yum','bolt','bomb','valkyrie','pv');
   if(toastEl) toastEl.classList.remove('show');
-  if(itemBtn.missile) itemBtn.missile.classList.remove('hintshake');
-  if(itemBtn.bomb) itemBtn.bomb.classList.remove('hintshake');
-  if(itemBtn.valkyrie) itemBtn.valkyrie.classList.remove('hintshake');
+  for(var hbT=0; hbT<ITEM_IDS.length; hbT++){ if(itemBtn[ITEM_IDS[hbT]]) itemBtn[ITEM_IDS[hbT]].classList.remove('hintshake'); }
   clearBoardVisuals();
   syncModeUI();
   updateThemeUI();
@@ -10096,7 +10409,7 @@ function tutAfterMove(a, res, who){
 }
 function tutWaitReward(){
   if(!tut) return;
-  var pend = (pendingRewardCount.shark||0) + (pendingRewardCount.missile||0) + (pendingRewardCount.bomb||0) + (pendingRewardCount.valkyrie||0);
+  var pend = 0; for(var pdk in pendingRewardCount) pend += (pendingRewardCount[pdk] || 0);
   if(pend > 0 && (tut._poll || 0) < 40){
     tut._poll = (tut._poll || 0) + 1;
     tutLater(tutWaitReward, 70);
@@ -10467,8 +10780,7 @@ function pvpStopAllTimers(){ pvpStopMyTimer(); pvpStopOppWatch(); pvpStopClock()
 /* v1.2.3: 아이템을 골라 조준/드래그하는 동안 턴 타이머가 최대 5초 멈춘다(턴당 여유 5초, 재선택으로 연장 불가). */
 function pvpAimPausing(){
   if(!pvpOn() || over || busy || turn !== ME || !pvpMyDeadline) return false;
-  if(activeItem === 'shark' || activeItem === 'missile' || activeItem === 'bomb' || activeItem === 'valkyrie') return true;
-  if(swipe && swipe.dir) return true;           /* 미사일 스와이프 조준 */
+  if(activeItem) return true;                    /* 냠냠·번개·상어·폭탄·발키리 조준 중 타이머 정지 */
   return false;
 }
 function pvpSetClockUI(txt, low, opp, pause, frac, graceLeft){
@@ -10577,7 +10889,7 @@ function pvpBeginOppTurn(){
   }, PVP_LEFT_MS);
 }
 function pvpCancelTargeting(){
-  activeItem = null; sharkCell = null; selected = null; previewDir = null; bombCell = null; valkCell = null;
+  activeItem = null; sharkCell = null; previewDir = null; bombCell = null; valkCell = null;
 }
 function pvpOnMyTurnTimeout(){
   pvpMyTimerId = null;
@@ -10622,20 +10934,26 @@ function pvpOnMyTurnTimeout(){
 
 /* ── action serialisation / remote application ── */
 function pvpFlatten(b){ var a = []; for(var r = 0; r < ROWS; r++) for(var c = 0; c < COLS; c++) a.push(b[r][c] || 0); return a; }
-function pvpInvOf(p){ return { shark: itemCount[p].shark, missile: itemCount[p].missile, bomb: itemCount[p].bomb, valkyrie: itemCount[p].valkyrie }; }
+function pvpInvOf(p){
+  var inv = {};
+  for(var i=0;i<ITEM_IDS.length;i++){ var id = ITEM_IDS[i]; inv[id] = itemCountOf(p, id); }
+  return inv;
+}
+/* v1.3.0-s3: 새 5종 키만 반영 — 옛 클라이언트가 보낸 missile 키는 조용히 무시(에러 0) */
 function pvpApplyRemoteInv(inv, tno){
   if(!inv) return;
-  for(var k in inv) itemCount[AI][k] = inv[k] | 0;
+  for(var i=0;i<ITEM_IDS.length;i++){ var id = ITEM_IDS[i]; if(typeof inv[id] === 'number') itemCount[AI][id] = inv[id] | 0; }
   if(typeof tno === 'number') turnNo[AI] = tno;
 }
 function pvpSendMove(a){
   if(!pvp || pvp.ai || !pvpConn) return;
-  var evt = a.kind === 'place' ? 'place' : (a.kind === 'shark' ? 'item_shark' : (a.kind === 'missile' ? 'item_missile' : (a.kind === 'bomb' ? 'item_bomb' : 'item_valkyrie')));
+  var evt = a.kind === 'place' ? 'place' : (a.kind === 'shark' ? 'item_shark' : (a.kind === 'bomb' ? 'item_bomb' : (a.kind === 'valkyrie' ? 'item_valkyrie' : (a.kind === 'yum' ? 'item_yum' : 'item_bolt'))));
   var msg = {
     seq: ++pvp.seq, kind: a.kind,
     r: (typeof a.r === 'number') ? a.r : null, c: (typeof a.c === 'number') ? a.c : null,
     fr: (typeof a.fr === 'number') ? a.fr : null, fc: (typeof a.fc === 'number') ? a.fc : null,
     dir: a.dir || null,
+    chain: (a.kind === 'bolt' && a.chain) ? a.chain.slice() : null,
     timeout: pvpPendingTimeout || 0,
     timeouts: { p1: pvpTimeouts.p1, p2: pvpTimeouts.p2 },
     inv: pvpInvOf(ME),
@@ -10717,7 +11035,7 @@ function pvpHandleRemoteMove(msg){
   else if(msg.timeouts) pvpUpdateTimeoutsFromMsg(msg.timeouts);
   updatePvpBar();
   pvpApplyRemoteInv(msg.inv, msg.turnNo);
-  if(msg.kind === 'shark' || msg.kind === 'missile' || msg.kind === 'bomb' || msg.kind === 'valkyrie'){
+  if(msg.kind === 'yum' || msg.kind === 'bolt' || msg.kind === 'shark' || msg.kind === 'bomb' || msg.kind === 'valkyrie'){
     /* msg.inv is post-spend: give applyAction the pre-spend count, commitMove spends it back and re-syncs to msg.inv */
     itemCount[AI][msg.kind] = (itemCount[AI][msg.kind] | 0) + 1;
   }
@@ -10727,8 +11045,9 @@ function pvpHandleRemoteMove(msg){
   if(msg.sp && msg.sp.length) pvpApplyRemoteSpawn(msg.sp);   /* v1.2.4: 새 젤리 스폰 백업(이미 받았으면 0칸 추가) */
   var a;
   if(msg.kind === 'place') a = { p: AI, kind: 'place', r: msg.r, c: msg.c };
+  else if(msg.kind === 'yum') a = { p: AI, kind: 'yum', r: msg.r, c: msg.c };
+  else if(msg.kind === 'bolt') a = { p: AI, kind: 'bolt', r: msg.r, c: msg.c, chain: msg.chain };
   else if(msg.kind === 'shark') a = { p: AI, kind: 'shark', r: msg.r, c: msg.c, dir: msg.dir };
-  else if(msg.kind === 'missile') a = { p: AI, kind: 'missile', fr: msg.fr, fc: msg.fc, dir: msg.dir };
   else if(msg.kind === 'bomb') a = { p: AI, kind: 'bomb', r: msg.r, c: msg.c };
   else if(msg.kind === 'valkyrie') a = { p: AI, kind: 'valkyrie', r: msg.r, c: msg.c };
   else { pvpHandlePass(msg); return; }
@@ -10748,14 +11067,17 @@ function pvpHandleRemoteMove(msg){
   busy = true;
   updateClasses();
   var d = ATK_BY_ID[a.dir];
-  var ico = msg.kind === 'shark' ? '🦈' : (msg.kind === 'missile' ? '🚀' : (msg.kind === 'bomb' ? '💣' : '⚔️'));
+  var ico = msg.kind === 'shark' ? '🦈' : (msg.kind === 'bomb' ? '💣' : (msg.kind === 'valkyrie' ? '⚔️' : (msg.kind === 'yum' ? '😋' : '⚡')));
   setStatus(oppName + ' ' + ico + (d ? ' ' + d.arrow : ''), true, true);
-  statusEl.classList.toggle('missile', msg.kind === 'missile');
   statusEl.classList.toggle('bomb', msg.kind === 'bomb');
   statusEl.classList.toggle('valkyrie', msg.kind === 'valkyrie');
+  statusEl.classList.toggle('yum', msg.kind === 'yum');
+  statusEl.classList.toggle('bolt', msg.kind === 'bolt');
   var done = function(){ commitMove(a, res, AI); };
   if(msg.kind === 'bomb') bombAttack(a, res, AI, done);
   else if(msg.kind === 'valkyrie') valkyrieAttack(a, res, AI, done);
+  else if(msg.kind === 'yum') yumAttack(a, res, AI, done);
+  else if(msg.kind === 'bolt') boltAttack(a, res, AI, done);
   else rushAttack(a, res, AI, done);
 }
 
@@ -10835,9 +11157,9 @@ function pvpEndMatch(opts){
   clearResultPresentation();
   pvpStopAllTimers();
   over = true; busy = true;
-  sharkCell = null; selected = null; previewDir = null; activeItem = null; bombCell = null; valkCell = null;
+  sharkCell = null; previewDir = null; activeItem = null; bombCell = null; valkCell = null; yumCell = null; boltCell = null; boltChain = null;
   pvpPendingTimeout = 0;
-  statusEl.classList.remove('pv', 'blocked', 'missile', 'bomb', 'valkyrie');
+  statusEl.classList.remove('pv', 'blocked', 'yum', 'bolt', 'bomb', 'valkyrie');
   updateClasses();
   if(toastEl) toastEl.classList.remove('show');
   var delta = pvpApplyRating(opts.outcome, opts.reason);
@@ -10947,7 +11269,6 @@ function pvpStartMatch(opt){
   mode = 'vs';
   stageCfg = null; stageNo = 0; stageRule = null; ruleRevealed = true;
   bossPos = null; skillCd = 0; moveLimit = 0; stageLastResult = null;
-  itemsEnabled = { shark: true, missile: true, bomb: false, valkyrie: false };
   theme = 'cream'; evLastMoves = 0; evCount = 0; evInFlight = false;
   gameToken++;
   resetItems();
@@ -10962,9 +11283,9 @@ function pvpStartMatch(opt){
   bd = nb;
   scMe = 0; scAi = 0; moves = 0;
   over = false; busy = false; lastMove = null;
-  sharkCell = null; selected = null; previewDir = null; activeItem = null; bombCell = null; valkCell = null;
+  sharkCell = null; previewDir = null; activeItem = null; bombCell = null; valkCell = null; yumCell = null; boltCell = null; boltChain = null;
   blockedShown = false;
-  statusEl.classList.remove('blocked', 'missile', 'bomb', 'valkyrie', 'pv');
+  statusEl.classList.remove('blocked', 'yum', 'bolt', 'bomb', 'valkyrie', 'pv');
   if(toastEl) toastEl.classList.remove('show');
   for(var k4 in itemBtn){ if(itemBtn[k4]) itemBtn[k4].classList.remove('on', 'hintshake', 'receiving'); }
   clearBoardVisuals();
@@ -11187,7 +11508,7 @@ function pvpRoomBroadcast(evt, data){
     return;
   }
   if(evt === 'gauge_reward'){ pvpHandleGaugeReward(data); return; }
-  if(evt === 'move' || evt === 'place' || evt === 'item_shark' || evt === 'item_missile' || evt === 'item_bomb' || evt === 'item_valkyrie'){ pvpHandleRemoteMove(data); return; }
+  if(evt === 'move' || evt === 'place' || evt === 'item_yum' || evt === 'item_bolt' || evt === 'item_shark' || evt === 'item_bomb' || evt === 'item_valkyrie'){ pvpHandleRemoteMove(data); return; }
   if(evt === 'pass'){ pvpHandlePass(data); return; }
   if(evt === 'spawn'){ pvpHandleSpawn(data); return; }
   if(evt === 'forfeit_timeout'){ pvpHandleOppTimeoutForfeit(data); return; }
@@ -11511,7 +11832,6 @@ function sendEmoji(e){
 })();
 
 board.addEventListener('click', function(e){
-  if(fxNow() < swipeClickBlock) return;               /* 방금 스와이프 제스처의 잔여 click 무시 */
   var chip = e.target.closest ? e.target.closest('.dirchip') : null;
   if(chip){ onDirChip(chip.dataset.dir); return; }
   var cell = e.target.closest ? e.target.closest('.cell') : null;
@@ -11614,6 +11934,7 @@ overlay.addEventListener('click', function(e){
     else if(act === 'vs-start'){ closeSheet(); sfx.sel(); hideTitleScreen(); newGame(false); }
     else if(act === 'nextlv'){ setVsLevel(Math.min(99, vsLevel + 1)); }
     else if(act === 'prevlv'){ setVsLevel(Math.max(1, vsLevel - 1)); }
+    else if(act === 'ad-retry'){ requestRewardedAdRetry(); }
     else if(act === 'retry') startStage(stageNo);
     else if(act === 'next') startStage(Math.min(100, stageNo + 1));
     else if(act === 'stages') openStageSelect();
