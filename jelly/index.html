@@ -50,6 +50,7 @@
 <!-- v1.2.7 (2026-12-27): 최상단 28px 공통 상단바(시안 B) — ‹ DecisionMaker · 다른 게임 › · 5스킨 톤 자동(기본 웜 라이트 · 스타라이트 다크) -->
 <!-- v1.2.8 (2026-12-28): 5종 스킨 보드 내부 풀사이즈 일러스트(풍성함) + 스킨별 착수 가능 칸 A안(틴트 글래스 타일) -->
 <!-- v1.2.9 (2026-12-28): 🎨 스킨 꾸미기 — 타이틀·메뉴 큰 버튼 + 하단 바텀시트 2탭(배경 스킨 5 · 젤리 모양 5) -->
+<!-- v1.3.0-s1 (2026-12-28): Step 1 — 홈 스와이프 카드(승인 2안: 도전↔AI 스와이프 · PvP:2인 2:1 분할 · 스킨 꾸미기 56px) + 아래→위(1→100) 꼬불꼬불 모험 월드맵(zone-*.webp 5장) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
@@ -2950,6 +2951,456 @@ html[data-skin] #app[data-theme] .cell.tapcopy.tapgold::before{display:none}
   .lobby-privacy{margin-top:2px;padding:3px 12px}
   .lobby{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 8px)}
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   v1.3.0-s1 (2026-12-28) Step 1 — 홈(타이틀) 리디자인(승인 2안) + 아래→위 모험 월드맵
+   · 홈: 히어로 → 도전↔AI 스와이프 카드 2장 → PvP 2 : 2인 대결 1 분할 → 🎨 스킨 꾸미기 56px → 링크
+   · 지도: 맨 아래 1단계 → 위로 S자 → 맨 위 100단계 하늘성 · 존 5개(assets/zones/zone-*.webp)
+   · 흐림 필터 0 · 비-0 border 0 · 새 클래스 hs- / sm- 접두사 · 터치 ≥44px(28px 공통 상단바 제외)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── A) 홈(타이틀) 스와이프 카드 — 승인 2안 ── */
+#titleScreen .lobby.hs-lobby > :not(#hsRoot){display:none!important}
+#titleScreen .lobby.hs-lobby{padding:calc(var(--dm-hb-h) + var(--dm-hb-safe) + 8px) 18px 10px;overflow:hidden}
+#hsRoot{
+  flex:1 1 auto;min-height:0;display:flex;flex-direction:column;
+  --hs-card-w:290px;--hs-card-h:344px;
+  --hs-ink:#4A2E26;--hs-ink-soft:#8A6A58;
+}
+
+/* 1) 컴팩트 히어로 (기존 키비주얼 유지, 112px) */
+.hs-hero{
+  position:relative;flex:0 0 auto;height:112px;border-radius:26px;overflow:hidden;background:#2B2340;
+  box-shadow:0 14px 26px -16px rgba(50,32,96,.52),0 0 0 3px rgba(255,255,255,.92);
+}
+.hs-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;pointer-events:none}
+.hs-hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(18,14,46,.02) 0%,rgba(18,14,46,0) 34%,rgba(18,14,46,.64) 100%)}
+.hs-hero-head{position:absolute;left:15px;right:15px;bottom:9px;z-index:2;display:flex;flex-direction:column;gap:3px}
+.hs-logo{margin:0;font-weight:400;font-size:31px;line-height:1;letter-spacing:-1.1px;
+  text-shadow:0 2px 0 rgba(26,16,64,.32),0 6px 14px rgba(16,10,46,.55)}
+.hs-logo .l1{color:#9BDCFF}
+.hs-logo .l2{color:#FFB58C}
+.hs-rule{margin:0;font-size:11.5px;font-weight:800;line-height:1.2;color:#FFFFFF;letter-spacing:-.2px;
+  text-shadow:0 1px 2px rgba(12,8,36,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 2) 스와이프 카드 캐러셀 — 도전 모드 ↔ AI 대전 (양옆 피크 · 무한 루프) */
+.hs-swipe{position:relative;flex:0 0 auto;margin-top:6px}
+.hs-view{position:relative;margin:0 -18px;padding:5px 0 13px;overflow:hidden;touch-action:pan-y}
+.hs-view::before{content:"";position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;
+  background:radial-gradient(58% 62% at 50% 50%,rgba(255,247,236,.74) 0%,rgba(255,247,236,.28) 55%,rgba(255,247,236,0) 100%)}
+.hs-track{position:relative;display:flex;gap:10px;align-items:stretch;
+  will-change:transform;transition:transform .34s cubic-bezier(.22,.85,.25,1);cursor:grab}
+.hs-track.hs-dragging,.hs-track.hs-noanim{transition:none!important;cursor:grabbing}
+.hs-slide{flex:0 0 auto;width:var(--hs-card-w);height:var(--hs-card-h);display:flex}
+
+/* 카드 공통 — 외곽선 0, 흰 링 + 3D 베이스 그림자 */
+.hs-card{flex:1 1 auto;display:flex;flex-direction:column;position:relative;overflow:hidden;
+  border-radius:30px;background:#FFF9F0;user-select:none;-webkit-user-select:none;
+  box-shadow:0 0 0 3px rgba(255,255,255,.94),0 4px 0 var(--hs-edge,#EAD6C0),0 22px 30px -18px rgba(110,66,40,.58);
+  transform:scale(.885);opacity:.74;
+  transition:transform .34s cubic-bezier(.22,.85,.25,1),opacity .34s ease}
+.hs-slide.hs-on .hs-card{transform:scale(1);opacity:1}
+.hs-card--stage{--hs-edge:#EBC29C;--hs-ico-bg:#FFE3CC}
+.hs-card--ai{--hs-edge:#B9DFB4;--hs-ico-bg:#DCEEFF}
+
+/* 카드 아트 (실제 board-art-*.webp + 3D 스프라이트) */
+.hs-card-art{position:relative;flex:0 0 auto;height:150px;overflow:hidden;
+  background-position:center center;background-size:cover;background-repeat:no-repeat}
+.hs-card--stage .hs-card-art{background-image:url(assets/board-art-peach.webp)}
+.hs-card--ai .hs-card-art{background-image:url(assets/board-art-matcha.webp)}
+.hs-card-art::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,252,246,.10) 0%,rgba(255,251,243,0) 34%,rgba(255,249,240,.82) 82%,#FFF9F0 100%)}
+.hs-card-art .hs-spr{position:absolute;z-index:2;object-fit:contain;pointer-events:none;
+  filter:drop-shadow(0 8px 8px rgba(90,50,30,.30))}
+.hs-card--stage .hs-spr-a{left:46px;top:10px;width:118px;height:118px;transform:rotate(-5deg)}
+.hs-card--stage .hs-spr-b{right:52px;top:76px;width:68px;height:68px;transform:rotate(5deg)}
+.hs-card--ai .hs-spr-a{left:40px;top:36px;width:86px;height:86px;transform:rotate(-5deg)}
+.hs-card--ai .hs-spr-b{right:40px;top:36px;width:86px;height:86px;transform:rotate(5deg)}
+.hs-vs{position:absolute;left:50%;top:62px;z-index:3;transform:translateX(-50%);
+  display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 11px;border-radius:99px;
+  font-size:15px;line-height:1;color:#FFFFFF;letter-spacing:.3px;
+  background:linear-gradient(180deg,#FFB55F 0%,#FF7A1A 100%);
+  box-shadow:0 3px 0 #D06A14,0 0 0 2.5px rgba(255,255,255,.94)}
+
+/* 카드 본문 */
+.hs-card-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;
+  padding:0 16px 10px;text-align:center}
+.hs-card-title{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:-4px}
+.hs-card-ico{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:20px;line-height:1;
+  background:var(--hs-ico-bg);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 0 rgba(160,110,70,.18)}
+.hs-card-title b{font-weight:400;font-size:27px;line-height:1;color:var(--hs-ink);letter-spacing:-.5px}
+.hs-card-line{margin:7px 0 0;font-size:13px;font-weight:700;line-height:1.2;color:var(--hs-ink-soft);letter-spacing:-.1px}
+
+/* 카드 안 바로 시작 버튼 (모드별 팝 컬러) */
+.hs-go{margin-top:auto;width:100%;height:54px;padding:0 10px;border:0;border-radius:18px;cursor:pointer;
+  font-family:inherit;font-size:19px;line-height:1;letter-spacing:-.2px;white-space:nowrap;
+  display:flex;align-items:center;justify-content:center;gap:4px;
+  -webkit-tap-highlight-color:transparent;transition:transform .1s ease,box-shadow .1s ease}
+.hs-go:active{transform:translateY(2px)}
+.hs-go:focus-visible,.hs-sub:focus-visible,.hs-skin:focus-visible,.hs-pvp:focus-visible,.hs-p2:focus-visible,
+.hs-link:focus-visible,.hs-privacy:focus-visible{outline:3px solid #FF9A3C;outline-offset:2px}
+.hs-go--stage{color:#4A2400;text-shadow:0 1px 0 rgba(255,255,255,.45);
+  background:linear-gradient(180deg,#FFE56B 0%,#FFC33D 34%,#FF9A2B 70%,#FF7F1C 100%);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.78),inset 0 -2px 0 rgba(164,70,0,.18),0 4px 0 #C26A0C,0 10px 16px -10px rgba(255,130,30,.6)}
+.hs-go--stage:active{box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 2px 0 #C26A0C,0 6px 10px -8px rgba(255,130,30,.5)}
+.hs-go--ai{color:#FFFFFF;text-shadow:0 1px 1px rgba(10,50,120,.42);
+  background:linear-gradient(180deg,#8FD0FF 0%,#4E9BFF 46%,#2F7DF6 100%);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(10,60,150,.22),0 4px 0 #1C5FCB,0 10px 16px -10px rgba(47,125,246,.6)}
+.hs-go--ai:active{box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 2px 0 #1C5FCB,0 6px 10px -8px rgba(47,125,246,.5)}
+
+/* 카드 안 보조 버튼 / 안내 (44px 높이) */
+.hs-sub{margin-top:4px;height:44px;min-width:132px;padding:0 14px;border:0;border-radius:14px;cursor:pointer;
+  background:transparent;font-family:inherit;font-size:13.5px;line-height:1;color:#7A5A4E;letter-spacing:-.1px;
+  display:inline-flex;align-items:center;justify-content:center;gap:3px;-webkit-tap-highlight-color:transparent}
+.hs-sub:active{background:rgba(120,80,50,.09)}
+.hs-note{margin-top:4px;height:44px;display:flex;align-items:center;justify-content:center;
+  font-size:11.5px;font-weight:700;color:#AC9383;letter-spacing:-.1px;white-space:nowrap}
+
+/* 3) 페이지 점 + 스와이프 힌트 */
+.hs-pager{flex:0 0 auto;height:22px;margin-top:1px;display:flex;align-items:center;justify-content:center;gap:9px}
+.hs-dots{display:inline-flex;align-items:center;gap:5px}
+.hs-dots i{display:block;width:7px;height:7px;border-radius:99px;background:rgba(110,74,52,.24);transition:width .28s ease,background .28s ease}
+.hs-dots i.on{width:22px;background:linear-gradient(90deg,#FFC24D 0%,#FF8A2B 100%);box-shadow:0 1px 0 rgba(190,110,20,.35)}
+.hs-hint{font-size:11.5px;color:#8A6A58;letter-spacing:-.1px;white-space:nowrap}
+.hs-hint b{font-weight:400;color:#C2672A}
+
+/* 4) 하단 액션 */
+.hs-actions{flex:0 0 auto;display:flex;flex-direction:column;margin-top:auto}
+
+/* 🎨 스킨 꾸미기 (v1.2.9 큰 버튼 계승) */
+.hs-skin{position:relative;width:100%;height:56px;border:0;border-radius:20px;cursor:pointer;
+  display:flex;align-items:center;gap:10px;padding:0 14px 0 11px;text-align:left;
+  font-family:inherit;font-size:19px;line-height:1;color:#5A2E12;letter-spacing:-.2px;
+  background:linear-gradient(180deg,#FFE9B8 0%,#FFC56A 100%);
+  box-shadow:0 4px 0 #D98A2B,0 12px 20px -12px rgba(200,110,20,.6),inset 0 1px 0 rgba(255,255,255,.88);
+  -webkit-tap-highlight-color:transparent}
+.hs-skin:active{transform:translateY(2px);box-shadow:0 2px 0 #D98A2B}
+.hs-skin .hs-skin-ico{flex:0 0 auto;width:38px;height:38px;border-radius:14px;display:grid;place-items:center;font-size:21px;
+  background:linear-gradient(180deg,#FFFDF8,#FFF0D8);box-shadow:0 2px 0 rgba(190,130,60,.35),inset 0 1px 0 #FFF}
+.hs-skin b{font-weight:400;white-space:nowrap}
+.hs-skin .hs-skin-now{margin-left:auto;flex:0 1 auto;min-width:0;height:32px;padding:0 10px;border-radius:99px;
+  display:block;line-height:32px;font-size:12.5px;color:#7A4E22;background:rgba(255,255,255,.62);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hs-skin .hs-skin-arr{flex:0 0 auto;font-size:22px;color:#B06E24;line-height:1;margin-left:2px;position:relative;top:-1px}
+
+/* 🌐 온라인 PvP 대전 — 하단 강조 CTA (왼쪽 2/3) */
+.hs-pvp{width:100%;height:68px;padding:0 14px;border:0;border-radius:22px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-family:inherit;color:#4A2400;letter-spacing:-.3px;-webkit-tap-highlight-color:transparent;
+  background:linear-gradient(180deg,#FFE56B 0%,#FFC33D 32%,#FF9826 68%,#FF7A1A 100%);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.8),inset 0 -3px 0 rgba(164,70,0,.22),0 5px 0 #C26A0C,0 16px 28px -10px rgba(255,130,30,.55);
+  transition:transform .1s ease,box-shadow .1s ease}
+.hs-pvp:active{transform:translateY(3px);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 2px 0 #C26A0C,0 8px 16px -8px rgba(255,130,30,.5)}
+.hs-pvp b{font-weight:400;font-size:22px;line-height:1;text-shadow:0 1px 0 rgba(255,255,255,.45);white-space:nowrap}
+.hs-pvp small{font-size:11.5px;font-weight:700;line-height:1;color:#8A4200;letter-spacing:-.1px;white-space:nowrap}
+.hs-pvp--split{height:64px;padding:0 6px}
+.hs-pvp--split b{font-size:19px}
+.hs-pvp--split small{font-size:11px}
+
+/* 🤝 2인 대결 — 컴팩트 (민트 캔디, 오른쪽 1/3) */
+.hs-p2{border:0;border-radius:18px;cursor:pointer;font-family:inherit;color:#0E6A58;letter-spacing:-.2px;
+  display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;
+  background:linear-gradient(180deg,#F7FFFA 0%,#E0F7EA 100%);
+  box-shadow:0 4px 0 #B7DFC6,0 10px 16px -10px rgba(20,140,110,.4),inset 0 1px 0 rgba(255,255,255,.96);
+  transition:transform .1s ease,box-shadow .1s ease}
+.hs-p2:active{transform:translateY(2px);box-shadow:0 2px 0 #B7DFC6}
+.hs-p2 b{font-weight:400;white-space:nowrap}
+.hs-p2 small{font-weight:700;color:#4E9585;white-space:nowrap}
+.hs-p2--compact{flex:0 0 calc((100% - 8px) / 3);height:64px;padding:0 4px;flex-direction:column;gap:3px}
+.hs-p2--compact b{font-size:17px;line-height:1}
+.hs-p2--compact small{font-size:10.5px;line-height:1}
+
+/* 분할 행 */
+.hs-split{display:flex;align-items:stretch;gap:8px}
+.hs-split .hs-pvp{flex:1 1 0;min-width:0;width:auto}
+
+/* 하단 링크 · 개인정보 */
+.hs-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.hs-link{display:flex;align-items:center;justify-content:center;gap:5px;height:44px;padding:0 6px;border-radius:14px;
+  text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;color:#5A3E36;letter-spacing:-.2px;
+  background:linear-gradient(180deg,rgba(255,253,249,.97) 0%,rgba(255,247,238,.93) 100%);
+  box-shadow:0 2px 0 rgba(196,160,130,.55),inset 0 1px 0 rgba(255,255,255,.95);
+  -webkit-tap-highlight-color:transparent;transition:transform .1s ease}
+.hs-link:active{transform:scale(.97)}
+.hs-privacy{align-self:center;display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 14px;border-radius:999px;
+  font-size:11.5px;font-weight:700;color:#7A5A4E;text-decoration:none;letter-spacing:-.1px;background:rgba(255,251,245,.90)}
+
+/* 세로 간격 (2안) */
+#hsRoot .hs-skin{margin-top:2px}
+#hsRoot .hs-split{margin-top:7px}
+#hsRoot .hs-links{margin-top:7px}
+
+/* 소형 화면 (360×640 등 max-height:700) — 히어로·카드 높이를 줄여 한 화면 수납 */
+@media (max-height:700px){
+  #titleScreen .lobby.hs-lobby{padding:calc(var(--dm-hb-h) + var(--dm-hb-safe) + 5px) 16px 7px}
+  #hsRoot{--hs-card-w:272px;--hs-card-h:252px}
+  .hs-hero{height:82px;border-radius:22px}
+  .hs-hero-head{left:12px;right:12px;bottom:7px;gap:2px}
+  .hs-logo{font-size:26px}
+  .hs-rule{font-size:10.5px}
+  .hs-swipe{margin-top:3px}
+  .hs-view{margin:0 -16px;padding:4px 0 9px}
+  .hs-card{border-radius:26px}
+  .hs-card-art{height:96px}
+  .hs-card--stage .hs-spr-a{left:40px;top:2px;width:90px;height:90px}
+  .hs-card--stage .hs-spr-b{right:46px;top:44px;width:54px;height:54px}
+  .hs-card--ai .hs-spr-a{left:36px;top:16px;width:68px;height:68px}
+  .hs-card--ai .hs-spr-b{right:36px;top:16px;width:68px;height:68px}
+  .hs-vs{top:38px;height:26px;font-size:13px}
+  .hs-card-body{padding:0 12px 8px}
+  .hs-card-title{gap:6px;margin-top:-2px}
+  .hs-card-ico{width:30px;height:30px;font-size:17px;border-radius:10px}
+  .hs-card-title b{font-size:23px}
+  .hs-card-line{margin-top:4px;font-size:12px}
+  .hs-go{height:50px;font-size:17px;border-radius:16px}
+  .hs-sub{height:44px;margin-top:2px;font-size:12.5px;min-width:0}
+  .hs-note{height:44px;margin-top:2px;font-size:11px}
+  .hs-pager{height:20px;margin-top:0}
+  .hs-skin{height:52px;font-size:18px}
+  .hs-skin .hs-skin-ico{width:34px;height:34px;font-size:19px;border-radius:12px}
+  .hs-pvp--split{height:54px}
+  .hs-pvp--split b{font-size:18px}
+  .hs-pvp--split small{font-size:10.5px}
+  .hs-p2--compact{height:54px}
+  .hs-p2--compact b{font-size:16px}
+  .hs-p2--compact small{font-size:10px}
+  #hsRoot .hs-skin{margin-top:1px}
+  #hsRoot .hs-split{margin-top:5px}
+  #hsRoot .hs-links{margin-top:5px}
+  .hs-link{height:44px}
+  .hs-privacy{height:44px}
+}
+
+/* ── B) 🗺️ 아래→위(1→100) 꼬불꼬불 모험 월드맵 ── */
+#smMap{position:fixed;left:0;right:0;bottom:0;top:calc(var(--dm-hb-h) + var(--dm-hb-safe));z-index:60;overflow:hidden;background:#F3E7CF;color:#3B1E4E;user-select:none;-webkit-user-select:none}
+#smMap[hidden]{display:none!important}
+#smMap *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+#smMap button{border:0;padding:0;margin:0;cursor:pointer}
+#smMap img{display:block}
+#smMap svg{display:block}
+
+/* 지도 스크롤 레이어 */
+#smScroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#F3E7CF}
+#smScroll::-webkit-scrollbar{display:none}
+#smCanvas{position:relative;width:100%}
+.sm-zone{position:absolute;left:0;width:100%;background-repeat:no-repeat;background-size:100% 100%;background-position:center;z-index:0}
+.sm-tband{position:absolute;left:0;width:100%;height:170px;pointer-events:none;z-index:2;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 34%,#000 66%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0%,#000 34%,#000 66%,transparent 100%)}
+#smPath{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:3;overflow:visible}
+
+/* 구역 게이트 배너 */
+.sm-gate{position:absolute;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;
+  height:46px;padding:0 9px 0 12px;border-radius:999px;white-space:nowrap;z-index:6;
+  box-shadow:0 0 0 3px rgba(255,255,255,.95),0 4px 0 rgba(0,0,0,.16),0 10px 16px rgba(40,20,60,.24);pointer-events:none}
+.sm-gate .sm-ge{font-size:20px;line-height:1}
+.sm-gate .sm-gn{font-size:21px;line-height:1;letter-spacing:-.3px;padding-top:2px}
+.sm-gate .sm-gr{font-size:12px;line-height:1;padding:4px 7px 3px;border-radius:999px;background:rgba(255,255,255,.72)}
+.sm-gate.sm-z-cream{background:linear-gradient(180deg,#FFF6E6,#FFCEDC);color:#7A1F44}
+.sm-gate.sm-z-ice{background:linear-gradient(180deg,#F2FBFF,#B4E2FF);color:#0E4A7C}
+.sm-gate.sm-z-desert{background:linear-gradient(180deg,#FFF6DC,#FFCB6B);color:#7A4400}
+.sm-gate.sm-z-fire{background:linear-gradient(180deg,#53208A,#8A2FD0);color:#FFE066}
+.sm-gate.sm-z-fire .sm-gr{background:rgba(255,224,102,.22);color:#FFE066}
+.sm-gate.sm-z-mix{background:linear-gradient(180deg,#F9F0FF,#C7A6FF);color:#3A1B70}
+
+/* 스테이지 노드 공통 */
+.sm-node{position:absolute;transform:translate(-50%,-50%);border-radius:50%;z-index:7;
+  display:flex;align-items:center;justify-content:center;transition:transform .08s ease}
+.sm-node:active{transform:translate(-50%,-50%) scale(.94)}
+.sm-node .sm-nn{position:relative;z-index:2;line-height:1;letter-spacing:-.5px}
+
+/* 존별 캔디 색 */
+#smMap .sm-z-cream{--ol:#FFF4E8;--ob:#FFC7D6;--od:#F48DAE;--os:#E1658C;--oi:#6E1B40}
+#smMap .sm-z-ice{--ol:#EAF8FF;--ob:#A9DDFA;--od:#5CB6EC;--os:#3F97D4;--oi:#0E4A7C}
+#smMap .sm-z-desert{--ol:#FFF3D2;--ob:#FFD07A;--od:#E79A33;--os:#C77E1C;--oi:#6B3D00}
+#smMap .sm-z-fire{--ol:#FFE0CC;--ob:#FF9E68;--od:#E3551D;--os:#BC400E;--oi:#591A00}
+#smMap .sm-z-mix{--ol:#F3E8FF;--ob:#D2B4FF;--od:#9A67E9;--os:#7B45D1;--oi:#38196E}
+
+/* 1) 클리어 — 캔디 글로시 버블 + 별 1~3 + ✓ */
+.sm-node.sm-cleared{width:54px;height:54px;
+  background:radial-gradient(circle at 34% 26%,#FFFFFF 0%,var(--ol) 28%,var(--ob) 60%,var(--od) 100%);
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.96),inset 0 -5px 0 rgba(0,0,0,.10),0 4px 0 var(--os),0 9px 13px rgba(45,22,66,.26);
+  color:var(--oi)}
+.sm-node.sm-cleared::before{content:'';position:absolute;left:15%;top:11%;width:36%;height:22%;border-radius:50%;
+  background:rgba(255,255,255,.72);transform:rotate(-20deg);pointer-events:none}
+.sm-node.sm-cleared .sm-nn{font-size:25px}
+.sm-node.sm-cleared.sm-boss .sm-nn{font-size:15px}
+
+.sm-node .sm-chk{position:absolute;right:-5px;top:-5px;width:21px;height:21px;border-radius:50%;
+  background:linear-gradient(180deg,#55D984,#2FAE5E);color:#fff;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 2.5px #fff,0 2px 0 rgba(20,90,45,.35);pointer-events:none;z-index:3}
+.sm-node .sm-chk svg{width:11px;height:11px}
+
+.sm-node .sm-stars{position:absolute;left:50%;top:calc(100% - 7px);transform:translateX(-50%);
+  display:flex;align-items:center;gap:1px;height:17px;padding:0 5px;border-radius:9px;background:rgba(255,255,255,.95);
+  box-shadow:0 1px 2px rgba(50,25,70,.28),0 0 0 1px rgba(255,255,255,.7);pointer-events:none;z-index:4;white-space:nowrap}
+.sm-node .sm-stars svg{width:11px;height:11px}
+.sm-node .sm-stars .sm-on{color:#FFB020}
+.sm-node .sm-stars .sm-off{color:#DCD2E8}
+
+/* 2) 잠김 — 부드러운 회색 + 자물쇠 */
+.sm-node.sm-locked{width:46px;height:46px;
+  background:linear-gradient(180deg,#F8F4FC 0%,#E7DDF2 100%);
+  box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.95),inset 0 -4px 0 #D3C6E4,0 3px 0 #C6B5DC,0 6px 10px rgba(50,30,70,.20);
+  color:#9C8BB6}
+.sm-node.sm-locked .sm-nn{font-size:18px;opacity:.92}
+.sm-node .sm-lk{position:absolute;right:-4px;bottom:-4px;width:18px;height:18px;border-radius:50%;
+  background:linear-gradient(180deg,#BDAFD3,#9B89B8);color:#fff;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 2px #fff;pointer-events:none}
+.sm-node .sm-lk svg{width:9px;height:9px}
+
+/* 3) 현재 도전 중 — 크고 반짝이는 골드 핀 + 젤리 마스코트 */
+.sm-node.sm-current{width:66px;height:66px;
+  background:radial-gradient(circle at 34% 26%,#FFF6BE 0%,#FFD23E 32%,#FF9A22 68%,#F0641A 100%);
+  box-shadow:inset 0 0 0 4px #FFFFFF,inset 0 -6px 0 rgba(170,60,0,.22),0 5px 0 #C24E12,0 12px 16px rgba(120,40,0,.30),0 0 22px 4px rgba(255,208,70,.65);
+  color:#FFFFFF;z-index:9}
+.sm-node.sm-current .sm-nn{font-size:33px;text-shadow:0 2px 0 rgba(150,60,0,.6),0 0 8px rgba(255,180,40,.5)}
+.sm-node.sm-current::before{content:'';position:absolute;left:16%;top:9%;width:32%;height:18%;border-radius:50%;
+  background:rgba(255,255,255,.72);transform:rotate(-20deg);pointer-events:none}
+.sm-node.sm-boss.sm-current::before{content:none}
+.sm-node.sm-current::after{content:'';position:absolute;inset:-5px;border-radius:50%;
+  box-shadow:0 0 0 4px rgba(255,214,90,.6);transform:scale(1.12);opacity:.55;pointer-events:none;
+  animation:smPulseRing 1.5s ease-out infinite}
+@keyframes smPulseRing{0%{transform:scale(.86);opacity:.95}100%{transform:scale(1.42);opacity:0}}
+
+.sm-node .sm-mascot{position:absolute;width:54px;height:54px;pointer-events:none;z-index:5;
+  filter:drop-shadow(0 4px 4px rgba(40,20,60,.32));animation:smMascotBob 1.8s ease-in-out infinite}
+@keyframes smMascotBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.sm-node .sm-bubble{position:absolute;white-space:nowrap;z-index:6;pointer-events:none;
+  font-size:12.5px;line-height:1;padding:4px 9px 5px;border-radius:12px;color:#C2460B;background:#FFFFFF;
+  box-shadow:0 0 0 2px #FFD34E,0 3px 0 rgba(190,105,20,.38),0 5px 8px rgba(60,30,40,.22);
+  animation:smBubBob 1.8s ease-in-out infinite}
+.sm-node .sm-bubble.sm-r{transform:translateX(0)}
+.sm-node .sm-bubble.sm-l{transform:translateX(-100%);animation-name:smBubBobL}
+.sm-node .sm-bubble::after{content:'';position:absolute;bottom:-5px;width:9px;height:9px;background:#FFFFFF;transform:rotate(45deg);
+  box-shadow:2px 2px 0 0 #FFD34E;border-radius:0 0 3px 0}
+.sm-node .sm-bubble.sm-r::after{left:16px}
+.sm-node .sm-bubble.sm-l::after{right:16px}
+.sm-node .sm-bubble.sm-below::after{bottom:auto;top:-5px;transform:rotate(225deg);box-shadow:none;border-radius:0 0 3px 0}
+@keyframes smBubBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes smBubBobL{0%,100%{transform:translateX(-100%) translateY(0)}50%{transform:translateX(-100%) translateY(-4px)}}
+.sm-node .sm-sp{position:absolute;pointer-events:none;z-index:4;color:#FFE066;filter:drop-shadow(0 1px 1px rgba(140,70,0,.35));animation:smTwinkle 1.4s ease-in-out infinite}
+.sm-node .sm-sp svg{width:100%;height:100%}
+.sm-node .sm-sp.sm-s2{animation-delay:.5s}
+@keyframes smTwinkle{0%,100%{transform:scale(.7) rotate(0deg);opacity:.35}50%{transform:scale(1.1) rotate(20deg);opacity:1}}
+
+/* 4) 보스전 — 왕관 + 보스 스프라이트 대형 메달리온 */
+.sm-node.sm-boss{width:74px;height:74px;
+  background:radial-gradient(circle at 50% 36%,#9A5FF0 0%,#6B2AC4 44%,#3B1259 100%);
+  box-shadow:inset 0 0 0 3px #FFD34E,inset 0 -6px 0 rgba(0,0,0,.35),0 5px 0 #2A0B42,0 10px 16px rgba(30,10,60,.42),0 0 0 2px rgba(255,255,255,.55);
+  color:#FFE066;z-index:8}
+.sm-node.sm-boss .sm-bsprite{position:relative;z-index:2;width:50px;height:50px;object-fit:contain;
+  filter:drop-shadow(0 3px 2px rgba(20,5,40,.5));margin-top:-2px}
+.sm-node.sm-boss .sm-nn{position:absolute;left:-7px;top:-7px;z-index:4;min-width:27px;height:27px;padding:0 5px;border-radius:999px;
+  display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#FFE680,#FFB020);color:#3B1259;
+  font-size:15px;letter-spacing:-.3px;box-shadow:0 0 0 2.5px #fff,0 2px 0 rgba(120,60,0,.45)}
+.sm-node.sm-boss .sm-crown{position:absolute;left:50%;top:-19px;transform:translateX(-50%) rotate(-6deg);font-size:23px;line-height:1;z-index:5;pointer-events:none;
+  filter:drop-shadow(0 2px 1px rgba(50,15,70,.5))}
+.sm-node.sm-boss .sm-plate{position:absolute;left:50%;top:calc(100% + 2px);transform:translateX(-50%);
+  display:flex;align-items:center;gap:4px;white-space:nowrap;height:20px;padding:0 8px;border-radius:10px;
+  font-size:11.5px;letter-spacing:-.2px;line-height:1;background:#3B1259;color:#FFE066;
+  box-shadow:0 0 0 1.5px #FFD34E,0 2px 3px rgba(25,8,45,.4);pointer-events:none;z-index:4}
+.sm-node.sm-boss .sm-plate .sm-pst{display:flex;gap:0}
+.sm-node.sm-boss .sm-plate .sm-pst svg{width:10px;height:10px}
+.sm-node.sm-boss .sm-plate .sm-pst .sm-on{color:#FFC33D}
+.sm-node.sm-boss .sm-plate .sm-pst .sm-off{color:#6B4A8F}
+
+/* 보스 — 클리어 */
+.sm-node.sm-boss.sm-cleared{box-shadow:inset 0 0 0 3px #FFE066,inset 0 -6px 0 rgba(0,0,0,.3),0 5px 0 #2A0B42,0 10px 16px rgba(30,10,60,.42),0 0 0 2px rgba(255,255,255,.85),0 0 18px 2px rgba(255,211,78,.55)}
+.sm-node.sm-boss.sm-cleared .sm-nn{background:linear-gradient(180deg,#FFE680,#FFB020);color:#3B1259}
+
+/* 보스 — 잠김 */
+.sm-node.sm-boss.sm-locked{background:radial-gradient(circle at 50% 36%,#6E5C8C 0%,#4B3B66 46%,#2F2445 100%);
+  box-shadow:inset 0 0 0 3px #9C8BB5,inset 0 -6px 0 rgba(0,0,0,.35),0 5px 0 #241A38,0 8px 12px rgba(30,10,60,.32),0 0 0 2px rgba(255,255,255,.35);
+  color:#C7B8DC}
+.sm-node.sm-boss.sm-locked .sm-bsprite{opacity:.62;filter:grayscale(.35) drop-shadow(0 3px 2px rgba(20,5,40,.5))}
+.sm-node.sm-boss.sm-locked .sm-nn{background:linear-gradient(180deg,#C6B8DC,#9C8BB5);color:#2A1C44}
+.sm-node.sm-boss.sm-locked .sm-crown{opacity:.55}
+.sm-node.sm-boss.sm-locked .sm-plate{background:#43365A;color:#D5C8E8;box-shadow:0 0 0 1.5px #8B7AA6,0 2px 3px rgba(25,8,45,.4)}
+
+/* 보스 — 현재 도전 중 */
+.sm-node.sm-boss.sm-current{box-shadow:inset 0 0 0 3px #FFE066,inset 0 -6px 0 rgba(0,0,0,.28),0 5px 0 #C24E12,0 12px 16px rgba(120,40,0,.32),0 0 0 2px rgba(255,255,255,.95),0 0 26px 5px rgba(255,208,70,.75);z-index:10}
+.sm-node.sm-boss.sm-current::after{inset:-7px}
+
+/* 최종 보스 100 — 하늘성 + 왕관 + 골드 광선 */
+.sm-node.sm-finale{width:94px;height:94px;
+  background:radial-gradient(circle at 50% 34%,#C69CFF 0%,#8A3FE0 42%,#4A168C 100%);
+  box-shadow:inset 0 0 0 4px #FFD34E,inset 0 0 0 7px #FFF3C4,inset 0 -8px 0 rgba(0,0,0,.32),0 6px 0 #2A0B42,0 14px 20px rgba(30,10,60,.45),0 0 0 3px rgba(255,255,255,.9),0 0 30px 6px rgba(255,214,90,.7);
+  z-index:11}
+.sm-node.sm-finale .sm-bsprite{width:66px;height:66px}
+.sm-node.sm-finale .sm-nn{min-width:30px;height:30px;font-size:17px;left:-8px;top:-8px}
+.sm-node.sm-finale .sm-crown{font-size:30px;top:-26px}
+.sm-node.sm-finale.sm-current::after{inset:-9px}
+.sm-rays{position:absolute;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:6;
+  background:repeating-conic-gradient(from 0deg,rgba(255,216,96,.85) 0deg 9deg,rgba(255,216,96,0) 9deg 22deg);
+  -webkit-mask-image:radial-gradient(circle,transparent 50%,#000 54%,#000 72%,transparent 80%);
+  mask-image:radial-gradient(circle,transparent 50%,#000 54%,#000 72%,transparent 80%);
+  animation:smSpinRays 30s linear infinite}
+.sm-node.sm-boss.sm-locked .sm-lk{right:-6px;top:-6px;bottom:auto;width:22px;height:22px}
+.sm-node.sm-boss.sm-locked .sm-lk svg{width:11px;height:11px}
+@keyframes smSpinRays{to{transform:translate(-50%,-50%) rotate(360deg)}}
+/* 아래→위 배치: 최종 보스 이름판은 노드 위쪽(여유 210px)에 — 아래 99단계와 겹침 방지 */
+.sm-node.sm-finale .sm-plate{top:auto;bottom:calc(100% + 62px);height:24px;padding:0 11px;border-radius:12px;font-size:13px;gap:5px;
+  background:linear-gradient(180deg,#FFE680,#FFB020);color:#4A1400;
+  box-shadow:0 0 0 2px #fff,0 3px 0 rgba(150,70,0,.45),0 6px 8px rgba(50,20,60,.28)}
+.sm-node.sm-finale .sm-plate .sm-pst .sm-on{color:#8A2B00}
+.sm-node.sm-finale .sm-plate .sm-pst .sm-off{color:rgba(120,50,0,.35)}
+
+/* 상단 고정 바 — 뒤로 44 · 모험 지도 · 별 진행도 + 구역 점프 칩 5종 */
+#smTop{position:absolute;left:0;right:0;top:0;z-index:30;padding:6px 12px 8px;
+  background:linear-gradient(180deg,#FFFCF6 0%,#FFF5E7 100%);border-radius:0 0 24px 24px;
+  box-shadow:0 6px 14px -5px rgba(120,60,20,.30),inset 0 -1px 0 rgba(233,207,170,.8)}
+.sm-tbrow{position:relative;display:flex;align-items:center;height:44px}
+#smBack{width:44px;height:44px;margin-left:-6px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#7A4B1E;
+  background:linear-gradient(180deg,#FFFFFF,#FFEFD9);box-shadow:0 2px 0 #EBD3B4,0 4px 8px rgba(120,60,20,.16)}
+#smBack svg{width:22px;height:22px}
+#smTitle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;font-size:23px;font-weight:400;letter-spacing:-.4px;color:#3B1E4E;white-space:nowrap;line-height:1;padding-top:2px}
+.sm-starpill{margin-left:auto;height:32px;padding:0 11px 0 8px;border-radius:999px;display:flex;align-items:center;gap:4px;
+  background:#FFF1CF;box-shadow:inset 0 0 0 2px #FFD877;font-size:15px;color:#8A4B00;line-height:1}
+.sm-starpill svg{width:17px;height:17px;color:#FFB020}
+.sm-starpill b{font-weight:400;color:#B0561A;font-size:13px}
+#smChips{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:5px}
+.sm-chip{height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:3px;
+  background:linear-gradient(180deg,#FFFFFF,#FFF3E4);box-shadow:0 2px 0 #EAD9C4,inset 0 1px 0 #FFF;
+  font-size:13.5px;color:#7B6388;line-height:1;transition:transform .1s ease}
+.sm-chip .sm-ci{font-size:15px;line-height:1}
+.sm-chip:active{transform:translateY(1px)}
+#smMap .sm-chip.sm-on.sm-z-cream{background:linear-gradient(180deg,#FFE1EC,#FFB4C8);color:#7A1F44;box-shadow:0 2px 0 #E98CA8,inset 0 1px 0 rgba(255,255,255,.75)}
+#smMap .sm-chip.sm-on.sm-z-ice{background:linear-gradient(180deg,#D6F0FF,#86CCFF);color:#0E4A7C;box-shadow:0 2px 0 #64B5E8,inset 0 1px 0 rgba(255,255,255,.75)}
+#smMap .sm-chip.sm-on.sm-z-desert{background:linear-gradient(180deg,#FFEFC4,#FFBE55);color:#7A4400;box-shadow:0 2px 0 #D8922A,inset 0 1px 0 rgba(255,255,255,.75)}
+#smMap .sm-chip.sm-on.sm-z-fire{background:linear-gradient(180deg,#FFB27A,#F2541B);color:#FFFFFF;box-shadow:0 2px 0 #B33310,inset 0 1px 0 rgba(255,255,255,.45);text-shadow:0 1px 0 rgba(120,30,0,.35)}
+#smMap .sm-chip.sm-on.sm-z-mix{background:linear-gradient(180deg,#F0E2FF,#BE97FF);color:#38196E;box-shadow:0 2px 0 #8E5BDB,inset 0 1px 0 rgba(255,255,255,.75)}
+
+/* 하단 고정 바 — 현재 단계 · 별 · 클리어 수 + 바로 도전! 56px */
+#smBottom{position:absolute;left:0;right:0;bottom:0;z-index:30;height:92px;padding:12px 14px 12px;display:flex;align-items:center;gap:10px;
+  background:linear-gradient(180deg,#FFFCF6 0%,#FFF3E3 100%);border-radius:24px 24px 0 0;overflow:hidden;box-shadow:0 -6px 16px -6px rgba(120,60,20,.32)}
+.sm-prog{position:absolute;left:0;right:0;top:0;height:5px;background:#F4E5D0}
+.sm-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FFD34E,#FF8A2B);border-radius:0 4px 4px 0;transition:width .25s ease}
+.sm-bbinfo{flex:1;min-width:0;padding-left:2px}
+.sm-kicker{font-size:11.5px;color:#C07A2E;line-height:1.15;letter-spacing:-.1px}
+.sm-btitle{font-size:21px;color:#3B1E4E;line-height:1.2;white-space:nowrap;letter-spacing:-.3px}
+.sm-bmeta{font-size:12px;color:#8A6B9A;line-height:1.25;white-space:nowrap}
+.sm-bmeta b{font-weight:400;color:#B0561A}
+#smGo{flex:0 0 auto;width:152px;height:56px;border-radius:20px;font-size:21px;color:#FFFFFF;letter-spacing:-.2px;line-height:1;
+  background:linear-gradient(180deg,#FFC63F 0%,#FF8A2B 55%,#F46A1B 100%);
+  box-shadow:0 5px 0 #C4500F,inset 0 2px 0 rgba(255,255,255,.5),0 8px 14px rgba(230,110,20,.35);
+  text-shadow:0 2px 0 rgba(150,55,0,.45);padding-top:2px}
+#smGo:active{transform:translateY(3px);box-shadow:0 2px 0 #C4500F,inset 0 2px 0 rgba(255,255,255,.5)}
+#smMap button:focus-visible{outline:3px solid #FF9A3C;outline-offset:2px}
+
+/* 토스트 */
+#smToast{position:absolute;left:50%;bottom:104px;z-index:40;transform:translateX(-50%) translateY(10px);
+  max-width:340px;padding:10px 16px 11px;border-radius:16px;background:rgba(59,18,89,.95);color:#FFE9A8;font-size:14px;line-height:1.25;
+  box-shadow:0 0 0 2px rgba(255,211,78,.8),0 6px 14px rgba(30,10,50,.4);
+  opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;white-space:nowrap;text-align:center}
+#smToast.sm-show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (prefers-reduced-motion: reduce){
+  .sm-node.sm-current::after,.sm-node .sm-mascot,.sm-node .sm-bubble,.sm-node .sm-sp,.sm-rays,.sm-prog i{animation:none!important;transition:none!important}
+  .hs-track,.hs-card{transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -3155,6 +3606,38 @@ html[data-skin] #app[data-theme] .cell.tapcopy.tapgold::before{display:none}
 </div>
 
 <div class="overlay" id="overlay" hidden><div class="sheet" id="sheet"></div></div>
+<div id="smMap" hidden>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <symbol id="sm-ic-star" viewBox="0 0 24 24"><path d="M12 2.2l3.05 6.05 6.7.95-4.85 4.7 1.15 6.7L12 17.45 5.95 20.6l1.15-6.7L2.25 9.2l6.7-.95z"/></symbol>
+      <symbol id="sm-ic-lock" viewBox="0 0 24 24"><path d="M12 2a5.2 5.2 0 0 0-5.2 5.2V10H6a2.2 2.2 0 0 0-2.2 2.2v7.3A2.5 2.5 0 0 0 6.3 22h11.4a2.5 2.5 0 0 0 2.5-2.5v-7.3A2.2 2.2 0 0 0 18 10h-.8V7.2A5.2 5.2 0 0 0 12 2zm3.1 8H8.9V7.2a3.1 3.1 0 0 1 6.2 0V10z"/></symbol>
+      <symbol id="sm-ic-check" viewBox="0 0 24 24"><path d="M4.3 12.7l5.1 5.1L19.8 7.4l-2.3-2.3-8.1 8.2-2.8-2.9z"/></symbol>
+      <symbol id="sm-ic-spark" viewBox="0 0 24 24"><path d="M12 0c.7 6.9 4.6 10.8 12 12-7.4 1.2-11.3 5.1-12 12-.7-6.9-4.6-10.8-12-12C7.4 10.8 11.3 6.9 12 0z"/></symbol>
+      <symbol id="sm-ic-chev" viewBox="0 0 24 24"><path d="M15.4 4.4l-7.2 7.6 7.2 7.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+  <div id="smScroll" role="region" aria-label="스테이지 모험 지도 1~100">
+    <div id="smCanvas"></div>
+  </div>
+  <div id="smTop">
+    <div class="sm-tbrow">
+      <button type="button" id="smBack" aria-label="뒤로 가기"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sm-ic-chev"/></svg></button>
+      <div id="smTitle">모험 지도</div>
+      <div class="sm-starpill" aria-label="모은 별"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sm-ic-star"/></svg><span id="smStarTotal">0</span><b id="smStarMax">/0</b></div>
+    </div>
+    <nav id="smChips" aria-label="구역 빠른 이동"></nav>
+  </div>
+  <div id="smBottom">
+    <div class="sm-prog" id="smProgWrap" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="smFill"></i></div>
+    <div class="sm-bbinfo">
+      <div class="sm-kicker">지금 도전할 차례</div>
+      <div class="sm-btitle"><span id="smStage">1</span>단계 · <span id="smZone">🧁 크림</span></div>
+      <div class="sm-bmeta">★ <b id="smStars">0</b>/<b id="smMax">0</b> · <b id="smCleared">0</b>/100 클리어</div>
+    </div>
+    <button type="button" id="smGo">바로 도전!</button>
+  </div>
+  <div id="smToast" role="status" aria-live="polite"></div>
+</div>
 <div class="reward-fx-layer" id="rewardFxLayer" aria-hidden="true"></div>
 
 <script>
@@ -8814,38 +9297,8 @@ function showStageResult(){
 }
 
 function openStageSelect(){
-  loadProgress();
-  var cur = (mode === 'stage') ? stageNo : resumeStage();
-  var totalStars = 0, cleared = 0;
-  for(var k in stageStars){ if(stageStars[k] > 0){ cleared++; totalStars += stageStars[k]; } }
-  var html = '<div class="shead"><h2>🎯 스테이지 선택</h2><span class="sprog">' + cleared + '/100 · ★ ' + totalStars + '</span></div>'
-    + '<div class="slegend"><span>🧁 크림 1–19</span><span>❄️ 얼음 20–39</span><span>🏜️ 사막 40–59</span><span>🔥 불 60–79</span><span>💀 복합 80–100</span></div>'
-    + '<div class="sgrid">';
-  for(var n=1; n<=100; n++){
-    var cfg = STAGES[n-1];
-    var st = stageStars[n] || 0;
-    var locked = n > unlocked;
-    var thId = stageThemeOf(n), thI = themeInfo(thId);
-    var cls = 'stile' + (cfg.boss ? ' boss' : '') + (st > 0 ? ' cleared' : '') + (locked ? ' locked' : '') + ((n === cur && !locked) ? ' current' : '') + ((cfg.rule && !cfg.boss) ? ' ruled' : '') + ' th-' + thId;
-    var stars = '';
-    if(!locked){
-      if(cfg.boss){
-        stars = '<span class="ss">' + (st ? '★'.repeat(st) + '<span class="off">' + '★'.repeat(3-st) + '</span>' : 'BOSS') + '</span>';
-      }else{
-        stars = '<span class="ss">' + (st ? '★'.repeat(st) : '') + '<span class="off">' + '★'.repeat(Math.max(0, 3-st)) + '</span></span>';
-      }
-    }else{
-      stars = '<span class="ss"><span class="off">★★★</span></span>';
-    }
-    var bico = cfg.boss ? '<span class="bico">' + BOSSES[cfg.boss].emoji + '</span>' : '';
-    var nico = (cfg.goal && cfg.goal.type === 'neutral') ? '<span class="nico">⭐</span>' : '';
-    var tico = thI.tileIco ? '<span class="tico">' + thI.tileIco + '</span>' : '';
-    html += '<button type="button" class="' + cls + '" data-stage="' + n + '" data-locked="' + (locked ? '1' : '0') + '" aria-label="스테이지 ' + n + (cfg.boss ? ' 보스 ' + BOSSES[cfg.boss].name : '') + ' ' + thI.name + ((cfg.goal && cfg.goal.type === 'neutral') ? ' 황금 젤리 목표' : '') + (locked ? ' 잠김' : '') + '">'
-      + bico + nico + '<span class="sn">' + n + '</span>' + stars + tico + '</button>';
-  }
-  html += '</div><div class="smsg" id="stageSelMsg"></div>'
-    + '<button class="btn ghost" data-act="close">닫기</button>';
-  openSheet(html, true);
+  /* v1.3.0-s1: 숫자 5×20 그리드 시트 → 아래→위(1→100) 꼬불꼬불 모험 월드맵(#smMap) */
+  smOpenMap();
 }
 
 /* ─────────────────────────── AI play-out ─────────────────────────── */
@@ -11000,6 +11453,657 @@ document.addEventListener('visibilitychange', function(){ if(document.visibility
 window.addEventListener('resize', fit);
 window.addEventListener('orientationchange', function(){ setTimeout(fit, 120); });
 if(window.ResizeObserver){ new ResizeObserver(fit).observe(bwrap); }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   v1.3.0-s1 (2026-12-28) Step 1 — ① 홈 스와이프 카드(승인 2안) + ② 아래→위 모험 월드맵
+   · 홈: 히어로 → 도전↔AI 스와이프 2장 → PvP 2 : 2인 대결 1 → 🎨 스킨 꾸미기 56px → 링크
+     (원본 버튼은 DOM에 숨김 유지 — 클릭 위임으로 기존 핸들러·로직 그대로)
+   · 지도: 맨 아래 1단계 → 위로 S자 → 맨 위 100단계 · openStageSelect() 가 지도를 연다
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── ① 홈(타이틀) 스와이프 카드 — 도전 모드 ↔ AI 대전 (2안) ── */
+(function(){
+  'use strict';
+  var lobby = document.querySelector('#titleScreen .lobby');
+  if (!lobby || document.getElementById('hsRoot')) return;
+  var $ = function(s){ return document.querySelector(s); };
+  var stageN = (($('#lobbyNextStage') || {}).textContent || '1').trim();
+  var skinNowHTML = (($('#skCtaNow') || {}).innerHTML || '').trim();
+  var vsLv = 1;
+  try { var _lv = parseInt(localStorage.getItem('jelly_vs_level'), 10); if (_lv >= 1 && _lv <= 99) vsLv = _lv; } catch(e){}
+  function sprites(){
+    var pskin = 'default';
+    try { var _ps = localStorage.getItem('jelly_piece_skin'); if (_ps === 'gummy_bear' || _ps === 'cat_jelly' || _ps === 'macaron_cream' || _ps === 'starlight') pskin = _ps; } catch(e){}
+    return {
+      me: pskin === 'default' ? 'assets/sprites/jelly-blue.webp' : ('assets/sprites/' + pskin + '-me.webp'),
+      opp: pskin === 'default' ? 'assets/sprites/jelly-red.webp' : ('assets/sprites/' + pskin + '-opp.webp')
+    };
+  }
+  var sp = sprites();
+  var ACT = { quick:'#titleQuickBtn', stage:'#titleStageBtn', vs:'#titleVsBtn', p2:'#titleP2Btn', online:'#titleOnlineBtn', skin:'#skinCtaTitle' };
+
+  function slideHtml(mode){
+    if (mode === 'stage'){
+      return '<div class="hs-slide hs-slide--stage" data-mode="stage">'
+        + '<article class="hs-card hs-card--stage" aria-label="도전 모드 — 100단계 · 보스전">'
+        + '<div class="hs-card-art">'
+        + '<img class="hs-spr hs-spr-a" src="assets/sprites/boss-king.webp" width="128" height="128" alt="" draggable="false">'
+        + '<img class="hs-spr hs-spr-b" src="' + sp.me + '" width="128" height="128" alt="" draggable="false">'
+        + '</div>'
+        + '<div class="hs-card-body">'
+        + '<div class="hs-card-title"><span class="hs-card-ico" aria-hidden="true">🎯</span><b>도전 모드</b></div>'
+        + '<p class="hs-card-line">100단계 · 보스전</p>'
+        + '<button type="button" class="hs-go hs-go--stage" data-hs-act="quick">⚡ 바로 도전! · ' + stageN + '단계</button>'
+        + '<button type="button" class="hs-sub" data-hs-act="stage">월드맵 ›</button>'
+        + '</div></article></div>';
+    }
+    return '<div class="hs-slide hs-slide--ai" data-mode="ai">'
+      + '<article class="hs-card hs-card--ai" aria-label="AI 대전 — Lv.1~99 · 자유 연습">'
+      + '<div class="hs-card-art">'
+      + '<img class="hs-spr hs-spr-a" src="' + sp.me + '" width="128" height="128" alt="" draggable="false">'
+      + '<img class="hs-spr hs-spr-b" src="' + sp.opp + '" width="128" height="128" alt="" draggable="false">'
+      + '<span class="hs-vs" aria-hidden="true">VS</span>'
+      + '</div>'
+      + '<div class="hs-card-body">'
+      + '<div class="hs-card-title"><span class="hs-card-ico" aria-hidden="true">⚔️</span><b>AI 대전</b></div>'
+      + '<p class="hs-card-line">Lv.1~99 · 자유 연습</p>'
+      + '<button type="button" class="hs-go hs-go--ai" data-hs-act="vs">AI 대전 도전! · Lv.' + vsLv + '</button>'
+      + '<span class="hs-note">누르면 레벨을 바꿀 수 있어요</span>'
+      + '</div></article></div>';
+  }
+  function skinBtn(){
+    return '<button type="button" class="hs-skin" data-hs-act="skin" aria-haspopup="dialog" aria-controls="skSheet">'
+      + '<span class="hs-skin-ico" aria-hidden="true">🎨</span><b>스킨 꾸미기</b>'
+      + '<span class="hs-skin-now" id="hsSkinNow">' + skinNowHTML + '</span><span class="hs-skin-arr" aria-hidden="true">›</span></button>';
+  }
+  function pvpHtml(){
+    return '<button type="button" class="hs-pvp hs-pvp--split" data-hs-act="online">'
+      + '<b>🌐 온라인 PvP 대전</b><small>실시간 PvP · 친구 초대</small></button>';
+  }
+  function p2Html(){
+    return '<button type="button" class="hs-p2 hs-p2--compact" data-hs-act="p2">'
+      + '<b>🤝 2인 대결</b><small>한 기기에서</small></button>';
+  }
+  function linksHtml(){
+    return '<div class="hs-links">'
+      + '<a class="hs-link" href="https://decisionmaker.kr/">🏠 DecisionMaker 홈</a>'
+      + '<a class="hs-link" href="https://decisionmaker.kr/apps.html">🎮 다른 게임 보기</a>'
+      + '</div>'
+      + '<a class="hs-privacy" href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a>';
+  }
+
+  var order = ['ai', 'stage', 'ai', 'stage'];
+  var START = 1;
+  var REAL_MODES = ['stage', 'ai'];
+  var slidesHtml = '';
+  for (var i = 0; i < order.length; i++) slidesHtml += slideHtml(order[i]);
+
+  var root = document.createElement('div');
+  root.id = 'hsRoot';
+  root.className = 'hs-root';
+  root.innerHTML =
+      '<div class="hs-hero">'
+    + '<img class="hs-hero-img" src="assets/jelly-hero.webp?v=20261225-v101" width="512" height="512" alt="" decoding="async" draggable="false">'
+    + '<div class="hs-hero-head">'
+    +   '<h1 class="hs-logo" aria-label="젤리대전"><span class="l1">젤리</span><span class="l2">대전</span></h1>'
+    +   '<p class="hs-rule">젤리 놓아서 더 많이 뒤집으면 승리!</p>'
+    + '</div></div>'
+    + '<div class="hs-swipe" id="hsSwipe" role="group" aria-roledescription="carousel" aria-label="게임 모드 선택 — 좌우로 밀어 고르기">'
+    +   '<div class="hs-view" id="hsView"><div class="hs-track" id="hsTrack">' + slidesHtml + '</div></div>'
+    +   '<div class="hs-pager">'
+    +     '<span class="hs-dots" id="hsDots" aria-hidden="true"><i class="on"></i><i></i></span>'
+    +     '<span class="hs-hint" id="hsHint"><b aria-hidden="true">‹</b> 밀어서 모드 고르기 <b aria-hidden="true">›</b></span>'
+    +   '</div>'
+    + '</div>'
+    + '<div class="hs-actions">'
+    +   skinBtn()
+    +   '<div class="hs-split">' + pvpHtml() + p2Html() + '</div>'
+    +   linksHtml()
+    + '</div>';
+
+  lobby.classList.add('hs-lobby');
+  lobby.appendChild(root);
+
+  var view  = root.querySelector('#hsView');
+  var track = root.querySelector('#hsTrack');
+  var dotsEl = root.querySelector('#hsDots');
+  var slides = Array.prototype.slice.call(track.children);
+  var idx = START;
+  var curX = 0, sw = 0, gap = 10, center = 0;
+
+  function measure(){
+    sw = slides[0].getBoundingClientRect().width;
+    if (!sw){ sw = 290; }
+    var cs = getComputedStyle(track);
+    gap = parseFloat(cs.columnGap || cs.gap || '10') || 10;
+    center = (view.clientWidth - sw) / 2;
+    curX = center - idx * (sw + gap);
+    applyTransform();
+  }
+  function applyTransform(){
+    track.style.transform = 'translate3d(' + curX.toFixed(2) + 'px,0,0)';
+  }
+  function animateTo(i, instant){
+    idx = i;
+    curX = center - idx * (sw + gap);
+    if (instant){
+      track.classList.add('hs-noanim');
+      applyTransform();
+      void track.offsetWidth;
+      track.classList.remove('hs-noanim');
+    } else {
+      applyTransform();
+    }
+    syncActive();
+  }
+  function syncActive(){
+    var mode = order[idx];
+    slides.forEach(function(s, k){
+      var on = k === idx;
+      s.classList.toggle('hs-on', on);
+      if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+    });
+    var d = REAL_MODES.indexOf(mode);
+    Array.prototype.forEach.call(dotsEl.children, function(el, k){ el.classList.toggle('on', k === d); });
+    root.setAttribute('data-hs-mode', mode);
+    root.setAttribute('data-hs-idx', String(REAL_MODES.indexOf(mode)));
+  }
+  function settle(){
+    if (idx <= 0) animateTo(order.length - 2, true);
+    else if (idx >= order.length - 1) animateTo(1, true);
+  }
+  function goTo(target, instant){
+    if (target < 0 || target > order.length - 1) return;
+    animateTo(target, !!instant);
+    if (instant) settle();
+    else setTimeout(settle, 370);
+  }
+
+  /* 포인터 스와이프 (터치·마우스) */
+  var drag = null, suppressClick = false;
+  var SWIPE_PX = 42;
+  view.addEventListener('pointerdown', function(e){
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, base: curX, active: false, t: Date.now() };
+  });
+  view.addEventListener('pointermove', function(e){
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.active){
+      if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) + 2){
+        drag.active = true;
+        track.classList.add('hs-dragging');
+        try { view.setPointerCapture(e.pointerId); } catch(_){}
+      } else if (Math.abs(dy) > 14){ drag = null; return; }
+      else return;
+    }
+    if (e.cancelable) e.preventDefault();
+    curX = drag.base + dx;
+    applyTransform();
+  }, { passive: false });
+  function endDrag(e){
+    if (!drag || (e && e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+    var d = drag; drag = null;
+    if (!d.active) return;
+    track.classList.remove('hs-dragging');
+    var dx = (e && e.clientX !== undefined ? e.clientX : d.x) - d.x;
+    var dt = Math.max(1, Date.now() - d.t);
+    var v = Math.abs(dx) / dt;
+    var dir = 0;
+    if (dx <= -SWIPE_PX || (v > 0.45 && dx < -14)) dir = 1;
+    else if (dx >= SWIPE_PX || (v > 0.45 && dx > 14)) dir = -1;
+    if (dir !== 0) goTo(idx + dir, false);
+    else animateTo(idx, false);
+    if (Math.abs(dx) > 8){
+      suppressClick = true;
+      setTimeout(function(){ suppressClick = false; }, 80);
+    }
+  }
+  view.addEventListener('pointerup', endDrag);
+  view.addEventListener('pointercancel', endDrag);
+
+  /* 양옆(이웃) 카드 탭 → 그 카드로 이동 */
+  view.addEventListener('click', function(e){
+    if (suppressClick){ e.preventDefault(); e.stopPropagation(); return; }
+    var sl = e.target.closest ? e.target.closest('.hs-slide') : null;
+    if (sl && !sl.classList.contains('hs-on')){
+      e.preventDefault(); e.stopPropagation();
+      var k = slides.indexOf(sl);
+      if (k >= 0) goTo(k, false);
+    }
+  }, true);
+
+  /* 키보드 ←/→ */
+  document.addEventListener('keydown', function(e){
+    var ts = document.getElementById('titleScreen');
+    if (!ts || ts.hidden) return;
+    if (e.key === 'ArrowRight') goTo(idx + 1, false);
+    else if (e.key === 'ArrowLeft') goTo(idx - 1, false);
+  });
+
+  /* 버튼 → 라이브 원본 버튼 클릭 위임 */
+  root.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-hs-act]') : null;
+    if (!b) return;
+    var sel = ACT[b.getAttribute('data-hs-act')];
+    var el = sel && $(sel);
+    if (el){
+      e.preventDefault();
+      el.click();
+    }
+  });
+
+  /* 라이브 상태 라벨·스프라이트 동기화 (스킨 적용·다음 스테이지·젤리 모양 변경) */
+  function syncSprites(){
+    var s = sprites();
+    Array.prototype.forEach.call(root.querySelectorAll('.hs-slide--ai .hs-spr-a'), function(im){ if (im.getAttribute('src') !== s.me) im.setAttribute('src', s.me); });
+    Array.prototype.forEach.call(root.querySelectorAll('.hs-slide--ai .hs-spr-b'), function(im){ if (im.getAttribute('src') !== s.opp) im.setAttribute('src', s.opp); });
+    Array.prototype.forEach.call(root.querySelectorAll('.hs-slide--stage .hs-spr-b'), function(im){ if (im.getAttribute('src') !== s.me) im.setAttribute('src', s.me); });
+  }
+  function syncLabels(){
+    var now = $('#hsSkinNow'), src = $('#skCtaNow');
+    if (now && src && now.innerHTML !== src.innerHTML) now.innerHTML = src.innerHTML;
+    var st = root.querySelectorAll('.hs-go--stage');
+    var n = (($('#lobbyNextStage') || {}).textContent || '').trim();
+    if (n){
+      Array.prototype.forEach.call(st, function(b){ b.textContent = '⚡ 바로 도전! · ' + n + '단계'; });
+    }
+    syncSprites();
+  }
+  try {
+    var mo = new MutationObserver(syncLabels);
+    ['#skCtaNow', '#lobbyNextStage'].forEach(function(s){
+      var t = $(s); if (t) mo.observe(t, { childList: true, characterData: true, subtree: true });
+    });
+    var moPc = new MutationObserver(syncSprites);
+    moPc.observe(document.documentElement, { attributes: true, attributeFilter: ['data-piece-skin'] });
+    var moT = new MutationObserver(function(){
+      var ts = document.getElementById('titleScreen');
+      if (ts && !ts.hidden){ measure(); syncActive(); syncLabels(); }
+    });
+    moT.observe(document.getElementById('titleScreen'), { attributes: true, attributeFilter: ['hidden'] });
+  } catch(_){}
+
+  /* 측정·검수용 공개 핸들 */
+  window.__hs = {
+    state: function(){
+      return { idx: idx, realIdx: REAL_MODES.indexOf(order[idx]), mode: order[idx],
+               dots: REAL_MODES.map(function(m, k){ return { mode: m, on: k === REAL_MODES.indexOf(order[idx]) }; }),
+               x: curX, sw: sw, gap: gap };
+    },
+    next: function(){ goTo(idx + 1, false); },
+    prev: function(){ goTo(idx - 1, false); }
+  };
+
+  requestAnimationFrame(function(){
+    var ts = document.getElementById('titleScreen');
+    if (ts && !ts.hidden){ measure(); syncActive(); }
+  });
+  window.addEventListener('resize', function(){ measure(); syncActive(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ measure(); syncActive(); });
+})();
+
+/* ── ② 🗺️ 아래→위(1→100) 꼬불꼬불 모험 월드맵 ──
+   · SM_ZONES = 여행 순서(맨 아래 크림 1→19 → 얼음 20→39 → 사막 40→59 → 불 60→79 → 맨 위 복합 80→100)
+   · 좌표 계산은 화면 위(top)에서 아래로: zones = SM_ZONES 반전(복합이 맨 위 · 크림이 맨 아래)
+   · 진행 상태는 기존 unlocked · stageStars · resumeStage() · STAGES · BOSSES 그대로 사용 */
+var SM_ZONES = [
+  { id:'cream',  name:'크림 캔디랜드', short:'크림', emoji:'🧁', from:1,  to:19,  amp:82, period:6.4, phase:6.2, ribbon:'#FF8E6E' },
+  { id:'ice',    name:'얼음 왕국',     short:'얼음', emoji:'❄️', from:20, to:39,  amp:86, period:6.5, phase:4.0, ribbon:'#38A2EC' },
+  { id:'desert', name:'카라멜 사막',   short:'사막', emoji:'🏜️', from:40, to:59,  amp:84, period:6.5, phase:0.2, ribbon:'#E8851A' },
+  { id:'fire',   name:'용암 화산',     short:'불',   emoji:'🔥', from:60, to:79,  amp:86, period:6.5, phase:5.8, ribbon:'#FF6B3D' },
+  { id:'mix',    name:'무지개 하늘성', short:'복합', emoji:'🌪️', from:80, to:100, amp:80, period:6.5, phase:5.7, ribbon:'#9C66FF' }
+];
+var SM_META = {
+  cream:  { file:'assets/zones/zone-cream.webp?v=20261228-s1',  top:'#e8e5ce', bottom:'#d9d9c3' },
+  ice:    { file:'assets/zones/zone-ice.webp?v=20261228-s1',    top:'#cde5ef', bottom:'#c0e0e9' },
+  desert: { file:'assets/zones/zone-desert.webp?v=20261228-s1', top:'#eab76e', bottom:'#e4af69' },
+  fire:   { file:'assets/zones/zone-fire.webp?v=20261228-s1',   top:'#442e2a', bottom:'#6c3f35' },
+  mix:    { file:'assets/zones/zone-mix.webp?v=20261228-s1',    top:'#d6dce2', bottom:'#e6cac3' }
+};
+var SM_BOSS_SPR = { king:'boss-king', bolt:'boss-lightning', sharkking:'boss-shark', bomber:'boss-bomber', final:'boss-final-king' };
+var SM_STATE = null;
+var smToastT = null;
+
+function smIcon(id, cls){ return '<svg class="' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
+function smStarRow(count){
+  var h = '';
+  for (var i = 0; i < 3; i++) h += smIcon('sm-ic-star', i < count ? 'sm-on' : 'sm-off');
+  return h;
+}
+function smToast(msg){
+  var t = document.getElementById('smToast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('sm-show');
+  clearTimeout(smToastT);
+  smToastT = setTimeout(function(){ t.classList.remove('sm-show'); }, 1700);
+}
+function smCloseMap(){
+  var mapEl = document.getElementById('smMap');
+  if (mapEl) mapEl.hidden = true;
+}
+function smOpenMap(){
+  var mapEl = document.getElementById('smMap');
+  if (!mapEl) return;
+  mapEl.hidden = false;
+  smBuildMap();
+}
+
+function smBuildMap(){
+  var mapEl = document.getElementById('smMap');
+  var scrollEl = document.getElementById('smScroll');
+  var canvas = document.getElementById('smCanvas');
+  var topBar = document.getElementById('smTop');
+  var bottomBar = document.getElementById('smBottom');
+  if (!mapEl || !scrollEl || !canvas) return;
+  loadProgress();
+  var cur = (!titleVisible && mode === 'stage' && stageNo >= 1) ? stageNo : resumeStage();
+  if (!(cur >= 1 && cur <= 100)) cur = 1;
+
+  var W = mapEl.clientWidth || window.innerWidth || 390;
+  var CX = W / 2;
+  var TOP_PAD = 112, HEAD = 150, GAP = 84;
+
+  /* 위→아래 배치: 복합(80~100) 맨 위 · 불 · 사막 · 얼음 · 크림(1~19) 맨 아래 */
+  var zones = SM_ZONES.slice().reverse();
+  var y = TOP_PAD;
+  function smTopM(z){ return z.id === 'mix' ? 210 : 70; }      /* 존 위 여백(100단계 최종 보스 몫은 210) */
+  function smBotM(z){ return z.id === 'cream' ? 230 : 150; }    /* 존 아래 여백(맨 아래 크림은 시작 게이트 몫 230) */
+  zones.forEach(function(z){
+    z.n = z.to - z.from + 1;
+    z.top = y;
+    z.h = smTopM(z) + (z.n - 1) * GAP + smBotM(z);
+    y += z.h;
+  });
+  var H = y;
+
+  function zoneOf(n){
+    for (var i = 0; i < SM_ZONES.length; i++) if (n >= SM_ZONES[i].from && n <= SM_ZONES[i].to) return SM_ZONES[i];
+    return SM_ZONES[SM_ZONES.length - 1];
+  }
+
+  /* 노드는 1단계(맨 아래) → 100단계(맨 위) 순서로 쌓는다 — 여행 순서 그대로 */
+  var NODES = [];
+  SM_ZONES.forEach(function(z){
+    for (var i = 0; i < z.n; i++){
+      var n = z.from + i;
+      var x = Math.round(CX + z.amp * Math.sin(z.phase + i * 2 * Math.PI / z.period));
+      var ny = z.top + smTopM(z) + (z.n - 1 - i) * GAP;   /* from 단계가 존의 맨 아래 · to 단계가 존의 맨 위 */
+      NODES.push({ n: n, x: x, y: ny, zone: z });
+    }
+  });
+  document.documentElement.setAttribute('data-sm-cur', String(cur));
+
+  /* Catmull-Rom → cubic Bézier */
+  function smoothPath(pts){
+    if (pts.length < 2) return '';
+    var d = 'M ' + pts[0].x + ' ' + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++){
+      var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || pts[i + 1];
+      var c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
+      var c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
+      d += ' C ' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ', ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ', ' + p2.x + ' ' + p2.y;
+    }
+    return d;
+  }
+
+  /* 리본 색 그라디언트 — 경계 ±120px 크로스페이드 (위→아래 zones 순서) */
+  function gradStops(){
+    var stops = '<stop offset="0" stop-color="' + zones[0].ribbon + '"/>';
+    for (var i = 1; i < zones.length; i++){
+      var b = zones[i].top;
+      stops += '<stop offset="' + Math.max(0, (b - 120) / H).toFixed(4) + '" stop-color="' + zones[i - 1].ribbon + '"/>';
+      stops += '<stop offset="' + Math.min(1, (b + 120) / H).toFixed(4) + '" stop-color="' + zones[i].ribbon + '"/>';
+    }
+    stops += '<stop offset="1" stop-color="' + zones[zones.length - 1].ribbon + '"/>';
+    return stops;
+  }
+
+  /* ── DOM 조립 ── */
+  var htmlZones = '', htmlBands = '', htmlGates = '', htmlNodes = '', htmlRays = '';
+  zones.forEach(function(z, zi){   /* zi 0 = 맨 위(복합) */
+    var m = SM_META[z.id];
+    htmlZones += '<div class="sm-zone" style="top:' + z.top + 'px;height:' + z.h + 'px;background-image:url(\'' + m.file + '\')"></div>';
+    if (zi < zones.length - 1){
+      var lower = zones[zi + 1], lm = SM_META[lower.id];
+      var b = z.top + z.h;
+      htmlBands += '<div class="sm-tband" style="top:' + (b - 85) + 'px;background:linear-gradient(180deg,' + m.bottom + ' 0%,' + lm.top + ' 100%)"></div>';
+    }
+    /* 게이트 배너: 아래→위로 올라가며 들어가는 경계(존의 아래쪽 끝). 맨 아래 크림 게이트는 1단계 바로 위 */
+    var gateTop = (zi === zones.length - 1) ? (NODES[0].y + 92) : (z.top + z.h);
+    htmlGates += '<div class="sm-gate sm-z-' + z.id + '" style="top:' + gateTop + 'px">'
+      + '<span class="sm-ge">' + z.emoji + '</span><span class="sm-gn">' + z.name + '</span>'
+      + '<span class="sm-gr">' + z.from + '–' + z.to + '</span></div>';
+  });
+
+  /* 길: 시작점은 크림 게이트 아래(맨 아래) → 100단계(맨 위) */
+  var lead = { x: CX, y: NODES[0].y + 92 + 26 };
+  var allPts = [lead].concat(NODES.map(function(o){ return { x: o.x, y: o.y }; }));
+  var donePts = allPts.slice(0, cur + 1);
+  var futurePts = [{ x: NODES[cur - 1].x, y: NODES[cur - 1].y }].concat(NODES.slice(cur).map(function(o){ return { x: o.x, y: o.y }; }));
+  var dDone = smoothPath(donePts), dFut = smoothPath(futurePts);
+
+  var stops = gradStops();
+  var svg = '<svg id="smPath" viewBox="0 0 ' + W + ' ' + H + '" height="' + H + '" aria-hidden="true">'
+    + '<defs>'
+    + '<linearGradient id="smGDone" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="' + H + '">' + stops + '</linearGradient>'
+    + '<linearGradient id="smGFut" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="' + H + '">' + stops + '</linearGradient>'
+    + '</defs>'
+    + '<path d="' + dFut + '" fill="none" stroke="rgba(60,30,80,.15)" stroke-width="26" stroke-linecap="round" transform="translate(0,4)"/>'
+    + '<path d="' + dFut + '" fill="none" stroke="#FFFFFF" stroke-opacity=".62" stroke-width="22" stroke-linecap="round"/>'
+    + '<path d="' + dFut + '" fill="none" stroke="url(#smGFut)" stroke-opacity=".92" stroke-width="9.5" stroke-dasharray="0.1 17" stroke-linecap="round"/>'
+    + '<path d="' + dDone + '" fill="none" stroke="rgba(60,30,80,.22)" stroke-width="34" stroke-linecap="round" transform="translate(0,5)"/>'
+    + '<path d="' + dDone + '" fill="none" stroke="#FFFDF9" stroke-width="30" stroke-linecap="round"/>'
+    + '<path d="' + dDone + '" fill="none" stroke="url(#smGDone)" stroke-width="22" stroke-linecap="round"/>'
+    + '<path d="' + dDone + '" fill="none" stroke="rgba(255,255,255,.92)" stroke-width="5" stroke-dasharray="0.1 17" stroke-linecap="round"/>'
+    + '</svg>';
+
+  var stateMap = {};
+  NODES.forEach(function(o){
+    var n = o.n, z = o.zone;
+    var cfg = STAGES[n - 1] || {};
+    var bid = cfg.boss || null;
+    var binfo = bid ? BOSSES[bid] : null;
+    var boss = binfo ? { name: binfo.name, sprite: 'assets/sprites/' + (SM_BOSS_SPR[bid] || 'boss-king') + '.webp' } : null;
+    var st = stageStars[n] || 0;
+    var locked = n > unlocked;
+    var state = locked ? 'locked' : (n === cur ? 'current' : 'cleared');
+    stateMap[n] = state;
+    var cls = ['sm-node', 'sm-' + state, 'sm-z-' + z.id];
+    if (boss) cls.push('sm-boss');
+    if (n === 100) cls.push('sm-finale');
+    var aria = '', inner = '';
+
+    if (boss){
+      aria = '스테이지 ' + n + ' 보스 ' + boss.name + (state === 'cleared' ? ' 클리어 별 ' + st + '개' : state === 'current' ? ' 지금 도전 중' : ' 잠김');
+      inner += '<img class="sm-bsprite" src="' + boss.sprite + '" alt="">';
+      inner += '<span class="sm-crown" aria-hidden="true">👑</span>';
+      inner += '<span class="sm-nn">' + n + '</span>';
+      if (state === 'cleared') inner += '<span class="sm-chk">' + smIcon('sm-ic-check') + '</span>';
+      if (state === 'locked') inner += '<span class="sm-lk">' + smIcon('sm-ic-lock') + '</span>';
+      var plate = '';
+      if (state === 'cleared') plate += '<span class="sm-pst">' + smStarRow(st) + '</span>';
+      if (state === 'locked') plate += '<span class="sm-pst">' + smIcon('sm-ic-lock') + '</span>';
+      plate += '<span>' + (n === 100 ? '최종 보스 · ' : '') + boss.name + '</span>';
+      inner += '<span class="sm-plate">' + plate + '</span>';
+    } else {
+      aria = '스테이지 ' + n + ' · ' + z.name;
+      inner += '<span class="sm-nn">' + n + '</span>';
+      if (state === 'cleared'){
+        aria += ' · 별 ' + st + '개';
+        inner += '<span class="sm-chk">' + smIcon('sm-ic-check') + '</span>';
+        inner += '<span class="sm-stars">' + smStarRow(st) + '</span>';
+      } else if (state === 'locked'){
+        aria += ' · 잠김';
+        inner += '<span class="sm-lk">' + smIcon('sm-ic-lock') + '</span>';
+      }
+    }
+
+    if (state === 'current'){
+      var sz = n === 100 ? 94 : (boss ? 74 : 66);
+      var prev = NODES[n - 2] || null;
+      var side;
+      if (prev && Math.abs(o.x - prev.x) >= 24) side = (o.x > prev.x) ? 1 : -1;
+      else side = (o.x < CX) ? 1 : -1;
+      var dxAbs = sz / 2 + (n === 100 ? 32 : 29);
+      var mCenter = o.x + side * dxAbs;
+      var needW = 112;   /* 마스코트 + "지금 도전!" 말풍선이 화면 밖으로 잘리지 않게 */
+      if (side > 0 ? (mCenter > W - needW) : (mCenter < needW)) { side = -side; mCenter = o.x + side * dxAbs; }
+      var dx = side * dxAbs;
+      var dy = n === 100 ? -4 : -6;
+      var mLeft = (sz / 2 + dx - 27).toFixed(1), mTop = (sz / 2 + dy - 27).toFixed(1);
+      var nearTop = (o.y - z.top) < 124;   /* 존 맨 위 노드 — 위쪽 게이트 배너와 말풍선이 겹치지 않게 말풍선을 마스코트 아래로 */
+      var below = nearTop && n !== 100;
+      var bLeft = (sz / 2 + dx + side * 6).toFixed(1), bTop = (below ? (sz / 2 + dy + 27 + 3) : (sz / 2 + dy - 27 - 27)).toFixed(1);
+      inner += '<img class="sm-mascot" src="assets/sprites/jelly-blue.webp" alt="" style="left:' + mLeft + 'px;top:' + mTop + 'px">';
+      inner += '<span class="sm-bubble ' + (side > 0 ? 'sm-r' : 'sm-l') + (below ? ' sm-below' : '') + '" style="left:' + bLeft + 'px;top:' + bTop + 'px">지금 도전!</span>';
+      if (boss){
+        inner += '<span class="sm-sp sm-s1" style="right:-9px;top:-9px;width:15px;height:15px">' + smIcon('sm-ic-spark') + '</span>';
+        inner += '<span class="sm-sp sm-s2" style="left:-12px;top:26px;width:11px;height:11px">' + smIcon('sm-ic-spark') + '</span>';
+      } else {
+        inner += '<span class="sm-sp sm-s1" style="left:-9px;top:-8px;width:15px;height:15px">' + smIcon('sm-ic-spark') + '</span>';
+        inner += '<span class="sm-sp sm-s2" style="right:-11px;bottom:4px;width:11px;height:11px">' + smIcon('sm-ic-spark') + '</span>';
+      }
+    }
+
+    htmlNodes += '<button type="button" class="' + cls.join(' ') + '" data-stage="' + n + '" data-state="' + state + '" data-boss="' + (boss ? '1' : '0') + '"'
+      + ' style="left:' + o.x + 'px;top:' + o.y + 'px" aria-label="' + aria + '">' + inner + '</button>';
+
+    if (n === 100){
+      htmlRays = '<div class="sm-rays" style="left:' + o.x + 'px;top:' + o.y + 'px;width:154px;height:154px"></div>';
+    }
+  });
+
+  canvas.style.height = H + 'px';
+  canvas.innerHTML = htmlZones + htmlBands + svg + htmlGates + htmlRays + htmlNodes;
+
+  /* 상단 구역 점프 칩 (여행 순서: 크림·얼음·사막·불·복합) */
+  var chipWrap = document.getElementById('smChips');
+  var chipHTML = '';
+  SM_ZONES.forEach(function(z){
+    chipHTML += '<button type="button" class="sm-chip sm-z-' + z.id + '" data-zone="' + z.id + '" aria-label="' + z.name + ' ' + z.from + '~' + z.to + '단계로 이동">'
+      + '<span class="sm-ci" aria-hidden="true">' + z.emoji + '</span><span>' + z.short + '</span></button>';
+  });
+  chipWrap.innerHTML = chipHTML;
+
+  /* 상단 별 · 하단 바 */
+  var zCur = zoneOf(cur);
+  var cleared = 0, starTotal = 0;
+  for (var k = 1; k <= 100; k++){ if (stageStars[k] > 0){ cleared++; starTotal += stageStars[k]; } }
+  document.getElementById('smStarTotal').textContent = starTotal;
+  document.getElementById('smStarMax').textContent = '/' + (cleared * 3);
+  document.getElementById('smStage').textContent = cur;
+  document.getElementById('smZone').textContent = zCur.emoji + ' ' + zCur.short;
+  document.getElementById('smStars').textContent = starTotal;
+  document.getElementById('smMax').textContent = cleared * 3;
+  document.getElementById('smCleared').textContent = cleared;
+  document.getElementById('smFill').style.width = (cleared / 100 * 100) + '%';
+  document.getElementById('smProgWrap').setAttribute('aria-label', '진행률 ' + cleared + '/100');
+
+  /* 스크롤 · 칩 활성 */
+  var topH = topBar.offsetHeight, botH = bottomBar.offsetHeight;
+  var viewH = scrollEl.clientHeight || (window.innerHeight - 28);
+  var payH = viewH - topH - botH;
+  var maxScroll = Math.max(0, H - viewH);
+
+  function zoneAtScroll(){
+    var center = scrollEl.scrollTop + topH + payH / 2;
+    for (var i = 0; i < zones.length; i++) if (center >= zones[i].top && center < zones[i].top + zones[i].h) return zones[i];
+    return center <= zones[0].top ? zones[0] : zones[zones.length - 1];
+  }
+  function syncChips(){
+    var z = zoneAtScroll();
+    var chips = chipWrap.querySelectorAll('.sm-chip');
+    for (var i = 0; i < chips.length; i++){
+      var on = chips[i].getAttribute('data-zone') === z.id;
+      chips[i].classList.toggle('sm-on', on);
+      chips[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  var rafPending = false;
+  scrollEl.addEventListener('scroll', function(){
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(function(){ rafPending = false; syncChips(); });
+  }, { passive: true });
+
+  chipWrap.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.sm-chip') : null;
+    if (!b) return;
+    var zid = b.getAttribute('data-zone');
+    var z = null;
+    for (var i = 0; i < SM_ZONES.length; i++) if (SM_ZONES[i].id === zid) z = SM_ZONES[i];
+    if (!z) return;
+    sfx.sel();
+    var target;
+    if (z.id === 'cream'){ target = maxScroll; }            /* 맨 아래 존 — 지도 맨 끝(1단계·시작 게이트) */
+    else { target = (z.top + z.h) - payH + 70; }            /* 존 경계 게이트가 하단 바 위로 보이게 */
+    target = Math.max(0, Math.min(maxScroll, target));
+    scrollEl.scrollTo({ top: target, behavior: 'smooth' });
+  });
+
+  /* 노드 탭 */
+  canvas.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.sm-node') : null;
+    if (!b) return;
+    var n = parseInt(b.getAttribute('data-stage'), 10);
+    var state = b.getAttribute('data-state');
+    if (state === 'locked'){
+      sfx.nope();
+      smToast('🔒 ' + n + '단계는 아직 잠겨 있어요! ' + unlocked + '단계를 먼저 클리어해요');
+      if (b.animate) b.animate([
+        { transform: 'translate(-50%,-50%) rotate(-5deg)' },
+        { transform: 'translate(-50%,-50%) rotate(5deg)' },
+        { transform: 'translate(-50%,-50%) rotate(0)' }
+      ], { duration: 260 });
+      return;
+    }
+    sfx.sel();
+    smCloseMap();
+    closeSheet();
+    startStage(n);
+  });
+
+  document.getElementById('smGo').addEventListener('click', function(){
+    sfx.sel();
+    var n = smStateCur();
+    smCloseMap();
+    closeSheet();
+    startStage(n);
+  });
+  document.getElementById('smBack').addEventListener('click', function(){
+    sfx.sel();
+    smCloseMap();
+  });
+
+  function smStateCur(){
+    if (SM_STATE && SM_STATE.cur >= 1) return SM_STATE.cur;
+    return cur;
+  }
+
+  /* 첫 진입: 현재 도전 노드가 화면(상단·하단 바 사이) 중앙에 오도록 자동 스크롤 */
+  function centerOn(n, instant){
+    var o = NODES[Math.max(0, Math.min(99, n - 1))];
+    if (!o) return;
+    var top = o.y - topH - payH / 2;
+    top = Math.max(0, Math.min(maxScroll, top));
+    if (instant) scrollEl.scrollTop = top;
+    else scrollEl.scrollTo({ top: top, behavior: 'smooth' });
+  }
+  scrollEl.scrollTop = Math.max(0, Math.min(maxScroll, NODES[cur - 1].y - topH - payH / 2));
+  syncChips();
+
+  SM_STATE = {
+    cur: cur, H: H, W: W, CX: CX, topH: topH, botH: botH, viewH: viewH, payH: payH, maxScroll: maxScroll,
+    zones: SM_ZONES.map(function(z){ return { id: z.id, top: z.top, h: z.h, from: z.from, to: z.to, name: z.name, gateTop: (z.id === 'cream' ? (NODES[0].y + 92) : (z.top + z.h)) }; }),
+    nodes: NODES.map(function(o){ return { n: o.n, x: o.x, y: o.y, zone: o.zone.id, state: stateMap[o.n] }; }),
+    centerOn: centerOn, syncChips: syncChips,
+    chipTarget: function(zid){ var z = null; for (var i = 0; i < SM_ZONES.length; i++) if (SM_ZONES[i].id === zid) z = SM_ZONES[i]; if (!z) return null; var t = z.id === 'cream' ? maxScroll : (z.top + z.h) - payH + 70; return Math.max(0, Math.min(maxScroll, t)); }
+  };
+  window.__sm = SM_STATE;
+}
 
 Array.prototype.forEach.call(diffEl ? diffEl.children : [], function(x){
   x.classList.toggle('on', x.dataset.d === difficulty);
