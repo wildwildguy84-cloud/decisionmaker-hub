@@ -48,6 +48,7 @@
 <!-- v1.2 (2026-12-27): Jua 폰트 + 캔디 월드 스킨(기본 피치) 조기 적용 -->
 <!-- v1.2.5 (2026-12-27): 3D 젤리 모양(말) 스킨 5종 추가 — 기본 + 곰돌이 구미 · 고양이 젤리 · 마카롱 푸딩 · 별빛 젤리 -->
 <!-- v1.2.7 (2026-12-27): 최상단 28px 공통 상단바(시안 B) — ‹ DecisionMaker · 다른 게임 › · 5스킨 톤 자동(기본 웜 라이트 · 스타라이트 다크) -->
+<!-- v1.2.8 (2026-12-28): 5종 스킨 보드 내부 풀사이즈 일러스트(풍성함) + 스킨별 착수 가능 칸 A안(틴트 글래스 타일) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
@@ -2401,155 +2402,24 @@ html:not([data-skin="night"]) #app .item.empty .itop b{color:#8A6A58}
 html:not([data-skin="night"]) #app .item .isub small{color:#8A6552}
 html:not([data-skin="night"]) #app .item .icnt{color:#6B4636}
 
-/* ── 7) 착수 가능 칸 = 칸 가운데 말랑한 젤리 쿠션 도트 (허니 D 제외) ── */
-html:not([data-skin="honey"]) #app[data-theme] .cell.tapcopy,
-html:not([data-skin="honey"]) #app[data-theme] .cell.alt.tapcopy{
-  background:var(--sk-cell-bg);
-  box-shadow:var(--sk-cell-shadow);
-  animation:none;
-}
-html:not([data-skin="honey"]) #app[data-theme] .cell.alt.tapcopy{background:var(--sk-cell-alt-bg)}
-html:not([data-skin="honey"]) #app[data-theme] .cell.tapcopy.tapgold{
-  background:var(--sk-cell-bg);
-  box-shadow:var(--sk-cell-shadow);
-  animation:none;
-}
-html:not([data-skin="honey"]) #app[data-theme] .cell.tapcopy::after{
-  content:"";position:absolute;left:50%;top:50%;
-  width:calc(var(--cs)*.50);height:calc(var(--cs)*.50);
-  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
-  border:0;
-  background:var(--sk-dot-bg);
-  box-shadow:var(--sk-dot-shadow);
-  animation:jDotBreathe 2.8s ease-in-out infinite;
-}
+/* ── 7) 착수 가능 칸 — v1.2.8부터 스킨별 틴트 글래스 타일(A안)은 아래 v1.2.8 블록에서 정의한다.
+   여기에는 그 블록이 재사용하는 도트·후광 호흡 키프레임과 힌트 손 숨김만 남긴다. (기존 .cell.tapcopy 규칙 정리) ── */
+#app[data-theme] .cell.tapcopy .hint-hand{display:none}
 @keyframes jDotBreathe{
   0%,100%{transform:translate(-50%,-50%) scale(1,1)}
   50%{transform:translate(-50%,-50%) scale(1.055,.955)}
-}
-/* 황금 젤리 착수 칸 = 호박·유자 젤리 도트 (파란 점선 제거) */
-html:not([data-skin="honey"]) #app[data-theme] .cell.tapcopy.tapgold::before{display:none}
-html:not([data-skin="honey"]) #app[data-theme] .cell.tapcopy.tapgold::after{
-  background:var(--sk-gold-bg);
-  box-shadow:var(--sk-gold-shadow);
-  animation:jGoldBreathe 1.8s ease-in-out infinite;
 }
 @keyframes jGoldBreathe{
   0%,100%{transform:translate(-50%,-50%) scale(1,1)}
   50%{transform:translate(-50%,-50%) scale(1.055,.955)}
 }
-/* 추천 힌트 = 도트가 더 크고 따뜻한 꿀빛 후광 (👆 숨김) */
-#app[data-theme] .cell.tapcopy .hint-hand{display:none}
-html:not([data-skin="honey"]) #app[data-theme] .cell.tapcopy.hintbest{animation:none;z-index:4}
-html:not([data-skin="honey"]) #app[data-theme] .cell.tapcopy.hintbest::before{
-  content:"";position:absolute;left:50%;top:50%;
-  width:calc(var(--cs)*.92);height:calc(var(--cs)*.92);
-  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
-  background:var(--sk-halo-bg);
-  animation:jHintHalo 1.6s ease-in-out infinite;
-}
 @keyframes jHintHalo{
   0%,100%{transform:translate(-50%,-50%) scale(.92);opacity:.72}
   50%{transform:translate(-50%,-50%) scale(1.08);opacity:1}
 }
-html:not([data-skin="honey"]) #app[data-theme] .cell.tapcopy.hintbest::after{
-  width:calc(var(--cs)*.62);height:calc(var(--cs)*.62);
-  background:var(--sk-hint-dot-bg);
-  box-shadow:var(--sk-hint-dot-shadow);
-  animation:jHintDot 1.6s ease-in-out infinite;
-}
 @keyframes jHintDot{
   0%,100%{transform:translate(-50%,-50%) scale(1,1)}
   50%{transform:translate(-50%,-50%) scale(1.06,.97)}
-}
-html:not([data-skin="honey"]) #app[data-theme] .cell.tapcopy.tapgold.hintbest::before{background:var(--sk-halo-gold-bg)}
-html:not([data-skin="honey"]) #app[data-theme] .cell.tapcopy.tapgold.hintbest::after{
-  width:calc(var(--cs)*.62);height:calc(var(--cs)*.62);
-  background:var(--sk-gold-hint-bg);
-  box-shadow:var(--sk-gold-hint-shadow);
-}
-
-/* ── 8) 🍯 허니 크림 (시안 D) — 아쿠아 유리 슬롯 + 꿀빛 방울 힌트 ── */
-html[data-skin="honey"] #app[data-theme] .cell.tapcopy,
-html[data-skin="honey"] #app[data-theme] .cell.alt.tapcopy{
-  background:
-    radial-gradient(58% 16% at 34% 12%, rgba(255,255,250,.96) 0%, rgba(255,255,250,0) 72%),
-    linear-gradient(128deg, rgba(255,255,250,.60) 0%, rgba(255,255,250,.20) 18%, rgba(255,255,250,0) 40%),
-    linear-gradient(180deg,#A6EEDC 0%,#CDF7ED 46%,#EFFEFA 100%);
-  box-shadow:
-    inset 0 6px 9px -2px rgba(14,114,102,.34),
-    inset 0 2px 3px -1px rgba(14,114,102,.22),
-    inset 0 -2px 0 rgba(255,255,250,.96),
-    inset 0 0 22px rgba(110,238,214,.42),
-    0 1px 0 rgba(255,252,246,.85),
-    0 0 14px -4px rgba(80,214,196,.42);
-  animation:dWellBreathe 2.8s ease-in-out infinite;
-}
-@keyframes dWellBreathe{
-  0%,100%{transform:scale(1)}
-  50%{transform:scale(1.018,.982)}
-}
-html[data-skin="honey"] #app[data-theme] .cell.tapcopy.tapgold{
-  background:
-    radial-gradient(58% 16% at 34% 12%, rgba(255,255,250,.96) 0%, rgba(255,255,250,0) 72%),
-    linear-gradient(128deg, rgba(255,255,250,.56) 0%, rgba(255,255,250,.18) 18%, rgba(255,255,250,0) 40%),
-    linear-gradient(180deg,#FFE7A6 0%,#FFF2C8 46%,#FFFCEE 100%);
-  box-shadow:
-    inset 0 6px 9px -2px rgba(158,104,14,.30),
-    inset 0 -2px 0 rgba(255,255,250,.96),
-    inset 0 0 25px rgba(255,204,88,.56),
-    0 1px 0 rgba(255,252,246,.85),
-    0 0 16px -3px rgba(255,190,66,.56);
-  animation:dGoldBreathe 1.8s ease-in-out infinite;
-}
-@keyframes dGoldBreathe{
-  0%,100%{transform:scale(1)}
-  50%{transform:scale(1.024,.980)}
-}
-html[data-skin="honey"] #app[data-theme] .cell.tapcopy.tapgold::before{display:none}
-html[data-skin="honey"] #app[data-theme] .cell.tapcopy.hintbest{
-  box-shadow:
-    inset 0 6px 9px -2px rgba(14,114,102,.33),
-    inset 0 2px 3px -1px rgba(14,114,102,.21),
-    inset 0 -2px 0 rgba(255,255,250,.96),
-    inset 0 0 26px rgba(255,226,144,.60),
-    0 1px 0 rgba(255,252,246,.85),
-    0 0 19px -1px rgba(255,196,84,.54);
-  animation:dHintBreathe 1.6s ease-in-out infinite;
-  z-index:4;
-}
-@keyframes dHintBreathe{
-  0%,100%{transform:scale(1)}
-  50%{transform:scale(1.03,.98)}
-}
-html[data-skin="honey"] #app[data-theme] .cell.tapcopy.hintbest::after{
-  content:"";position:absolute;left:50%;top:50%;
-  width:calc(var(--cs)*.30);height:calc(var(--cs)*.30);
-  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;border:0;
-  background:radial-gradient(circle at 36% 30%, #FFFDF4 0%, #FFF1C2 26%, #FFD166 60%, #F1A61C 100%);
-  box-shadow:
-    0 2px 5px rgba(150,92,10,.34),
-    0 0 16px 3px rgba(255,204,86,.72),
-    inset 0 -2.5px 3px rgba(196,120,10,.38),
-    inset 0 1.5px 1.5px rgba(255,255,250,.92);
-  animation:dPearlBob 1.6s ease-in-out infinite;
-}
-@keyframes dPearlBob{
-  0%,100%{transform:translate(-50%,-50%) scale(1)}
-  50%{transform:translate(-50%,-50%) scale(1.12)}
-}
-html[data-skin="honey"] #app[data-theme] .cell.tapcopy.tapgold.hintbest{
-  box-shadow:
-    inset 0 6px 9px -2px rgba(158,104,14,.29),
-    inset 0 -2px 0 rgba(255,255,250,.96),
-    inset 0 0 28px rgba(255,220,122,.72),
-    0 1px 0 rgba(255,252,246,.85),
-    0 0 21px 0 rgba(255,190,70,.63);
-  animation:dHintGoldBreathe 1.6s ease-in-out infinite;
-}
-@keyframes dHintGoldBreathe{
-  0%,100%{transform:scale(1)}
-  50%{transform:scale(1.034,.978)}
 }
 
 /* ── 9) 🌙 스타라이트 캔디 — 다크 플럼 글래스 위 밝은 크림 화이트 HUD ── */
@@ -2744,6 +2614,238 @@ html[data-skin="night"] .dm-hubbar .dm-hb-r{color:rgba(255,255,255,.72)}
 .lobby-hero{height:clamp(150px,calc(34vh - 28px),268px)}
 @media (max-height:700px){.lobby-hero{height:150px}}
 
+/* ══════════════════════════════════════════════════════════════════════════
+   v1.2.8 (2026-12-28) — 5종 스킨 보드 내부 풀사이즈 일러스트(풍성함) + 스킨별 착수 가능 칸 A안(틴트 글래스 타일)
+   · .board::after 에 스킨별 3:4 일러스트(assets/board-art-{skin}.webp, 720×960 q82)를 cover 로 깔고 opacity 0.46~0.58
+   · 칸(.cell)은 반투명 RGBA 그라데이션으로 바뀌어 그림이 유리 격자처럼 비침 · 실시간 흐림 필터 0건 · border 0px · +/숫자 content 0건
+   · 착수 가능 칸(tapcopy / tapgold / hintbest / sp-center / vk-center)은 스킨 포인트 컬러 반투명 틴트 글래스 타일(시안 A)
+   · JS·DOM 변경 0건 — CSS만 추가
+   ══════════════════════════════════════════════════════════════════════════ */
+/* ── A) 보드 내부 일러스트 레이어 · 칸 반투명 베일 (풍성함) ── */
+:root{
+  --art-url:url(./assets/board-art-peach.webp);
+  --art-op:0.58;
+  --sk-cell-bg:linear-gradient(180deg, rgba(255,251,246,0.42) 0%, rgba(255,244,235,0.34) 50%, rgba(255,232,216,0.28) 100%);
+  --sk-cell-alt-bg:linear-gradient(180deg, rgba(255,246,238,0.36) 0%, rgba(253,236,223,0.28) 50%, rgba(248,221,202,0.22) 100%);
+}
+
+:root[data-skin="honey"]{
+  --art-url:url(./assets/board-art-honey.webp);
+  --art-op:0.56;
+  --sk-cell-bg:linear-gradient(180deg, rgba(255,252,247,0.42) 0%, rgba(255,248,238,0.34) 50%, rgba(249,236,220,0.28) 100%);
+  --sk-cell-alt-bg:linear-gradient(180deg, rgba(255,248,238,0.36) 0%, rgba(252,241,227,0.28) 50%, rgba(244,227,208,0.22) 100%);
+}
+
+:root[data-skin="matcha"]{
+  --art-url:url(./assets/board-art-matcha.webp);
+  --art-op:0.58;
+  --sk-cell-bg:linear-gradient(180deg, rgba(251,253,247,0.42) 0%, rgba(240,248,232,0.34) 50%, rgba(226,241,210,0.28) 100%);
+  --sk-cell-alt-bg:linear-gradient(180deg, rgba(244,250,237,0.36) 0%, rgba(231,243,219,0.28) 50%, rgba(213,233,194,0.22) 100%);
+}
+
+:root[data-skin="berry"]{
+  --art-url:url(./assets/board-art-berry.webp);
+  --art-op:0.46;
+  --sk-cell-bg:linear-gradient(180deg, rgba(253,250,255,0.56) 0%, rgba(244,238,253,0.48) 50%, rgba(232,222,248,0.42) 100%);
+  --sk-cell-alt-bg:linear-gradient(180deg, rgba(248,243,255,0.50) 0%, rgba(237,229,251,0.42) 50%, rgba(223,211,245,0.36) 100%);
+}
+
+:root[data-skin="night"]{
+  --art-url:url(./assets/board-art-night.webp);
+  --art-op:0.56;
+  --sk-cell-bg:linear-gradient(180deg, rgba(96,80,140,0.42) 0%, rgba(70,56,110,0.36) 50%, rgba(50,38,86,0.38) 100%);
+  --sk-cell-alt-bg:linear-gradient(180deg, rgba(86,72,128,0.36) 0%, rgba(62,50,100,0.30) 50%, rgba(44,34,78,0.34) 100%);
+}
+
+/* ── 보드 내부 일러스트 레이어 (베드(.board::before) 위 · 칸(z-index:1) 아래) ── */
+#app[data-theme] .board::after{
+  content:"";
+  position:absolute;
+  inset:calc(var(--pad) - 1px);
+  border-radius:calc(var(--cs)*.32);
+  background:var(--art-url) center center / cover no-repeat;
+  opacity:var(--art-op);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ── B) 착수 가능 칸 A안 — 스킨별 틴트 글래스 타일 ── */
+:root{ /* peach */
+  --mt-tile:linear-gradient(168deg, rgba(255,166,132,.38) 0%, rgba(255,132,98,.24) 48%, rgba(255,192,158,.34) 100%);
+  --mt-tile-sh:inset 0 1px 0 rgba(255,255,255,.62), inset 0 -2px 4px rgba(190,88,60,.18), inset 0 0 12px rgba(255,216,194,.36), 0 1px 2px rgba(166,86,60,.14);
+  --mt-dot-w:.50;
+  --mt-dot-bg:var(--sk-dot-bg);
+  --mt-dot-sh:var(--sk-dot-shadow);
+  --mt-gold-tile:linear-gradient(168deg, rgba(255,210,104,.44) 0%, rgba(243,168,46,.27) 48%, rgba(255,226,142,.38) 100%);
+  --mt-gold-tile-sh:inset 0 1px 0 rgba(255,255,255,.66), inset 0 -2px 4px rgba(176,110,16,.20), inset 0 0 13px rgba(255,220,130,.44), 0 1px 2px rgba(150,94,20,.16);
+  --mt-gold-dot-w:.50;
+  --mt-gold-dot-bg:var(--sk-gold-bg);
+  --mt-gold-dot-sh:var(--sk-gold-shadow);
+  --mt-hint-sh:inset 0 1px 0 rgba(255,255,255,.70), inset 0 -2px 4px rgba(190,88,60,.16), inset 0 0 14px rgba(255,228,180,.50), 0 0 14px 1px rgba(255,196,84,.60);
+  --mt-hint-halo:var(--sk-halo-bg);
+  --mt-hint-dot-w:.62;
+  --mt-hint-dot-bg:var(--sk-hint-dot-bg);
+  --mt-hint-dot-sh:var(--sk-hint-dot-shadow);
+  --mt-goldhint-sh:inset 0 1px 0 rgba(255,255,255,.70), inset 0 -2px 4px rgba(176,110,16,.18), inset 0 0 16px rgba(255,226,140,.60), 0 0 16px 2px rgba(255,190,66,.70);
+  --mt-goldhint-halo:var(--sk-halo-gold-bg);
+  --mt-goldhint-dot-bg:var(--sk-gold-hint-bg);
+  --mt-goldhint-dot-sh:var(--sk-gold-hint-shadow);
+}
+:root[data-skin="honey"]{ /* honey */
+  --mt-tile:linear-gradient(168deg, rgba(255,208,112,.40) 0%, rgba(240,166,54,.25) 48%, rgba(255,224,152,.36) 100%);
+  --mt-tile-sh:inset 0 1px 0 rgba(255,255,255,.66), inset 0 -2px 4px rgba(182,112,22,.18), inset 0 0 12px rgba(255,226,160,.40), 0 1px 2px rgba(146,94,28,.14);
+  --mt-dot-w:.50;
+  --mt-dot-bg:radial-gradient(circle at 34% 26%, rgba(255,255,250,.98) 0%, rgba(255,252,238,.72) 9%, rgba(255,252,238,0) 26%), radial-gradient(ellipse 58% 28% at 50% 96%, rgba(255,255,250,.50) 0%, rgba(255,255,250,0) 72%), radial-gradient(circle at 50% 42%, #FFF8E0 0%, #FFDC92 46%, #E8A22E 100%);
+  --mt-dot-sh:inset 0 -5px 7px -1px rgba(150,90,10,.30), inset 0 2px 2px rgba(255,255,250,.84), 0 4px 6px -2px rgba(150,90,10,.32), 0 0 10px 0 rgba(255,204,96,.46);
+  --mt-gold-tile:linear-gradient(168deg, rgba(255,222,132,.48) 0%, rgba(246,176,52,.30) 48%, rgba(255,236,170,.42) 100%);
+  --mt-gold-tile-sh:inset 0 1px 0 rgba(255,255,255,.70), inset 0 -2px 4px rgba(160,96,10,.22), inset 0 0 14px rgba(255,228,150,.50), 0 1px 2px rgba(140,88,16,.16);
+  --mt-gold-dot-w:.50;
+  --mt-gold-dot-bg:radial-gradient(circle at 34% 26%, rgba(255,255,250,.98) 0%, rgba(255,255,250,.70) 9%, rgba(255,255,250,0) 26%), radial-gradient(ellipse 58% 28% at 50% 96%, rgba(255,255,250,.50) 0%, rgba(255,255,250,0) 72%), radial-gradient(circle at 50% 42%, #FFF3C4 0%, #FFD163 46%, #F0A21E 100%);
+  --mt-gold-dot-sh:inset 0 -5px 7px -1px rgba(150,92,12,.32), inset 0 2px 2px rgba(255,255,250,.84), 0 4px 6px -2px rgba(150,92,12,.32), 0 0 12px 1px rgba(255,196,84,.48);
+  --mt-hint-sh:inset 0 1px 0 rgba(255,255,255,.72), inset 0 -2px 4px rgba(182,112,22,.16), inset 0 0 16px rgba(255,230,160,.60), 0 0 15px 1px rgba(255,196,84,.62);
+  --mt-hint-halo:radial-gradient(circle, rgba(255,224,150,.62) 0%, rgba(255,214,136,.34) 42%, rgba(255,214,136,0) 70%);
+  --mt-hint-dot-w:.62;
+  --mt-hint-dot-bg:radial-gradient(circle at 33% 25%, rgba(255,255,238,.98) 0%, rgba(255,250,214,.76) 9%, rgba(255,250,214,0) 27%), radial-gradient(ellipse 58% 28% at 50% 96%, rgba(255,255,244,.52) 0%, rgba(255,255,244,0) 72%), radial-gradient(circle at 50% 42%, #FFFBE0 0%, #FFD866 46%, #F2A822 100%);
+  --mt-hint-dot-sh:inset 0 -6px 8px -1px rgba(140,90,14,.34), inset 0 2px 2px rgba(255,255,244,.86), 0 4px 7px -2px rgba(140,90,14,.32), 0 0 16px 3px rgba(255,214,110,.70);
+  --mt-goldhint-sh:inset 0 1px 0 rgba(255,255,255,.72), inset 0 -2px 4px rgba(160,96,10,.18), inset 0 0 18px rgba(255,232,150,.66), 0 0 17px 2px rgba(255,190,66,.72);
+  --mt-goldhint-halo:radial-gradient(circle, rgba(255,220,140,.64) 0%, rgba(255,206,110,.34) 42%, rgba(255,206,110,0) 70%);
+  --mt-goldhint-dot-bg:radial-gradient(circle at 33% 25%, rgba(255,255,238,.98) 0%, rgba(255,250,214,.78) 9%, rgba(255,250,214,0) 27%), radial-gradient(ellipse 58% 28% at 50% 96%, rgba(255,255,244,.52) 0%, rgba(255,255,244,0) 72%), radial-gradient(circle at 50% 42%, #FFFBE0 0%, #FFD866 46%, #F2A822 100%);
+  --mt-goldhint-dot-sh:inset 0 -6px 8px -1px rgba(140,90,14,.34), inset 0 2px 2px rgba(255,255,244,.88), 0 4px 7px -2px rgba(140,90,14,.32), 0 0 18px 3px rgba(255,214,120,.74);
+}
+:root[data-skin="matcha"]{ /* matcha */
+  --mt-tile:linear-gradient(168deg, rgba(168,224,152,.38) 0%, rgba(100,172,96,.24) 48%, rgba(196,238,180,.34) 100%);
+  --mt-tile-sh:inset 0 1px 0 rgba(255,255,250,.64), inset 0 -2px 4px rgba(50,104,54,.18), inset 0 0 12px rgba(212,246,200,.36), 0 1px 2px rgba(52,104,54,.14);
+  --mt-dot-w:.50;
+  --mt-dot-bg:var(--sk-dot-bg);
+  --mt-dot-sh:var(--sk-dot-shadow);
+  --mt-gold-tile:linear-gradient(168deg, rgba(255,214,108,.44) 0%, rgba(244,170,48,.27) 48%, rgba(255,228,146,.38) 100%);
+  --mt-gold-tile-sh:inset 0 1px 0 rgba(255,255,250,.66), inset 0 -2px 4px rgba(150,104,22,.20), inset 0 0 13px rgba(255,222,134,.44), 0 1px 2px rgba(120,90,26,.16);
+  --mt-gold-dot-w:.50;
+  --mt-gold-dot-bg:var(--sk-gold-bg);
+  --mt-gold-dot-sh:var(--sk-gold-shadow);
+  --mt-hint-sh:inset 0 1px 0 rgba(255,255,250,.70), inset 0 -2px 4px rgba(50,104,54,.16), inset 0 0 14px rgba(240,250,200,.50), 0 0 14px 1px rgba(255,200,90,.60);
+  --mt-hint-halo:var(--sk-halo-bg);
+  --mt-hint-dot-w:.62;
+  --mt-hint-dot-bg:var(--sk-hint-dot-bg);
+  --mt-hint-dot-sh:var(--sk-hint-dot-shadow);
+  --mt-goldhint-sh:inset 0 1px 0 rgba(255,255,250,.70), inset 0 -2px 4px rgba(150,104,22,.18), inset 0 0 16px rgba(255,228,142,.60), 0 0 16px 2px rgba(255,190,66,.70);
+  --mt-goldhint-halo:var(--sk-halo-gold-bg);
+  --mt-goldhint-dot-bg:var(--sk-gold-hint-bg);
+  --mt-goldhint-dot-sh:var(--sk-gold-hint-shadow);
+}
+:root[data-skin="berry"]{ /* berry */
+  --mt-tile:linear-gradient(168deg, rgba(196,174,252,.40) 0%, rgba(134,106,234,.25) 48%, rgba(218,200,255,.34) 100%);
+  --mt-tile-sh:inset 0 1px 0 rgba(255,255,255,.64), inset 0 -2px 4px rgba(76,50,152,.18), inset 0 0 12px rgba(226,214,255,.36), 0 1px 2px rgba(74,52,142,.14);
+  --mt-dot-w:.50;
+  --mt-dot-bg:var(--sk-dot-bg);
+  --mt-dot-sh:var(--sk-dot-shadow);
+  --mt-gold-tile:linear-gradient(168deg, rgba(255,212,110,.44) 0%, rgba(242,168,50,.27) 48%, rgba(255,228,146,.38) 100%);
+  --mt-gold-tile-sh:inset 0 1px 0 rgba(255,255,255,.66), inset 0 -2px 4px rgba(140,96,30,.20), inset 0 0 13px rgba(255,222,134,.44), 0 1px 2px rgba(110,74,40,.16);
+  --mt-gold-dot-w:.50;
+  --mt-gold-dot-bg:var(--sk-gold-bg);
+  --mt-gold-dot-sh:var(--sk-gold-shadow);
+  --mt-hint-sh:inset 0 1px 0 rgba(255,255,255,.70), inset 0 -2px 4px rgba(76,50,152,.16), inset 0 0 14px rgba(236,222,255,.50), 0 0 14px 1px rgba(255,200,90,.60);
+  --mt-hint-halo:var(--sk-halo-bg);
+  --mt-hint-dot-w:.62;
+  --mt-hint-dot-bg:var(--sk-hint-dot-bg);
+  --mt-hint-dot-sh:var(--sk-hint-dot-shadow);
+  --mt-goldhint-sh:inset 0 1px 0 rgba(255,255,255,.70), inset 0 -2px 4px rgba(140,96,30,.18), inset 0 0 16px rgba(255,228,142,.60), 0 0 16px 2px rgba(255,190,66,.70);
+  --mt-goldhint-halo:var(--sk-halo-gold-bg);
+  --mt-goldhint-dot-bg:var(--sk-gold-hint-bg);
+  --mt-goldhint-dot-sh:var(--sk-gold-hint-shadow);
+}
+:root[data-skin="night"]{ /* night */
+  --mt-tile:linear-gradient(168deg, rgba(132,166,255,.42) 0%, rgba(82,112,226,.30) 48%, rgba(146,182,255,.34) 100%);
+  --mt-tile-sh:inset 0 1px 0 rgba(214,228,255,.40), inset 0 -2px 5px rgba(6,6,28,.36), inset 0 0 14px rgba(126,166,255,.36), 0 1px 2px rgba(4,4,18,.30);
+  --mt-dot-w:.50;
+  --mt-dot-bg:var(--sk-dot-bg);
+  --mt-dot-sh:var(--sk-dot-shadow);
+  --mt-gold-tile:linear-gradient(168deg, rgba(255,206,96,.46) 0%, rgba(232,158,36,.30) 48%, rgba(255,222,140,.38) 100%);
+  --mt-gold-tile-sh:inset 0 1px 0 rgba(255,240,200,.44), inset 0 -2px 5px rgba(60,30,0,.36), inset 0 0 14px rgba(255,206,96,.42), 0 1px 2px rgba(4,4,18,.30);
+  --mt-gold-dot-w:.50;
+  --mt-gold-dot-bg:var(--sk-gold-bg);
+  --mt-gold-dot-sh:var(--sk-gold-shadow);
+  --mt-hint-sh:inset 0 1px 0 rgba(214,228,255,.46), inset 0 -2px 5px rgba(6,6,28,.32), inset 0 0 16px rgba(160,190,255,.44), 0 0 16px 1px rgba(255,196,84,.56);
+  --mt-hint-halo:var(--sk-halo-bg);
+  --mt-hint-dot-w:.62;
+  --mt-hint-dot-bg:var(--sk-hint-dot-bg);
+  --mt-hint-dot-sh:var(--sk-hint-dot-shadow);
+  --mt-goldhint-sh:inset 0 1px 0 rgba(255,240,200,.48), inset 0 -2px 5px rgba(60,30,0,.32), inset 0 0 18px rgba(255,210,104,.50), 0 0 18px 2px rgba(255,190,66,.66);
+  --mt-goldhint-halo:var(--sk-halo-gold-bg);
+  --mt-goldhint-dot-bg:var(--sk-gold-hint-bg);
+  --mt-goldhint-dot-sh:var(--sk-gold-hint-shadow);
+}
+
+/* ── 착수 가능 칸: 스킨별 반투명 타일 ── */
+html[data-skin] #app[data-theme] .cell.tapcopy{
+  background:var(--mt-tile);
+  box-shadow:var(--mt-tile-sh);
+  animation:none;
+}
+html[data-skin] #app[data-theme] .cell.alt.tapcopy{background:var(--mt-tile);box-shadow:var(--mt-tile-sh);animation:none}
+html[data-skin] #app[data-theme] .cell.tapcopy::after{
+  content:"";position:absolute;left:50%;top:50%;
+  width:calc(var(--cs)*var(--mt-dot-w));height:calc(var(--cs)*var(--mt-dot-w));
+  transform:translate(-50%,-50%);border-radius:50%;border:0;pointer-events:none;
+  background:var(--mt-dot-bg);
+  box-shadow:var(--mt-dot-sh);
+  animation:jDotBreathe 2.8s ease-in-out infinite;
+}
+/* 황금 젤리 흡수 칸 */
+html[data-skin] #app[data-theme] .cell.tapcopy.tapgold{
+  background:var(--mt-gold-tile);
+  box-shadow:var(--mt-gold-tile-sh);
+  animation:none;
+}
+html[data-skin] #app[data-theme] .cell.tapcopy.tapgold::after{
+  width:calc(var(--cs)*var(--mt-gold-dot-w));height:calc(var(--cs)*var(--mt-gold-dot-w));
+  background:var(--mt-gold-dot-bg);
+  box-shadow:var(--mt-gold-dot-sh);
+  animation:jGoldBreathe 1.8s ease-in-out infinite;
+}
+/* 추천 칸(힌트) = 후광 + 큰 젤리 도트 */
+html[data-skin] #app[data-theme] .cell.tapcopy.hintbest{
+  box-shadow:var(--mt-hint-sh);
+  animation:none;z-index:4;
+}
+html[data-skin] #app[data-theme] .cell.tapcopy.hintbest::before{
+  content:"";position:absolute;left:50%;top:50%;
+  width:calc(var(--cs)*.92);height:calc(var(--cs)*.92);
+  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:var(--mt-hint-halo);
+  animation:jHintHalo 1.6s ease-in-out infinite;
+}
+html[data-skin] #app[data-theme] .cell.tapcopy.hintbest::after{
+  width:calc(var(--cs)*var(--mt-hint-dot-w));height:calc(var(--cs)*var(--mt-hint-dot-w));
+  background:var(--mt-hint-dot-bg);
+  box-shadow:var(--mt-hint-dot-sh);
+  animation:jHintDot 1.6s ease-in-out infinite;
+}
+html[data-skin] #app[data-theme] .cell.tapcopy.tapgold.hintbest{
+  box-shadow:var(--mt-goldhint-sh);
+  animation:none;
+}
+html[data-skin] #app[data-theme] .cell.tapcopy.tapgold.hintbest::before{
+  background:var(--mt-goldhint-halo);
+}
+html[data-skin] #app[data-theme] .cell.tapcopy.tapgold.hintbest::after{
+  width:calc(var(--cs)*var(--mt-hint-dot-w));height:calc(var(--cs)*var(--mt-hint-dot-w));
+  background:var(--mt-goldhint-dot-bg);
+  box-shadow:var(--mt-goldhint-dot-sh);
+  animation:jHintDot 1.6s ease-in-out infinite;
+}
+/* 점프 착지 칸(상어·발키리) — 같은 반투명 타일 톤 + 의미 색 링 유지 */
+html[data-skin] #app[data-theme] .cell.sp-center{
+  background:var(--mt-tile);
+  box-shadow:inset 0 0 0 2.5px #0C9C82,inset 0 0 0 5px rgba(255,255,255,.82),inset 0 1px 0 rgba(255,255,255,.45),0 0 14px -2px rgba(12,156,130,.8);
+}
+html[data-skin] #app[data-theme] .cell.vk-center{
+  background:var(--mt-gold-tile);
+  box-shadow:inset 0 0 0 2.5px #F5A91E,inset 0 0 0 5px rgba(255,255,255,.86),inset 0 1px 0 rgba(255,255,255,.45),0 0 16px -2px rgba(255,190,60,.95);
+}
+
+/* v1.2.8: 황금 젤리 흡수 칸의 기존 파란 점선(::before)은 A안 타일로 대체 — 숨김 유지 */
+html[data-skin] #app[data-theme] .cell.tapcopy.tapgold::before{display:none}
 </style>
 </head>
 <body>
