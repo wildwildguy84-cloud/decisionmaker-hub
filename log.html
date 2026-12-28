@@ -54,7 +54,44 @@
 </div>
 
 <div id="filters" class="filters" role="group" aria-label="카테고리 필터" hidden></div>
-<div id="feed" aria-live="polite"></div>
+<div id="feed" aria-live="polite">
+<!-- 정적 작업일지 목록(31편): JS가 꺼진 크롤러·브라우저에서도 전체 목록이 읽히도록 미리 렌더링.
+     JS가 켜지면 devlog-feed.js 로 공개 목록을 확인해, 같은 목록이면 다시 그리지 않고 필터만 붙인다.
+     새 글 발행 시 scripts/build_log_static.py 로 이 블록을 다시 생성 -->
+<div class="list">
+<a class="post-card" data-slug="jelly-battle-v127-candy-world" href="/log/jelly-battle-v127-candy-world.html"><span class="thumb"><img src="https://decisionmaker.kr/log/img/jelly27-og.jpg" alt="「젤리대전」 v1.2.7 대격변기 — &#39;밤티&#39;를 벗고 캔디 월드·3D 스킨·방장 없는 PvP까지 대표 이미지" loading="lazy"></span><span class="card-body"><span class="badge">개발일지</span><h2>「젤리대전」 v1.2.7 대격변기 — &#39;밤티&#39;를 벗고 캔디 월드·3D 스킨·방장 없는 PvP까지</h2><span class="sum">12월 27일 하루 만에 「젤리대전」이 v1.1에서 v1.2.7까지 아홉 판을 갈아엎었다. &#39;밤티&#39;라는 혹평에 캔디 월드 배경과 주아체, 3D 젤리 스킨 4종, 블러를 걷어낸 속도 개선, 방장 없는 자동 PvP, 28px 공통 상단바까지 하루에 다 붙였다.</span><span class="meta">2026.12.28</span></span></a>
+<a class="post-card" data-slug="saju-140-compat-oracle-45" href="/log/saju-140-compat-oracle-45.html"><span class="thumb"><img src="https://decisionmaker.kr/log/img/saju26-og.jpg" alt="2027 정미년 예언서 그다음 수 — 140명·궁합, 그리고 「신비 오라클 45」 대표 이미지" loading="lazy"></span><span class="card-body"><span class="badge">개발일지</span><h2>2027 정미년 예언서 그다음 수 — 140명·궁합, 그리고 「신비 오라클 45」</h2><span class="sum">출시 34시간 만에 140명·공유율 17.1%를 찍은 「2027 정미년 예언서」에 관계 4종 궁합을 얹고, 매일 다시 뽑는 오리지널 타로 「신비 오라클 45」 45장과 실시간 3장 조합 심층 해석까지 하루 만에 붙인 기록.</span><span class="meta">2026.12.27</span></span></a>
+<a class="post-card" data-slug="whatever-dinner-qa-1737" href="/log/whatever-dinner-qa-1737.html"><span class="thumb"><img src="https://decisionmaker.kr/log/img/dinner25-og.jpg" alt="아무거나 (WHATEVER) — 리뷰 한 줄에 1,737건, 전수 검수기로 0건까지 대표 이미지" loading="lazy"></span><span class="card-body"><span class="badge">개발일지</span><h2>아무거나 (WHATEVER) — 리뷰 한 줄에 1,737건, 전수 검수기로 0건까지</h2><span class="sum">드림보트 첫 리뷰가 &#39;샌드위치 아랫부분이 안 보여요&#39;라고 짚었다. 하나만 고치지 않고 64종×3뷰포트 자동 검수 프레임워크를 세워 1,737건을 찾아내고, VS 독립 슬롯·4:3 사진·위아래 컴팩트 배치로 0건까지 만든 기록.</span><span class="meta">2026.12.27</span></span></a>
+<a class="post-card" data-slug="jelly-battle-7-updates" href="/log/jelly-battle-7-updates.html"><span class="thumb"><img src="https://decisionmaker.kr/log/img/jelly7-og.jpg" alt="젤리대전 — 하루 일곱 판 대수술, &#39;엄마가 어렵대&#39;에서 게임다워지기까지 대표 이미지" loading="lazy"></span><span class="card-body"><span class="badge">개발일지</span><h2>젤리대전 — 하루 일곱 판 대수술, &#39;엄마가 어렵대&#39;에서 게임다워지기까지</h2><span class="sum">12월 25일 하루 동안 「젤리대전」은 v0.8에서 v1.0.1까지 일곱 판을 갈아엎었다. &#39;대학생 PPT&#39; 혹평에 3D 프레임을 걷어내고, &#39;엄마가 어렵대&#39; 한마디에 판을 쉽게 만들고, 짠앱의 BELL BANG!을 보고 로비와 2인 대결을 바꿨다.</span><span class="meta">2026.12.27</span></span></a>
+<a class="post-card" data-slug="whatever-dinner-64-hd-vote" href="/log/whatever-dinner-64-hd-vote.html"><span class="thumb"><img src="https://decisionmaker.kr/log/img/dinner23-og.jpg" alt="아무거나 (WHATEVER) — &#39;순두부 먹을래?&#39; 지옥을 끝낸 64종 HD·32강·투표방 제작기 대표 이미지" loading="lazy"></span><span class="card-body"><span class="badge">개발일지</span><h2>아무거나 (WHATEVER) — &#39;순두부 먹을래?&#39; 지옥을 끝낸 64종 HD·32강·투표방 제작기</h2><span class="sum">2027 정미년 예언서 배포가 끝나기가 무섭게 &#39;저녁 메뉴 랜덤 뽑기&#39; 한마디로 시작했다. 24종 룰렛이 64종 HD·32강 월드컵, 점심/저녁 필터, 단톡방 투표방까지 하루 만에 완주한 「아무거나 (WHATEVER)」 제작기.</span><span class="meta">2026.12.25</span></span></a>
+<a class="post-card" data-slug="career-32-types-4096-combinations" href="/log/career-32-types-4096-combinations.html"><span class="thumb"><img src="/career-cover-v2.webp" alt="직업 테스트를 32종으로 늘린 날 — 4,096가지 답변을 전부 계산해 보기 대표 이미지" loading="lazy"></span><span class="card-body"><span class="badge">개발일지</span><h2>직업 테스트를 32종으로 늘린 날 — 4,096가지 답변을 전부 계산해 보기</h2><span class="sum">결과가 겹치면 공유할 이유가 사라진다. 직업을 32종으로 늘리고 문항은 12개로 줄인 뒤, 모든 답변 조합 4,096가지를 계산해 32종 전부에 실제로 닿는지 검증한 기록.</span><span class="meta">2026.12.24</span></span></a>
+<a class="post-card" data-slug="ideal-type-schedule-to-conversation" href="/log/ideal-type-schedule-to-conversation.html"><span class="thumb"><img src="/idealtype-cover-v3.webp" alt="이상형 게임, 스케줄을 버리고 대화를 택한 이유 대표 이미지" loading="lazy"></span><span class="card-body"><span class="badge">개발일지</span><h2>이상형 게임, 스케줄을 버리고 대화를 택한 이유</h2><span class="sum">선택해도 숫자만 오르는 스케줄 방식을 버리고, 대화하다 사건이 일어나는 구조로 갈아엎은 이유. 돈과 라이벌까지 현실 썸처럼 만든 기록.</span><span class="meta">2026.12.24</span></span></a>
+<a class="post-card" data-slug="jelly-battle-toss-miniapp-preparation" href="/log/jelly-battle-toss-miniapp-preparation.html"><span class="thumb"><img src="/jelly-cover-v3.webp" alt="젤리대전, 토스 미니앱 출시를 준비하며 배운 것들 대표 이미지" loading="lazy"></span><span class="card-body"><span class="badge">개발일지</span><h2>젤리대전, 토스 미니앱 출시를 준비하며 배운 것들</h2><span class="sum">게임을 만드는 것과 플랫폼에 출시하는 것은 다른 일이었다. 등급분류부터 광고 조건, 번들 업로드까지 토스 미니앱 출시를 준비하며 배운 것들.</span><span class="meta">2026.12.24</span></span></a>
+<a class="post-card" data-slug="layout-framework-five-templates" href="/log/layout-framework-five-templates.html"><span class="thumb"><img src="/idealtype-cover-v3.webp" alt="화면이 계속 깨져서 레이아웃 프레임워크를 만든 날 대표 이미지" loading="lazy"></span><span class="card-body"><span class="badge">개발일지</span><h2>화면이 계속 깨져서 레이아웃 프레임워크를 만든 날</h2><span class="sum">이미지를 키우면 대사가 잘리고 버튼 아래 빈 공간이 남았다. 장면마다 고치는 대신 레이아웃 다섯 가지 템플릿으로 고정하고, 숫자로 검증하게 된 기록.</span><span class="meta">2026.12.24</span></span></a>
+<a class="post-card" data-slug="jelly-battle-4themes-sandpit-valkyrie" href="/log/jelly-battle-4themes-sandpit-valkyrie.html"><span class="thumb"><img src="https://decisionmaker.kr/log/img/jelly4-og.jpg" alt="젤리대전 — 얼음·모래·불의 밤, 고립된 발키리가 판을 뒤집기까지 대표 이미지" loading="lazy"></span><span class="card-body"><span class="badge">개발일지</span><h2>젤리대전 — 얼음·모래·불의 밤, 고립된 발키리가 판을 뒤집기까지</h2><span class="sum">드림보트 피드백으로 상단을 55px 줄이고, 크림·얼음·사막·불 4테마와 미사일 스와이프, 고립된 AI를 구하는 발키리까지. 12월 23일 저녁부터 24일 새벽까지 「젤리대전」에 들어간 v0.7 기록.</span><span class="meta">2026.12.24</span></span></a>
+<a class="post-card" data-slug="jelly-battle-v06-valkyrie-pvp" href="/log/jelly-battle-v06-valkyrie-pvp.html"><span class="thumb"><img src="https://decisionmaker.kr/log/img/jellyv06-og.jpg" alt="젤리대전 v0.6 — 전장의 발키리를 소환하고 실시간 PvP에 닿기까지 대표 이미지" loading="lazy"></span><span class="card-body"><span class="badge">개발일지</span><h2>젤리대전 v0.6 — 전장의 발키리를 소환하고 실시간 PvP에 닿기까지</h2><span class="sum">20편의 다음 날, 「젤리대전」은 v0.6이 됐다. 6×8 쿠션 보드와 ⚡ 뒤집기 게이지, 전장의 발키리, 선택형 3스텝 튜토리얼, Lv.1~99 1:1 대전과 무료 Supabase Realtime 실시간 PvP까지 하루 만에 얹은 기록.</span><span class="meta">2026.12.23</span></span></a>
+<a class="post-card" data-slug="jelly-battle-3d-gummy-cube" href="/log/jelly-battle-3d-gummy-cube.html"><span class="thumb"><img src="https://decisionmaker.kr/log/img/jelly3d-og.jpg" alt="젤리대전 — &#39;저렴한 중티&#39;를 벗어던지고 34KB 구미 큐브로 벼려낸 날 대표 이미지" loading="lazy"></span><span class="card-body"><span class="badge">개발일지</span><h2>젤리대전 — &#39;저렴한 중티&#39;를 벗어던지고 34KB 구미 큐브로 벼려낸 날</h2><span class="sum">단톡방 막힌 화면 한 장에서 미사일 유도 UI를 고치고, 100스테이지·보스전 5종을 얹은 「젤리대전」. &#39;저렴한 중티&#39;라는 한마디에 3D 아트를 전면 교체해 34KB 구미 큐브 스프라이트 9종과 이펙트를 올린 하루의 기록.</span><span class="meta">2026.12.23</span></span></a>
+<a class="post-card" data-slug="hero-vs-villain-40-originals" href="/log/hero-vs-villain-40-originals.html"><span class="thumb"><img src="https://decisionmaker.kr/log/img/hero40-og.jpg" alt="HERO vs VILLAIN — 마블·DC 32명을 버리고 오리지널 40종을 벼려낸 날 대표 이미지" loading="lazy"></span><span class="card-body"><span class="badge">개발일지</span><h2>HERO vs VILLAIN — 마블·DC 32명을 버리고 오리지널 40종을 벼려낸 날</h2><span class="sum">둠스데이 보다 짜증이 나서 시작한 코믹북 마인드리딩 게임 「HERO vs VILLAIN」. 마블·DC 32명으로 시작했다가 저작권·상표권 리스크를 짚고 35장을 전부 버렸다. 지키는 쪽과 바꾸는 쪽 5:5의 다크 히어로, 호적수 20쌍, 오리지널 40종을 벼려낸 하루의 기록.</span><span class="meta">2026.12.21</span></span></a>
+<a class="post-card" data-slug="jelly-battle-one-day-build" href="/log/jelly-battle-one-day-build.html"><span class="thumb"><img src="https://decisionmaker.kr/log/img/jelly-battle-og.jpg" alt="젤리대전 — 세균전·상어·미사일, 하루 만의 제작기 대표 이미지" loading="lazy"></span><span class="card-body"><span class="badge">개발일지</span><h2>젤리대전 — 세균전·상어·미사일, 하루 만의 제작기</h2><span class="sum">부모님이 부담 없이 즐길 수 있는 게임을 만들고 싶어 하루 만에 만든 8×8 보드게임 「젤리대전」. 바꾼 젤리의 누적 개수로 승부를 가르고, 시뮬레이션으로 밸런스를 잡고, 상어·미사일과 유령 젤리 버그를 지나, 가족의 한마디에 스와이프를 덜어 내기까지의 기록.</span><span class="meta">2026.12.19</span></span></a>
+<a class="post-card" data-slug="ideal-type-vol1-assets-121" href="/log/ideal-type-vol1-assets-121.html"><span class="thumb"><img src="https://decisionmaker.kr/log/img/idealtype-cover-7yr.png" alt="나의 이상형은? Vol. 1 — 121개 에셋 대이동과 짠왕 2등의 시작 대표 이미지" loading="lazy"></span><span class="card-body"><span class="badge">개발일지</span><h2>나의 이상형은? Vol. 1 — 121개 에셋 대이동과 짠왕 2등의 시작</h2><span class="sum">이상형을 설문 대신 7년 육성으로 물은 「나의 이상형은?」. 35MB 단일 HTML을 그림·음원 121개로 떼어 내 GitHub Pages에 올리고, 프린세스 메이커식 가로 풀버전을 접어 390px 세로 v9.15로 배포했다. 골드를 만원으로 통일한 v9.16과 짠앱 3주차 짠왕 2등 1만 원까지의 기록.</span><span class="meta">2026.12.18</span></span></a>
+<a class="post-card" data-slug="game-platforms-compare-5" href="/log/game-platforms-compare-5.html"><span class="thumb"><img src="https://decisionmaker.kr/log/img/platform-compare-og.jpg" alt="내 게임 어디에 올려야 돈이 될까? — 짠앱·드림보트·검은망고·토스·유튜브 비교기 대표 이미지" loading="lazy"></span><span class="card-body"><span class="badge">개발일지</span><h2>내 게임 어디에 올려야 돈이 될까? — 짠앱·드림보트·검은망고·토스·유튜브 비교기</h2><span class="sum">짠앱·드림보트·검은망고에 세 게임을 올리고 나흘 뒤 숫자를 뽑았다. 짠왕 2등 상금 1만 원, 리뷰를 받고 고친 v1.1과 v2.1.2, 조회 27·클릭 5·후기 0이던 검은망고까지. 새로 뜯어본 토스 미니앱과 유튜브 플레이어블 조건도 같은 잣대로 정리했다.</span><span class="meta">2026.12.17</span></span></a>
+<a class="post-card" data-slug="monetization-prologue-ai-cost" href="/log/monetization-prologue-ai-cost.html"><span class="thumb"><img src="https://decisionmaker.kr/log/img/monetization-budget.jpg" alt="1원이라도 벌어보자 — 수익 0원 시절, AI 월세 9만 원 막기 (프롤로그) 대표 이미지" loading="lazy"></span><span class="card-body"><span class="badge">개발일지</span><h2>1원이라도 벌어보자 — 수익 0원 시절, AI 월세 9만 원 막기 (프롤로그)</h2><span class="sum">첫 수익 1만 원이 들어오기 직전, 수익 0원 시절에 적어 둔 초반 생존기. ChatGPT Plus·Genspark·Grok·Kling 구독료를 까 보고, GitHub Pages와 ImprovMX 무료 포워딩으로 호스팅·메일을 0원으로 막은 뒤 애드센스와 짠앱 첫 도전에 나섰던 기록.</span><span class="meta">2026.12.17</span></span></a>
+<a class="post-card" data-slug="past-life-vol1-birth" href="/log/past-life-vol1-birth.html"><span class="thumb"><img src="https://decisionmaker.kr/log/img/pastlife-vol1-og.jpg" alt="나의 전생은? Vol. 1 — AI 팀원들과 밤샘 결사, 21종 전생 탄생기 대표 이미지" loading="lazy"></span><span class="card-body"><span class="badge">개발일지</span><h2>나의 전생은? Vol. 1 — AI 팀원들과 밤샘 결사, 21종 전생 탄생기</h2><span class="sum">AI 팀원 넷을 셋톡 방에 모아 하루 만에 띄운 「나의 전생은?」. 59,049가지 분기형 텍스트 게임과 21종 전생 일러스트, 그날 밤 처음 띄운 첫 화면과 지금의 v2.1.2 표지를 나란히 놓고 본 기록.</span><span class="meta">2026.12.17</span></span></a>
+<a class="post-card" data-slug="fortune-2560-paths-v11" href="/log/fortune-2560-paths-v11.html"><span class="thumb"><span class="ph" aria-hidden="true">✍️</span></span><span class="card-body"><span class="badge">개발일지</span><h2>2,560갈래 운명을 고르게 나눈 밤 — 「나의 운세는?」 v1.1</h2><span class="sum">점신으로 오늘의 운세를 보다가 그날 밤에 만들어 배포한 「나의 운세는?」. 행복과 행운을 따로 세는 결과 다섯 가지, 2,560경로를 고르게 나눈 파이썬 전수 검증, 세 판을 해 본 유저가 짚은 네 가지를 고친 v1.1 기록.</span><span class="meta">2026.12.17</span></span></a>
+<a class="post-card" data-slug="past-life-v21-user-feedback" href="/log/past-life-v21-user-feedback.html"><span class="thumb"><span class="ph" aria-hidden="true">✍️</span></span><span class="card-body"><span class="badge">개발일지</span><h2>가족도 못 짚어 준 걸, 유저 리뷰가 짚었다 — 나의 전생은? v2.1</h2><span class="sum">드림보트 리뷰 두 건을 받고 나흘 만에 「나의 전생은?」을 v2.1.2로 고쳤다. 0.56초 만에 넘어가던 한 줄 반응을 직접 누르는 버튼으로 바꾸고, 모바일에선 선택지 위 중앙 팝업으로 띄웠다. 결과 화면엔 이 전생으로 이어진 선택 3개를 짚어 준다.</span><span class="meta">2026.12.16</span></span></a>
+<a class="post-card" data-slug="k-life-minhwa-reddit" href="/log/k-life-minhwa-reddit.html"><span class="thumb"><span class="ph" aria-hidden="true">✍️</span></span><span class="card-body"><span class="badge">개발일지</span><h2>한국에서 태어났다면? — 민화 오행 동물과 레딧 카르마 100의 벽</h2><span class="sum">이름과 생일만 넣으면 한국 이름과 12지신 카드가 나오는 영문 웹게임. 5문항 설문을 걷어내고 수묵화를 민화로 갈아엎은 뒤, 태어난 해의 오행에 맞춰 동물 색을 달리 입혔다. 레딧 AI 아트 금지 규정과 카르마 100 섀도밴 규칙까지 직접 부딪힌 기록.</span><span class="meta">2026.12.16</span></span></a>
+<a class="post-card" data-slug="career-compass-vol2-domain-dns-search" href="/log/career-compass-vol2-domain-dns-search.html"><span class="thumb"><span class="ph" aria-hidden="true">✍️</span></span><span class="card-body"><span class="badge">개발일지</span><h2>커리어 나침반 Vol. 2 — DNS·메일·검색 등록기</h2><span class="sum">도메인을 샀는데 끝이 아니었다. A레코드·CNAME으로 GitHub Pages를 연결하고 DNS 전파를 기다리고, 도메인 메일 포워딩과 구글·네이버 검색 등록까지. 1년 16,500원짜리 이름 하나에 붙은 숙제들.</span><span class="meta">2026.12.15</span></span></a>
+<a class="post-card" data-slug="ecommerce-return-cs-claim-defense" href="/log/ecommerce-return-cs-claim-defense.html"><span class="thumb"><span class="ph" aria-hidden="true">✍️</span></span><span class="card-body"><span class="badge">이커머스 스킬</span><h2>반품·교환 CS, 클레임 방어 기준 4단계</h2><span class="sum">반품은 응대 요령이 아니라 원가 항목이다. 단순 변심과 하자를 가르는 기준, 출고 전 증빙, 검수 후 환불 보류와 부분 환불 처리까지 — 반품 한 건에 마진이 새지 않게 하는 4단계를 정리했습니다.</span><span class="meta">2026.12.15</span></span></a>
+<a class="post-card" data-slug="past-life-vol2-tarot-49" href="/log/past-life-vol2-tarot-49.html"><span class="thumb"><span class="ph" aria-hidden="true">✍️</span></span><span class="card-body"><span class="badge">개발일지</span><h2>나의 전생은 v2, 타로 49장 개편기</h2><span class="sum">설문조사 같다는 피드백 한마디에 v1을 버리고 판을 갈아엎었다. 텍스트 화면을 49장 수채화 타로 일러스트로 바꾸고, 실존 인물을 지운 자리에 가상 아키타입 20종과 전생 도감, 4축 성향 막대를 넣어 v2로 다시 띄운 기록.</span><span class="meta">2026.12.14</span></span></a>
+<a class="post-card" data-slug="jjanwang-2nd-first-income" href="/log/jjanwang-2nd-first-income.html"><span class="thumb"><span class="ph" aria-hidden="true">✍️</span></span><span class="card-body"><span class="badge">개발일지</span><h2>짠왕 2등과 첫 수익 1만 원, 3곳 등록기</h2><span class="sum">1인 개발 첫 수익 1만 원을 받은 날의 기록. 짠앱 짠왕 2등부터 드림보트 리뷰 품앗이, 검은망고 배지 리워드까지, 세 플랫폼의 홍보 방식이 어떻게 다른지 직접 등록하며 겪은 이야기.</span><span class="meta">2026.12.13</span></span></a>
+<a class="post-card" data-slug="ai-team-settok-division-of-labor" href="/log/ai-team-settok-division-of-labor.html"><span class="thumb"><span class="ph" aria-hidden="true">✍️</span></span><span class="card-body"><span class="badge">개발일지</span><h2>AI 팀원 4명과 일하는 법, 셋톡 분업기</h2><span class="sum">코덱스·제미나이·그록을 한 방에 모아 1인 개발을 해 본 솔직한 후기. 말귀 못 알아듣는 문제, 호출 피로도, 클로드에 파일만 올려 QA받아 토큰을 아낀 팁까지 정리했다.</span><span class="meta">2026.12.12</span></span></a>
+<a class="post-card" data-slug="ecommerce-detail-page-5-steps" href="/log/ecommerce-detail-page-5-steps.html"><span class="thumb"><span class="ph" aria-hidden="true">✍️</span></span><span class="card-body"><span class="badge">이커머스 스킬</span><h2>이커머스 실무자가 정리한 팔리는 상세페이지 5단계 구성법</h2><span class="sum">설득의 순서 → 후킹과 문제 제기 → 변화와 증거 → 망설임 제거 → 실무 체크리스트. 상품컷·모델컷 선택 기준과 체급별 크기 비교 팁까지, 이커머스 실무에서 통했던 상세페이지 5단계 구성을 정리했습니다.</span><span class="meta">2026.12.10</span></span></a>
+<a class="post-card" data-slug="ecommerce-settlement-and-fees" href="/log/ecommerce-settlement-and-fees.html"><span class="thumb"><span class="ph" aria-hidden="true">✍️</span></span><span class="card-body"><span class="badge">이커머스 스킬</span><h2>스마트스토어·쿠팡·자사몰 정산 주기와 수수료 구조 비교</h2><span class="sum">스마트스토어, 쿠팡, 자사몰의 판매·PG 수수료 구조와 정산 주기 차이를 실무 관점에서 비교했습니다. 실지급액 기준 마진 계산과 자금 회전 관리 체크리스트를 확인해 보세요.</span><span class="meta">2026.12.10</span></span></a>
+<a class="post-card" data-slug="career-compass-vol1-netlify" href="/log/career-compass-vol1-netlify.html"><span class="thumb"><span class="ph" aria-hidden="true">✍️</span></span><span class="card-body"><span class="badge">개발일지</span><h2>커리어 나침반 Vol. 1 — Netlify와의 조우</h2><span class="sum">첫 웹앱 &#39;커리어 나침반&#39;을 만들며 Netlify 무료 크레딧 소진부터 GitHub Pages 이사, decisionmaker.kr 도메인 등록(16,500원)까지 초보 1인 개발자가 겪은 솔직한 시행착오와 실전 팁을 정리했습니다.</span><span class="meta">2026.12.10</span></span></a>
+<a class="post-card" data-slug="ecommerce-order-to-settlement-terms" href="/log/ecommerce-order-to-settlement-terms.html"><span class="thumb"><span class="ph" aria-hidden="true">✍️</span></span><span class="card-body"><span class="badge">이커머스 스킬</span><h2>이커머스 용어 정리: 주문부터 출고·정산·CS까지 핵심 개념</h2><span class="sum">주문수집·입금대기부터 피킹·패킹·배송마감일, 안전재고·재고연동, 환불보류, 구매확정·실지급액까지. 이커머스 입점 셀러가 꼭 알아야 할 실무 용어를 주문·출고·CS·정산 4단계로 정리했습니다.</span><span class="meta">2026.12.09</span></span></a>
+<a class="post-card" data-slug="why-i-became-indie-dev" href="/log/why-i-became-indie-dev.html"><span class="thumb"><span class="ph" aria-hidden="true">✍️</span></span><span class="card-body"><span class="badge">About Me</span><h2>정신 차려 보니 43, 대기업 이커머스 직장인이 제2의 인생을 준비하는 이유</h2><span class="sum">정신 차려 보니 43. 남은 시간을 세어 보니 마음이 급해졌다. 좋아진 도구와 선택의 학문, 그리고 제2의 인생을 준비하는 이유.</span><span class="meta">2026.12.09</span></span></a>
+</div>
+</div>
 
 </main>
 
@@ -62,13 +99,13 @@
   <div class="foot-in">
     <nav class="foot-nav" aria-label="사이트 정보">
       <a href="/">홈</a>
-      <a href="/about.html">소개</a>
-      <a href="/apps.html">작품 목록</a>
+      <a href="/apps.html">전체 앱</a>
       <a href="/log.html">작업일지</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
       <a href="/faq.html">자주 묻는 질문</a>
-      <a href="/terms.html">이용약관</a>
       <a href="/privacy.html">개인정보처리방침</a>
-      <a href="mailto:sk@decisionmaker.kr">문의 sk@decisionmaker.kr</a>
+      <a href="/terms.html">이용약관</a>
       <a class="support" href="https://buymeacoffee.com/beingwell" target="_blank" rel="noopener noreferrer">☕ 후원하기</a>
     </nav>
     <p class="foot-copy"><b>DecisionMaker · 1인 개발자 작업실</b><br>
@@ -279,7 +316,7 @@ function renderList(){
   }
   feed.innerHTML = '<div class="list">' + list.map(function(p){
     var href = postHref(p.slug);
-    return '<a class="post-card" href="' + href + '">'
+    return '<a class="post-card" data-slug="' + esc(p.slug) + '" href="' + href + '">'
       + thumbHTML(p)
       + '<span class="card-body">'
       + (p.category ? '<span class="badge">' + esc(p.category) + "</span>" : "")
@@ -342,6 +379,18 @@ function showNotFound(){
 }
 
 /* ── 시작 ────────────────────────────────────────────── */
+/* 정적 목록이 #feed 안에 미리 들어 있다(JS 없이도 31편 전체가 읽히는 목록).
+   불러온 공개 목록이 정적 목록과 같은 순서면 DOM을 다시 그리지 않고 필터만 붙인다(중복 렌더링·깜빡임 없음).
+   새 글이 올라와 목록이 달라졌을 때만 다시 그린다. */
+function staticSlugs(){
+  var cards = document.querySelectorAll("#feed .list > .post-card[data-slug]");
+  return Array.prototype.map.call(cards, function(a){ return a.getAttribute("data-slug"); });
+}
+function sameOrder(a, b){
+  if(a.length !== b.length) return false;
+  for(var i = 0; i < a.length; i++){ if(a[i] !== b[i]) return false; }
+  return true;
+}
 function boot(){
   var params = new URLSearchParams(location.search);
   state.slug = params.get("post");
@@ -349,14 +398,22 @@ function boot(){
     renderDetail();
     return;
   }
-  $("feed").innerHTML = '<div class="state"><div class="spin"></div><p>작업일지를 불러오는 중…</p></div>';
+  var staticList = staticSlugs();
+  /* 정적 목록이 없을 때만 로딩 표시를 띄운다. 있으면 그대로 두고 조용히 불러온다. */
+  if(!staticList.length){
+    $("feed").innerHTML = '<div class="state"><div class="spin"></div><p>작업일지를 불러오는 중…</p></div>';
+  }
   Promise.resolve().then(function(){return window.DMDevlog.load();})
     .then(function(rows){
       state.posts = rows;
       renderFilters();
+      var fresh = rows.map(function(p){ return String(p.slug); });
+      if(staticList.length && sameOrder(staticList, fresh)) return;
       renderList();
     })
     .catch(function(e){
+      /* 정적 목록이 이미 보이면 그대로 둔다 — 오류 화면으로 덮지 않는다. */
+      if(document.querySelector("#feed .list .post-card")) return;
       $("feed").innerHTML = '<div class="state"><div class="em">😵</div><h3>작업일지를 불러오지 못했습니다</h3>'
         + "<p>" + esc(e && e.message || "") + "<br>잠시 뒤 다시 시도해 주세요.</p>"
         + '<p style="margin-top:14px"><button type="button" class="btn-line" onclick="location.reload()">다시 시도</button></p></div>';

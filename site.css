@@ -372,6 +372,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .sec h2,.sec h3{font-size:20px;font-weight:800;letter-spacing:-.035em;color:var(--navy);margin-bottom:14px;line-height:1.45}
 .sec h3{font-size:16.5px}
 .page-head + .sec{margin-top:34px}
+.page-head + .contact{margin-top:34px}
 .sec p{font-size:14.5px;line-height:1.9;color:var(--ink-2);word-break:keep-all}
 .sec p+p{margin-top:10px}
 .sec a{color:var(--indigo);text-decoration:underline;text-underline-offset:2px}
