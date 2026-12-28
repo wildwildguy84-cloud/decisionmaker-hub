@@ -51,6 +51,7 @@
 <!-- v1.2.8 (2026-12-28): 5종 스킨 보드 내부 풀사이즈 일러스트(풍성함) + 스킨별 착수 가능 칸 A안(틴트 글래스 타일) -->
 <!-- v1.2.9 (2026-12-28): 🎨 스킨 꾸미기 — 타이틀·메뉴 큰 버튼 + 하단 바텀시트 2탭(배경 스킨 5 · 젤리 모양 5) -->
 <!-- v1.3.0-s1 (2026-12-28): Step 1 — 홈 스와이프 카드(승인 2안: 도전↔AI 스와이프 · PvP:2인 2:1 분할 · 스킨 꾸미기 56px) + 아래→위(1→100) 꼬불꼬불 모험 월드맵(zone-*.webp 5장) -->
+<!-- v1.3.0-s2 (2026-12-28): Step 2 — 홈 스킨 버튼을 PvP·2인 아래로 · 스테이지 테마는 보드 안쪽에만(theme-art 4장) · 보스 등장 컷인(cutin 5장 · 대사 0) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
@@ -3399,6 +3400,223 @@ html[data-skin] #app[data-theme] .cell.tapcopy.tapgold::before{display:none}
 @media (prefers-reduced-motion: reduce){
   .sm-node.sm-current::after,.sm-node .sm-mascot,.sm-node .sm-bubble,.sm-node .sm-sp,.sm-rays,.sm-prog i{animation:none!important;transition:none!important}
   .hs-track,.hs-card{transition:none!important}
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   v1.3.0-s2 (2026-12-28) Step 2 — ① 홈 스킨 버튼을 PvP·2인 아래로 ② 스테이지 테마는 보드 안쪽에만
+   ③ 보스 등장 컷인(WARNING → 쿵! 컷인 → BOSS N · 이름 배너 · 2.06초 · 탭 스킵 · 대사 0)
+   · 바깥 배경(--sk-img)·HUD(--sk-pill-*)·아이템(--sk-itemoff-*)은 항상 사용자 배경 스킨 값 유지
+   · 스테이지 테마(data-theme ice/desert/fire/mix)는 #app에 보드 내부 변수만 걸어
+     보드(--sk-board-*) · 칸(--sk-cell-*) · 벽(--sk-wall-*) · 보드 일러스트(--art-*) ·
+     착수칸 A안(--mt-*)에만 적용 → 바깥으로 새지 않는다
+   · cream 스테이지는 손대지 않음 → v1.2.8 스킨 보드 일러스트(board-art-*.webp) + 착수칸 A안 그대로
+   · 흐림 필터 0 · 새 이미지: theme-art-{ice,desert,fire,mix}.webp 4장 + cutin/cutin-*.webp 5장
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── ① 홈(타이틀) 하단 순서: PvP·2인 분할 → 🎨 스킨 꾸미기 → 링크 (스킨이 맨 아래) ── */
+#hsRoot .hs-split{margin-top:7px}
+#hsRoot .hs-skin{margin-top:8px}
+#hsRoot .hs-links{margin-top:7px}
+@media (max-height:700px){
+  #hsRoot .hs-split{margin-top:5px}
+  #hsRoot .hs-skin{margin-top:6px}
+  #hsRoot .hs-links{margin-top:5px}
+}
+
+/* ── ② 스테이지 테마 — 보드 안쪽(6×8 그리드)에만 ── */
+/* ❄️ 얼음맵 — 프로스티드 스카이 글래스 보드 */
+#app[data-theme="ice"]{
+  --art-url:url(./assets/theme-art-ice.webp);
+  --art-op:0.66;
+  --sk-board-bg:linear-gradient(180deg,#F8FDFF 0%,#E3F5FB 46%,#C4E6F2 100%);
+  --sk-board-shadow:inset 0 1.5px 0 rgba(255,255,255,.96), inset 0 -6px 10px -6px rgba(40,112,144,.34), inset 0 0 0 1px rgba(255,255,255,.90), 0 0 0 3px rgba(255,255,255,.90), 0 22px 34px -20px rgba(14,66,94,.54), 0 10px 22px -12px rgba(126,210,244,.54);
+  --sk-bed-bg:linear-gradient(180deg, rgba(180,224,240,.62) 0%, rgba(214,240,250,.46) 100%);
+  --sk-bed-shadow:inset 0 3px 6px rgba(26,96,128,.20), inset 0 -1px 0 rgba(255,255,255,.60);
+  --sk-cell-bg:linear-gradient(180deg, rgba(247,253,255,.56) 0%, rgba(228,244,251,.46) 50%, rgba(204,234,247,.40) 100%);
+  --sk-cell-alt-bg:linear-gradient(180deg, rgba(228,245,252,.50) 0%, rgba(206,232,246,.42) 50%, rgba(184,220,238,.38) 100%);
+  --sk-cell-shadow:inset 0 1.5px 0 rgba(255,255,255,.92), inset 0 -2px 3px rgba(34,108,140,.16), 0 1px 1px rgba(26,86,116,.12);
+  --sk-wall-bg:linear-gradient(180deg,#D2E8F0 0%,#B4D4E0 52%,#9BBFCC 100%);
+  --sk-wall-alt-bg:linear-gradient(180deg,#C6DFE9 0%,#A8CBD9 52%,#90B5C4 100%);
+  --sk-wall-shadow:inset 0 2px 1px rgba(255,255,255,.84), inset 0 -3px 4px rgba(30,90,116,.30), 0 2px 2px rgba(24,80,104,.18);
+  --sk-wall-aft-bg:linear-gradient(160deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.16) 46%,rgba(20,80,110,.12) 100%);
+  --sk-wall-aft-shadow:inset 0 -2px 3px rgba(26,84,110,.24), inset 0 1.5px 1.5px rgba(255,255,255,.94);
+  --mt-tile:linear-gradient(168deg, rgba(84,176,255,.48) 0%, rgba(38,124,240,.32) 48%, rgba(150,220,255,.44) 100%);
+  --mt-tile-sh:inset 0 1px 0 rgba(255,255,255,.78), inset 0 -2px 4px rgba(12,74,138,.24), inset 0 0 12px rgba(200,238,255,.54), 0 1px 2px rgba(12,74,138,.18);
+  --mt-gold-tile:linear-gradient(168deg, rgba(255,212,104,.54) 0%, rgba(242,166,44,.36) 48%, rgba(255,228,146,.46) 100%);
+  --mt-gold-tile-sh:inset 0 1px 0 rgba(255,255,255,.78), inset 0 -2px 4px rgba(150,98,16,.24), inset 0 0 13px rgba(255,224,140,.56), 0 1px 2px rgba(130,84,18,.18);
+}
+
+/* 🏜️ 사막맵 — 따뜻한 샌드 글래스 보드 */
+#app[data-theme="desert"]{
+  --art-url:url(./assets/theme-art-desert.webp);
+  --art-op:0.62;
+  --sk-board-bg:linear-gradient(180deg,#FFFDF8 0%,#FCEDD2 46%,#EFD9AE 100%);
+  --sk-board-shadow:inset 0 1.5px 0 rgba(255,255,255,.96), inset 0 -6px 10px -6px rgba(150,104,44,.34), inset 0 0 0 1px rgba(255,255,255,.90), 0 0 0 3px rgba(255,255,255,.90), 0 22px 34px -20px rgba(98,62,20,.54), 0 10px 22px -12px rgba(246,196,110,.54);
+  --sk-bed-bg:linear-gradient(180deg, rgba(226,192,132,.62) 0%, rgba(244,222,182,.46) 100%);
+  --sk-bed-shadow:inset 0 3px 6px rgba(112,78,32,.20), inset 0 -1px 0 rgba(255,253,244,.58);
+  --sk-cell-bg:linear-gradient(180deg, rgba(255,249,236,.58) 0%, rgba(247,232,204,.48) 50%, rgba(236,214,172,.42) 100%);
+  --sk-cell-alt-bg:linear-gradient(180deg, rgba(248,236,212,.52) 0%, rgba(239,220,184,.44) 50%, rgba(226,200,158,.40) 100%);
+  --sk-cell-shadow:inset 0 1.5px 0 rgba(255,255,255,.92), inset 0 -2px 3px rgba(120,84,36,.18), 0 1px 1px rgba(96,66,26,.12);
+  --sk-wall-bg:linear-gradient(180deg,#E6D2AC 0%,#D0B78A 52%,#B99E70 100%);
+  --sk-wall-alt-bg:linear-gradient(180deg,#DCC69D 0%,#C5AB7E 52%,#AE9364 100%);
+  --sk-wall-shadow:inset 0 2px 1px rgba(255,251,240,.84), inset 0 -3px 4px rgba(104,72,30,.30), 0 2px 2px rgba(92,62,24,.18);
+  --sk-wall-aft-bg:linear-gradient(160deg,rgba(255,250,238,.76) 0%,rgba(255,250,238,.16) 46%,rgba(96,64,24,.12) 100%);
+  --sk-wall-aft-shadow:inset 0 -2px 3px rgba(104,70,28,.24), inset 0 1.5px 1.5px rgba(255,252,242,.94);
+  --mt-tile:linear-gradient(168deg, rgba(96,186,255,.50) 0%, rgba(44,132,244,.34) 48%, rgba(160,224,255,.46) 100%);
+  --mt-tile-sh:inset 0 1px 0 rgba(255,255,255,.80), inset 0 -2px 4px rgba(12,74,138,.24), inset 0 0 12px rgba(204,240,255,.54), 0 1px 2px rgba(70,50,18,.20);
+  --mt-gold-tile:linear-gradient(168deg, rgba(255,198,72,.60) 0%, rgba(232,140,20,.42) 48%, rgba(255,224,132,.48) 100%);
+  --mt-gold-tile-sh:inset 0 1px 0 rgba(255,255,255,.82), inset 0 -2px 4px rgba(146,88,10,.28), inset 0 0 14px rgba(255,214,110,.60), 0 1px 2px rgba(120,76,12,.22);
+}
+
+/* 🔥 불맵 — 용암 화산 보드 (어두운 암반 + 타일은 밝은 엠버 글래스) */
+#app[data-theme="fire"]{
+  --art-url:url(./assets/theme-art-fire.webp);
+  --art-op:0.74;
+  --sk-board-bg:linear-gradient(180deg,#5E3D34 0%,#4A2E2A 46%,#38221F 100%);
+  --sk-board-shadow:inset 0 1.5px 0 rgba(255,224,200,.44), inset 0 -6px 10px -6px rgba(10,4,2,.62), inset 0 0 0 1px rgba(255,196,150,.44), 0 0 0 3px rgba(255,255,255,.92), 0 0 26px -2px rgba(255,110,50,.52), 0 22px 34px -20px rgba(20,8,4,.72);
+  --sk-bed-bg:linear-gradient(180deg, rgba(34,14,10,.64) 0%, rgba(70,34,26,.44) 100%);
+  --sk-bed-shadow:inset 0 3px 6px rgba(8,3,2,.58), inset 0 -1px 0 rgba(255,200,160,.22);
+  --sk-cell-bg:linear-gradient(180deg, rgba(255,246,238,.60) 0%, rgba(250,228,214,.52) 50%, rgba(240,206,188,.48) 100%);
+  --sk-cell-alt-bg:linear-gradient(180deg, rgba(250,234,222,.56) 0%, rgba(244,216,200,.48) 50%, rgba(232,196,178,.44) 100%);
+  --sk-cell-shadow:inset 0 1.5px 0 rgba(255,255,255,.90), inset 0 -2px 3px rgba(96,40,20,.24), 0 1px 1px rgba(30,10,6,.28);
+  --sk-wall-bg:linear-gradient(180deg,#84625A 0%,#5E423C 52%,#462C28 100%);
+  --sk-wall-alt-bg:linear-gradient(180deg,#75554E 0%,#523833 52%,#3D2521 100%);
+  --sk-wall-shadow:inset 0 2px 1px rgba(255,214,190,.42), inset 0 -3px 4px rgba(10,4,2,.56), 0 2px 2px rgba(10,4,2,.40);
+  --sk-wall-aft-bg:linear-gradient(160deg,rgba(255,214,190,.36) 0%,rgba(255,214,190,.08) 46%,rgba(10,4,2,.22) 100%);
+  --sk-wall-aft-shadow:inset 0 -2px 3px rgba(10,4,2,.46), inset 0 1.5px 1.5px rgba(255,222,200,.44);
+  --mt-tile:linear-gradient(168deg, rgba(104,192,255,.58) 0%, rgba(52,140,246,.42) 48%, rgba(168,228,255,.52) 100%);
+  --mt-tile-sh:inset 0 1px 0 rgba(255,255,255,.80), inset 0 -2px 4px rgba(10,60,120,.34), inset 0 0 14px rgba(204,240,255,.50), 0 1px 2px rgba(20,10,6,.34);
+  --mt-gold-tile:linear-gradient(168deg, rgba(255,212,104,.66) 0%, rgba(242,166,44,.48) 48%, rgba(255,230,150,.56) 100%);
+  --mt-gold-tile-sh:inset 0 1px 0 rgba(255,255,255,.84), inset 0 -2px 4px rgba(120,70,8,.34), inset 0 0 14px rgba(255,224,140,.62), 0 1px 2px rgba(30,14,4,.34);
+}
+
+/* 🌪️ 복합맵 (80~100) — 무지개 구름성 보드 */
+#app[data-theme="mix"]{
+  --art-url:url(./assets/theme-art-mix.webp);
+  --art-op:0.62;
+  --sk-board-bg:linear-gradient(160deg,#FDFAFF 0%,#F2E6F5 40%,#F7E2D6 76%,#E9D2DF 100%);
+  --sk-board-shadow:inset 0 1.5px 0 rgba(255,255,255,.96), inset 0 -6px 10px -6px rgba(122,78,132,.34), inset 0 0 0 1px rgba(255,255,255,.90), 0 0 0 3px rgba(255,255,255,.90), 0 22px 34px -20px rgba(84,40,96,.54), 0 10px 22px -12px rgba(206,166,236,.54);
+  --sk-bed-bg:linear-gradient(180deg, rgba(206,190,230,.62) 0%, rgba(236,224,246,.46) 100%);
+  --sk-bed-shadow:inset 0 3px 6px rgba(96,60,112,.20), inset 0 -1px 0 rgba(255,252,255,.58);
+  --sk-cell-bg:linear-gradient(180deg, rgba(253,250,255,.58) 0%, rgba(244,238,253,.48) 50%, rgba(232,222,248,.42) 100%);
+  --sk-cell-alt-bg:linear-gradient(180deg, rgba(248,243,255,.52) 0%, rgba(237,229,251,.44) 50%, rgba(223,211,245,.40) 100%);
+  --sk-cell-shadow:inset 0 1.5px 0 rgba(255,255,255,.92), inset 0 -2px 3px rgba(110,80,140,.18), 0 1px 1px rgba(86,60,112,.12);
+  --sk-wall-bg:linear-gradient(180deg,#DCCDE8 0%,#BFA9D2 52%,#A48DB8 100%);
+  --sk-wall-alt-bg:linear-gradient(180deg,#D1C0E0 0%,#B49CC8 52%,#9981AE 100%);
+  --sk-wall-shadow:inset 0 2px 1px rgba(255,250,255,.84), inset 0 -3px 4px rgba(80,52,96,.30), 0 2px 2px rgba(70,46,84,.18);
+  --sk-wall-aft-bg:linear-gradient(160deg,rgba(255,250,255,.78) 0%,rgba(255,250,255,.16) 46%,rgba(70,44,86,.12) 100%);
+  --sk-wall-aft-shadow:inset 0 -2px 3px rgba(80,52,96,.24), inset 0 1.5px 1.5px rgba(255,252,255,.94);
+  --mt-tile:linear-gradient(168deg, rgba(126,150,255,.50) 0%, rgba(76,104,236,.34) 48%, rgba(176,196,255,.46) 100%);
+  --mt-tile-sh:inset 0 1px 0 rgba(255,255,255,.80), inset 0 -2px 4px rgba(44,38,120,.24), inset 0 0 12px rgba(206,216,255,.54), 0 1px 2px rgba(60,44,110,.18);
+  --mt-gold-tile:linear-gradient(168deg, rgba(255,212,104,.54) 0%, rgba(242,166,44,.36) 48%, rgba(255,228,146,.46) 100%);
+  --mt-gold-tile-sh:inset 0 1px 0 rgba(255,255,255,.78), inset 0 -2px 4px rgba(140,90,20,.24), inset 0 0 13px rgba(255,224,140,.56), 0 1px 2px rgba(110,74,20,.18);
+}
+
+
+/* ── ③ 보스 등장 컷인 (#bossIntro.bi …) ── */
+/* ────────────────────────────────────────────────────────────────
+   「젤리대전」 v1.3.0-s2 — 보스 등장 컷인 (라이브 이식 · 2026-12-28 · 대사 0)
+   · WARNING!! 테이프(0.0~0.5s) → 대각선 카툰 컷인 쿵!(0.5~1.3s) → 이름 배너 쾅!(1.3~1.8s) → 페이드아웃(1.8~2.06s)
+   · transform / opacity 전용 애니메이션(60fps) · 흐림 필터 0건
+   · 움직임은 boss-intro.js 의 WAAPI 타임라인(단일 시계)이 담당. 이 파일은 정적 스타일과 테마 변수만.
+   ──────────────────────────────────────────────────────────────── */
+#bossIntro.bi{
+  position:fixed; top:0; left:50%; transform:translateX(-50%);
+  width:min(100vw, 470px); height:100vh; height:100dvh;
+  z-index:10000; overflow:hidden; pointer-events:auto; cursor:pointer;
+  font-family:Jua,Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-weight:400; line-height:1; letter-spacing:-.4px; color:#fff;
+  -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent;
+  touch-action:none;
+  --ink:#2B0E45;
+  --gold:#FFE14D;
+  --coral:#FF3B5C;
+  --acc1:#39B8F2; --acc2:#A9F1FF; --acc3:#7C4DFF;
+  --rib1:#2B6BD9; --rib2:#39B8F2; --rib3:#7C4DFF;
+}
+/* 보스별 포인트 컬러 — 스테이지 테마(얼음·사막·불·복합)에 맞춘 팝 컬러 */
+#bossIntro.bi[data-boss="king"]{      --acc1:#2F8FF0; --acc2:#9BEBFF; --acc3:#8B5CFF; --rib1:#1E4FC2; --rib2:#2F8FF0; --rib3:#7C4DFF; }
+#bossIntro.bi[data-boss="bolt"]{      --acc1:#FF9E1A; --acc2:#FFE45C; --acc3:#FF6A00; --rib1:#A8430B; --rib2:#FF8A1F; --rib3:#FFC531; }
+#bossIntro.bi[data-boss="sharkking"]{ --acc1:#0FA9AE; --acc2:#7EF3E4; --acc3:#FF6B4A; --rib1:#0A4C6E; --rib2:#0FA3A8; --rib3:#FF6B4A; }
+#bossIntro.bi[data-boss="bomber"]{    --acc1:#FF5A2E; --acc2:#FFD24A; --acc3:#E8262E; --rib1:#6E1010; --rib2:#E23A2E; --rib3:#FFB000; }
+#bossIntro.bi[data-boss="final"]{     --acc1:#7B2FF7; --acc2:#FF7AD9; --acc3:#E8265E; --rib1:#2A0B4F; --rib2:#6D22C0; --rib3:#E8265E; }
+
+#bossIntro.bi *, #bossIntro.bi *::before, #bossIntro.bi *::after{ box-sizing:border-box; }
+#bossIntro.bi img{ max-width:none; }
+
+/* ── 배경 레이어 ── */
+.bi-scrim{ position:absolute; inset:0; opacity:1; will-change:opacity;
+  background: radial-gradient(102% 64% at 50% 46%, rgba(38,12,70,.56) 0%, rgba(22,7,44,.88) 68%, rgba(10,3,22,.95) 100%); }
+.bi-siren{ position:absolute; inset:0; opacity:0; will-change:opacity;
+  background: radial-gradient(120% 86% at 50% 46%, rgba(255,50,70,0) 34%, rgba(255,44,72,.68) 100%); }
+.bi-flash{ position:absolute; inset:0; background:#fff; opacity:0; will-change:opacity; }
+.bi-impact{ position:absolute; inset:0; opacity:0; will-change:opacity;
+  background: radial-gradient(96% 55% at 50% 48%, rgba(255,255,255,1) 0%, rgba(255,255,255,.88) 26%, rgba(255,255,255,.35) 55%, rgba(255,255,255,0) 86%); }
+
+/* ── 컷인 뒤 폭발 버스트(회전 광선 + 포인트 원반) ── */
+.bi-burst{ position:absolute; left:50%; top:46%; width:0; height:0; }
+.bi-disc{ position:absolute; left:-336px; top:-336px; width:672px; height:672px; border-radius:50%; opacity:0; will-change:transform,opacity;
+  background: radial-gradient(circle at 50% 50%, var(--acc1) 0 57%, var(--acc2) 57% 68%, rgba(0,0,0,0) 68.6%); }
+.bi-rays{ position:absolute; left:-660px; top:-660px; width:1320px; height:1320px; border-radius:50%; opacity:0; will-change:transform,opacity;
+  background: repeating-conic-gradient(from 0deg, rgba(255,255,255,.95) 0deg 4.6deg, rgba(255,255,255,0) 4.6deg 18deg);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 0 20%, #000 33%, rgba(0,0,0,.9) 48%, rgba(0,0,0,0) 69%);
+  mask-image: radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 0 20%, #000 33%, rgba(0,0,0,.9) 48%, rgba(0,0,0,0) 69%); }
+
+/* ── 1단계: WARNING 테이프 + 카메라 흔들림 ── */
+.bi-cam{ position:absolute; inset:0; will-change:transform; }
+.bi-tapewrap{ position:absolute; left:-12%; width:124%; height:56px; display:flex; opacity:0; will-change:transform,opacity; }
+.bi-tape-top{ top:142px; }
+.bi-tape-bot{ top:644px; }
+.bi-tape{ flex:1; min-width:0; overflow:hidden; display:flex; flex-direction:column; background:linear-gradient(180deg,#FFE45C 0%,#FFD227 100%);
+  box-shadow:0 5px 0 rgba(16,4,30,.44), 0 12px 22px rgba(0,0,0,.3); }
+.bi-tape .hz{ height:9px; flex:0 0 auto; background:repeating-linear-gradient(-45deg,#241436 0 11px,#FFD227 11px 22px); }
+.bi-tape .tx{ flex:1; min-width:0; display:flex; align-items:center; justify-content:center; padding-top:1px;
+  font-size:19px; line-height:1; color:#241436; letter-spacing:.8px; white-space:pre; }
+
+.bi-warn{ position:absolute; inset:0; opacity:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px;
+  padding-bottom:30px; will-change:transform,opacity; }
+.bi-word{ font-size:62px; line-height:.95; white-space:nowrap; transform:rotate(-5deg); color:#FFE14D;
+  -webkit-text-stroke:10px #2B0E45; paint-order:stroke fill;
+  text-shadow:0 7px 0 #2B0E45, 0 14px 20px rgba(0,0,0,.5); letter-spacing:-1px; }
+.bi-word b{ font-weight:400; color:#FF5964; }
+
+/* ── 2단계: 대각선 카툰 컷인 패널 ── */
+.bi-cutpos{ position:absolute; left:50%; top:390px; width:532px; height:400px; margin:-200px 0 0 -266px;
+  transform:rotate(-7deg); pointer-events:none; }
+.bi-cut{ position:absolute; inset:0; border-radius:26px; overflow:hidden; opacity:0; background:#2B0E45; will-change:transform,opacity;
+  box-shadow:0 0 0 5px #FFF4DC, 0 0 0 11px #2B0E45, 0 26px 54px rgba(0,0,0,.55); }
+.bi-art{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 46%; display:block; }
+.bi-cut::before{ content:''; position:absolute; inset:0; pointer-events:none; z-index:2;
+  background:linear-gradient(114deg, rgba(255,255,255,.30) 0 7%, rgba(255,255,255,0) 7.4% 26%, rgba(255,255,255,.14) 26.4% 29.5%, rgba(255,255,255,0) 30% 100%); }
+.bi-shine{ position:absolute; top:-30%; left:0; width:120px; height:160%; z-index:3; opacity:0; pointer-events:none; will-change:transform,opacity;
+  background:linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.62) 50%, rgba(255,255,255,0) 100%); transform:skewX(-18deg); }
+.bi-cuttag{ position:absolute; left:14px; top:14px; z-index:4; font-size:15px; letter-spacing:2.4px; padding:5px 11px 6px 13px; border-radius:99px;
+  background:#2B0E45; color:#FFE14D; border:2px solid #FFE14D; box-shadow:0 3px 0 rgba(0,0,0,.32); }
+.bi-kung{ position:absolute; left:18px; top:506px; font-size:60px; line-height:1; color:#FFE14D; z-index:5;
+  -webkit-text-stroke:11px #2B0E45; paint-order:stroke fill;
+  text-shadow:0 6px 0 #2B0E45, 0 12px 18px rgba(0,0,0,.5); opacity:0; will-change:transform,opacity; letter-spacing:-2px; }
+.bi-puffs{ position:absolute; left:118px; top:566px; width:0; height:0; pointer-events:none; }
+.bi-puffs i{ position:absolute; left:0; top:0; width:46px; height:46px; margin:-23px 0 0 -23px; border-radius:50%; opacity:0; will-change:transform,opacity;
+  background:radial-gradient(circle at 38% 34%, #fff 0%, #FFE9D2 60%, rgba(255,233,210,0) 100%); }
+
+/* ── 3단계: 보스 이름 배너 (BOSS N · 이름 — 대사 0) ── */
+.bi-bam{ position:absolute; left:50%; top:684px; width:90px; height:90px; margin:-45px 0 0 -45px; border-radius:50%;
+  border:10px solid var(--gold); opacity:0; pointer-events:none; will-change:transform,opacity; }
+.bi-banner{ position:absolute; left:-6%; right:-6%; bottom:86px; opacity:0; will-change:transform,opacity; }
+.bi-ribbon{ transform:skewX(-6deg); padding:15px 0 16px; border-top:4px solid var(--gold); border-bottom:4px solid var(--gold);
+  background:linear-gradient(100deg, var(--rib1) 0%, var(--rib2) 56%, var(--rib3) 100%);
+  box-shadow:0 8px 0 rgba(16,4,32,.45), 0 20px 34px rgba(0,0,0,.5); }
+.bi-ribin{ transform:skewX(6deg); display:flex; flex-direction:column; align-items:center; gap:5px; }
+.bi-chip{ font-size:15px; line-height:1; color:#FFE066; background:rgba(14,3,28,.46); padding:4px 14px 5px; border-radius:99px; letter-spacing:.2px; white-space:nowrap; }
+.bi-name{ font-size:46px; line-height:1.04; color:#fff; text-shadow:0 3px 0 rgba(24,6,42,.6), 0 0 22px rgba(255,255,255,.25);
+  letter-spacing:-1px; white-space:nowrap; }
+
+.bi-skip{ position:absolute; left:50%; bottom:24px; transform:translateX(-50%); font-size:13.5px; line-height:1; color:#fff;
+  background:rgba(10,4,22,.52); padding:6px 15px 7px; border-radius:99px; opacity:0; white-space:nowrap; letter-spacing:0; will-change:opacity; }
+
+/* 접근성: 모션 줄이기 설정이면 짧은 페이드만(JS에서 처리) */
+@media (prefers-reduced-motion: reduce){
+  #bossIntro.bi .bi-rays{ display:none; }
 }
 
 </style>
@@ -9123,7 +9341,13 @@ function startStage(n){
   updateStageBar();
   updateBossCard();
   fit();
-  sfx.start();
+  /* v1.3.0-s2: 보스 스테이지(20·40·60·80·100) 진입 컷인 — WARNING → 쿵! 컷인 → BOSS N · 이름 배너
+     (약 2.06초 · 탭/클릭 스킵 · prefers-reduced-motion 시 짧은 페이드 · 대사 0 · 보스판에서만) */
+  var biv = null;
+  if (bs0 && mode === 'stage' && !pvpInGame() && window.__BossIntro) {
+    biv = window.__BossIntro.play({ boss: bs0.id, stage: n, name: bs0.name, onDone: function(){ try { sfx.start(); } catch(e){} } });
+  }
+  if (!biv) sfx.start();
 }
 
 function syncModeUI(){
@@ -11556,8 +11780,8 @@ if(window.ResizeObserver){ new ResizeObserver(fit).observe(bwrap); }
     +   '</div>'
     + '</div>'
     + '<div class="hs-actions">'
-    +   skinBtn()
     +   '<div class="hs-split">' + pvpHtml() + p2Html() + '</div>'
+    +   skinBtn()                       /* v1.3.0-s2: 스킨 꾸미기는 PvP·2인 아래(맨 아래쪽) */
     +   linksHtml()
     + '</div>';
 
@@ -12104,6 +12328,380 @@ function smBuildMap(){
   };
   window.__sm = SM_STATE;
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   v1.3.0-s2 (2026-12-28) ③ 보스 등장 컷인 — WARNING → 쿵! 컷인 → BOSS N · 이름 배너 (약 2.06초)
+   · 보스 스테이지(20·40·60·80·100) 진입(startStage)에서만 play — 일반 스테이지·AI·PvP·2인 대결에선 호출 없음
+   · 이미지 assets/cutin/cutin-{king,bolt,sharkking,bomber,final}.webp 5장 · 대사·도발 문구·말풍선 0
+   · 탭/클릭·Esc 즉시 스킵 · prefers-reduced-motion 시 정적 완성 컷 0.9초 · expose window.__BossIntro
+   ═══════════════════════════════════════════════════════════════════════════ */
+/* ────────────────────────────────────────────────────────────────
+   「젤리대전」 v1.3.0-s2 — 보스 등장 컷인 WAAPI 타임라인 (2026-12-28 · 대사 0)
+   · 모든 애니메이션이 하나의 시계(T.total=2060ms)를 공유 → seek(ms)·일시정지로 프레임 고정 캡처 가능
+   · 건드리는 속성은 transform · opacity 뿐 (60fps)
+   · 재생 입구는 startStage(n)의 보스 스테이지 진입 훅 하나뿐 ({boss, stage, name})
+   · 표시 텍스트는 WARNING!! · 쿵! · BOSS N · 보스 이름 · 탭하면 건너뛰기 뿐 — 대사·도발 문구·말풍선 0
+   ──────────────────────────────────────────────────────────────── */
+(function () {
+  'use strict';
+  var BASE = (typeof window.__BI_BASE === 'string') ? window.__BI_BASE : 'assets/cutin/';
+
+  /* 보스 5종 — 스테이지 번호·이름은 라이브 BOSSES와 같은 값(opts.name으로 라이브 값을 그대로 받는다) · 대사 없음 */
+  var BOSSES = {
+    king:      { name: '먹보 젤리킹',  stage: 20,  img: 'cutin-king.webp' },
+    bolt:      { name: '번개 젤리',    stage: 40,  img: 'cutin-bolt.webp' },
+    sharkking: { name: '상어 대장',    stage: 60,  img: 'cutin-sharkking.webp' },
+    bomber:    { name: '폭격 마왕',    stage: 80,  img: 'cutin-bomber.webp' },
+    final:     { name: '킹 오브 젤리', stage: 100, img: 'cutin-final.webp' }
+  };
+
+  /* 타임라인(ms) — 브리프 1.8초 3단계 + 0.26초 페이드아웃 */
+  var T = {
+    warnEnd: 500,      /* 0.0~0.5s  WARNING!! 테이프 · 플래시 · 흔들림 */
+    cutIn: 500,        /* 0.5~1.3s  대각선 카툰 컷인 슬라이드 */
+    cutLand: 880,      /*            쿵! 착지(충격 플래시·먼지·흔들) */
+    bannerIn: 1300,    /* 1.3~1.8s  이름 + 별명 배너 쾅! */
+    bannerLand: 1414,
+    holdEnd: 1800,     /* 1.8s       배너 안착 홀드 끝 → 페이드아웃 시작 */
+    total: 2060        /* 2.06s      보드 시작(오버레이 제거) */
+  };
+
+  var cur = null;      /* {root, anims, boss, stage, timer, ended, keyHandler, onDone, paused} */
+
+  function kf(entries) {
+    return entries.map(function (e) {
+      var o = { offset: Math.max(0, Math.min(1, e[0] / T.total)) };
+      for (var k in e[1]) o[k] = e[1][k];
+      if (e[2]) o.easing = e[2];
+      return o;
+    });
+  }
+
+  var E = {
+    out: 'cubic-bezier(.16,.86,.26,1)',
+    pop: 'cubic-bezier(.2,1.5,.35,1)',
+    slam: 'cubic-bezier(.18,.9,.28,1)',
+    inCubic: 'cubic-bezier(.5,0,.9,.5)',
+    inEase: 'ease-in',
+    linear: 'linear'
+  };
+
+  var PUFFS = [
+    [-92, -10, 0], [70, 16, 8], [-58, -58, 14],
+    [44, -66, 4], [104, -30, 20], [-14, 38, 14]
+  ];
+
+  function html(b, stage, name) {
+    var tape = '<div class="bi-tape"><i class="hz"></i><span class="tx">⚠ WARNING!! ⚠ WARNING!! ⚠ WARNING!!</span><i class="hz"></i></div>';
+    var puffs = '';
+    for (var i = 0; i < PUFFS.length; i++) puffs += '<i></i>';
+    return '' +
+      '<div class="bi-scrim"></div>' +
+      '<div class="bi-siren"></div>' +
+      '<div class="bi-flash"></div>' +
+      '<div class="bi-burst"><i class="bi-disc"></i><i class="bi-rays"></i></div>' +
+      '<div class="bi-cam">' +
+        '<div class="bi-tapewrap bi-tape-top">' + tape + '</div>' +
+        '<div class="bi-tapewrap bi-tape-bot">' + tape + '</div>' +
+        '<div class="bi-warn"><div class="bi-word">WARNING<b>!!</b></div></div>' +
+      '</div>' +
+      '<div class="bi-impact"></div>' +
+      '<div class="bi-cutpos"><div class="bi-cut">' +
+        '<img class="bi-art" src="' + BASE + b.img + '" alt="" draggable="false" decoding="async">' +
+        '<i class="bi-shine"></i><span class="bi-cuttag">BOSS</span>' +
+      '</div></div>' +
+      '<div class="bi-kung">쿵!</div>' +
+      '<div class="bi-puffs">' + puffs + '</div>' +
+      '<div class="bi-bam"></div>' +
+      '<div class="bi-banner"><div class="bi-ribbon"><div class="bi-ribin">' +
+        '<span class="bi-chip">BOSS ' + stage + '</span>' +
+        '<span class="bi-name">' + name + '</span>' +
+      '</div></div></div>' +
+      '<div class="bi-skip">탭하면 건너뛰기 ▸</div>';
+  }
+
+  function buildAnims(root) {
+    var q = function (s) { return root.querySelector(s); };
+    var qa = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
+    var anims = [];
+    function anim(el, entries) {
+      var a = el.animate(kf(entries), { duration: T.total, fill: 'both', easing: 'linear' });
+      anims.push(a);
+      return a;
+    }
+
+    /* ── 전체 페이드아웃(1.8→2.06s) ── */
+    anim(root, [
+      [0, { opacity: 1 }],
+      [T.holdEnd - 10, { opacity: 1 }],
+      [T.total, { opacity: 0 }, E.inEase]
+    ]);
+
+    /* ── 스크림 · 사이렌 · 플래시(초기 섬광) ── */
+    anim(q('.bi-scrim'), [[0, { opacity: 0 }], [140, { opacity: 1 }, E.out], [T.total, { opacity: 1 }]]);
+    anim(q('.bi-siren'), [
+      [0, { opacity: 0 }], [95, { opacity: .78 }], [250, { opacity: .04 }],
+      [345, { opacity: .6 }], [500, { opacity: 0 }], [T.total, { opacity: 0 }]
+    ]);
+    anim(q('.bi-flash'), [[0, { opacity: .85 }], [70, { opacity: .45 }], [240, { opacity: 0 }], [T.total, { opacity: 0 }]]);
+
+    /* ── 1단계: WARNING 테이프 좌우 슬라이드 인/아웃 ── */
+    anim(q('.bi-tape-top'), [
+      [0,   { transform: 'translateX(-118%) rotate(-5deg)', opacity: 0 }],
+      [36,  { transform: 'translateX(-110%) rotate(-5deg)', opacity: 1 }],
+      [156, { transform: 'translateX(0%) rotate(-5deg)',    opacity: 1 }, E.slam],
+      [400, { transform: 'translateX(0%) rotate(-5deg)',    opacity: 1 }],
+      [516, { transform: 'translateX(-118%) rotate(-5deg)', opacity: 1 }, E.inCubic],
+      [540, { transform: 'translateX(-118%) rotate(-5deg)', opacity: 0 }, E.linear],
+      [T.total, { transform: 'translateX(-118%) rotate(-5deg)', opacity: 0 }]
+    ]);
+    anim(q('.bi-tape-bot'), [
+      [0,   { transform: 'translateX(118%) rotate(4deg)', opacity: 0 }],
+      [56,  { transform: 'translateX(110%) rotate(4deg)', opacity: 1 }],
+      [176, { transform: 'translateX(0%) rotate(4deg)',   opacity: 1 }, E.slam],
+      [400, { transform: 'translateX(0%) rotate(4deg)',   opacity: 1 }],
+      [516, { transform: 'translateX(118%) rotate(4deg)', opacity: 1 }, E.inCubic],
+      [540, { transform: 'translateX(118%) rotate(4deg)', opacity: 0 }, E.linear],
+      [T.total, { transform: 'translateX(118%) rotate(4deg)', opacity: 0 }]
+    ]);
+
+    /* ── 1단계: WARNING 워드아트 — 쾅! 등장 → 씰룩 → 카메라로 줌아웃하며 사라짐 ── */
+    anim(q('.bi-warn'), [
+      [0,   { transform: 'scale(2.5)', opacity: 0 }],
+      [46,  { transform: 'scale(2.25)', opacity: 1 }],
+      [160, { transform: 'scale(1)', opacity: 1 }, E.pop],
+      [236, { transform: 'scale(1.07)', opacity: 1 }],
+      [304, { transform: 'scale(.985)', opacity: 1 }],
+      [372, { transform: 'scale(1)', opacity: 1 }],
+      [500, { transform: 'scale(1.38)', opacity: 0 }, E.inEase],
+      [T.total, { transform: 'scale(1.38)', opacity: 0 }]
+    ]);
+
+    /* ── 1단계: 카메라 흔들림(±5px, 20~420ms) ── */
+    anim(q('.bi-cam'), [
+      [0,   { transform: 'translate(0px,0px)' }],
+      [20,  { transform: 'translate(0px,0px)' }],
+      [54,  { transform: 'translate(5px,-3px)' }],
+      [92,  { transform: 'translate(-5px,3px)' }],
+      [130, { transform: 'translate(4px,3px)' }],
+      [170, { transform: 'translate(-4px,-2px)' }],
+      [210, { transform: 'translate(4px,-2px)' }],
+      [250, { transform: 'translate(-3px,2px)' }],
+      [290, { transform: 'translate(3px,-1px)' }],
+      [330, { transform: 'translate(-2px,1px)' }],
+      [370, { transform: 'translate(2px,0px)' }],
+      [412, { transform: 'translate(0px,0px)' }],
+      [T.total, { transform: 'translate(0px,0px)' }]
+    ]);
+
+    /* ── 2단계: 버스트(포인트 원반 + 회전 광선) ── */
+    anim(q('.bi-disc'), [
+      [0,   { transform: 'scale(.3)', opacity: 0 }],
+      [T.cutIn, { transform: 'scale(.3)', opacity: 0 }],
+      [730, { transform: 'scale(1.04)', opacity: 1 }, E.out],
+      [880, { transform: 'scale(1)', opacity: 1 }],
+      [T.holdEnd, { transform: 'scale(1.02)', opacity: 1 }],
+      [2030, { transform: 'scale(1.08)', opacity: 0 }],
+      [T.total, { transform: 'scale(1.08)', opacity: 0 }]
+    ]);
+    anim(q('.bi-rays'), [
+      [0,   { transform: 'rotate(0deg) scale(.5)', opacity: 0 }],
+      [T.cutIn, { transform: 'rotate(0deg) scale(.5)', opacity: 0 }],
+      [730, { transform: 'rotate(16deg) scale(1)', opacity: .92 }, E.out],
+      [T.holdEnd, { transform: 'rotate(46deg) scale(1.05)', opacity: .92 }],
+      [2030, { transform: 'rotate(56deg) scale(1.1)', opacity: 0 }],
+      [T.total, { transform: 'rotate(56deg) scale(1.1)', opacity: 0 }]
+    ]);
+
+    /* ── 2단계: 대각선 카툰 컷인 — 오른쪽에서 쿵! 튕기며 등장 → 착지 반동 → 왼쪽으로 빠짐 ── */
+    anim(q('.bi-cut'), [
+      [0,   { transform: 'translateX(620px) rotate(8deg) scale(1.05)', opacity: 0 }],
+      [T.cutIn, { transform: 'translateX(600px) rotate(8deg) scale(1.05)', opacity: 0 }],
+      [520, { transform: 'translateX(560px) rotate(8deg) scale(1.04)', opacity: 1 }],
+      [T.cutLand - 14, { transform: 'translateX(-20px) rotate(-1.6deg) scale(1)', opacity: 1 }, E.out],
+      [T.cutLand + 26, { transform: 'translateX(8px) rotate(.5deg) scale(1.03)', opacity: 1 }],
+      [T.cutLand + 72, { transform: 'translateX(-3px) rotate(-.2deg) scale(.985)', opacity: 1 }],
+      [T.cutLand + 124, { transform: 'translateX(0px) rotate(0deg) scale(1)', opacity: 1 }],
+      [T.holdEnd, { transform: 'translateX(0px) rotate(0deg) scale(1)', opacity: 1 }],
+      [2020, { transform: 'translateX(-580px) rotate(-12deg) scale(1.02)', opacity: 1 }, E.inCubic],
+      [T.total, { transform: 'translateX(-580px) rotate(-12deg) scale(1.02)', opacity: 1 }]
+    ]);
+    /* 컷인 패널 위 훑고 지나가는 광택 */
+    anim(q('.bi-shine'), [
+      [0,   { transform: 'translateX(-180px)', opacity: 0 }],
+      [1000, { transform: 'translateX(-180px)', opacity: 0 }],
+      [1030, { transform: 'translateX(-180px)', opacity: 1 }],
+      [1260, { transform: 'translateX(620px)', opacity: 1 }, E.out],
+      [1280, { transform: 'translateX(620px)', opacity: 0 }],
+      [T.total, { transform: 'translateX(620px)', opacity: 0 }]
+    ]);
+
+    /* ── 2단계: 착지 충격 플래시 · '쿵!' 스티커 · 먼지 퍼프 ── */
+    anim(q('.bi-impact'), [
+      [0, { opacity: 0 }], [T.cutLand - 12, { opacity: 0 }], [T.cutLand + 4, { opacity: .95 }, E.out],
+      [T.cutLand + 130, { opacity: 0 }], [T.total, { opacity: 0 }]
+    ]);
+    anim(q('.bi-kung'), [
+      [0,   { transform: 'translateY(0px) rotate(-26deg) scale(.2)', opacity: 0 }],
+      [T.cutLand - 8, { transform: 'translateY(0px) rotate(-26deg) scale(.2)', opacity: 0 }],
+      [T.cutLand + 30, { transform: 'translateY(0px) rotate(-11deg) scale(1.36)', opacity: 1 }, E.pop],
+      [T.cutLand + 66, { transform: 'translateY(0px) rotate(-9deg) scale(.94)', opacity: 1 }],
+      [T.cutLand + 102, { transform: 'translateY(0px) rotate(-10deg) scale(1.08)', opacity: 1 }],
+      [T.cutLand + 140, { transform: 'translateY(0px) rotate(-10deg) scale(1)', opacity: 1 }],
+      [1150, { transform: 'translateY(0px) rotate(-10deg) scale(1)', opacity: 1 }],
+      [1280, { transform: 'translateY(14px) rotate(-4deg) scale(.84)', opacity: 0 }, E.inEase],
+      [T.total, { transform: 'translateY(14px) rotate(-4deg) scale(.84)', opacity: 0 }]
+    ]);
+    qa('.bi-puffs i').forEach(function (el, i) {
+      var p = PUFFS[i], dx = p[0], dy = p[1], d0 = p[2];
+      var t0 = T.cutLand + d0;
+      anim(el, [
+        [0,   { transform: 'translate(0px,0px) scale(.3)', opacity: 0 }],
+        [t0,  { transform: 'translate(0px,0px) scale(.3)', opacity: 0 }],
+        [t0 + 120, { transform: 'translate(' + (dx * .7).toFixed(0) + 'px,' + (dy * .7).toFixed(0) + 'px) scale(1.15)', opacity: .95 }, E.out],
+        [t0 + 340, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(1.7)', opacity: 0 }],
+        [T.total, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(1.7)', opacity: 0 }]
+      ]);
+    });
+
+    /* ── 3단계: 배너 쾅! 충격 링 ── */
+    anim(q('.bi-bam'), [
+      [0, { transform: 'scale(.2)', opacity: 0 }],
+      [T.bannerIn, { transform: 'scale(.2)', opacity: 0 }],
+      [T.bannerIn + 24, { transform: 'scale(.9)', opacity: .95 }],
+      [T.bannerIn + 220, { transform: 'scale(3.1)', opacity: 0 }, E.out],
+      [T.total, { transform: 'scale(3.1)', opacity: 0 }]
+    ]);
+
+    /* ── 3단계: 이름 + 별명 배너 — 아래에서 쾅! 튀어오른 뒤 반동 안착 → 페이드아웃 ── */
+    anim(q('.bi-banner'), [
+      [0,   { transform: 'translateY(170px) rotate(-2.5deg) scale(1.24)', opacity: 0 }],
+      [T.bannerIn, { transform: 'translateY(150px) rotate(-2.5deg) scale(1.24)', opacity: 0 }],
+      [T.bannerIn + 44, { transform: 'translateY(62px) rotate(-1.4deg) scale(1.15)', opacity: 1 }, E.out],
+      [T.bannerLand, { transform: 'translateY(-11px) rotate(.4deg) scale(.985)', opacity: 1 }, E.slam],
+      [T.bannerLand + 84, { transform: 'translateY(0px) rotate(0deg) scale(1.03)', opacity: 1 }],
+      [T.bannerLand + 146, { transform: 'translateY(0px) rotate(0deg) scale(1)', opacity: 1 }],
+      [T.holdEnd - 6, { transform: 'translateY(0px) rotate(0deg) scale(1)', opacity: 1 }],
+      [1930, { transform: 'translateY(22px) rotate(0deg) scale(.97)', opacity: 0 }, E.inEase],
+      [T.total, { transform: 'translateY(22px) rotate(0deg) scale(.97)', opacity: 0 }]
+    ]);
+
+    /* ── 탭하면 건너뛰기 힌트 ── */
+    anim(q('.bi-skip'), [
+      [0, { opacity: 0 }], [440, { opacity: 0 }], [600, { opacity: .86 }],
+      [1750, { opacity: .86 }], [1850, { opacity: 0 }], [T.total, { opacity: 0 }]
+    ]);
+
+    return anims;
+  }
+
+  function cleanup(unlock) {
+    if (!cur) return null;
+    var c = cur; cur = null;
+    if (c.timer) clearTimeout(c.timer);
+    if (c.keyHandler) window.removeEventListener('keydown', c.keyHandler);
+    try { c.anims.forEach(function (a) { try { a.cancel(); } catch (e) {} }); } catch (e) {}
+    if (c.root && c.root.parentNode) c.root.parentNode.removeChild(c.root);
+    if (unlock !== false && typeof c.onDone === 'function') { try { c.onDone(); } catch (e) {} }
+    return c;
+  }
+
+  function skip() {
+    if (!cur || cur.ended) return;
+    var c = cur; c.ended = true;
+    if (c.timer) { clearTimeout(c.timer); c.timer = null; }
+    if (c.keyHandler) { window.removeEventListener('keydown', c.keyHandler); c.keyHandler = null; }
+    var now = 1;
+    try { now = parseFloat(getComputedStyle(c.root).opacity); if (!isFinite(now)) now = 1; } catch (e) {}
+    c.anims.forEach(function (a) { try { a.pause(); } catch (e) {} });
+    var fade = c.root.animate([{ opacity: now }, { opacity: 0 }], { duration: 120, fill: 'forwards', easing: 'ease-out' });
+    c.fadeAnim = fade;
+    c.timer = setTimeout(function () { cleanup(true); }, 130);
+  }
+
+  function play(opts) {
+    opts = opts || {};
+    var b = BOSSES[opts.boss];
+    if (!b) return null;
+    cleanup(false);                                      /* 겹쳐 재생 시 이전 오버레이 정리(콜백 없음) */
+    var stage = opts.stage || b.stage;
+    var name = opts.name || b.name;
+    var root = document.createElement('div');
+    root.id = 'bossIntro';
+    root.className = 'bi';
+    root.dataset.boss = opts.boss;
+    root.dataset.stage = String(stage);
+    root.setAttribute('role', 'dialog');
+    root.setAttribute('aria-modal', 'true');
+    root.setAttribute('aria-label', name + ' · 탭하면 건너뛰기');
+    root.innerHTML = html(b, stage, name);
+    document.body.appendChild(root);
+
+    var anims = buildAnims(root);
+    var keyHandler = function (ev) {
+      if (ev.key === 'Escape' || ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar') { ev.preventDefault(); skip(); }
+    };
+    window.addEventListener('keydown', keyHandler);
+    root.addEventListener('pointerdown', function (ev) { ev.preventDefault(); skip(); });
+    root.addEventListener('contextmenu', function (ev) { ev.preventDefault(); });
+
+    cur = { root: root, anims: anims, boss: opts.boss, stage: stage, timer: null, ended: false, keyHandler: keyHandler, onDone: opts.onDone, paused: false };
+
+    var reduced = (opts.reduced != null) ? opts.reduced : (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (opts.paused) {
+      cur.paused = true;
+      anims.forEach(function (a) { a.pause(); a.currentTime = 0; });
+      return root;
+    }
+    if (reduced) {
+      /* 모션 줄이기: 정적 완성 컷(배너 홀드 프레임)을 잠깐 보여주고 페이드아웃 */
+      anims.forEach(function (a) { a.pause(); a.currentTime = 1580; });
+      root.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, fill: 'backwards' });
+      cur.timer = setTimeout(function () {
+        if (!cur) return;
+        cur.ended = true;
+        cur.root.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' }).finished.then(function () { cleanup(true); }, function () { cleanup(true); });
+      }, 900);
+      return root;
+    }
+    cur.timer = setTimeout(function () { if (cur) { cur.ended = true; cleanup(true); } }, T.total + 20);
+    return root;
+  }
+
+  function seek(ms) {
+    if (!cur) return;
+    ms = Math.max(0, Math.min(T.total, +ms || 0));
+    cur.paused = true;
+    cur.pausedAt = ms;
+    if (cur.timer) { clearTimeout(cur.timer); cur.timer = null; }
+    cur.anims.forEach(function (a) { a.pause(); a.currentTime = ms; });
+  }
+
+  function pause() {
+    if (!cur || cur.ended || cur.paused) return;
+    cur.paused = true;
+    cur.pausedAt = +cur.anims[0].currentTime || 0;
+    if (cur.timer) { clearTimeout(cur.timer); cur.timer = null; }
+    cur.anims.forEach(function (a) { a.pause(); });
+  }
+
+  function resume() {
+    if (!cur || cur.ended || !cur.paused) return;
+    cur.paused = false;
+    cur.anims.forEach(function (a) { a.play(); });
+    if (cur.timer) clearTimeout(cur.timer);
+    var remain = Math.max(30, T.total - (+cur.pausedAt || 0) + 20);
+    cur.timer = setTimeout(function () { if (cur) { cur.ended = true; cleanup(true); } }, remain);
+  }
+
+  window.__BossIntro = {
+    T: T, BOSSES: BOSSES,
+    play: play, seek: seek, skip: skip, pause: pause, resume: resume,
+    destroy: function () { cleanup(false); },
+    state: function () { return cur ? { active: true, boss: cur.boss, stage: cur.stage, paused: cur.paused, t: cur.anims[0].currentTime, ended: cur.ended } : { active: false }; }
+  };
+})();
+
 
 Array.prototype.forEach.call(diffEl ? diffEl.children : [], function(x){
   x.classList.toggle('on', x.dataset.d === difficulty);
