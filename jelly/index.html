@@ -49,6 +49,7 @@
 <!-- v1.2.5 (2026-12-27): 3D 젤리 모양(말) 스킨 5종 추가 — 기본 + 곰돌이 구미 · 고양이 젤리 · 마카롱 푸딩 · 별빛 젤리 -->
 <!-- v1.2.7 (2026-12-27): 최상단 28px 공통 상단바(시안 B) — ‹ DecisionMaker · 다른 게임 › · 5스킨 톤 자동(기본 웜 라이트 · 스타라이트 다크) -->
 <!-- v1.2.8 (2026-12-28): 5종 스킨 보드 내부 풀사이즈 일러스트(풍성함) + 스킨별 착수 가능 칸 A안(틴트 글래스 타일) -->
+<!-- v1.2.9 (2026-12-28): 🎨 스킨 꾸미기 — 타이틀·메뉴 큰 버튼 + 하단 바텀시트 2탭(배경 스킨 5 · 젤리 모양 5) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
@@ -2479,46 +2480,140 @@ html[data-skin="night"] #app .emoji-fab{background:rgba(40,31,70,.78);color:#FFF
 .btn.ghost{background:linear-gradient(180deg,#FFFFFF,#FFF4E6);color:#6B4636;box-shadow:0 3px 0 #E6D2BC;text-shadow:none}
 .btn.ghost:active{background:#FFF0DF;filter:none}
 
-/* 스킨 선택 칩 (타이틀·메뉴) */
-.skin-bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
-.skinsheet-lbl{font-size:12px;color:#9C7C69;margin:2px 2px 6px;letter-spacing:-.1px}
-.skinsheet{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 4px}
-.skchip{
-  height:36px;padding:0 2px;border:0;border-radius:12px;cursor:pointer;
-  font-family:inherit;font-size:12px;font-weight:400;line-height:1;letter-spacing:-.3px;white-space:nowrap;
-  color:#6B4636;background:linear-gradient(180deg,rgba(255,253,249,.97) 0%,rgba(255,247,238,.93) 100%);
-  box-shadow:0 2px 0 rgba(196,160,130,.55),inset 0 1px 0 rgba(255,255,255,.95);
-  -webkit-tap-highlight-color:transparent;
-  transition:transform .1s ease,box-shadow .12s ease,background .12s ease;
-}
-.skchip:active{transform:scale(.95)}
-.skchip.on{
-  color:#5A2E12;
+/* ═══════════════════════════════════════════════════════════════════════════
+   v1.2.9 (2026-12-28) 🎨 스킨 꾸미기 — 타이틀·메뉴 큰 버튼 + 하단 바텀시트 2탭
+   · 타이틀·메뉴: 현재 조합 라벨이 붙은 56px 큰 버튼 하나 → 시트 오픈
+   · 시트: 🌍 배경 스킨 5 · 🍮 젤리 모양 5 · 사용 중 태그 + ✓ · 하단 요약 + 적용하기(56px)
+   · 흐림 필터 0 · border 0(그림자·아웃라인만) · 새 이미지 0장 · 터치 최소 44px
+   ═══════════════════════════════════════════════════════════════════════════ */
+.skin-bar{display:block;margin-top:10px}
+
+/* 타이틀·메뉴 큰 스킨 버튼 (기존 66×36 칩 5개 → 100% × 56) */
+.sk-cta{
+  width:100%;height:56px;border:0;border-radius:20px;cursor:pointer;position:relative;
+  display:flex;align-items:center;gap:10px;padding:0 14px 0 11px;
+  font-family:inherit;font-size:19px;line-height:1;color:#5A2E12;letter-spacing:-.2px;text-align:left;
   background:linear-gradient(180deg,#FFE9B8 0%,#FFC56A 100%);
-  box-shadow:0 2px 0 #D98A2B,0 0 0 2px rgba(255,255,255,.88),0 4px 12px -6px rgba(200,110,20,.6),inset 0 1px 0 rgba(255,255,255,.85);
-}
-.skchip:focus-visible,.pchip:focus-visible,.llink:focus-visible,.menu-link:focus-visible{outline:3px solid #FF9A3C;outline-offset:2px}
-/* v1.2.5 젤리 모양(말) 스킨 5종 — 메뉴 드로어 · 미니 썸네일 + 라벨 (3+2 두 줄) */
-.skinsheet-lbl.piece-lbl{margin-top:8px}
-.piecesheet{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
-.pchip{
-  flex:1 1 calc(33.333% - 4px);min-width:0;
-  display:flex;align-items:center;justify-content:center;gap:4px;
-  height:38px;padding:0 4px;border:0;border-radius:12px;cursor:pointer;
-  font-family:inherit;font-size:11px;font-weight:400;line-height:1;letter-spacing:-.4px;white-space:nowrap;
-  color:#6B4636;background:linear-gradient(180deg,rgba(255,253,249,.97) 0%,rgba(255,247,238,.93) 100%);
-  box-shadow:0 2px 0 rgba(196,160,130,.55),inset 0 1px 0 rgba(255,255,255,.95);
+  box-shadow:0 4px 0 #D98A2B,0 12px 20px -12px rgba(200,110,20,.6),inset 0 1px 0 rgba(255,255,255,.88);
   -webkit-tap-highlight-color:transparent;
-  transition:transform .1s ease,box-shadow .12s ease,background .12s ease;
 }
-.pchip:active{transform:scale(.95)}
-.pchip.on{
-  color:#5A2E12;
-  background:linear-gradient(180deg,#FFE9B8 0%,#FFC56A 100%);
-  box-shadow:0 2px 0 #D98A2B,0 0 0 2px rgba(255,255,255,.88),0 4px 12px -6px rgba(200,110,20,.6),inset 0 1px 0 rgba(255,255,255,.85);
+.sk-cta:active{transform:translateY(2px);box-shadow:0 2px 0 #D98A2B}
+.sk-cta:focus-visible{outline:3px solid #FF9A3C;outline-offset:2px}
+.sk-cta .cta-ico{flex:0 0 auto;width:38px;height:38px;border-radius:14px;display:grid;place-items:center;font-size:21px;
+  background:linear-gradient(180deg,#FFFDF8,#FFF0D8);box-shadow:0 2px 0 rgba(190,130,60,.35),inset 0 1px 0 #FFF}
+.sk-cta b{font-weight:400;white-space:nowrap}
+.sk-cta .cta-now{margin-left:auto;flex:0 1 auto;min-width:0;height:32px;padding:0 10px;border-radius:99px;display:block;line-height:32px;
+  font-size:12.5px;color:#7A4E22;background:rgba(255,255,255,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sk-cta .cta-arr{flex:0 0 auto;font-size:22px;color:#B06E24;line-height:1;margin-left:2px;position:relative;top:-1px}
+.sk-cta.sk-cta-menu{margin:0 0 2px;font-size:18px;gap:8px;padding:0 12px 0 10px}
+.sk-cta.sk-cta-menu .cta-ico{width:36px;height:36px;font-size:20px;border-radius:13px}
+.sk-cta.sk-cta-menu .cta-now{font-size:12px;padding:0 8px}
+.llink:focus-visible,.menu-link:focus-visible{outline:3px solid #FF9A3C;outline-offset:2px}
+
+/* 바텀시트 */
+.ska{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;
+  padding-top:calc(var(--dm-hb-h) + var(--dm-hb-safe))}
+.ska[hidden]{display:none!important}
+.ska-scrim{position:absolute;inset:0;background:rgba(52,30,20,.46)}
+.ska-sheet{
+  position:relative;width:min(100%,470px);max-height:100%;border-radius:30px 30px 0 0;
+  display:flex;flex-direction:column;
+  padding:8px 16px calc(14px + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(180deg,#FFFDF9 0%,#FFF6EA 100%);
+  box-shadow:0 -12px 34px -14px rgba(70,40,20,.5),inset 0 2px 0 rgba(255,255,255,.9);
+  animation:skaIn .22s cubic-bezier(.2,1.2,.4,1);
 }
-.pchip img{width:18px;height:18px;object-fit:contain;flex:0 0 auto;display:block;pointer-events:none;-webkit-user-drag:none}
-.pchip span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@keyframes skaIn{0%{transform:translateY(40px);opacity:.4}100%{transform:none;opacity:1}}
+.ska-handle{flex:0 0 auto;width:44px;height:5px;border-radius:99px;background:#E9D6C0;margin:2px auto 6px}
+.ska-head{flex:0 0 auto;display:flex;align-items:center;gap:8px;height:44px}
+.ska-title{flex:1;display:flex;align-items:center;gap:7px;font-size:21px;color:#4A2E26;line-height:1;letter-spacing:-.3px}
+.ska-x{width:44px;height:44px;border:0;border-radius:50%;cursor:pointer;font-family:inherit;font-size:17px;line-height:1;color:#8A6A58;
+  background:#F6E9D8;box-shadow:0 2px 0 #E3CFB8;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.ska-x:active{transform:translateY(1px)}
+.ska-body{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+
+/* 2탭 세그먼트 */
+.ska-tabs{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:8px;padding:4px;border-radius:20px;background:#F4E6D5;
+  box-shadow:inset 0 2px 4px rgba(160,110,70,.16),inset 0 -1px 0 rgba(255,255,255,.7)}
+.ska-tab{height:46px;border:0;border-radius:16px;cursor:pointer;font-family:inherit;font-size:16px;line-height:1;color:#8C6A58;
+  background:transparent;display:flex;align-items:center;justify-content:center;gap:6px;-webkit-tap-highlight-color:transparent}
+.ska-tab small{font-size:12px;opacity:.75;position:relative;top:1px}
+.ska-tab.on{color:#5A2E12;background:linear-gradient(180deg,#FFF1CF 0%,#FFD07C 100%);
+  box-shadow:0 3px 0 #E0A03E,0 6px 12px -8px rgba(190,110,20,.55),inset 0 1px 0 rgba(255,255,255,.9)}
+
+/* 카드 그리드 */
+.ska-panel{margin-top:10px}
+.ska-panel[hidden]{display:none!important}
+.ska-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.skcard{
+  position:relative;border:0;padding:5px;cursor:pointer;font-family:inherit;text-align:left;border-radius:22px;
+  background:linear-gradient(180deg,#FFFFFF 0%,#FFF3E3 100%);
+  box-shadow:0 3px 0 #E8D2B9,0 10px 16px -12px rgba(120,72,44,.42),inset 0 1px 0 rgba(255,255,255,.95);
+  -webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;transition:transform .1s ease;
+}
+.skcard:active{transform:scale(.97)}
+.skcard:focus-visible,.ska-x:focus-visible,.ska-tab:focus-visible,.ska-apply:focus-visible{outline:3px solid #FF9A3C;outline-offset:2px}
+.skcard .thumb{position:relative;display:block;border-radius:17px;overflow:hidden;background-color:#FFF1DF;
+  background-size:cover;background-position:center;background-repeat:no-repeat}
+.skcard.bg{height:150px}
+.skcard.bg .thumb{height:102px}
+.skcard.bg[data-skbg="peach"] .thumb{background-image:url(assets/board-art-peach.webp)}
+.skcard.bg[data-skbg="honey"] .thumb{background-image:url(assets/board-art-honey.webp)}
+.skcard.bg[data-skbg="matcha"] .thumb{background-image:url(assets/board-art-matcha.webp)}
+.skcard.bg[data-skbg="berry"] .thumb{background-image:url(assets/board-art-berry.webp)}
+.skcard.bg[data-skbg="night"] .thumb{background-image:url(assets/board-art-night.webp)}
+.skcard .cap{display:flex;align-items:center;justify-content:center;gap:5px;flex:1;padding:0 6px;min-height:0}
+.skcard .cap b{font-weight:400;font-size:15.5px;color:#5A3E36;line-height:1;letter-spacing:-.2px;white-space:nowrap}
+
+/* 카드 썸네일 위 미니 보드 (실제 젤리 스프라이트) */
+.skcard .mini{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);
+  display:grid;grid-template-columns:repeat(3,29px);grid-template-rows:repeat(2,29px);gap:3px}
+.skcard .mini i{position:relative;display:block;border-radius:9px;background:rgba(255,252,247,.50);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),inset 0 -1px 0 rgba(120,80,50,.08)}
+.skcard .mini i.e{background:rgba(255,252,247,.28)}
+.skcard .mini img{position:absolute;inset:-3px;width:calc(100% + 6px);height:calc(100% + 6px);object-fit:contain;display:block;pointer-events:none}
+
+/* 선택 체크 · 사용 중 태그 */
+.skcard .chk{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;display:none;place-items:center;
+  font-size:15px;line-height:1;color:#FFFFFF;background:linear-gradient(180deg,#FFC24D,#F58F14);
+  box-shadow:0 2px 0 #D97A08,0 0 0 2.5px #FFF;z-index:3}
+.skcard.on .chk{display:grid}
+.skcard .curtag{position:absolute;left:6px;top:6px;display:none;height:24px;padding:0 8px;border-radius:99px;align-items:center;
+  font-size:11.5px;line-height:1;color:#7A4E22;background:rgba(255,255,255,.88);
+  box-shadow:0 1px 0 rgba(180,120,70,.3),inset 0 1px 0 #FFF;z-index:3}
+.skcard.cur .curtag{display:inline-flex}
+.skcard.on{box-shadow:0 0 0 3px #FFB020,0 5px 0 #E09A2E,0 14px 20px -12px rgba(200,120,20,.55),inset 0 1px 0 #FFF}
+
+/* 5번째 스킨 = 가로 넓은 카드 */
+.skcard.span2{grid-column:1 / -1;flex-direction:row;align-items:stretch;gap:6px;height:94px}
+.skcard.span2 .thumb{flex:0 0 45%;height:auto}
+.skcard.span2 .cap{justify-content:flex-start;padding:0 4px 0 8px}
+.skcard.span2 .cap b{font-size:18px}
+.skcard.span2 .mini{grid-template-columns:repeat(4,26px);grid-template-rows:26px;bottom:50%;transform:translate(-50%,50%)}
+
+/* 젤리 모양 카드 */
+.skcard.pc{height:126px}
+.skcard.pc .jwell{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;height:88px;padding-top:4px;border-radius:17px;
+  background:linear-gradient(180deg,#FFF7EC 0%,#FFEBD4 100%);
+  box-shadow:inset 0 2px 4px rgba(190,130,80,.14),inset 0 -1px 0 rgba(255,255,255,.8);overflow:hidden}
+.skcard .jwell .tile{position:relative;width:52px;height:52px;border-radius:13px;background:rgba(255,255,255,.66);
+  box-shadow:inset 0 1px 0 #FFF,inset 0 -1px 0 rgba(170,120,80,.10);display:grid;place-items:center}
+.skcard .jwell .tile img{width:58px;height:58px;object-fit:contain;display:block;pointer-events:none}
+.skcard.pc.span2 .jwell{flex:0 0 45%;height:auto}
+.skcard.pc.span2 .jwell .tile{width:46px;height:46px}
+.skcard.pc.span2 .jwell .tile img{width:52px;height:52px}
+
+/* 하단 선택 요약 + 적용 */
+.ska-foot{flex:0 0 auto;display:flex;align-items:center;gap:10px;margin-top:12px}
+.ska-pick{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding-left:4px}
+.ska-pick small{font-size:11.5px;color:#A8897A;line-height:1}
+.ska-pick b{font-weight:400;font-size:16px;color:#4A2E26;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ska-apply{flex:0 0 auto;width:152px;height:56px;border:0;border-radius:20px;cursor:pointer;font-family:inherit;font-size:19px;color:#4A2400;
+  background:linear-gradient(180deg,#FFB55F 0%,#FF8A2B 100%);
+  box-shadow:0 4px 0 #D06A14,0 12px 20px -10px rgba(255,130,40,.7),inset 0 1px 0 rgba(255,255,255,.45);
+  -webkit-tap-highlight-color:transparent;letter-spacing:-.1px}
+.ska-apply:active{transform:translateY(2px);box-shadow:0 2px 0 #D06A14}
 
 /* 타이틀 하단 — 홈·다른 게임 링크 */
 .lobby-links{flex:0 0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
@@ -2846,6 +2941,15 @@ html[data-skin] #app[data-theme] .cell.vk-center{
 
 /* v1.2.8: 황금 젤리 흡수 칸의 기존 파란 점선(::before)은 A안 타일로 대체 — 숨김 유지 */
 html[data-skin] #app[data-theme] .cell.tapcopy.tapgold::before{display:none}
+
+/* v1.2.9 소형 화면(360×640 등 max-height:700) — 56px 스킨 꾸미기 버튼이 들어가도 타이틀 한 화면 유지 */
+@media (max-height:700px){
+  .lobby-hero{margin-top:6px}
+  .skin-bar{margin-top:6px}
+  .lobby-links{margin-top:4px}
+  .lobby-privacy{margin-top:2px;padding:3px 12px}
+  .lobby{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 8px)}
+}
 </style>
 </head>
 <body>
@@ -3031,12 +3135,11 @@ html[data-skin] #app[data-theme] .cell.tapcopy.tapgold::before{display:none}
         <small class="lcard-s">실시간 PvP</small>
       </button>
     </div>
-    <div class="skin-bar" id="skinBarTitle" role="group" aria-label="스킨 선택">
-      <button type="button" class="skchip" data-skinpick="peach" aria-pressed="true">🍑 피치</button>
-      <button type="button" class="skchip" data-skinpick="honey" aria-pressed="false">🍯 허니</button>
-      <button type="button" class="skchip" data-skinpick="matcha" aria-pressed="false">🍵 말차</button>
-      <button type="button" class="skchip" data-skinpick="berry" aria-pressed="false">🫐 베리</button>
-      <button type="button" class="skchip" data-skinpick="night" aria-pressed="false">🌙 스타</button>
+    <div class="skin-bar" id="skinBarTitle" role="group" aria-label="스킨 꾸미기">
+      <button type="button" class="sk-cta" id="skinCtaTitle" aria-haspopup="dialog" aria-controls="skSheet">
+        <span class="cta-ico" aria-hidden="true">🎨</span><b>스킨 꾸미기</b>
+        <span class="cta-now" id="skCtaNow"></span><span class="cta-arr" aria-hidden="true">›</span>
+      </button>
     </div>
     <div class="lobby-util">
       <button type="button" class="lutil" id="lobbyHowBtn">게임 방법</button>
@@ -3280,14 +3383,6 @@ try {
   var _skinSaved = localStorage.getItem(SKIN_KEY);
   for (var _si = 0; _si < SKINS.length; _si++) { if (SKINS[_si].id === _skinSaved) skin = _skinSaved; }
 } catch (e) {}
-function skinPickHTML(){
-  var h = '<div class="skinsheet" role="group" aria-label="스킨 선택">';
-  for (var i = 0; i < SKINS.length; i++) {
-    var on = SKINS[i].id === skin;
-    h += '<button type="button" class="skchip' + (on ? ' on' : '') + '" data-act="skin" data-skinpick="' + SKINS[i].id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + SKINS[i].label + '</button>';
-  }
-  return h + '</div>';
-}
 function syncSkinButtons(){
   var els = document.querySelectorAll('[data-skinpick]');
   for (var i = 0; i < els.length; i++) {
@@ -3295,6 +3390,7 @@ function syncSkinButtons(){
     if (on) els[i].classList.add('on'); else els[i].classList.remove('on');
     els[i].setAttribute('aria-pressed', on ? 'true' : 'false');
   }
+  syncSkinUi();
 }
 function applySkin(id, silent){
   var ok = false;
@@ -3332,14 +3428,6 @@ function pieceSkinObj(id){
   for (var i = 0; i < PIECE_SKINS.length; i++) { if (PIECE_SKINS[i].id === id) return PIECE_SKINS[i]; }
   return PIECE_SKINS[0];
 }
-function pieceSkinPickHTML(){
-  var h = '<div class="piecesheet" role="group" aria-label="젤리 모양 선택">';
-  for (var i = 0; i < PIECE_SKINS.length; i++) {
-    var on = PIECE_SKINS[i].id === pieceSkin;
-    h += '<button type="button" class="pchip' + (on ? ' on' : '') + '" data-act="piece-skin" data-piecepick="' + PIECE_SKINS[i].id + '" aria-pressed="' + (on ? 'true' : 'false') + '"><img src="' + PIECE_SKINS[i].me + '" width="18" height="18" alt="" loading="lazy" decoding="async" draggable="false"><span>' + PIECE_SKINS[i].label + '</span></button>';
-  }
-  return h + '</div>';
-}
 function syncPieceSkinButtons(){
   var els = document.querySelectorAll('[data-piecepick]');
   for (var i = 0; i < els.length; i++) {
@@ -3347,6 +3435,7 @@ function syncPieceSkinButtons(){
     if (on) els[i].classList.add('on'); else els[i].classList.remove('on');
     els[i].setAttribute('aria-pressed', on ? 'true' : 'false');
   }
+  syncSkinUi();
 }
 function preloadPieceSkin(id){
   if (id === 'default') return;
@@ -3388,6 +3477,144 @@ function applyPieceSkin(id, silent){
   syncPieceSkinButtons();
   if (!silent) { try { if (sfx && sfx.sel) sfx.sel(); } catch (e) {} }
 }
+
+/* ── v1.2.9 (2026-12-28) 🎨 스킨 꾸미기 — 타이틀·메뉴 큰 버튼 + 하단 바텀시트 2탭(배경 5 · 젤리 5) ──
+   · 큰 버튼(타이틀 #skinCtaTitle · 메뉴 data-act="skin-open") → 이 시트를 연다.
+   · 카드는 pending 선택(✓ .on)만 바꾸고, 적용하기 → applySkin/applyPieceSkin(기존 엔진·localStorage) → 시트 닫힘.
+   · 새 이미지 0장: board-art-*.webp 5장 + 기존 3D 젤리 스프라이트(me/opp) 썸네일 재사용. */
+var skSheetEl = null, skSheetBuilt = false, skPendingBg = 'peach', skPendingPc = 'default', skSheetTab = 'bg';
+function skinComboText(bgId, pcId){
+  var sk = SKINS[0];
+  for (var i = 0; i < SKINS.length; i++) { if (SKINS[i].id === bgId) sk = SKINS[i]; }
+  return sk.label + ' · ' + pieceSkinObj(pcId).label;
+}
+function skMiniHTML(kind){
+  var cells = kind === 'span' ? ['me', '', 'opp', 'me'] : ['me', '', 'opp', '', 'opp', 'me'];
+  var h = '<span class="mini" aria-hidden="true">';
+  for (var i = 0; i < cells.length; i++) {
+    if (!cells[i]) h += '<i class="e"></i>';
+    else h += '<i><img data-sp="' + cells[i] + '" src="" width="64" height="64" alt="" draggable="false"></i>';
+  }
+  return h + '</span>';
+}
+function buildSkinSheet(){
+  if (skSheetBuilt) return;
+  var bgh = '';
+  for (var i = 0; i < SKINS.length; i++) {
+    var span = i === SKINS.length - 1;
+    bgh += '<button type="button" class="skcard bg' + (span ? ' span2' : '') + '" data-skbg="' + SKINS[i].id + '" aria-pressed="false">'
+      + '<span class="thumb">' + skMiniHTML(span ? 'span' : 'grid')
+      + '<span class="curtag">사용 중</span><span class="chk" aria-hidden="true">✓</span></span>'
+      + '<span class="cap"><b>' + SKINS[i].label + '</b></span></button>';
+  }
+  var pch = '';
+  for (var j = 0; j < PIECE_SKINS.length; j++) {
+    var p = PIECE_SKINS[j], span2 = j === PIECE_SKINS.length - 1;
+    pch += '<button type="button" class="skcard pc' + (span2 ? ' span2' : '') + '" data-skpc="' + p.id + '" aria-pressed="false">'
+      + '<span class="jwell"><span class="tile"><img src="' + p.me + '" width="64" height="64" alt="" draggable="false"></span>'
+      + '<span class="tile"><img src="' + p.opp + '" width="64" height="64" alt="" draggable="false"></span>'
+      + '<span class="curtag">사용 중</span><span class="chk" aria-hidden="true">✓</span></span>'
+      + '<span class="cap"><b>' + p.label + '</b></span></button>';
+  }
+  var wrap = document.createElement('div');
+  wrap.className = 'ska'; wrap.id = 'skSheet'; wrap.hidden = true;
+  wrap.innerHTML = ''
+    + '<div class="ska-scrim" id="skScrim"></div>'
+    + '<div class="ska-sheet" role="dialog" aria-modal="true" aria-label="스킨 꾸미기">'
+    +   '<div class="ska-handle" aria-hidden="true"></div>'
+    +   '<div class="ska-head"><div class="ska-title"><span aria-hidden="true">🎨</span>스킨 꾸미기</div>'
+    +     '<button type="button" class="ska-x" id="skClose" aria-label="닫기">✕</button></div>'
+    +   '<div class="ska-tabs" role="tablist">'
+    +     '<button type="button" class="ska-tab on" role="tab" data-tab="bg" aria-selected="true">🌍 배경 스킨 <small>5</small></button>'
+    +     '<button type="button" class="ska-tab" role="tab" data-tab="pc" aria-selected="false">🍮 젤리 모양 <small>5</small></button>'
+    +   '</div>'
+    +   '<div class="ska-body">'
+    +     '<div class="ska-panel" data-panel="bg"><div class="ska-grid">' + bgh + '</div></div>'
+    +     '<div class="ska-panel" data-panel="pc" hidden><div class="ska-grid">' + pch + '</div></div>'
+    +   '</div>'
+    +   '<div class="ska-foot"><div class="ska-pick"><small>적용할 스킨</small><b id="skPickTxt"></b></div>'
+    +     '<button type="button" class="ska-apply" id="skApply">적용하기</button></div>'
+    + '</div>';
+  document.body.appendChild(wrap);
+  skSheetEl = wrap;
+  skSheetBuilt = true;
+  skPendingBg = skin; skPendingPc = pieceSkin;
+  document.getElementById('skClose').addEventListener('click', closeSkinSheet);
+  document.getElementById('skScrim').addEventListener('click', closeSkinSheet);
+  wrap.querySelector('.ska-tabs').addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('.ska-tab') : null;
+    if (t) skinSheetSetTab(t.getAttribute('data-tab'));
+  });
+  wrap.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.skcard.bg') : null;
+    if (b) { skPendingBg = b.getAttribute('data-skbg'); refreshSkinSheet(); return; }
+    var p = e.target.closest ? e.target.closest('.skcard.pc') : null;
+    if (p) { skPendingPc = p.getAttribute('data-skpc'); refreshSkinSheet(); return; }
+  });
+  document.getElementById('skApply').addEventListener('click', function(){ applySkinSheet(); });
+  refreshSkinSheet();
+}
+function skinSheetSetTab(t){
+  skSheetTab = t === 'pc' ? 'pc' : 'bg';
+  if (!skSheetEl) return;
+  var tabs = skSheetEl.querySelectorAll('.ska-tab');
+  for (var i = 0; i < tabs.length; i++) {
+    var on = tabs[i].getAttribute('data-tab') === skSheetTab;
+    tabs[i].classList.toggle('on', on);
+    tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+  }
+  var panels = skSheetEl.querySelectorAll('.ska-panel');
+  for (var p = 0; p < panels.length; p++) panels[p].hidden = panels[p].getAttribute('data-panel') !== skSheetTab;
+  try { skSheetEl.querySelector('.ska-body').scrollTop = 0; } catch (e) {}
+}
+function refreshSkinSheet(){
+  var t = skinComboText(skin, pieceSkin);
+  var ctaNow = document.getElementById('skCtaNow'); if (ctaNow) ctaNow.textContent = t;
+  var ctaMenu = document.getElementById('skCtaMenuNow'); if (ctaMenu) ctaMenu.textContent = t;
+  if (!skSheetBuilt || !skSheetEl) return;
+  var sp = pieceSkinObj(pieceSkin);
+  var bgs = skSheetEl.querySelectorAll('.skcard.bg');
+  for (var i = 0; i < bgs.length; i++) {
+    var id = bgs[i].getAttribute('data-skbg');
+    bgs[i].classList.toggle('cur', id === skin);
+    bgs[i].classList.toggle('on', id === skPendingBg);
+    bgs[i].setAttribute('aria-pressed', id === skPendingBg ? 'true' : 'false');
+    var imgs = bgs[i].querySelectorAll('.mini img');
+    for (var k = 0; k < imgs.length; k++) imgs[k].src = imgs[k].getAttribute('data-sp') === 'me' ? sp.me : sp.opp;
+  }
+  var pcs = skSheetEl.querySelectorAll('.skcard.pc');
+  for (var q = 0; q < pcs.length; q++) {
+    var pid = pcs[q].getAttribute('data-skpc');
+    pcs[q].classList.toggle('cur', pid === pieceSkin);
+    pcs[q].classList.toggle('on', pid === skPendingPc);
+    pcs[q].setAttribute('aria-pressed', pid === skPendingPc ? 'true' : 'false');
+  }
+  var pick = document.getElementById('skPickTxt');
+  if (pick) pick.textContent = skinComboText(skPendingBg, skPendingPc);
+}
+function syncSkinUi(){ refreshSkinSheet(); }
+function openSkinSheet(tab){
+  if (!skSheetBuilt) buildSkinSheet();
+  skPendingBg = skin; skPendingPc = pieceSkin;
+  skinSheetSetTab(tab || 'bg');
+  refreshSkinSheet();
+  skSheetEl.hidden = false;
+}
+function closeSkinSheet(){ if (skSheetEl) skSheetEl.hidden = true; }
+function applySkinSheet(){
+  var bgChanged = skPendingBg !== skin, pcChanged = skPendingPc !== pieceSkin;
+  if (bgChanged) applySkin(skPendingBg, true);
+  if (pcChanged) applyPieceSkin(skPendingPc, true);
+  if (bgChanged || pcChanged) { try { if (sfx && sfx.sel) sfx.sel(); } catch (e) {} }
+  refreshSkinSheet();
+  closeSkinSheet();
+}
+buildSkinSheet();
+var skinCtaTitleEl = document.getElementById('skinCtaTitle');
+if (skinCtaTitleEl) skinCtaTitleEl.addEventListener('click', function(){
+  try { if (sfx && sfx.sel) sfx.sel(); } catch (e) {}
+  openSkinSheet('bg');
+});
 var board   = document.getElementById('board');
 var bwrap   = document.getElementById('bwrap');
 var statusEl= document.getElementById('status');
@@ -8764,10 +8991,10 @@ function openMenu(){
   var againLbl = isStage ? '스테이지 다시 시작' : (P2_ON ? '2인 대결 다시 시작' : '새 판 시작');
   openSheet(
     '<h2>메뉴</h2>'
-    + '<div class="skinsheet-lbl">🍬 스킨</div>'
-    + skinPickHTML()
-    + '<div class="skinsheet-lbl piece-lbl">🍮 젤리 모양</div>'
-    + pieceSkinPickHTML()
+    + '<button type="button" class="sk-cta sk-cta-menu" id="skinCtaMenu" data-act="skin-open" aria-haspopup="dialog" aria-controls="skSheet">'
+    +   '<span class="cta-ico" aria-hidden="true">🎨</span><b>스킨 꾸미기</b>'
+    +   '<span class="cta-now" id="skCtaMenuNow">' + skinComboText(skin, pieceSkin) + '</span><span class="cta-arr" aria-hidden="true">›</span>'
+    + '</button>'
     + '<button class="btn" data-act="close">계속하기</button>'
     + (pvpInGame() ? '' : '<button class="btn ghost" data-act="restart">' + againLbl + '</button>')
     + '<button class="btn ghost" data-act="rules">게임 방법</button>'
@@ -10696,6 +10923,7 @@ overlay.addEventListener('click', function(e){
     var act = t.dataset.act;
     if(act === 'skin'){ applySkin(t.getAttribute('data-skinpick')); return; }
     if(act === 'piece-skin'){ applyPieceSkin(t.getAttribute('data-piecepick')); return; }
+    if(act === 'skin-open'){ sfx.sel(); closeSheet(); openSkinSheet('bg'); return; }
     if(act === 'close') closeSheet();
     else if(act === 'tutorial'){ sfx.sel(); closeSheet(); startTutorial(); }
     else if(act === 'again'){ if(mode === 'stage') startStage(stageNo); else newGame(P2_ON); }
