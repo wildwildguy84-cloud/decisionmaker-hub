@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무료 비즈니스 메일 세팅법 — 도메인 메일 수신·발신·요청 폼 0원</title>
+<meta name="description" content="도메인 메일을 무료로 수신·발신·요청 폼까지 세팅하는 방법. Cloudflare DNS, ImprovMX 수신, Resend 무료 SMTP, Gmail 다른 주소로 보내기, Formspree 요청 폼을 6단계로 정리했습니다.">
+<meta name="author" content="엉뚱한 개발자">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://decisionmaker.kr/log/free-business-email-setup-cloudflare-resend.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DecisionMaker">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="무료 비즈니스 메일 세팅법 — 도메인 메일 수신·발신·요청 폼까지 0원으로">
+<meta property="og:description" content="도메인 메일을 무료로 수신·발신·요청 폼까지 세팅하는 방법. Cloudflare DNS, ImprovMX 수신, Resend 무료 SMTP, Gmail 다른 주소로 보내기, Formspree 요청 폼을 6단계로 정리했습니다.">
+<meta property="og:url" content="https://decisionmaker.kr/log/free-business-email-setup-cloudflare-resend.html">
+<meta property="og:image" content="https://decisionmaker.kr/log/img/email30-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="무료 비즈니스 메일 세팅법 — 도메인 메일 수신·발신·요청 폼까지 0원으로 (엉뚱한 개발자의 작업일지 30편)">
+<meta property="article:published_time" content="2026-12-30T08:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-30T08:00:00+09:00">
+<meta property="article:section" content="개발일지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="무료 비즈니스 메일 세팅법 — 도메인 메일 수신·발신·요청 폼까지 0원으로">
+<meta name="twitter:description" content="도메인 메일을 무료로 수신·발신·요청 폼까지 세팅하는 방법. Cloudflare DNS, ImprovMX 수신, Resend 무료 SMTP, Gmail 다른 주소로 보내기, Formspree 요청 폼을 6단계로 정리했습니다.">
+<meta name="twitter:image" content="https://decisionmaker.kr/log/img/email30-og.jpg">
+
+<link rel="alternate" type="application/rss+xml" title="엉뚱한 개발자의 작업일지 RSS" href="https://decisionmaker.kr/rss.xml">
+<link rel="sitemap" type="application/xml" href="https://decisionmaker.kr/sitemap.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f8f9fb'/%3E%3Cpath d='M16 5l3.2 7.5 8.1.7-6.1 5.4 1.8 7.9-7-4.2-7 4.2 1.8-7.9-6.1-5.4 8.1-.7z' fill='%230f172a'/%3E%3C/svg%3E">
+
+<!-- 애드센스 사이트 코드 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6250048545024645" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "무료 비즈니스 메일 세팅법 — 도메인 메일 수신·발신·요청 폼까지 0원으로",
+  "description": "도메인 메일을 무료로 수신·발신·요청 폼까지 세팅하는 방법. Cloudflare DNS, ImprovMX 수신, Resend 무료 SMTP, Gmail 다른 주소로 보내기, Formspree 요청 폼을 6단계로 정리했습니다.",
+  "datePublished": "2026-12-30T08:00:00+09:00",
+  "dateModified": "2026-12-30T08:00:00+09:00",
+  "inLanguage": "ko-KR",
+  "articleSection": "개발일지",
+  "keywords": "무료 비즈니스 메일, 도메인 메일, 메일 세팅, Cloudflare DNS, ImprovMX, Resend, Formspree, 무료 SMTP, DKIM, SPF, DMARC, 1인 개발, 작업일지, decisionmaker",
+  "author": {
+    "@type": "Person",
+    "name": "엉뚱한 개발자",
+    "url": "https://decisionmaker.kr/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DecisionMaker",
+    "url": "https://decisionmaker.kr/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://decisionmaker.kr/log/free-business-email-setup-cloudflare-resend.html"
+  },
+  "image": "https://decisionmaker.kr/log/img/email30-og.jpg"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "decisionmaker.kr", "item": "https://decisionmaker.kr/" },
+    { "@type": "ListItem", "position": 2, "name": "엉뚱한 개발자의 작업일지", "item": "https://decisionmaker.kr/log.html" },
+    { "@type": "ListItem", "position": 3, "name": "무료 비즈니스 메일 세팅법 — 도메인 메일 수신·발신·요청 폼까지 0원으로", "item": "https://decisionmaker.kr/log/free-business-email-setup-cloudflare-resend.html" }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/site.css">
+<style>
+/* 이 글에서만 쓰는 표 스타일 — site.css의 라이트 에디토리얼 톤에 맞춤 */
+.article .table-wrap{overflow-x:auto;margin:0 0 20px;-webkit-overflow-scrolling:touch}
+.article table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;background:var(--surface)}
+.article th,.article td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.article th{background:#f1f5f9;color:var(--navy);font-weight:800;white-space:nowrap}
+.article td:first-child{color:var(--navy);font-weight:700}
+@media(max-width:560px){.article table{font-size:13px}.article th,.article td{padding:8px 9px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="https://decisionmaker.kr/"><span class="mark" aria-hidden="true">&#10022;</span>DecisionMaker</a>
+</header>
+
+<nav class="gnb" aria-label="주요 메뉴">
+  <div class="gnb-in">
+    <a href="https://decisionmaker.kr/">Home</a>
+    <a href="https://decisionmaker.kr/apps.html">Apps &amp; Games</a>
+    <a href="https://decisionmaker.kr/log.html" aria-current="page">Devlog</a>
+    <a href="https://decisionmaker.kr/about.html">About</a>
+    <a href="https://decisionmaker.kr/faq.html">FAQ</a>
+  </div>
+</nav>
+
+<div class="wrap wrap-article">
+
+<main>
+<article class="detail">
+  <div class="d-head">
+    <span class="badge">개발일지</span>
+    <h1>무료 비즈니스 메일 세팅법 — 도메인 메일 수신·발신·요청 폼까지 0원으로</h1>
+    <div class="d-meta">2026.12.30 · 엉뚱한 개발자의 작업일지</div>
+  </div>
+
+  <div class="article">
+    <p>홈페이지에 연락처를 걸어 두고도 답장을 보내면 개인 Gmail 주소가 드러나고, 받는 사람 화면에는 via gmail.com이 붙습니다. 받는 주소와 보내는 주소가 다르면, 받는 사람은 어느 쪽을 믿어야 할지 애매합니다.</p>
+
+    <p>이 글은 도메인 메일 하나로 수신·발신·요청 폼까지 0원으로 묶는 순서를 정리한 것입니다. 2026년 12월 29일 카드 등록 없이 아래 무료 조합으로 <code>sk@decisionmaker.kr</code>을 세팅한 기록을, 그대로 따라 할 수 있게 다시 썼습니다. 목표는 하나였습니다. "동일메일로 신뢰감 주고 싶다."</p>
+
+    <p>이번 글에서 다루는 것</p>
+
+    <ul>
+      <li>이런 분께 필요합니다</li>
+      <li>전체 구조와 무료 조합</li>
+      <li>따라 하기 6단계</li>
+      <li>자주 막히는 함정 4가지</li>
+      <li>잘 됐는지 확인하는 방법</li>
+      <li>막히면 이렇게 하세요</li>
+    </ul>
+
+    <hr>
+
+    <h2>1. 이런 분께 필요합니다</h2>
+
+    <p>한 줄로 줄이면 이렇습니다. 도메인 메일을 받기만 하던 상태에서, 같은 주소로 답장을 보내고 홈페이지 요청 폼 메일까지 받고 싶은 1인 개발자·소상공인.</p>
+
+    <ul>
+      <li>도메인은 있는데 메일은 개인 Gmail로만 쓰고 있습니다.</li>
+      <li>홈페이지에 연락처를 걸었는데, 답장에 <code>via gmail.com</code>이 붙어 어색합니다.</li>
+      <li>메일 서비스에 매달 돈을 쓰기 전에 무료 조합부터 써 보고 싶습니다.</li>
+      <li>DNS 화면에서 어느 칸에 어떤 값을 넣어야 하는지 막막합니다.</li>
+    </ul>
+
+    <p>이 조합은 카드 등록 없이 무료 플랜만으로 시작합니다. 다만 무료 조건은 바뀔 수 있으니 가입 전에 각 서비스 요금 페이지를 한 번 더 확인하세요.</p>
+
+    <hr>
+
+    <h2>2. 전체 구조와 무료 조합</h2>
+
+    <p>역할은 네 가지로 나뉩니다. 도메인 주소로 온 메일은 ImprovMX가 기존 Gmail로 넘겨주고, Gmail에서 도메인 주소로 보내는 메일은 Resend가 대신 발송합니다. 이 모든 레코드는 Cloudflare DNS 한 화면에서 관리하고, 홈페이지 요청 폼은 Formspree가 메일로 전달합니다.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>역할</th><th>서비스</th><th>무료 조건</th><th>이 조합에서 하는 일</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>수신</td><td>ImprovMX</td><td>무료 포워딩 · MX 레코드 2개</td><td><code>sk@decisionmaker.kr</code>로 온 메일을 개인 Gmail로 전달</td></tr>
+          <tr><td>DNS</td><td>Cloudflare Free</td><td>도메인·레코드 무료</td><td>네임서버와 MX·SPF·DKIM·DMARC 레코드를 한 화면에서 관리</td></tr>
+          <tr><td>발신</td><td>Resend Free</td><td>월 3,000통 · 하루 100통 · 도메인 3개 · 카드 불필요</td><td>Gmail에서 <code>sk@decisionmaker.kr</code> 이름으로 보내기. 무료 플랜에 브랜딩 문구 없음</td></tr>
+          <tr><td>요청 폼</td><td>Formspree 무료</td><td>메일 수신 폼 무료</td><td>홈페이지 문의·요청을 메일로 전달. 선결제 0원</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>발신 서비스는 Brevo도 후보였습니다. 하루 300통으로 더 넉넉하지만 무료 플랜에는 "Sent with Brevo" 표시가 강제로 붙고, 발신 활성화를 지원팀 티켓(1~2 영업일)으로 따로 요청해야 했습니다. 받는 사람 화면에 서비스 이름을 보여 주지 않는 쪽(Resend)을 골랐습니다.</p>
+
+    <p>DNS를 Cloudflare로 옮긴 이유도 있습니다. 쓰던 호스팅케이알 무료 DNS가 2027년 1월 15일 종료 예정이었습니다. 옮기는 김에 메일 레코드까지 한 화면에서 보게 됐습니다.</p>
+
+    <hr>
+
+    <h2>3. 따라 하기 6단계</h2>
+
+    <p>순서를 바꾸면 중간에 메일이 끊깁니다. 아래 순서 그대로 하시면 됩니다.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>순서</th><th>할 일</th><th>완료 확인</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Cloudflare에 도메인 추가</td><td>레코드 17개 모두 DNS only</td></tr>
+          <tr><td>2</td><td>네임서버 변경</td><td>Cloudflare 활성화 메일 도착</td></tr>
+          <tr><td>3</td><td>Resend 도메인 인증</td><td>Domain verified</td></tr>
+          <tr><td>4</td><td>Resend API 키</td><td>키 1개만 남김</td></tr>
+          <tr><td>5</td><td>Gmail 발신 주소</td><td>확인 메일 도착 → 등록 완료</td></tr>
+          <tr><td>6</td><td>Formspree 요청 폼</td><td>요청 폼 동작 확인</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>1단계 — Cloudflare에 도메인 추가</h3>
+
+    <p>Cloudflare에서 Add a site로 도메인을 넣고 Free 플랜을 고릅니다. 자동 스캔으로 기본 레코드 9개가 들어오고, 스캔이 놓친 CNAME 4개와 3단계의 Resend 레코드 4개를 더해 이 도메인은 17개가 됐습니다. 이름과 값은 각 서비스가 보여 주는 그대로 복사해 붙여 넣고, 추측으로 고치지 마세요. 레코드 하나가 틀리면 수신이 통째로 끊깁니다.</p>
+
+    <h3>2단계 — 네임서버를 Cloudflare로 바꾸기</h3>
+
+    <p>호스팅케이알 패널에서 기존 ns1~ns4를 지우고 Cloudflare가 준 anna.ns.cloudflare.com, matt.ns.cloudflare.com을 넣습니다. DNS 부가서비스도 같이 해지하세요. 패널에 "요청이 완료되었습니다"가 뜨면 신청은 끝이고, 실제 반영은 몇 시간 걸립니다(4장 ④번 참고).</p>
+
+    <h3>3단계 — Resend에 도메인 인증</h3>
+
+    <p>Domains에서 도메인을 추가하고 리전은 Tokyo(ap-northeast-1), Return-Path는 <code>send</code>로 고릅니다. 받기는 끈 상태로 둡니다. 수신은 ImprovMX가 맡으니까요. Resend가 보여 주는 TXT <code>resend._domainkey</code>, CNAME <code>rsend</code>·<code>send</code>, TXT <code>_dmarc</code> 네 개를 Cloudflare에 그대로 넣고 잠시 기다리면 Domain verified가 뜹니다(이날 15:53). 안 되면 네임서버 전파가 끝났는지부터 확인하세요.</p>
+
+    <h3>4단계 — Resend API 키는 하나만, 도메인 제한으로</h3>
+
+    <p>API Keys에서 키를 만듭니다. 권한은 Sending access, 도메인은 decisionmaker.kr만으로 제한하세요. 처음 자동으로 만들어진 온보딩 키와 제한 없는 키는 지우고, 5단계에서 쓸 키 1개만 남깁니다.</p>
+
+    <h3>5단계 — Gmail에서 도메인 주소로 보내기</h3>
+
+    <p>Gmail 설정 → 계정 → "다른 주소에서 메일 보내기"에서 발신 주소를 추가합니다. SMTP 서버는 <code>smtp.resend.com</code>, 포트 465, SSL, 사용자명은 resend, 비밀번호는 4단계의 Resend 키, 답장 주소는 <code>sk@decisionmaker.kr</code>로 넣습니다. 기본 발신 주소는 Gmail 그대로 둡니다.</p>
+
+    <h3>6단계 — Formspree 요청 폼 연결</h3>
+
+    <p>formspree.io에서 New form으로 폼을 만들고(이름 DecisionMaker Korea Help Desk) 홈페이지 요청 폼에 연결합니다. 이 사이트는 /korea/help/에 붙였고, 테스트 메일 1건을 받아 본 뒤 삭제했습니다.</p>
+
+    <hr>
+
+    <h2>4. 자주 막히는 함정 4가지</h2>
+
+    <p>실제로 이 순서를 밟으며 막혔던 곳입니다. 같은 자리에서 멈췄다면 아래를 먼저 보세요.</p>
+
+    <h3>① Proxied로 잡힌 6개 레코드 — 회색 구름으로</h3>
+
+    <p>Cloudflare 자동 스캔은 GitHub Pages용 A 레코드 4개와 CNAME admin·www를 주황 구름(Proxied)으로 넣습니다. 전부 회색 구름(DNS only)으로 바꿔야 합니다. 메일 레코드는 DNS only여야 하고, 이 도메인은 레코드 17개를 모두 DNS only로 맞췄습니다.</p>
+
+    <h3>② Formspree 가입의 두 칸 — 대문자 비밀번호와 hCaptcha</h3>
+
+    <p>비밀번호에 대문자가 없으면 다시 입력하게 됩니다. 가입 화면의 hCaptcha는 오토바이 타일이었고, 캡차는 직접 풀어야 넘어갑니다.</p>
+
+    <h3>③ Cloudflare Email Routing은 켜지 마세요</h3>
+
+    <p>Email Routing을 켜면 MX가 Cloudflare 것으로 바뀌어 ImprovMX 수신이 끊깁니다. 끈 상태로 두고 루트 SPF도 ImprovMX 것을 그대로 둡니다. Resend는 <code>send</code> 서브도메인을 반환경로로 따로 씁니다.</p>
+
+    <h3>④ NS 전파 대기 — 그리고 1.1.1.1의 구 캐시</h3>
+
+    <p>네임서버를 바꾼 직후 조회하면 아직 ns1~ns4.hosting.co.kr이 옵니다. NS TTL이 21,600초(6시간)이기 때문입니다. 이날은 15:52에 Cloudflare 활성화 메일이 왔고, 16:07에 Google DoH로 Cloudflare NS·GitHub Pages A·ImprovMX MX·SPF·<code>send</code> CNAME이 모두 새 값으로 확인됐습니다. 다만 1.1.1.1 리졸버는 구 NS를 약 24시간 TTL로 캐시한 채 남아 있었습니다.</p>
+
+    <div class="tip">
+      <span class="tip-t">💡 잠깐! NS 전파란?</span>
+      도메인의 안내표(네임서버)를 호스팅케이알에서 Cloudflare로 바꾸면, 그전까지 "이 도메인은 저쪽 네임서버에 물어봐"라고 적어 둔 캐시가 전 세계 인터넷 회선 곳곳에 남아 있습니다. 레지스트리가 새 안내표를 받은 뒤에도 각 회선은 TTL이 끝나야 새 주소를 다시 물어봅니다. 그래서 바꾼 직후 옛 네임서버와 새 네임서버가 섞여 보이는 건 실패가 아닙니다.
+    </div>
+
+    <hr>
+
+    <h2>5. 잘 됐는지 확인하는 방법</h2>
+
+    <p>세팅이 끝났다면 실제로 메일을 주고받으며 네 가지를 확인합니다.</p>
+
+    <ul>
+      <li>Resend 로그에서 상태가 delivered인지 봅니다. 이날은 발신 테스트 세 건 모두 delivered였습니다.</li>
+      <li>받은 메일의 원문 헤더에서 <code>dkim=pass</code> · <code>spf=pass</code> · <code>dmarc=pass</code>(from decisionmaker.kr)를 확인합니다.</li>
+      <li>외부 메일함에서 보낸사람이 DecisionMaker &lt;<code>sk@decisionmaker.kr</code>&gt;이고 Sender 헤더가 없어 <code>via gmail.com</code>이 붙지 않는지 확인합니다.</li>
+      <li>사이트가 그대로 열리는지 확인합니다. DNS 이전 후 주요 6개 호스트가 HTTP 200, www는 301이었습니다.</li>
+    </ul>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>확인 항목</th><th>이날 결과</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Resend API → <code>sk@decisionmaker.kr</code></td><td>delivered. ImprovMX가 Gmail로 전달. 원문 헤더 <code>dkim=pass</code> · <code>spf=pass</code> · <code>dmarc=pass</code></td></tr>
+          <tr><td>Gmail "다른 주소에서 보내기" → 외부 메일함</td><td>보낸사람 DecisionMaker &lt;sk@decisionmaker.kr&gt;, Sender 헤더 없음 → via gmail.com 없음</td></tr>
+          <tr><td>Gmail → <code>sk@decisionmaker.kr</code></td><td>delivered, 16:06 도착</td></tr>
+          <tr><td>DNS 이전 후 주요 6개 호스트</td><td>HTTP 200, www는 301</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>아직 확인하지 못한 항목도 적어 둡니다.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>항목</th><th>상태</th><th>내용</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>외부 메일함 원문 헤더</td><td>미확인</td><td>웹메일 원문의 인증 헤더 줄은 캡차에 걸려 열지 못했습니다. 수신함의 제목·보낸사람만 확인</td></tr>
+          <tr><td>1.1.1.1 구 NS 캐시</td><td>대기</td><td>TTL 약 24시간 뒤 자연 해소 예상. 그 시점 재조회는 하지 않음</td></tr>
+          <tr><td>하루 100통 한도</td><td>자료 없음</td><td>실제 사용량이 쌓이지 않아 소진 속도는 확인 못 함</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr>
+
+    <h2>📝 마무리 — 막히면 이렇게 하세요</h2>
+
+    <p>이 작업의 벽은 도구가 아니라 화면이었습니다. 어느 칸에 어떤 값을 넣어야 하는지, 잘못 넣으면 무엇이 끊기는지 알려 주는 곳이 없습니다. 레코드 하나를 추측으로 고치면 수신이 통째로 끊깁니다.</p>
+
+    <div class="quote-box"><p>"모르면 캡쳐해서 물어봐라 임의로 하기보다"</p></div>
+
+    <p>화면 캡처 한 장이면 충분합니다. 지금 보이는 화면과 원문을 그대로 보여 주고 묻는 편이 임의로 눌러 보는 것보다 빠릅니다.</p>
+
+    <p>여기까지 하셨다면 다시 한번 확인하세요.</p>
+
+    <ul>
+      <li>DNS는 Cloudflare 레코드 17개 전부 DNS only, Email Routing은 끈 채로</li>
+      <li>수신은 ImprovMX, 발신은 Resend 무료 + Gmail 외부 SMTP(<code>smtp.resend.com:465 SSL</code>)</li>
+      <li>인증 결과 DKIM·SPF·DMARC 셋 다 pass, <code>via gmail.com</code> 없음</li>
+      <li>요청 폼은 Formspree 무료, /korea/help/에 연결</li>
+      <li>처음 목표는 "동일메일로 신뢰감 주고 싶다."</li>
+    </ul>
+
+    <p>무료 조건은 바뀔 수 있으니 가입 전에 각 서비스 요금 페이지를 한 번 더 확인하세요.</p>
+
+    <div class="link-box"><p>👉 작업일지 — <a href="https://decisionmaker.kr/log.html" target="_blank" rel="noopener">decisionmaker.kr/log.html</a> · 요청 폼 — <a href="https://decisionmaker.kr/korea/help/" target="_blank" rel="noopener">decisionmaker.kr/korea/help/</a></p></div>
+  </div>
+
+  <div class="back">
+    <a class="btn-line" href="https://decisionmaker.kr/log.html">← 작업일지 목록으로</a>
+    <a class="btn-ghost" href="https://decisionmaker.kr/">메인으로</a>
+  </div>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-in">
+    <nav class="foot-nav" aria-label="사이트 정보">
+      <a href="/">홈</a>
+      <a href="/log.html">작업일지</a>
+      <a href="/about.html">About</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="https://pastlife.decisionmaker.kr/">나의 전생은?</a>
+      <a href="https://career.decisionmaker.kr/">나의 직업은?</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="mailto:sk@decisionmaker.kr">문의 sk@decisionmaker.kr</a>
+      <a class="support" href="https://buymeacoffee.com/beingwell" target="_blank" rel="noopener noreferrer">☕ 후원하기</a>
+    </nav>
+    <p class="foot-copy">© 2026 DecisionMaker · 엉뚱한 개발자의 작업일지</p>
+  </div>
+</footer>
+</div>
+<script defer src="/site-track.js"></script>
+</body>
+</html>
