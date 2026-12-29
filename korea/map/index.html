@@ -234,6 +234,13 @@ html{scroll-behavior:smooth}
   .layer .box{width:15px;height:15px}
   .map-title,.map-count{font-size:12px}
 }
+.kr-end{margin:44px 0 0;padding:24px 26px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm)}
+.kr-end b{display:block;font-size:15px;color:var(--navy)}
+.kr-end p{margin:8px 0 0;font-size:14px;line-height:1.72;color:var(--muted)}
+.kr-end a.kr-btn{display:inline-block;margin-top:14px;padding:10px 16px;border-radius:10px;background:var(--navy);color:#fff;font-weight:800;font-size:14px;text-decoration:none}
+.kr-end a.kr-btn:hover{background:var(--navy-hover)}
+.kr-end .kr-end-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.kr-end .kr-end-btns a.kr-btn{margin-top:0}
 </style>
 </head>
 <body class="kmap-page">
@@ -883,7 +890,10 @@ html{scroll-behavior:smooth}
   <div class="kr-end">
     <b>More Korea guides from DecisionMaker</b>
     <p>Planning more of your trip? Read <a href="/korea/">Korea, Answered</a> &mdash; five real questions from r/koreatravel answered by a Seoul local &mdash; or the <a href="/korea/marathon-guide-2027/">2027 Korea marathon entry guide</a> for runners coming from abroad.</p>
-    <a class="kr-btn" href="/korea/">More Korea guides &rarr;</a>
+    <div class="kr-end-btns">
+      <a class="kr-btn" href="/korea/">More Korea guides &rarr;</a>
+      <a class="kr-btn" href="/korea/help/">Stuck at Korean verification? Request free help &rarr;</a>
+    </div>
   </div>
 </main>
 
@@ -896,6 +906,7 @@ html{scroll-behavior:smooth}
       <a href="/k-life/">K-Life</a>
       <a href="/korea/">Korea Q&amp;A</a>
       <a href="/korea/map/">Korea Map</a>
+      <a href="/korea/help/">Help Desk</a>
       <a href="/privacy.html">Privacy</a>
       <a href="mailto:sk@decisionmaker.kr">Contact sk@decisionmaker.kr</a>
     </nav>
