@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>젤리대전 v1.3.0 개발 회고 — 월드맵·보스 컷인·5보스=5아이템</title>
+<meta name="description" content="「젤리대전」 v1.3.0 개발 회고. Step 1~4로 나눈 이유, 보드 안쪽만 스테이지 테마, 대사 0자 보스 컷인, 미사일을 빼고 5보스=5아이템으로 맞춘 설계, Playwright 검수와 120판 시뮬레이션 결과를 정리했습니다.">
+<meta name="author" content="엉뚱한 개발자">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://decisionmaker.kr/log/jelly-battle-v130-worldmap-boss-valkyrie.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DecisionMaker">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="「젤리대전」 v1.3.0 대장정 — 월드맵·보스 컷인·5보스=5아이템과 '다크 발키리 엄마' 반전 서사">
+<meta property="og:description" content="「젤리대전」 v1.3.0 개발 회고. Step 1~4로 나눈 이유, 보드 안쪽만 스테이지 테마, 대사 0자 보스 컷인, 미사일을 빼고 5보스=5아이템으로 맞춘 설계, Playwright 검수와 120판 시뮬레이션 결과를 정리했습니다.">
+<meta property="og:url" content="https://decisionmaker.kr/log/jelly-battle-v130-worldmap-boss-valkyrie.html">
+<meta property="og:image" content="https://decisionmaker.kr/log/img/jelly28-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="「젤리대전」 v1.3.0 보스 등장 컷인 — BOSS 20 먹보 젤리킹">
+<meta property="article:published_time" content="2026-12-29T15:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-29T15:00:00+09:00">
+<meta property="article:section" content="개발일지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="「젤리대전」 v1.3.0 대장정 — 월드맵·보스 컷인·5보스=5아이템과 '다크 발키리 엄마' 반전 서사">
+<meta name="twitter:description" content="「젤리대전」 v1.3.0 개발 회고. Step 1~4로 나눈 이유, 보드 안쪽만 스테이지 테마, 대사 0자 보스 컷인, 미사일을 빼고 5보스=5아이템으로 맞춘 설계, Playwright 검수와 120판 시뮬레이션 결과를 정리했습니다.">
+<meta name="twitter:image" content="https://decisionmaker.kr/log/img/jelly28-og.jpg">
+
+<link rel="alternate" type="application/rss+xml" title="엉뚱한 개발자의 작업일지 RSS" href="https://decisionmaker.kr/rss.xml">
+<link rel="sitemap" type="application/xml" href="https://decisionmaker.kr/sitemap.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f8f9fb'/%3E%3Cpath d='M16 5l3.2 7.5 8.1.7-6.1 5.4 1.8 7.9-7-4.2-7 4.2 1.8-7.9-6.1-5.4 8.1-.7z' fill='%230f172a'/%3E%3C/svg%3E">
+
+<!-- 애드센스 사이트 코드 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6250048545024645" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "「젤리대전」 v1.3.0 대장정 — 월드맵·보스 컷인·5보스=5아이템과 '다크 발키리 엄마' 반전 서사",
+  "description": "「젤리대전」 v1.3.0 개발 회고. Step 1~4로 나눈 이유, 보드 안쪽만 스테이지 테마, 대사 0자 보스 컷인, 미사일을 빼고 5보스=5아이템으로 맞춘 설계, Playwright 검수와 120판 시뮬레이션 결과를 정리했습니다.",
+  "datePublished": "2026-12-29T15:00:00+09:00",
+  "dateModified": "2026-12-29T15:00:00+09:00",
+  "inLanguage": "ko-KR",
+  "articleSection": "개발일지",
+  "keywords": "젤리대전, v1.3.0, 모험 월드맵, 보스 컷인, 5보스=5아이템, 다크 발키리, 노템 도전 모드, 개발 회고, 웹게임, 1인 개발, 작업일지, decisionmaker",
+  "author": {
+    "@type": "Person",
+    "name": "엉뚱한 개발자",
+    "url": "https://decisionmaker.kr/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DecisionMaker",
+    "url": "https://decisionmaker.kr/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://decisionmaker.kr/log/jelly-battle-v130-worldmap-boss-valkyrie.html"
+  },
+  "image": "https://decisionmaker.kr/log/img/jelly28-og.jpg"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "decisionmaker.kr", "item": "https://decisionmaker.kr/" },
+    { "@type": "ListItem", "position": 2, "name": "엉뚱한 개발자의 작업일지", "item": "https://decisionmaker.kr/log.html" },
+    { "@type": "ListItem", "position": 3, "name": "「젤리대전」 v1.3.0 대장정 — 월드맵·보스 컷인·5보스=5아이템과 '다크 발키리 엄마' 반전 서사", "item": "https://decisionmaker.kr/log/jelly-battle-v130-worldmap-boss-valkyrie.html" }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/site.css">
+<style>
+/* 이 글에서만 쓰는 표 스타일 — site.css의 라이트 에디토리얼 톤에 맞춤 */
+.article .table-wrap{overflow-x:auto;margin:0 0 20px;-webkit-overflow-scrolling:touch}
+.article table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;background:var(--surface)}
+.article th,.article td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.article th{background:#f1f5f9;color:var(--navy);font-weight:800;white-space:nowrap}
+.article td:first-child{color:var(--navy);font-weight:700}
+@media(max-width:560px){.article table{font-size:13px}.article th,.article td{padding:8px 9px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="https://decisionmaker.kr/"><span class="mark" aria-hidden="true">&#10022;</span>DecisionMaker</a>
+</header>
+
+<nav class="gnb" aria-label="주요 메뉴">
+  <div class="gnb-in">
+    <a href="https://decisionmaker.kr/">Home</a>
+    <a href="https://decisionmaker.kr/apps.html">Apps &amp; Games</a>
+    <a href="https://decisionmaker.kr/log.html" aria-current="page">Devlog</a>
+    <a href="https://decisionmaker.kr/about.html">About</a>
+    <a href="https://decisionmaker.kr/faq.html">FAQ</a>
+  </div>
+</nav>
+
+<div class="wrap wrap-article">
+
+<main>
+<article class="detail">
+  <div class="d-head">
+    <span class="badge">개발일지</span>
+    <h1>「젤리대전」 v1.3.0 대장정 — 월드맵·보스 컷인·5보스=5아이템과 '다크 발키리 엄마' 반전 서사</h1>
+    <div class="d-meta">2026.12.29 · 엉뚱한 개발자의 작업일지</div>
+  </div>
+
+  <div class="article">
+    <p>「젤리대전」은 6×8 보드에서 젤리를 뒤집어 상대를 밀어내는 캐주얼 웹게임입니다. 12월 28일 하루 동안 v1.2.7에서 v1.3.0-s3까지 다섯 판을 올렸습니다.</p>
+
+    <p>이번 글에서는</p>
+
+    <ul>
+      <li>왜 Step 1~4로 쪼갰는지</li>
+      <li>보드 안쪽만 스테이지 테마를 입힌 이유</li>
+      <li>보스 컷인·스토리를 대사 0자로 한 이유</li>
+      <li>미사일을 빼고 5보스 = 5아이템으로 간 이유</li>
+      <li>단계별 변경·검증, QA와 시뮬레이션 결과</li>
+    </ul>
+
+    <hr>
+
+    <h2>1. 설계 기준과 선택한 이유</h2>
+
+    <h3>왜 한 번에 밀지 않고 Step 1~4로 쪼갰나</h3>
+
+    <p>그날 요청은 홈, 월드맵, 보스 컷인, 아이템, 스토리까지 몰려왔습니다. 한 판에 합치면 원인 추적이 어렵습니다. 그래서 로비(Step 1) → 보드·보스 연출(Step 2) → 아이템·밸런스(Step 3) → 인트로·엔딩(Step 4)으로 나눠, 단계마다 회귀 검사를 먼저 돌렸습니다.</p>
+
+    <h3>왜 보드 안쪽만 스테이지 테마인가</h3>
+
+    <p>스킨은 바깥 캔디 월드와 보드 안쪽을, 스테이지 테마는 얼음·사막·불·복합을 바꿉니다. 둘이 겹치면 특수 기믹 아이콘이 묻히므로, 바깥과 젤리 모양은 사용자 스킨을 유지하고 테마는 보드 안쪽에만 입혔습니다.</p>
+
+    <h3>왜 대사 0자 무대사인가</h3>
+
+    <p>컷인과 스토리에는 문장을 한 줄도 넣지 않았습니다. 다른 국가에도 출시할 예정이라 언어가 바뀌어도 그림만으로 읽히는 편이 낫다고 봤습니다. 컷인은 <code>WARNING!!</code> → 카툰 컷인 → 이름 배너의 2.06초로 5종 모두 같습니다.</p>
+
+    <h3>왜 미사일을 빼고 5보스 = 5아이템인가</h3>
+
+    <p>처음 구상은 보스를 깨면 어울리는 아이템을 여는 것이었습니다. 40에 미사일을 붙이려다 접었습니다. 한 줄을 통째로 미는 효과가 다른 아이템과 비교가 안 될 만큼 셌습니다. 대신 이어진 상대 젤리를 랜덤 방향으로 최대 세 칸까지 끊는 체인라이트닝을 넣었습니다.</p>
+
+    <p>예전에는 보스가 전용 스킬을 하나 더 써서 새 아이템과 겹쳤습니다. 이제 보스는 자기 아이템 한 종만 쿨타임마다 제한 없이 쓰고 나머지 넷은 쓰지 못합니다.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>보스</th><th>아이템</th><th>쿨타임</th><th>효과</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>20 먹보 젤리킹</td><td>😋 냠냠</td><td>8턴</td><td>상대 1칸 + 주변 8칸</td></tr>
+          <tr><td>40 번개 젤리</td><td>⚡ 번개</td><td>8턴</td><td>이어진 젤리 최대 3칸</td></tr>
+          <tr><td>60 상어 대장</td><td>🦈 상어</td><td>5턴</td><td>주변 8칸 + 직진 3칸</td></tr>
+          <tr><td>80 폭격 마왕</td><td>💣 폭탄</td><td>10턴</td><td>2×2 블록</td></tr>
+          <tr><td>100 킹 오브 젤리</td><td>⚔️ 발키리</td><td>12턴</td><td>착수 칸 + 주변 8칸</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <pre><code>const BOSS_ITEM_EVERY = { king:8, bolt:8, sharkking:5, bomber:10, final:12 }; // 20·40·60·80·100</code></pre>
+
+    <p>도전 모드는 아이템·턴 충전·게이지를 막은 노템입니다. 대신 패배 화면의 <code>🎬 광고 보고 아이템 받아 재도전</code>으로 광고를 본 판에 한해 아이템 1개를 주고 같은 스테이지를 다시 시작합니다.</p>
+
+    <hr>
+
+    <h2>2. 단계별로 만든 것</h2>
+
+    <p>다섯 판과 예정 단계를 표로 정리했습니다. 검증은 단계별 Playwright 로컬·라이브 통과 건수입니다.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>단계</th><th>바뀐 것</th><th>로컬 · 라이브</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>v1.2.8</td><td>3:4 보드 일러스트 5종(226KB), 착수 칸 틴트 글래스</td><td>325 · 123</td></tr>
+          <tr><td>v1.2.9</td><td>56px 스킨 버튼, 2탭 바텀시트(배경 5·젤리 5)</td><td>178 · 180</td></tr>
+          <tr><td>v1.3.0-s1</td><td>홈 스와이프 카드, PvP 2:1 분할, S자 월드맵</td><td>281 · 283</td></tr>
+          <tr><td>v1.3.0-s2</td><td>보드 내부만 테마, 보스 5종 2.06초 컷인</td><td>537 · 539</td></tr>
+          <tr><td>v1.3.0-s3</td><td>5보스=5아이템, 미사일 제거, 노템+광고 재도전</td><td>299 · 301</td></tr>
+          <tr><td>Step 4 예정</td><td>인트로, 다크 발키리 엄마 무대사 엔딩</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>v1.2.8은 대왕 복숭아·꿀단지·말차 라떼·베리·초승달 다섯 장의 3:4 보드 일러스트와 틴트 글래스입니다.</p>
+
+    <figure style="width:100%;max-width:340px;margin:0 auto 12px">
+    <img src="https://decisionmaker.kr/log/img/jelly28-01-board-peach.jpg" alt="「젤리대전」 v1.2.8 라이브 보드 — 6×8 보드 안쪽에 깔린 대왕 복숭아 일러스트와 틴트 글래스 착수 칸, 최상단 28px 공통 상단바" width="780" height="1688" style="width:100%;max-width:340px;height:auto;display:block;margin:0 auto 8px">
+    <figcaption>v1.2.8 라이브 보드 — 6×8 보드 안쪽에 깔린 대왕 복숭아 일러스트와 틴트 글래스 착수 칸</figcaption>
+    </figure>
+
+    <p>v1.3.0-s1은 1단계 크림에서 100단계 하늘성까지 아래에서 위로 오르는 S자 모험 지도입니다.</p>
+
+    <figure style="width:100%;max-width:340px;margin:0 auto 12px">
+    <img src="https://decisionmaker.kr/log/img/jelly28-02-worldmap.jpg" alt="「젤리대전」 v1.3.0-s1 모험 지도 — 맨 아래 크림 구역 16~19단계와 얼음 왕국 20단계 먹보 젤리킹" width="780" height="1688" style="width:100%;max-width:340px;height:auto;display:block;margin:0 auto 8px">
+    <figcaption>v1.3.0-s1 모험 지도 — 맨 아래 크림 구역 16~19단계와 얼음 왕국 20단계 <code>먹보 젤리킹</code></figcaption>
+    </figure>
+
+    <p>v1.3.0-s2는 보드 테마·보스 컷인, s3는 5칸 아이템 바·노템 모드입니다.</p>
+
+    <figure style="width:100%;max-width:340px;margin:0 auto 12px">
+    <img src="https://decisionmaker.kr/log/img/jelly28-03-boss-cutin.jpg" alt="「젤리대전」 v1.3.0-s2 보스 등장 컷인 — BOSS 20 먹보 젤리킹" width="780" height="1688" style="width:100%;max-width:340px;height:auto;display:block;margin:0 auto 8px">
+    <figcaption>v1.3.0-s2 보스 등장 컷인 — <code>BOSS 20 먹보 젤리킹</code></figcaption>
+    </figure>
+
+    <figure style="width:100%;max-width:340px;margin:0 auto 12px">
+    <img src="https://decisionmaker.kr/log/img/jelly28-04-5items-bar.jpg" alt="「젤리대전」 v1.3.0-s3 라이브 12단계 — 하단 5칸 아이템 바(냠냠·번개·상어·폭탄·발키리)와 &#x27;도전 모드는 노템! 실패하면 광고로 1개 획득&#x27; 안내" width="780" height="1688" style="width:100%;max-width:340px;height:auto;display:block;margin:0 auto 8px">
+    <figcaption>v1.3.0-s3 라이브 12단계 — 하단 5칸 아이템 바(냠냠·번개·상어·폭탄·발키리)와 <code>도전 모드는 노템</code> 안내</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2>3. QA와 시뮬레이션이 찾아낸 문제들</h2>
+
+    <h3>스킨 버튼 36px → 56px</h3>
+
+    <p>스킨 선택 UI는 실측 36px대(66×36px·55.6×36px)로 권장 터치 44px보다 작았습니다. 진입 버튼을 56px 하나로 만들고 하단 2탭 바텀시트로 분리했습니다. 카드 면적은 174×150px로 약 11배가 됐습니다.</p>
+
+    <h3>Step 1 배치 오류 — 스킨 버튼이 PvP 위로</h3>
+
+    <p>Step 1에서 <code>🎨 스킨 꾸미기</code> 버튼이 <code>온라인 PvP 대전 | 2인 대결</code> 위로 들어갔습니다. 승인 시안과 달라 Step 2에서 아래로 내렸고, Step 1 회귀 검사 281건 중 실패 2건이 이 변경이었습니다.</p>
+
+    <h3>80단계 폭격 마왕 10.0%의 진짜 원인</h3>
+
+    <p>80 폭격 마왕 승률이 유독 낮아 폭탄을 의심했지만, 쿨타임을 10턴에서 16턴으로 늘려 한 판에 한 번도 못 쓰게 해도 10%대였고, 폭탄이 없던 s2도 11.7%였습니다. 원인은 폭탄이 아니라 기존 AI·보드 난이도였습니다.</p>
+
+    <h3>보스 스킬과 새 아이템의 중복 충돌</h3>
+
+    <p>쿨타임을 짧게 잡았더니 20단계는 4~7%, 100단계는 0~1%까지 막혔습니다. 기존 전용 스킬(돌진 먹기·번개 소환·융단 폭격·왕의 심판)이 새 아이템과 겹쳤습니다. 중복 스킬을 걷어내고 쿨타임을 8·8·5·10·12턴으로 나누자 20 37.5%, 40 53.3%, 60 60.0%로 돌아왔습니다.</p>
+
+    <hr>
+
+    <h2>4. 측정 결과와 아직 확인하지 못한 것</h2>
+
+    <h3>보스별 노템 승률 (120판 · 1수 greedy)</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>보스</th><th>s3 노템 승률</th><th>s2 참고</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>20 먹보 젤리킹</td><td>37.5%</td><td>85.8%</td></tr>
+          <tr><td>40 번개 젤리</td><td>53.3%</td><td>49.2%</td></tr>
+          <tr><td>60 상어 대장</td><td>60.0%</td><td>60.0%</td></tr>
+          <tr><td>80 폭격 마왕</td><td>10.0%</td><td>11.7%</td></tr>
+          <tr><td>100 킹 오브 젤리</td><td>14.2%</td><td>39.2%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>1수 앞만 보는 greedy 기준입니다. 광고 체험템 1개를 지급해도 80은 7.5%, 100은 15.8%로 크게 오르지 않았습니다.</p>
+
+    <h3>용량과 검수</h3>
+
+    <p>보드 일러스트 5장은 720×960 WebP(q82)로 합 226KB입니다. 단계별 Playwright 검수는 로컬 325·178·281·537·299건, 라이브 123·180·283·539·301건이 모두 통과했습니다.</p>
+
+    <h3>아직 확인하지 못한 것</h3>
+
+    <ul>
+      <li>실기기 노치·안전영역 컷인 렌더 (390×844·360×640 뷰포트)</li>
+      <li>안드로이드 앱 번들에 v1.2~v1.3 반영·배포 빌드</li>
+      <li>실제 보상형 광고 SDK 연결 (웹은 1.2초 모의 훅)</li>
+      <li>Step 4 인트로·엔딩·엄마 젤리 재작업, 80·100단계 완화</li>
+    </ul>
+
+    <hr>
+
+    <h2>📝 마무리</h2>
+
+    <p>12월 28일 하루 동안 v1.2.7에서 v1.3.0-s3까지 다섯 판을 올렸습니다.</p>
+
+    <ul>
+      <li>Step 1~4로 나눠 단계마다 회귀 검사를 먼저 통과시켰습니다.</li>
+      <li>스킨과 테마의 경계를 보드 안쪽으로 잘라 기믹 가독성을 지켰습니다.</li>
+      <li>컷인과 스토리는 대사 0자로 두어 언어와 무관하게 읽히게 했습니다.</li>
+      <li>미사일을 빼고 5보스 = 5아이템으로 아이템 파워를 정리했습니다.</li>
+      <li>120판 시뮬레이션으로 80단계 원인이 폭탄이 아닌 AI·보드 난이도임을 확인했습니다.</li>
+    </ul>
+
+    <p>작업 후 남긴 한 줄은 "다 적용하니 게임다워짐"이었습니다. 부품이 아니라 한 흐름으로 붙었을 때 게임처럼 읽힌다는 뜻입니다. Step 4의 실마리는 "엄마가 보스편에 붙은 개연성 추가"입니다. 엄마가 킹 오브 젤리에게 세뇌된 다크 발키리로 보스 편에 서고, 쓰러뜨린 뒤 투구를 아기에게 물려주는 무대사 엔딩이 남아 있습니다. "반전있을지도..?"가 다음 판의 예고입니다.</p>
+
+    <div class="link-box"><p>👉 「젤리대전」 — <a href="https://decisionmaker.kr/jelly/" target="_blank" rel="noopener">decisionmaker.kr/jelly/</a> · 작업일지 — <a href="https://decisionmaker.kr/log.html" target="_blank" rel="noopener">decisionmaker.kr/log.html</a></p></div>
+  </div>
+
+  <div class="back">
+    <a class="btn-line" href="https://decisionmaker.kr/log.html">← 작업일지 목록으로</a>
+    <a class="btn-ghost" href="https://decisionmaker.kr/">메인으로</a>
+  </div>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-in">
+    <nav class="foot-nav" aria-label="사이트 정보">
+      <a href="/">홈</a>
+      <a href="/log.html">작업일지</a>
+      <a href="/about.html">About</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="https://pastlife.decisionmaker.kr/">나의 전생은?</a>
+      <a href="https://career.decisionmaker.kr/">나의 직업은?</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="mailto:sk@decisionmaker.kr">문의 sk@decisionmaker.kr</a>
+      <a class="support" href="https://buymeacoffee.com/beingwell" target="_blank" rel="noopener noreferrer">☕ 후원하기</a>
+    </nav>
+    <p class="foot-copy">© 2026 DecisionMaker · 엉뚱한 개발자의 작업일지</p>
+  </div>
+</footer>
+</div>
+<script defer src="/site-track.js"></script>
+</body>
+</html>
