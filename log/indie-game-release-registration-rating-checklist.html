@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1인 게임 출시 등록·등급분류·비용·테스트 총정리</title>
+<meta name="description" content="1인 개발자가 게임 출시 직전에 확인할 게임제작업 등록(3일·2만 원), 등급분류(GRAC·GCRB·IARC·STOVE 자체심의), Google Play 12명×14일 비공개 테스트, Steam $100·21일, STOVE Indie 무료 입점 조건을 공식 자료 기준으로 정리했습니다.">
+<meta name="author" content="엉뚱한 개발자">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://decisionmaker.kr/log/indie-game-release-registration-rating-checklist.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DecisionMaker">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="개발이 전부가 아니다 — 1인 게임 출시 등록·허가·비용·테스트 총정리">
+<meta property="og:description" content="1인 개발자가 게임 출시 직전에 확인할 게임제작업 등록(3일·2만 원), 등급분류(GRAC·GCRB·IARC·STOVE 자체심의), Google Play 12명×14일 비공개 테스트, Steam $100·21일, STOVE Indie 무료 입점 조건을 공식 자료 기준으로 정리했습니다.">
+<meta property="og:url" content="https://decisionmaker.kr/log/indie-game-release-registration-rating-checklist.html">
+<meta property="og:image" content="https://decisionmaker.kr/log/img/release29-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="개발이 전부가 아니다 — 1인 게임 출시 등록·허가·비용·테스트 총정리 (엉뚱한 개발자의 작업일지 29편)">
+<meta property="article:published_time" content="2026-12-29T15:05:00+09:00">
+<meta property="article:modified_time" content="2026-12-29T15:05:00+09:00">
+<meta property="article:section" content="개발일지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="개발이 전부가 아니다 — 1인 게임 출시 등록·허가·비용·테스트 총정리">
+<meta name="twitter:description" content="1인 개발자가 게임 출시 직전에 확인할 게임제작업 등록(3일·2만 원), 등급분류(GRAC·GCRB·IARC·STOVE 자체심의), Google Play 12명×14일 비공개 테스트, Steam $100·21일, STOVE Indie 무료 입점 조건을 공식 자료 기준으로 정리했습니다.">
+<meta name="twitter:image" content="https://decisionmaker.kr/log/img/release29-og.jpg">
+
+<link rel="alternate" type="application/rss+xml" title="엉뚱한 개발자의 작업일지 RSS" href="https://decisionmaker.kr/rss.xml">
+<link rel="sitemap" type="application/xml" href="https://decisionmaker.kr/sitemap.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f8f9fb'/%3E%3Cpath d='M16 5l3.2 7.5 8.1.7-6.1 5.4 1.8 7.9-7-4.2-7 4.2 1.8-7.9-6.1-5.4 8.1-.7z' fill='%230f172a'/%3E%3C/svg%3E">
+
+<!-- 애드센스 사이트 코드 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6250048545024645" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "개발이 전부가 아니다 — 1인 게임 출시 등록·허가·비용·테스트 총정리",
+  "description": "1인 개발자가 게임 출시 직전에 확인할 게임제작업 등록(3일·2만 원), 등급분류(GRAC·GCRB·IARC·STOVE 자체심의), Google Play 12명×14일 비공개 테스트, Steam $100·21일, STOVE Indie 무료 입점 조건을 공식 자료 기준으로 정리했습니다.",
+  "datePublished": "2026-12-29T15:05:00+09:00",
+  "dateModified": "2026-12-29T15:05:00+09:00",
+  "inLanguage": "ko-KR",
+  "articleSection": "개발일지",
+  "keywords": "게임 출시 준비, 게임제작업 등록, 등급분류, GRAC, GCRB, 자체등급분류, IARC, Google Play 비공개 테스트, Steam Direct, STOVE Indie, 1인 개발, 작업일지, decisionmaker",
+  "author": {
+    "@type": "Person",
+    "name": "엉뚱한 개발자",
+    "url": "https://decisionmaker.kr/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DecisionMaker",
+    "url": "https://decisionmaker.kr/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://decisionmaker.kr/log/indie-game-release-registration-rating-checklist.html"
+  },
+  "image": "https://decisionmaker.kr/log/img/release29-og.jpg"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "decisionmaker.kr", "item": "https://decisionmaker.kr/" },
+    { "@type": "ListItem", "position": 2, "name": "엉뚱한 개발자의 작업일지", "item": "https://decisionmaker.kr/log.html" },
+    { "@type": "ListItem", "position": 3, "name": "개발이 전부가 아니다 — 1인 게임 출시 등록·허가·비용·테스트 총정리", "item": "https://decisionmaker.kr/log/indie-game-release-registration-rating-checklist.html" }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/site.css">
+<style>
+/* 이 글에서만 쓰는 표 스타일 — site.css의 라이트 에디토리얼 톤에 맞춤 */
+.article .table-wrap{overflow-x:auto;margin:0 0 20px;-webkit-overflow-scrolling:touch}
+.article table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;background:var(--surface)}
+.article th,.article td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.article th{background:#f1f5f9;color:var(--navy);font-weight:800;white-space:nowrap}
+.article td:first-child{color:var(--navy);font-weight:700}
+@media(max-width:560px){.article table{font-size:13px}.article th,.article td{padding:8px 9px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="https://decisionmaker.kr/"><span class="mark" aria-hidden="true">&#10022;</span>DecisionMaker</a>
+</header>
+
+<nav class="gnb" aria-label="주요 메뉴">
+  <div class="gnb-in">
+    <a href="https://decisionmaker.kr/">Home</a>
+    <a href="https://decisionmaker.kr/apps.html">Apps &amp; Games</a>
+    <a href="https://decisionmaker.kr/log.html" aria-current="page">Devlog</a>
+    <a href="https://decisionmaker.kr/about.html">About</a>
+    <a href="https://decisionmaker.kr/faq.html">FAQ</a>
+  </div>
+</nav>
+
+<div class="wrap wrap-article">
+
+<main>
+<article class="detail">
+  <div class="d-head">
+    <span class="badge">개발일지</span>
+    <h1>개발이 전부가 아니다 — 1인 게임 출시 등록·허가·비용·테스트 총정리</h1>
+    <div class="d-meta">2026.12.29 · 엉뚱한 개발자의 작업일지</div>
+  </div>
+
+  <div class="article">
+    <p>웹게임을 다 만들고 링크까지 뿌릴 준비를 마쳤는데 스토어의 출시 버튼이 열리지 않습니다. 코드는 다 짰는데 막히는 건 버그도 심사도 아닙니다. 게임제작업 등록, 등급분류, 플랫폼 등록비, 신규 개인 개발자의 비공개 테스트가 줄을 서 있습니다.</p>
+
+    <p>출시 직전에 확인할 기준을 2026년 12월 29일 공식 문서와 법령에서 정리했습니다.</p>
+
+    <p>이번 글에서 다루는 것</p>
+
+    <ul>
+      <li>플랫폼별 비용과 관문 한눈 비교</li>
+      <li>게임제작업 등록과 등급분류</li>
+      <li>Google Play 12명×14일, Steam·STOVE 조건</li>
+      <li>자주 걸리는 함정과 아직 확인하지 못한 항목</li>
+    </ul>
+
+    <hr>
+
+    <h2>1. 한눈에 비교: 플랫폼별 비용과 관문</h2>
+
+    <p>네 갈래를 같은 잣대로 놓았습니다. 금액은 미국 달러(US$) 기준입니다.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>구분</th><th>비용</th><th>등급분류</th><th>출시 전 관문</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Google Play</td><td>계정 US$25 1회</td><td>IARC 설문 무료(자체등급분류)</td><td>12명 × 14일 비공개 테스트 → 프로덕션 액세스 신청(검토 7일 이내)</td></tr>
+          <tr><td>Steam</td><td>앱당 US$100(US$1,000 뒤 회수)</td><td>국내 자체등급분류사업자 아님 → GRAC·GCRB 별도</td><td>서류 15~30일, 결제 후 21일, Coming Soon 2주, 검수 1~5일</td></tr>
+          <tr><td>STOVE Indie</td><td>등록비 0원, 자체심의 무료</td><td>전체·12·15세 자체심의(19세는 게임위)</td><td>사업자·은행 3일, 등급 약 7일, 검수 1~5일, 정식 출시까지 최소 2주</td></tr>
+          <tr><td>국내 행정</td><td>게임제작업 등록 2만 원(조례)</td><td>조견표, 개인 50% 감면</td><td>처리 3일, 변경등록 30일 이내, 폐업 7일 이내</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr>
+
+    <h2>2. 단계별 출시 준비 체크리스트</h2>
+
+    <h3>① 게임제작업 등록 — 사업자등록과 별도입니다</h3>
+
+    <p>사업자등록은 세무서, 게임제작업 등록은 관할 시·군·구청 일입니다(게임산업법 제25조). 1인 개발자 예외는 없습니다.</p>
+
+    <ul>
+      <li>준비물: 등록신청서, 임대차계약서 사본(임차 시), 제작시설·장비 명세서. 처리 3일, 수수료 2만 원(조례에 따라 3만 원대).</li>
+      <li>자택 영업소는 구청마다 용도·사용권 요구가 달라 접수 전 전화 확인이 안전합니다. 이사하면 30일 내 변경등록, 폐업은 7일 내 신고. 미등록 영업은 2년 이하 징역 또는 2천만 원 이하 벌금.</li>
+      <li>간이·일반과세와 업종코드는 세무서 안내에 따라 사업자등록 때 맞추세요.</li>
+    </ul>
+
+    <div class="tip">
+      <span class="tip-t">💡 잠깐! 게임제작업·배급업·제공업 차이</span>
+      직접 기획·제작은 게임제작업, 수입·공급은 게임배급업, PC방처럼 장소·기기를 제공하면 게임제공업입니다.
+    </div>
+
+    <h3>② 등급분류 — 무료인 길과 수수료를 내는 길</h3>
+
+    <p>유통·제공 목적이면 제작·배급 전 등급분류를 받아야 합니다(제21조). 등급은 전체이용가·12세·15세·청소년이용불가 넷입니다.</p>
+
+    <p>창구는 게임물관리위원회(GRAC), 게임콘텐츠등급분류위원회(GCRB), 자체등급분류사업자 셋입니다. 2026년 5월 기준 자체등급분류사업자는 Google·Apple·스마일게이트 등 11곳, 밸브(Steam)는 없습니다.</p>
+
+    <ul>
+      <li>Google Play IARC 설문과 STOVE 자체심의는 무료고 전체·12·15세까지입니다. 19세 등급과 사행성 게임물은 자체심의가 안 되니 GRAC·GCRB에 직접 신청합니다(보통 15일).</li>
+      <li>GRAC·GCRB는 조견표를 씁니다. PC·콘솔 기초 36만 원 × 이용형태·장르·한글화 계수, 단순 캐주얼 3만 원대부터, 개인회원 50% 감면.</li>
+    </ul>
+
+    <p>유료 아이템·인앱결제가 붙으면</p>
+
+    <ul>
+      <li>비영리·단순 공개 예외를 못 씁니다.</li>
+      <li>확률형 아이템(가챠·뽑기처럼 성능이 우연으로 정해지는 유상 아이템)은 종류별 확률을 구매·조회·사용 화면과 홈페이지에 백분율로 표시해야 합니다(제33조 제2항, 2024년 3월 시행). 위반 시 시정명령, 불이행 시 2년 이하 징역 또는 2천만 원 이하 벌금.</li>
+      <li>사행성 요소는 게임위 확인을 거칩니다. STOVE 인게임 상점은 이용약관 등록이 필수, 유료 판매는 통신판매업 신고 대상인지 확인하세요.</li>
+    </ul>
+
+    <h3>③ Google Play — 계정 US$25와 비공개 테스트 12명 × 14일</h3>
+
+    <ul>
+      <li>계정 US$25 1회, 등급은 IARC 설문으로 무료.</li>
+      <li>2023년 11월 13일 이후 개인 계정은 비공개 테스트가 필수입니다. 테스터 12명이 신청 시점 기준 직전 14일 연속 참여해야 합니다(2023년 20명 → 2024년 12월 12명).</li>
+      <li>초대·그룹 가입만으론 안 되고 초대 링크에서 참여를 눌러야 하며, 나갔다 돌아오면 그 사람 14일은 다시 셉니다. 앱마다 따로입니다.</li>
+      <li>조건을 채우면 프로덕션 액세스 신청, 검토는 보통 7일 이내입니다.</li>
+    </ul>
+
+    <h3>④ Steam — 앱당 US$100과 세 가지 시계</h3>
+
+    <ul>
+      <li>앱당 US$100, 환불 불가, 조정 총매출 US$1,000 뒤 회수. Steam 지갑 결제 불가.</li>
+      <li>서류·세금 확인 15~30일, 결제 후 21일(예전 30일), Coming Soon 2주, 검수 1~5일입니다.</li>
+      <li>Steam은 국내 자체등급분류사업자가 아니라 GRAC·GCRB 등급이 따로 필요합니다.</li>
+    </ul>
+
+    <h3>⑤ STOVE Indie — 등록비 0원, 자체심의 무료</h3>
+
+    <ul>
+      <li>등록비 0원, 자체심의 무료. STOVE 인디는 상점 개설부터 심의까지 무료라고 안내합니다.</li>
+      <li>사업자·은행 3일, 등급 약 7일, 검수 1~5일. 페이지 오픈일은 요청 7일 후, 정식 출시까지 최소 2주.</li>
+      <li>수수료는 공개 표준 계약서 기준 15%, 정산은 매출월 두 달 뒤 말일·US$100 미만 이연. 최신 계약서 확인 필요.</li>
+      <li>“스토브는 스팀과 동시 출시해야 한다”는 공식 근거는 없습니다. 자율 입점 오픈마켓이라 병행 가능하고, 펀딩팩 등 지원 프로그램만 STOVE 선제 출시·기간 한정 독점을 조건으로 봅니다.</li>
+    </ul>
+
+    <hr>
+
+    <h2>3. 자주 걸리는 함정</h2>
+
+    <ul>
+      <li>사업자등록만으로 끝이라 생각: 게임제작업 등록은 별도, 미등록은 2년 이하·2천만 원 이하.</li>
+      <li>무료라서 등급 예외라 생각: 비영리·단순 공개만 예외, 광고 수익이 붙어도 깨집니다.</li>
+      <li>자택 영업소: 구청별 용도·장비 명세서 요구가 달라 접수 전에 전화 확인.</li>
+      <li>19세·사행성인데 자체심의부터 찾기: 자체심의는 19세 등급을 못 매기니 게임위·GCRB가 먼저.</li>
+      <li>Google Play 예전 20명 기준으로 계획: 지금은 12명·14일 연속, 옵트인 링크 수락이 필수.</li>
+      <li>유료 아이템을 붙이며 확률 공개·통신판매업 신고를 빼먹기: 가챠가 있으면 확률 표시.</li>
+      <li>직장과 병행: 취업규칙의 겸업 금지 조항과 이해상충을 사업자등록 전에 확인.</li>
+    </ul>
+
+    <hr>
+
+    <h2>4. 확인된 기준과 아직 확인하지 못한 것</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>구분</th><th>항목</th><th>내용</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>확인됨</td><td>제작업 등록</td><td>법 제25조, 처리 3일, 수수료 2만 원(조례), 미등록 2년 이하·2천만 원 이하</td></tr>
+          <tr><td>확인됨</td><td>Google Play</td><td>계정 US$25, 신규 개인 계정 12명×14일, 검토 7일 이내</td></tr>
+          <tr><td>확인됨</td><td>Steam</td><td>앱당 US$100(US$1,000 뒤 회수), 결제 후 21일, Coming Soon 2주</td></tr>
+          <tr><td>확인됨</td><td>STOVE Indie</td><td>등록비 0원, 자체심의 무료(19세 제외), 등급 약 7일, 검수 1~5일</td></tr>
+          <tr><td>확정 필요</td><td>지자체 실무</td><td>수수료·등록면허세·자택 영업소 요건은 구청별 확인</td></tr>
+          <tr><td>확정 필요</td><td>STOVE 수수료</td><td>15%는 공개 계약서 양식 기준, 최신 계약서 확인</td></tr>
+          <tr><td>확정 필요</td><td>Steam 국내 등급</td><td>등급 입력 절차·미입력 시 노출 제한 확인 못 함</td></tr>
+          <tr><td>확정 필요</td><td>STOVE 자체심의 등급</td><td>그 등급을 Steam에 그대로 쓸 수 있는지 확인 못 함</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr>
+
+    <h2>📝 마무리</h2>
+
+    <p>개발이 끝났다고 출시가 되는 건 아닙니다. 사업자등록과 게임제작업 등록이 다르고, 등급은 창구마다 비용이 갈리며, 플랫폼마다 돈과 기다리는 시간이 붙습니다.</p>
+
+    <ul>
+      <li>국내: 게임제작업 등록(3일, 2만 원) → 등급분류(무료 또는 조견표, 개인 50% 감면)</li>
+      <li>Google Play: 계정 US$25, 12명 × 14일 테스트</li>
+      <li>Steam: 앱당 US$100, 결제 후 21일, Coming Soon 2주</li>
+      <li>STOVE: 등록비 0원, 자체심의 무료, 등급 약 7일</li>
+      <li>유료 아이템이 붙으면 확률 공개와 19세·사행성 등급부터</li>
+    </ul>
+
+    <p>기준은 바뀔 수 있으니 접수 전에 원문을 다시 확인하세요.</p>
+
+    <div class="link-box"><p>👉 작업일지 — <a href="https://decisionmaker.kr/log.html" target="_blank" rel="noopener">decisionmaker.kr/log.html</a> · 만든 게임 모아 보기 — <a href="https://decisionmaker.kr/apps.html" target="_blank" rel="noopener">decisionmaker.kr/apps.html</a></p></div>
+  </div>
+
+  <div class="back">
+    <a class="btn-line" href="https://decisionmaker.kr/log.html">← 작업일지 목록으로</a>
+    <a class="btn-ghost" href="https://decisionmaker.kr/">메인으로</a>
+  </div>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-in">
+    <nav class="foot-nav" aria-label="사이트 정보">
+      <a href="/">홈</a>
+      <a href="/log.html">작업일지</a>
+      <a href="/about.html">About</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="https://pastlife.decisionmaker.kr/">나의 전생은?</a>
+      <a href="https://career.decisionmaker.kr/">나의 직업은?</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="mailto:sk@decisionmaker.kr">문의 sk@decisionmaker.kr</a>
+      <a class="support" href="https://buymeacoffee.com/beingwell" target="_blank" rel="noopener noreferrer">☕ 후원하기</a>
+    </nav>
+    <p class="foot-copy">© 2026 DecisionMaker · 엉뚱한 개발자의 작업일지</p>
+  </div>
+</footer>
+</div>
+<script defer src="/site-track.js"></script>
+</body>
+</html>
