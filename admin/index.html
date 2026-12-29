@@ -1,30 +1,140 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DecisionMaker Admin</title>
-<style>body{font-family:system-ui;max-width:760px;margin:24px auto;padding:0 16px}section{border:1px solid #ddd;border-radius:12px;padding:16px;margin:16px 0}input,select,textarea{width:100%;margin:6px 0;padding:10px;box-sizing:border-box}button{padding:10px 16px}</style>
-</head><body>
-<h1>Admin</h1>
-<section id="login"><h2>Sign in</h2><input id="email" type="email" placeholder="admin email"><button id="send">Email me a sign-in link</button><p id="who"></p></section>
-<section><h2>Inquiries (ad / reception)</h2><button id="load-inq">Load</button><ul id="inq"></ul></section>
-<section><h2>New post</h2>
+<style>
+:root{--cream:#faf6ec;--navy:#1d2a4a;--gold:#b08d4f;--card:#fffdf7;--line:#e5dcc4;--muted:#6b7280}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--navy);max-width:860px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:26px;margin:8px 0 2px}h2{font-size:17px;margin:0 0 12px}.sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+input,select,textarea{width:100%;margin:6px 0;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit}
+button{padding:11px 18px;border:0;border-radius:10px;background:var(--navy);color:#fff;font:inherit;cursor:pointer}
+button.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.card b{display:block;font-size:26px;line-height:1.1}.card span{color:var(--muted);font-size:13px}
+.bars{display:flex;align-items:flex-end;gap:4px;height:90px;margin-top:10px}
+.bar{flex:1;background:var(--gold);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.bar i{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;color:var(--muted)}
+.days{display:flex;gap:4px}.days span{flex:1;text-align:center;font-size:10px;color:var(--muted)}
+ul{margin:8px 0;padding-left:18px}li{margin:5px 0;word-break:break-word}
+.warn{background:#fdf3e0;border-color:#ecd9ac}.warn code{display:block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0;word-break:break-all;font-size:13px}
+.muted{color:var(--muted);font-size:13px}a{color:var(--navy)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+</style></head><body>
+<h1>Admin</h1><p class="sub">decisionmaker.kr · /en 외국인 서비스</p>
+
+<section id="login"><h2>로그인</h2>
+<div class="row"><input id="email" type="email" placeholder="admin email" style="flex:1;min-width:200px"><button id="send">로그인 링크 받기</button></div>
+<p id="who" class="muted">확인 중…</p></section>
+
+<section id="role-warn" class="warn" hidden><h2>⚠ 아직 admin 권한이 없어요</h2>
+<p>로그인은 됐는데 role이 admin이 아니라 문의·포스팅·지표가 안 보여요. Supabase SQL Editor에서 아래 한 줄만 Run 해주세요.</p>
+<code id="role-sql"></code></section>
+
+<section><h2>유입 지표 <button id="refresh" class="ghost" style="float:right;padding:6px 12px">새로고침</button></h2>
+<div class="cards" id="cards"><div class="card"><b>…</b><span>불러오는 중</span></div></div>
+<div id="chart"></div>
+<div id="top" class="muted"></div>
+<p class="muted">방문 기록은 /en 페이지 기준(익명, 경로·유입처만). 전체 사이트 트래픽은
+<a href="https://analytics.google.com/" target="_blank" rel="noopener">GA4</a> ·
+<a href="https://clarity.microsoft.com/" target="_blank" rel="noopener">Clarity</a>에서 봐요.</p></section>
+
+<section><h2>최근 회원</h2><ul id="members"><li class="muted">—</li></ul></section>
+
+<section><h2>문의 (광고 / 접수)</h2><button id="load-inq">불러오기</button><ul id="inq"></ul></section>
+
+<section><h2>새 포스팅</h2>
 <select id="cat"><option value="map">Map</option><option value="korea-faq">Korea FAQ</option><option value="stay">Stay</option><option value="name">Name</option></select>
 <input id="title" placeholder="Title"><textarea id="body" rows="6" placeholder="Body"></textarea>
 <input id="img" type="file" accept="image/*"><label><input id="pub" type="checkbox" style="width:auto"> Publish</label>
-<button id="post">Save post</button><p id="msg"></p></section>
+<p><button id="post">Save post</button></p><p id="msg"></p>
+<h2 style="margin-top:20px">포스팅 목록</h2><ul id="posts"><li class="muted">—</li></ul></section>
+
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 // troubleinkorea project. Publishable key is public; RLS + admin role protect writes. Never put secret key here.
 const supabase = createClient('https://bzguxdlctjrzzsefoxwy.supabase.co','sb_publishable_-t_BtF4SyZx1S9UZJ98mZA_7Qn9mx-L');
 const $=id=>document.getElementById(id);
-$('send').onclick=async()=>{const{error}=await supabase.auth.signInWithOtp({email:$('email').value,options:{emailRedirectTo:location.href}});$('who').textContent=error?error.message:'Link sent. Check email.'};
-const{data:{session}}=await supabase.auth.getSession();
-if(session)$('who').textContent='Signed in: '+session.user.email;
-$('load-inq').onclick=async()=>{const{data,error}=await supabase.from('inquiries').select('*').order('created_at',{ascending:false}).limit(50);
- $('inq').innerHTML=error?'<li>'+error.message+'</li>':data.map(r=>`<li>[${r.type}/${r.status}] ${r.email} — ${r.message} (${r.created_at})</li>`).join('')||'<li>None</li>'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dayKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+
+$('send').onclick=async()=>{const{error}=await supabase.auth.signInWithOtp({email:$('email').value,options:{emailRedirectTo:location.href}});$('who').textContent=error?error.message:'링크 보냈어요. 메일 확인해주세요.'};
+
+let session=null, isAdmin=false;
+async function count(table,filter){
+  let q=supabase.from(table).select('*',{count:'exact',head:true});
+  if(filter)q=filter(q);
+  const{count,error}=await q;
+  return error?null:count;
+}
+async function loadDashboard(){
+  const since7=new Date(Date.now()-7*864e5).toISOString();
+  const since30=new Date(Date.now()-30*864e5).toISOString();
+  const today=new Date();today.setHours(0,0,0,0);
+  const [viewsToday,views7,views30,members,members7,inquiries,posts,comments,saves]=await Promise.all([
+    count('page_views',q=>q.gte('created_at',today.toISOString())),
+    count('page_views',q=>q.gte('created_at',since7)),
+    count('page_views',q=>q.gte('created_at',since30)),
+    count('profiles'),count('profiles',q=>q.gte('created_at',since7)),
+    count('inquiries'),count('posts'),count('comments'),count('survey_saves')]);
+  const card=(v,label)=>`<div class="card"><b>${v==null?'—':v}</b><span>${label}</span></div>`;
+  $('cards').innerHTML =
+    card(viewsToday,'오늘 방문 (/en)')+card(views7,'7일 방문')+card(views30,'30일 방문')+
+    card(isAdmin?members:null,'회원')+card(isAdmin?members7:null,'7일 신규 회원')+
+    card(isAdmin?inquiries:null,'문의')+card(posts,'포스팅')+card(comments,'댓글')+card(saves,'설문 저장(내 것)');
+  if(views30==null){
+    $('chart').innerHTML='<p class="muted">방문 기록 테이블(page_views)이 아직 없어요. sql/page-views.sql을 SQL Editor에서 한 번 Run 하면 그때부터 쌓여요.</p>';
+    $('top').innerHTML='';return;
+  }
+  // 최근 14일 일별 방문
+  const since14=new Date(Date.now()-13*864e5);since14.setHours(0,0,0,0);
+  const{data}=await supabase.from('page_views').select('created_at,path,referrer').gte('created_at',since14.toISOString()).order('created_at',{ascending:false}).limit(5000);
+  const rows=data||[], byDay={}, byPath={}, byRef={};
+  for(const r of rows){byDay[dayKey(r.created_at)]=(byDay[dayKey(r.created_at)]||0)+1;
+    byPath[r.path]=(byPath[r.path]||0)+1;
+    let ref='직접/없음';try{if(r.referrer)ref=new URL(r.referrer).hostname}catch(e){}
+    byRef[ref]=(byRef[ref]||0)+1;}
+  const days=[...Array(14)].map((_,i)=>{const d=new Date(since14.getTime()+i*864e5);return{key:dayKey(d),label:(d.getMonth()+1)+'/'+d.getDate(),n:byDay[dayKey(d)]||0}});
+  const max=Math.max(1,...days.map(d=>d.n));
+  $('chart').innerHTML='<div class="bars">'+days.map(d=>`<div class="bar" style="height:${Math.max(3,d.n/max*100)}%"><i>${d.n||''}</i></div>`).join('')+'</div>'
+    +'<div class="days">'+days.map(d=>`<span>${d.label}</span>`).join('')+'</div>';
+  const topList=(obj,title)=>{const e=Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,5);
+    return e.length?`<p><b>${title}</b><br>`+e.map(([k,v])=>`${esc(k)} · ${v}`).join('<br>')+'</p>':''};
+  $('top').innerHTML=topList(byPath,'많이 본 페이지 (14일)')+topList(byRef,'유입처 (14일)');
+}
+async function loadLists(){
+  if(isAdmin){
+    const{data}=await supabase.from('profiles').select('email,role,ad_opt_in,created_at').order('created_at',{ascending:false}).limit(20);
+    $('members').innerHTML=(data||[]).map(r=>`<li>${esc(r.email)} <span class="muted">${esc(r.role)}${r.ad_opt_in?' · 광고수신':''} · ${esc((r.created_at||'').slice(0,10))}</span></li>`).join('')||'<li class="muted">아직 없음</li>';
+  }
+  const{data:posts}=await supabase.from('posts').select('category,title,published,created_at').order('created_at',{ascending:false}).limit(20);
+  $('posts').innerHTML=(posts||[]).map(r=>`<li>[${esc(r.category)}] ${esc(r.title)} <span class="muted">${r.published?'공개':'임시'} · ${esc((r.created_at||'').slice(0,10))}</span></li>`).join('')||'<li class="muted">아직 없음</li>';
+}
+async function init(){
+  const{data}=await supabase.auth.getSession();session=data.session;
+  if(!session){$('who').textContent='로그인하면 지표가 보여요.';$('cards').innerHTML='<div class="card"><b>—</b><span>로그인 필요</span></div>';return}
+  $('who').textContent='로그인: '+session.user.email;
+  const{data:prof}=await supabase.from('profiles').select('role').eq('user_id',session.user.id).maybeSingle();
+  isAdmin=prof?.role==='admin';
+  if(!isAdmin){
+    $('role-sql').textContent=`update public.profiles set role='admin' where email='${session.user.email}';`;
+    $('role-warn').hidden=false;
+  }
+  await loadDashboard();await loadLists();await loadInquiries();
+}
+async function loadInquiries(){
+  const{data,error}=await supabase.from('inquiries').select('*').order('created_at',{ascending:false}).limit(50);
+  $('inq').innerHTML=error?'<li>'+esc(error.message)+'</li>'
+    :(data||[]).map(r=>`<li>[${esc(r.type)}/${esc(r.status)}] ${esc(r.email)} — ${esc(r.message)} <span class="muted">(${esc((r.created_at||'').slice(0,16).replace('T',' '))})</span></li>`).join('')||'<li class="muted">아직 없음'+(isAdmin?'':' (admin 권한이 있어야 보여요)')+'</li>';
+}
+$('load-inq').onclick=loadInquiries;
+$('refresh').onclick=()=>{loadDashboard();loadLists();loadInquiries()};
 $('post').onclick=async()=>{let image_url=null;const f=$('img').files[0];
  if(f){const path=Date.now()+'-'+f.name;const{error}=await supabase.storage.from('post-images').upload(path,f);
   if(error){$('msg').textContent=error.message;return}
   image_url=supabase.storage.from('post-images').getPublicUrl(path).data.publicUrl}
  const{error}=await supabase.from('posts').insert({category:$('cat').value,title:$('title').value,body:$('body').value,image_url,published:$('pub').checked});
- $('msg').textContent=error?error.message:'Saved.'};
+ $('msg').textContent=error?error.message+(isAdmin?'':' (admin 권한 필요) '):'Saved.';
+ if(!error){loadDashboard();loadLists()}};
+init();
 </script></body></html>
