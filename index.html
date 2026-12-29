@@ -206,12 +206,32 @@ h1,h2,h3,p,figure,ol,ul{margin:0}
 .ft nav a.support{color:var(--ink);font-weight:700}
 .ft-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--faint);letter-spacing:.01em}
 
+/* ── 외국인 여행객을 위한 한국 가이드 ─────────────────── */
+.korea-card{background:var(--soft-2);border:1px solid var(--line);border-radius:12px;padding:22px 26px 20px}
+.korea-desc{font-size:14px;line-height:1.7;color:#4B5563;word-break:keep-all;max-width:760px}
+.korea-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.k-chip{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:13.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink);line-height:1.3;transition:background .15s,border-color .15s,color .15s}
+.k-chip span{flex:none;color:var(--faint);font-weight:600;transition:color .15s}
+.k-chip:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.k-chip:hover span{color:#fff}
+.korea-more{display:inline-flex;align-items:center;gap:5px;margin-top:14px;font-size:12.5px;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line-2);padding-bottom:2px;line-height:1.4}
+.korea-more:hover{color:var(--ink);border-color:var(--ink)}
+@media (max-width:760px){
+  .korea-card{padding:16px 14px 14px;border-radius:10px}
+  .korea-desc{font-size:13px;line-height:1.65}
+  .korea-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+  .k-chip{padding:11px 10px;font-size:12.5px;gap:4px}
+  .korea-more{font-size:12px;margin-top:12px}
+}
+
 /* ── 제휴·협업 문의 ───────────────────────────────────── */
 .partner{margin-top:64px}
 .partner-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;background:var(--soft-2);border:1px solid var(--line);border-radius:12px;padding:20px 26px}
 .partner-copy .kick{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 .partner-copy h2{margin-top:5px;font-family:var(--serif);font-weight:700;font-size:20px;letter-spacing:-.03em;line-height:1.35;color:var(--ink)}
 .partner-copy .desc{margin-top:4px;font-size:13.5px;line-height:1.65;color:#4B5563;word-break:keep-all}
+.partner-copy .desc a{color:var(--ink);font-weight:700;border-bottom:1px solid var(--line-2)}
+.partner-copy .desc a:hover{color:var(--accent);border-color:var(--accent)}
 .partner-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
 .partner-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--ink);color:#fff;font-size:13.5px;font-weight:700;letter-spacing:-.01em;padding:11px 18px;border-radius:6px;line-height:1.25;white-space:nowrap;transition:background .15s}
 .partner-btn:hover{background:#1F2937}
@@ -492,13 +512,34 @@ h1,h2,h3,p,figure,ol,ul{margin:0}
     </div>
   </section>
 
+  <!-- 외국인 여행객을 위한 한국 가이드 -->
+  <section class="sec korea" aria-labelledby="korea-title">
+    <div class="sec-head">
+      <div>
+        <p class="kick">04 &#8212; For Visitors</p>
+        <h2 id="korea-title">외국인 여행객을 위한 한국 가이드</h2>
+      </div>
+      <a class="side" href="/korea/">Korea, Answered &#8594;</a>
+    </div>
+    <div class="korea-card">
+      <p class="korea-desc">영어·실측 데이터 기반으로 한국의 숙소·지역·축제·산행·마라톤 신청·현지 헬프데스크를 안내하는 또 하나의 서비스 축.</p>
+      <div class="korea-grid">
+        <a class="k-chip" href="/korea/">Korea Q&amp;A <span aria-hidden="true">&#8594;</span></a>
+        <a class="k-chip" href="/korea/stay/">Stay Guide (숙소) <span aria-hidden="true">&#8594;</span></a>
+        <a class="k-chip" href="/korea/map/">Korea Map (지도) <span aria-hidden="true">&#8594;</span></a>
+        <a class="k-chip" href="/korea/help/">Help Desk (문의) <span aria-hidden="true">&#8594;</span></a>
+      </div>
+      <a class="korea-more" href="/korea/marathon-guide-2027/">2027 한국 마라톤 참가 가이드 보기 <span aria-hidden="true">&#8594;</span></a>
+    </div>
+  </section>
+
   <!-- 제휴·협업 문의 -->
   <section class="sec partner" aria-labelledby="partner-title">
     <div class="partner-card">
       <div class="partner-copy">
-        <p class="kick">04 &#8212; Partnership</p>
+        <p class="kick">05 &#8212; Partnership</p>
         <h2 id="partner-title">제휴·협업·홍보 문의</h2>
-        <p class="desc">오프라인 매장·숙소·브랜드·콘텐츠 협업 언제든 환영해요.</p>
+        <p class="desc">게임·웹앱과 함께 외국인 대상 <a href="/korea/">영문 한국 가이드</a>도 운영해요. 매장·숙소·브랜드·콘텐츠 제휴 문의 언제든 환영해요.</p>
       </div>
       <div class="partner-links">
         <a class="partner-btn" href="/contact.html">문의 페이지 <span aria-hidden="true">&#8594;</span></a>
