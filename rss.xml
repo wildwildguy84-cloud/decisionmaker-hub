@@ -8,10 +8,18 @@
     <copyright>© 2026 DecisionMaker</copyright>
     <managingEditor>sk@decisionmaker.kr (엉뚱한 개발자)</managingEditor>
     <generator>DecisionMaker 작업일지</generator>
-    <lastBuildDate>Tue, 29 Dec 2026 15:05:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 08:00:00 +0900</lastBuildDate>
     <atom:link href="https://decisionmaker.kr/rss.xml" rel="self" type="application/rss+xml" />
     <!-- 새 글은 최신 글이 위로 오도록 아래 형식의 <item> 을 추가합니다.
          (제목·설명의 &, <, > 는 &amp; &lt; &gt; 로 바꿔 주세요.) -->
+    <item>
+      <title>무료 비즈니스 메일 세팅법 — 도메인 메일 수신·발신·요청 폼까지 0원으로</title>
+      <link>https://decisionmaker.kr/log/free-business-email-setup-cloudflare-resend.html</link>
+      <guid isPermaLink="true">https://decisionmaker.kr/log/free-business-email-setup-cloudflare-resend.html</guid>
+      <description>도메인 메일을 무료로 수신·발신·요청 폼까지 세팅하는 방법. Cloudflare DNS, ImprovMX 수신, Resend 무료 SMTP, Gmail 다른 주소로 보내기, Formspree 요청 폼을 6단계로 정리했습니다.</description>
+      <category>개발일지</category>
+      <pubDate>Wed, 30 Dec 2026 08:00:00 +0900</pubDate>
+    </item>
     <item>
       <title>개발이 전부가 아니다 — 1인 게임 출시 등록·허가·비용·테스트 총정리</title>
       <link>https://decisionmaker.kr/log/indie-game-release-registration-rating-checklist.html</link>

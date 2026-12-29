@@ -39,7 +39,8 @@ var STATIC_SLUGS = [
   "saju-140-compat-oracle-45",
   "jelly-battle-v127-candy-world",
   "jelly-battle-v130-worldmap-boss-valkyrie",
-  "indie-game-release-registration-rating-checklist"
+  "indie-game-release-registration-rating-checklist",
+  "free-business-email-setup-cloudflare-resend"
 ];
 /* DB(posts)에 아직 없는 정적 글 — 목록에 함께 노출한다. DB에 같은 slug가 생기면 DB 쪽을 쓴다. */
 var STATIC_POSTS = [
