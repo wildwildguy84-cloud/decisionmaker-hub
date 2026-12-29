@@ -255,5 +255,10 @@
 </footer>
 
 <script defer src="/site-track.js"></script>
+<script type="module">
+import { resumePendingSave, saveSurvey } from '/en/save-flow.js';
+window.saveSurvey = saveSurvey;
+resumePendingSave().catch(()=>{});
+</script>
 </body>
 </html>

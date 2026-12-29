@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DecisionMaker Admin</title>
+<style>body{font-family:system-ui;max-width:760px;margin:24px auto;padding:0 16px}section{border:1px solid #ddd;border-radius:12px;padding:16px;margin:16px 0}input,select,textarea{width:100%;margin:6px 0;padding:10px;box-sizing:border-box}button{padding:10px 16px}</style>
+</head><body>
+<h1>Admin</h1>
+<section id="login"><h2>Sign in</h2><input id="email" type="email" placeholder="admin email"><button id="send">Email me a sign-in link</button><p id="who"></p></section>
+<section><h2>Inquiries (ad / reception)</h2><button id="load-inq">Load</button><ul id="inq"></ul></section>
+<section><h2>New post</h2>
+<select id="cat"><option value="map">Map</option><option value="korea-faq">Korea FAQ</option><option value="stay">Stay</option><option value="name">Name</option></select>
+<input id="title" placeholder="Title"><textarea id="body" rows="6" placeholder="Body"></textarea>
+<input id="img" type="file" accept="image/*"><label><input id="pub" type="checkbox" style="width:auto"> Publish</label>
+<button id="post">Save post</button><p id="msg"></p></section>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+// troubleinkorea project. Publishable key is public; RLS + admin role protect writes. Never put secret key here.
+const supabase = createClient('https://bzguxdlctjrzzsefoxwy.supabase.co','sb_publishable_-t_BtF4SyZx1S9UZJ98mZA_7Qn9mx-L');
+const $=id=>document.getElementById(id);
+$('send').onclick=async()=>{const{error}=await supabase.auth.signInWithOtp({email:$('email').value,options:{emailRedirectTo:location.href}});$('who').textContent=error?error.message:'Link sent. Check email.'};
+const{data:{session}}=await supabase.auth.getSession();
+if(session)$('who').textContent='Signed in: '+session.user.email;
+$('load-inq').onclick=async()=>{const{data,error}=await supabase.from('inquiries').select('*').order('created_at',{ascending:false}).limit(50);
+ $('inq').innerHTML=error?'<li>'+error.message+'</li>':data.map(r=>`<li>[${r.type}/${r.status}] ${r.email} — ${r.message} (${r.created_at})</li>`).join('')||'<li>None</li>'};
+$('post').onclick=async()=>{let image_url=null;const f=$('img').files[0];
+ if(f){const path=Date.now()+'-'+f.name;const{error}=await supabase.storage.from('post-images').upload(path,f);
+  if(error){$('msg').textContent=error.message;return}
+  image_url=supabase.storage.from('post-images').getPublicUrl(path).data.publicUrl}
+ const{error}=await supabase.from('posts').insert({category:$('cat').value,title:$('title').value,body:$('body').value,image_url,published:$('pub').checked});
+ $('msg').textContent=error?error.message:'Saved.'};
+</script></body></html>
