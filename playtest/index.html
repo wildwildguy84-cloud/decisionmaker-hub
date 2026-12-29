@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f9fb">
+<title>구글 플레이 12명×14일 계산기 · 출시 체크리스트 | DecisionMaker</title>
+<meta name="description" content="구글 플레이 비공개 테스트 12명×14일 요건을 계산하는 무료 도구. 시작일과 옵트인 인원을 넣으면 프로덕션 신청 가능일과 1·4·7·10·14일 체크인 날짜, 예비 3명을 포함한 15명 권장 인원을 계산하고, 출시 체크리스트와 신청서 답변 초안까지 한 페이지에서 정리합니다. 회원가입 없음, 서버 저장 없음.">
+<meta name="author" content="얼렁뚱땅개발자">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://decisionmaker.kr/playtest/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DecisionMaker">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="구글 플레이 12명×14일 계산기 · 출시 체크리스트 | DecisionMaker">
+<meta property="og:description" content="시작일과 옵트인 인원만 넣으면 프로덕션 신청 가능일, 1·4·7·10·14일 체크인 날짜, 예비 3명 포함 15명 권장 인원을 계산합니다. 출시 체크리스트와 신청서 답변 초안까지.">
+<meta property="og:url" content="https://decisionmaker.kr/playtest/">
+<meta property="og:image" content="https://decisionmaker.kr/og-hub.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DecisionMaker — 구글 플레이 12명×14일 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="구글 플레이 12명×14일 계산기 · 출시 체크리스트">
+<meta name="twitter:description" content="비공개 테스트 12명×14일, 언제 신청할 수 있을까요? 시작일과 인원을 넣으면 신청 가능일과 체크인 날짜를 계산합니다.">
+<meta name="twitter:image" content="https://decisionmaker.kr/og-hub.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f8f9fb'/%3E%3Cpath d='M16 5l3.2 7.5 8.1.7-6.1 5.4 1.8 7.9-7-4.2-7 4.2 1.8-7.9-6.1-5.4 8.1-.7z' fill='%230f172a'/%3E%3C/svg%3E">
+<!-- 애드센스 사이트 코드 (사이트 승인 전에는 광고가 게재되지 않습니다) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6250048545024645" crossorigin="anonymous"></script>
+<link rel="sitemap" type="application/xml" href="https://decisionmaker.kr/sitemap.xml">
+<link rel="alternate" type="application/rss+xml" title="엉뚱한 개발자의 작업일지 RSS" href="https://decisionmaker.kr/rss.xml">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "구글 플레이 12명×14일 계산기 · 출시 체크리스트",
+  "alternateName": "Google Play 12 Testers × 14 Days Calculator",
+  "url": "https://decisionmaker.kr/playtest/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "browserRequirements": "자바스크립트가 켜진 최신 웹 브라우저",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "description": "구글 플레이 비공개 테스트 12명×14일 요건을 계산하는 무료 웹 도구. 시작일과 옵트인 인원으로 프로덕션 신청 가능 예상일, 1·4·7·10·14일 체크인 날짜, 예비 3명을 포함한 15명 권장 인원을 계산하고, 출시 체크리스트와 신청서 답변 초안을 만듭니다. 모든 계산은 브라우저 안에서만 동작하며 서버로 아무것도 보내지 않습니다.",
+  "featureList": [
+    "14일 카운트 계산기 — 프로덕션 신청 가능 예상일, D-day, 1·4·7·10·14일 체크인 날짜",
+    "예비 테스터 권장 인원 — 최소 12명 + 예비 3명 = 15명",
+    "Google Play 출시 체크리스트 — 브라우저 localStorage에만 저장",
+    "출시 신청서 답변 초안 도우미 — 한국어/영어 토글, 복사 버튼",
+    "공식 기준 요약 표와 FAQ"
+  ],
+  "author": { "@type": "Organization", "name": "DecisionMaker", "url": "https://decisionmaker.kr/" },
+  "publisher": { "@type": "Organization", "name": "DecisionMaker", "url": "https://decisionmaker.kr/" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://decisionmaker.kr/playtest/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "DecisionMaker", "item": "https://decisionmaker.kr/" },
+    { "@type": "ListItem", "position": 2, "name": "구글 플레이 12명×14일 계산기", "item": "https://decisionmaker.kr/playtest/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "구글 플레이 비공개 테스트는 테스터 몇 명이 필요한가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2023년 11월 13일 이후 만든 개인 개발자 계정은 최소 12명의 테스터가 14일 동안 연속으로 옵트인한 상태여야 프로덕션 액세스를 신청할 수 있습니다. 2024년 12월 11일 20명에서 12명으로 완화됐습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "14일은 언제부터 세나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Google 공식 문서는 신청 시점을 기준으로 “직전 14일 동안 연속으로 옵트인”이라고 정하고 있습니다. 이 계산기는 12명째 테스터가 옵트인한 날을 1일차(시작일)로 보고, 시작일로부터 14일이 지난 날을 신청 가능일로 계산합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "테스터가 중간에 빠졌다가 다시 참여하면요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "14일을 채우지 못하고 옵트아웃한 테스터는 인원에 포함되지 않습니다. 다시 옵트인해도 14일을 처음부터 다시 채워야 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "조직 계정도 12명 × 14일 테스트가 필요한가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 이 요건은 2023년 11월 13일 이후 생성된 개인 계정에만 적용됩니다. 조직 계정은 면제되지만 D-U-N-S 번호가 필요하고, 금융·건강·VPN·정부 앱은 조직 계정이 필수입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "예비 테스터 3명은 왜 권장하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "테스터가 빠지면 그만큼 14일을 다시 채워야 해서 최소 12명에서 한 명이라도 이탈하면 카운트가 멈춥니다. 이탈에 대비해 3명의 예비 인원을 포함한 15명 모집을 권장합니다. 15명은 Google 공식 숫자가 아니라 이 도구의 권장 기준입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "테스터에게 리뷰나 별점을 부탁해도 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "공개 리뷰·평점·설치 수를 조작하거나 그 대가로 인센티브를 제공하는 것은 Google Play 정책 위반입니다. 테스트 버전은 공개 리뷰·평점에 영향을 주지 않고, 테스터는 비공개 피드백만 보낼 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "신청했는데 “추가 테스트 필요”로 돌아오면요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "테스터가 12명 미만이거나 테스트 기간의 참여가 부족했다는 뜻입니다. 비공개 테스트를 계속 이어 가며 12명 이상이 연속으로 옵트인하도록 한 뒤 다시 신청합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 내용은 어디에 저장되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아무 곳에도 전송되지 않습니다. 계산기 입력값·체크리스트·신청서 메모는 이 브라우저의 localStorage에만 저장되고, 서버·회원가입·개인정보 수집이 없습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "계산 결과대로 신청하면 승인되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 이 페이지는 날짜와 준비물을 정리해 주는 참고 도구이며, 승인 여부는 Google 검토로 정해집니다. 기준은 바뀔 수 있으니 신청 전에 공식 도움말을 확인하세요." }
+    }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/dm-header.css?v=20261227">
+<style>
+/* ── /playtest/ 전용 — site.css의 라이트 에디토리얼 톤 유지 ─────────── */
+.pt-toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pt-toc a{display:inline-flex;align-items:center;font-size:13px;font-weight:700;color:var(--ink-2);background:var(--surface);border:1px solid var(--line-2);border-radius:999px;padding:8px 14px;transition:border-color .15s ease,background .15s ease}
+.pt-toc a:hover{border-color:var(--faint);background:var(--bg-soft)}
+.pt-card{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:28px 30px 30px}
+.pt-toc + .pt-card{margin-top:22px}
+.pt-step{margin:0 0 8px;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--indigo)}
+.pt-card h2{font-size:21px;font-weight:800;letter-spacing:-.035em;color:var(--navy);line-height:1.4}
+.pt-sub{margin-top:8px;font-size:14px;line-height:1.8;color:var(--muted);word-break:keep-all}
+.pt-card .pt-sub b{color:var(--ink-2);font-weight:700}
+
+/* 입력 */
+.pt-form,.pt-dform{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.pt-span2{grid-column:1 / -1}
+.pt-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.pt-label{font-size:13px;font-weight:700;color:var(--ink-2);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
+.pt-label em{font-style:normal;font-weight:600;font-size:12px;color:var(--faint)}
+.pt-input,.pt-select,.pt-textarea{display:block;width:100%;max-width:100%;min-width:0;font-family:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line-2);border-radius:10px;padding:11px 12px;line-height:1.45;-webkit-appearance:none;appearance:none}
+.pt-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%236b7280' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;background-size:12px 8px;padding-right:36px}
+.pt-textarea{min-height:80px;resize:vertical;line-height:1.65}
+.pt-input:focus,.pt-select:focus,.pt-textarea:focus{outline:2px solid var(--indigo);outline-offset:1px;border-color:var(--indigo)}
+.pt-stepper{display:flex;align-items:stretch;border:1px solid var(--line-2);border-radius:10px;overflow:hidden;background:#fff}
+.pt-stepper button{flex:0 0 48px;border:0;background:var(--bg-soft);font-family:inherit;font-size:20px;font-weight:700;color:var(--navy);cursor:pointer;line-height:1;padding:0}
+.pt-stepper button:hover{background:#e8ecf3}
+.pt-stepper input{flex:1 1 auto;min-width:0;width:auto;border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);border-radius:0;text-align:center;font-family:inherit;font-size:18px;font-weight:800;color:var(--navy);padding:10px 4px;-moz-appearance:textfield;appearance:textfield}
+.pt-stepper input::-webkit-outer-spin-button,.pt-stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+/* 계산 결과 */
+.pt-out{margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+.pt-big{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px}
+.pt-big-k{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+.pt-big-v{margin-top:4px;font-size:clamp(22px,6vw,30px);font-weight:800;letter-spacing:-.035em;color:var(--navy);line-height:1.3;word-break:keep-all}
+.pt-big-d{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:13.5px;line-height:1.65;color:var(--muted);word-break:keep-all}
+.pt-dday{display:inline-flex;align-items:center;font-size:12.5px;font-weight:800;letter-spacing:.02em;padding:4px 10px;border-radius:999px;background:var(--navy);color:#fff;white-space:nowrap}
+.pt-dday.is-go{background:#047857}
+.pt-dday.is-over{background:#b45309}
+.pt-dday.is-wait{background:#6b7280}
+.pt-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.pt-stat{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;background:#fff;min-width:0}
+.pt-stat-k{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+.pt-stat-v{margin-top:4px;font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--navy);line-height:1.45;word-break:keep-all}
+.pt-stat-s{margin-top:4px;font-size:12.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
+.pt-bar{margin-top:8px;height:8px;border-radius:999px;background:var(--bg-soft);border:1px solid var(--line);overflow:hidden}
+.pt-bar span{display:block;height:100%;width:0;background:var(--navy);border-radius:999px;transition:width .25s ease}
+.pt-checkins{margin-top:12px;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;background:#fff}
+#checkinList{list-style:none;margin:8px 0 0;padding:0}
+#checkinList li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1px 8px;padding:9px 0;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.5}
+#checkinList li:first-child{border-top:0}
+#checkinList li.pt-ci-empty{display:block;color:var(--muted);font-size:13px;line-height:1.7;word-break:keep-all}
+.pt-ci-day{grid-column:1;grid-row:1;font-weight:800;color:var(--navy)}
+.pt-ci-date{grid-column:1 / -1;grid-row:2;color:var(--ink-2);font-size:13px;min-width:0}
+.pt-ci-state{grid-column:2;grid-row:1;justify-self:end;font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--bg-soft);color:var(--muted);border:1px solid var(--line)}
+.pt-ci-state.is-today{background:var(--indigo-soft);color:#1d4ed8;border-color:#c7d2fe}
+.pt-ci-state.is-past{color:var(--faint)}
+.pt-note{margin-top:12px;font-size:12.5px;line-height:1.7;color:var(--muted);word-break:keep-all}
+
+/* 체크리스트 */
+.pt-ck-top{display:flex;align-items:center;gap:10px 12px;margin-top:18px;flex-wrap:wrap}
+.pt-ck-count{font-size:13px;font-weight:800;color:var(--navy);white-space:nowrap}
+.pt-ck-top .pt-bar{flex:1 1 120px;margin-top:0;min-width:90px}
+.pt-btn-ghost{font-family:inherit;font-size:12.5px;font-weight:700;color:var(--ink-2);background:var(--surface);border:1px solid var(--line-2);border-radius:999px;padding:7px 13px;cursor:pointer;white-space:nowrap}
+.pt-btn-ghost:hover{border-color:var(--faint);background:var(--bg-soft)}
+.pt-cklist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.pt-cklist li{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);transition:background .15s ease,border-color .15s ease}
+.pt-cklist li.is-done{background:#f3f8f5;border-color:#cfe5d8}
+.pt-cklist label{display:flex;align-items:flex-start;gap:11px;padding:12px 14px;cursor:pointer;font-size:13.5px;line-height:1.7;color:var(--ink-2);word-break:keep-all}
+.pt-cklist input{flex:0 0 20px;width:20px;height:20px;margin:1px 0 0;accent-color:var(--navy);cursor:pointer}
+.pt-cklist b{display:block;font-size:14px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.5}
+.pt-cklist li.is-done b{color:#065f46}
+
+/* 신청서 초안 */
+.pt-draft-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.pt-lang{display:inline-flex;gap:6px}
+.pt-chip{font-family:inherit;font-size:13px;font-weight:700;color:var(--ink-2);background:var(--surface);border:1px solid var(--line-2);border-radius:999px;padding:8px 14px;cursor:pointer}
+.pt-chip:hover{border-color:var(--faint);background:var(--bg-soft)}
+.pt-chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.pt-copy{font-family:inherit;font-size:14px;font-weight:800;color:#fff;background:var(--navy);border:0;border-radius:10px;padding:12px 18px;cursor:pointer;min-height:46px}
+.pt-copy:hover{background:var(--navy-hover)}
+.pt-copy.is-done{background:#047857}
+.pt-copy-status{margin-top:8px;min-height:1.4em;font-size:12.5px;line-height:1.6;color:var(--muted)}
+.pt-draft-out{margin:10px 0 0;padding:16px;background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);font-family:inherit;font-size:13px;line-height:1.78;color:var(--ink-2);white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%}
+.pt-hint{margin-top:10px;font-size:12.5px;line-height:1.7;color:var(--faint);word-break:keep-all}
+
+/* 공식 기준 표 */
+.pt-rules{margin-top:18px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.pt-rules-row{display:grid;grid-template-columns:150px 1fr;border-top:1px solid var(--line);font-size:13.5px;line-height:1.75}
+.pt-rules-row:first-child{border-top:0}
+.pt-rules-row > span{padding:11px 14px}
+.pt-rules-row > span:first-child{background:var(--bg-soft);font-weight:800;color:var(--navy);border-right:1px solid var(--line);word-break:keep-all}
+.pt-rules-row > span:last-child{color:var(--ink-2);word-break:keep-all;min-width:0}
+.pt-src{margin-top:12px;font-size:12.5px;line-height:1.8;color:var(--muted);word-break:keep-all}
+.pt-faq{margin-top:18px}
+
+@media(max-width:700px){
+  .pt-card{padding:22px 18px 24px}
+  .pt-toc a{font-size:12.5px;padding:7px 12px}
+}
+@media(max-width:640px){
+  .pt-form,.pt-dform{grid-template-columns:1fr}
+  .pt-grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .pt-rules-row{grid-template-columns:1fr;border-top:1px solid var(--line)}
+  .pt-rules-row > span:first-child{background:transparent;border-right:0;padding:10px 14px 0}
+  .pt-rules-row > span:last-child{padding:1px 14px 12px}
+}
+</style>
+</head>
+<body>
+
+<header class="dm-header">
+  <div class="dm-hdr-in">
+    <a class="dm-brand" href="/"><span class="mark" aria-hidden="true">&#10022;</span>DecisionMaker</a>
+    <nav class="dm-nav" aria-label="주요 메뉴">
+      <a href="/">Home</a>
+      <a href="/apps.html">Apps &amp; Games</a>
+      <a href="/log.html">Devlog</a>
+      <a href="/about.html">About</a>
+      <a href="/faq.html">FAQ</a>
+      <a class="dm-lang" href="/en/" hreflang="en" lang="en">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap wrap-about">
+
+  <div class="page-head">
+    <p class="eyebrow">Google Play · Closed Testing · 12 × 14</p>
+    <h1>구글 플레이 12명 × 14일 계산기</h1>
+    <p class="lead">개인 개발자 계정으로 앱을 출시하려면 비공개 테스트에서 테스터 12명이 14일 동안 연속으로 옵트인해야 합니다. 시작일과 현재 인원만 넣으면 프로덕션 신청 가능일과 체크인 날짜, 체크리스트, 신청서 답변 초안까지 한 페이지에서 정리합니다. 회원가입 없음 — 입력은 이 브라우저에만 저장됩니다.</p>
+  </div>
+
+  <nav class="pt-toc" aria-label="이 페이지 목차">
+    <a href="#calc">① 14일 계산기</a>
+    <a href="#checklist">② 출시 체크리스트</a>
+    <a href="#draft">③ 신청서 초안</a>
+    <a href="#rules">공식 기준</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+
+  <!-- ① 계산기 -->
+  <section class="pt-card" id="calc" aria-labelledby="calcTitle">
+    <p class="pt-step">1 — 계산기</p>
+    <h2 id="calcTitle">14일 카운트 계산기</h2>
+    <p class="pt-sub">시작일은 <b>12명째 테스터가 옵트인한 날</b>(연속 카운트가 시작된 날)입니다. 아직 12명이 안 됐다면 지금 인원을 넣어 부족한 인원과 예상 날짜를 확인하세요.</p>
+
+    <div class="pt-form">
+      <label class="pt-field" for="startDate">
+        <span class="pt-label">시작일 <em>12명째 옵트인이 완료된 날</em></span>
+        <input class="pt-input" id="startDate" type="date" inputmode="numeric">
+      </label>
+      <div class="pt-field">
+        <span class="pt-label" id="cntLabel">현재 옵트인 인원</span>
+        <div class="pt-stepper" role="group" aria-labelledby="cntLabel">
+          <button type="button" id="cntDown" aria-label="1명 줄이기">−</button>
+          <input id="optIn" type="number" inputmode="numeric" min="0" max="99" step="1" value="12" aria-labelledby="cntLabel">
+          <button type="button" id="cntUp" aria-label="1명 늘리기">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-out" id="calcOut" aria-live="polite">
+      <p class="pt-note">계산기는 자바스크립트가 켜진 브라우저에서 동작합니다. 공식 기준 요약과 FAQ는 아래에서 그대로 확인할 수 있습니다.</p>
+    </div>
+
+    <p class="pt-note">입력값은 이 브라우저(localStorage)에만 저장되며 서버로 보내지 않습니다. 날짜 계산은 한국 시간(Asia/Seoul) 기준 오늘을 사용합니다.</p>
+  </section>
+
+  <!-- ② 체크리스트 -->
+  <section class="pt-card" id="checklist" aria-labelledby="ckTitle">
+    <p class="pt-step">2 — 체크리스트</p>
+    <h2 id="ckTitle">Google Play 출시 체크리스트</h2>
+    <p class="pt-sub">비공개 테스트 시작부터 프로덕션 신청까지 순서대로 확인하세요. 체크 상태는 <b>이 브라우저에만</b> 저장되고 서버로 전송되지 않습니다.</p>
+
+    <div class="pt-ck-top">
+      <span class="pt-ck-count" id="ckProgressText">0 / 14 완료</span>
+      <div class="pt-bar" aria-hidden="true"><span id="ckBar"></span></div>
+      <button type="button" class="pt-btn-ghost" id="ckReset">체크 초기화</button>
+    </div>
+
+    <ul class="pt-cklist" id="ckList">
+      <li><label for="ck1"><input type="checkbox" id="ck1" data-ck="c1"><span><b>계정 유형 확인</b>2023년 11월 13일 이후 만든 개인 개발자 계정이면 12명 × 14일이 대상입니다. 조직 계정은 이 요건이 면제됩니다(D-U-N-S 번호 필요).</span></label></li>
+      <li><label for="ck2"><input type="checkbox" id="ck2" data-ck="c2"><span><b>앱 설정 완료</b>스토어 등록정보, 콘텐츠 등급, 데이터 보안 양식 등 Play Console의 필수 항목을 모두 제출했습니다.</span></label></li>
+      <li><label for="ck3"><input type="checkbox" id="ck3" data-ck="c3"><span><b>비공개 테스트 트랙 만들기</b>테스터 이메일(또는 Google 그룹)을 등록하고 옵트인 링크를 받았습니다.</span></label></li>
+      <li><label for="ck4"><input type="checkbox" id="ck4" data-ck="c4"><span><b>트랙 국가에 한국 포함</b>테스터가 실제로 거주하는 국가가 트랙 국가 목록에 있어야 테스트에 참여할 수 있습니다.</span></label></li>
+      <li><label for="ck5"><input type="checkbox" id="ck5" data-ck="c5"><span><b>예비 테스터 포함 15명 모집</b>최소 12명 + 이탈 대비 예비 3명. 옵트인 링크를 전달하고 테스터 기기에서 참여(옵트인)를 확인했습니다.</span></label></li>
+      <li><label for="ck6"><input type="checkbox" id="ck6" data-ck="c6"><span><b>1일차 체크인</b>12명 옵트인이 모두 확인된 날을 시작일로 기록했습니다.</span></label></li>
+      <li><label for="ck7"><input type="checkbox" id="ck7" data-ck="c7"><span><b>4일차 체크인</b>12명이 계속 옵트인 상태인지 확인하고, 이탈자가 있으면 예비 인원으로 채웠습니다.</span></label></li>
+      <li><label for="ck8"><input type="checkbox" id="ck8" data-ck="c8"><span><b>7일차 체크인</b>중간 점검을 하고 첫 번째 버전 업데이트를 배포했습니다.</span></label></li>
+      <li><label for="ck9"><input type="checkbox" id="ck9" data-ck="c9"><span><b>10일차 체크인</b>옵트인 유지와 받은 피드백을 기록했습니다.</span></label></li>
+      <li><label for="ck10"><input type="checkbox" id="ck10" data-ck="c10"><span><b>14일차 체크인</b>12명이 14일 동안 연속으로 옵트인했는지 확인했습니다.</span></label></li>
+      <li><label for="ck11"><input type="checkbox" id="ck11" data-ck="c11"><span><b>테스트 중 업데이트 2회 이상 계획</b>버전마다 무엇을 왜 바꿨는지 기록해 두었습니다.</span></label></li>
+      <li><label for="ck12"><input type="checkbox" id="ck12" data-ck="c12"><span><b>리뷰·평점 교환 금지</b>테스터에게 공개 리뷰·별점 작성을 요청하거나 그 대가를 약속하지 않았습니다.</span></label></li>
+      <li><label for="ck13"><input type="checkbox" id="ck13" data-ck="c13"><span><b>피드백 요약 정리</b>받은 피드백과 반영한 변경을 한 문서로 정리했습니다.</span></label></li>
+      <li><label for="ck14"><input type="checkbox" id="ck14" data-ck="c14"><span><b>신청서 초안 준비</b>프로덕션 신청서 3개 섹션의 답변 초안을 작성했습니다(아래 3번 도우미).</span></label></li>
+    </ul>
+  </section>
+
+  <!-- ③ 신청서 초안 -->
+  <section class="pt-card" id="draft" aria-labelledby="draftTitle">
+    <p class="pt-step">3 — 신청서 도우미</p>
+    <h2 id="draftTitle">출시 신청서 답변 초안</h2>
+    <p class="pt-sub">프로덕션 신청서는 <b>① 테스트 소개(About your closed test) ② 앱/게임 소개(About your app/game) ③ 출시 준비(About your production readiness)</b> 세 섹션입니다. 간단한 선택과 메모만 넣으면 답변 초안을 만들어 복사할 수 있습니다.</p>
+
+    <div class="pt-dform" id="draftForm">
+      <label class="pt-field" for="dAppName">
+        <span class="pt-label">앱 이름 <em>선택</em></span>
+        <input class="pt-input" id="dAppName" type="text" maxlength="60" placeholder="예: 젤리대전" autocomplete="off">
+      </label>
+      <label class="pt-field" for="dType">
+        <span class="pt-label">앱 유형</span>
+        <select class="pt-select" id="dType">
+          <option value="app">앱</option>
+          <option value="game">게임</option>
+        </select>
+      </label>
+      <label class="pt-field" for="dAudience">
+        <span class="pt-label">주요 이용자 <em>선택</em></span>
+        <input class="pt-input" id="dAudience" type="text" maxlength="120" placeholder="예: 10~30대 캐주얼 게임 이용자" autocomplete="off">
+      </label>
+      <label class="pt-field" for="dInstalls">
+        <span class="pt-label">첫해 예상 설치 범위</span>
+        <select class="pt-select" id="dInstalls">
+          <option value="under1k">1,000회 미만</option>
+          <option value="1k10k" selected>1,000~10,000회</option>
+          <option value="10k100k">10,000~100,000회</option>
+          <option value="100k1m">100,000~1,000,000회</option>
+          <option value="over1m">1,000,000회 이상</option>
+        </select>
+      </label>
+      <label class="pt-field pt-span2" for="dValue">
+        <span class="pt-label">앱 소개·특징 <em>선택 — 한두 문장</em></span>
+        <textarea class="pt-textarea" id="dValue" rows="2" maxlength="400" placeholder="예: 5분 안에 한 판을 끝내는 6×8 젤리 전염 퍼즐 게임입니다. 같은 색 젤리를 이어 붙여 화면을 채우면 이깁니다."></textarea>
+      </label>
+      <label class="pt-field" for="dRecruit">
+        <span class="pt-label">테스터 모집 난이도</span>
+        <select class="pt-select" id="dRecruit">
+          <option value="easy">쉬웠어요</option>
+          <option value="normal" selected>보통이었어요</option>
+          <option value="hard">어려웠어요</option>
+        </select>
+      </label>
+      <label class="pt-field" for="dUsage">
+        <span class="pt-label">테스터는 기능을 얼마나 써 봤나요?</span>
+        <select class="pt-select" id="dUsage">
+          <option value="all">모든 기능을 써 봤어요</option>
+          <option value="main" selected>주요 기능을 써 봤어요</option>
+          <option value="some">일부 기능만 써 봤어요</option>
+          <option value="unknown">잘 모르겠어요</option>
+        </select>
+      </label>
+      <label class="pt-field" for="dMatch">
+        <span class="pt-label">테스터 사용 방식이 예상 이용자와 비슷했나요?</span>
+        <select class="pt-select" id="dMatch">
+          <option value="yes" selected>비슷했어요</option>
+          <option value="partly">일부 달랐어요</option>
+          <option value="unknown">판단하기 어려워요</option>
+        </select>
+      </label>
+      <label class="pt-field" for="dUpdates">
+        <span class="pt-label">테스트 중 업데이트 횟수</span>
+        <input class="pt-input" id="dUpdates" type="number" inputmode="numeric" min="0" max="50" step="1" value="2">
+      </label>
+      <label class="pt-field pt-span2" for="dFeedback">
+        <span class="pt-label">받은 피드백 <em>한 줄에 하나씩</em></span>
+        <textarea class="pt-textarea" id="dFeedback" rows="3" maxlength="1200" placeholder="예:&#10;첫 화면에서 규칙이 바로 이해되지 않는다&#10;버튼이 작아서 가끔 잘못 누른다"></textarea>
+      </label>
+      <label class="pt-field pt-span2" for="dChanges">
+        <span class="pt-label">피드백을 반영한 변경 <em>한 줄에 하나씩</em></span>
+        <textarea class="pt-textarea" id="dChanges" rows="3" maxlength="1200" placeholder="예:&#10;첫 화면에 규칙 한 줄과 연습 버튼 추가&#10;버튼 크기 확대 및 오터치 방지 간격 적용"></textarea>
+      </label>
+      <label class="pt-field pt-span2" for="dReady">
+        <span class="pt-label">출시 준비가 됐다고 판단한 근거 <em>선택</em></span>
+        <textarea class="pt-textarea" id="dReady" rows="2" maxlength="600" placeholder="예: 테스터가 보고한 오류를 모두 수정했고, 앱이 비정상 종료되지 않는 것을 확인했습니다."></textarea>
+      </label>
+    </div>
+
+    <div class="pt-draft-bar">
+      <div class="pt-lang" role="group" aria-label="초안 언어">
+        <button type="button" class="pt-chip" id="langKo" data-lang="ko" aria-pressed="true">한국어</button>
+        <button type="button" class="pt-chip" id="langEn" data-lang="en" aria-pressed="false">English</button>
+      </div>
+      <button type="button" class="pt-copy" id="copyDraft">답변 초안 복사</button>
+    </div>
+    <p class="pt-copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+    <pre class="pt-draft-out" id="draftOut" tabindex="0" aria-label="출시 신청서 답변 초안"></pre>
+    <p class="pt-hint">초안은 입력한 내용을 바탕으로 만든 템플릿입니다. 사실과 다른 내용이 없는지 확인한 뒤 Play Console에 붙여넣으세요. 승인 여부는 Google 검토로 정해지며, 이 도구는 승인을 보장하지 않습니다.</p>
+  </section>
+
+  <!-- 공식 기준 -->
+  <section class="sec" id="rules">
+    <h2>공식 기준 요약</h2>
+    <p class="pt-sub">Google Play Console 공식 도움말을 2026년 12월 29일 기준으로 정리했습니다. 기준은 바뀔 수 있으니 신청 전에 공식 문서를 한 번 더 확인하세요.</p>
+
+    <div class="pt-rules">
+      <div class="pt-rules-row"><span>대상 계정</span><span>2023년 11월 13일 이후 만든 개인 개발자 계정. 조직 계정은 이 테스트 요건이 면제되지만 D-U-N-S 번호가 필요합니다.</span></div>
+      <div class="pt-rules-row"><span>최소 테스터</span><span>12명. 2024년 12월 11일 20명에서 12명으로 완화됐습니다.</span></div>
+      <div class="pt-rules-row"><span>테스트 기간</span><span>14일 연속 옵트인. 중간에 빠졌다가 다시 참여하면 14일을 처음부터 다시 채워야 합니다.</span></div>
+      <div class="pt-rules-row"><span>신청 위치</span><span>Play Console 대시보드 → 프로덕션 신청(Apply for production).</span></div>
+      <div class="pt-rules-row"><span>신청서 구성</span><span>3개 섹션 — ① 테스트 소개(About your closed test) ② 앱/게임 소개(About your app/game) ③ 출시 준비(About your production readiness).</span></div>
+      <div class="pt-rules-row"><span>검토 기간</span><span>보통 7일 이하이고, 경우에 따라 더 걸릴 수 있습니다.</span></div>
+      <div class="pt-rules-row"><span>추가 테스트</span><span>테스터가 12명 미만이거나 테스트 기간의 참여가 부족하면 “추가 테스트 필요”로 돌아옵니다.</span></div>
+      <div class="pt-rules-row"><span>정책 주의</span><span>공개 리뷰·평점·설치 수 조작과 그 대가를 제공하는 행위는 정책 위반입니다. 테스트 버전은 공개 리뷰·평점에 영향을 주지 않습니다.</span></div>
+      <div class="pt-rules-row"><span>확인일</span><span>Last verified: December 29, 2026</span></div>
+    </div>
+
+    <p class="pt-src">출처: <a href="https://support.google.com/googleplay/android-developer/answer/14151465" target="_blank" rel="noopener noreferrer">App testing requirements for new personal developer accounts</a> · <a href="https://support.google.com/googleplay/android-developer/answer/9898684" target="_blank" rel="noopener noreferrer">User Ratings, Reviews, and Installs</a> · <a href="https://support.google.com/googleplay/android-developer/answer/13634885" target="_blank" rel="noopener noreferrer">Choose a developer account type</a> · <a href="https://android-developers.googleblog.com/2023/11/ensuring-high-quality-apps-on-google-play.html" target="_blank" rel="noopener noreferrer">Android Developers Blog — 2024년 12월 11일 공지</a></p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" id="faq">
+    <h2>자주 묻는 질문</h2>
+    <div class="pt-faq">
+      <details class="faq" open>
+        <summary>구글 플레이 비공개 테스트는 테스터 몇 명이 필요한가요?</summary>
+        <p>2023년 11월 13일 이후 만든 개인 개발자 계정은 최소 12명의 테스터가 14일 동안 연속으로 옵트인한 상태여야 프로덕션 액세스를 신청할 수 있습니다. 2024년 12월 11일 20명에서 12명으로 완화됐습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>14일은 언제부터 세나요?</summary>
+        <p>Google 공식 문서는 신청 시점을 기준으로 “직전 14일 동안 연속으로 옵트인”이라고 정하고 있습니다. 이 계산기는 12명째 테스터가 옵트인한 날을 1일차(시작일)로 보고, 시작일로부터 14일이 지난 날을 신청 가능일로 계산합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>테스터가 중간에 빠졌다가 다시 참여하면요?</summary>
+        <p>14일을 채우지 못하고 옵트아웃한 테스터는 인원에 포함되지 않습니다. 다시 옵트인해도 14일을 처음부터 다시 채워야 합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>조직 계정도 12명 × 14일 테스트가 필요한가요?</summary>
+        <p>아닙니다. 이 요건은 2023년 11월 13일 이후 생성된 개인 계정에만 적용됩니다. 조직 계정은 면제되지만 D-U-N-S 번호가 필요하고, 금융·건강·VPN·정부 앱은 조직 계정이 필수입니다.</p>
+      </details>
+      <details class="faq">
+        <summary>예비 테스터 3명은 왜 권장하나요?</summary>
+        <p>테스터가 빠지면 그만큼 14일을 다시 채워야 해서 최소 12명에서 한 명이라도 이탈하면 카운트가 멈춥니다. 이탈에 대비해 3명의 예비 인원을 포함한 15명 모집을 권장합니다. 15명은 Google 공식 숫자가 아니라 이 도구의 권장 기준입니다.</p>
+      </details>
+      <details class="faq">
+        <summary>테스터에게 리뷰나 별점을 부탁해도 되나요?</summary>
+        <p>공개 리뷰·평점·설치 수를 조작하거나 그 대가로 인센티브를 제공하는 것은 Google Play 정책 위반입니다. 테스트 버전은 공개 리뷰·평점에 영향을 주지 않고, 테스터는 비공개 피드백만 보낼 수 있습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>신청했는데 “추가 테스트 필요”로 돌아오면요?</summary>
+        <p>테스터가 12명 미만이거나 테스트 기간의 참여가 부족했다는 뜻입니다. 비공개 테스트를 계속 이어 가며 12명 이상이 연속으로 옵트인하도록 한 뒤 다시 신청합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>입력한 내용은 어디에 저장되나요?</summary>
+        <p>아무 곳에도 전송되지 않습니다. 계산기 입력값·체크리스트·신청서 메모는 이 브라우저의 localStorage에만 저장되고, 서버·회원가입·개인정보 수집이 없습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>계산 결과대로 신청하면 승인되나요?</summary>
+        <p>아닙니다. 이 페이지는 날짜와 준비물을 정리해 주는 참고 도구이며, 승인 여부는 Google 검토로 정해집니다. 기준은 바뀔 수 있으니 신청 전에 공식 도움말을 확인하세요.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 문의 -->
+  <section class="contact" id="contact">
+    <h2><span aria-hidden="true">✉️</span>문의 · 의견</h2>
+    <p class="c-lead">얼렁뚱땅개발자가 만든 무료 참고 도구입니다. 기준이 바뀌었거나 계산 결과가 이상하면 <a href="/contact.html">문의 페이지</a>로 알려 주세요. 1인 운영이라 영업일 기준 2~3일 안에 답장드립니다.</p>
+    <a class="c-mail" href="mailto:sk@decisionmaker.kr">✉️ sk@decisionmaker.kr</a>
+  </section>
+
+  <div class="pager">
+    <a class="btn-line" href="/">← 메인으로</a>
+    <a class="btn-ghost" href="/contact.html">문의하기 →</a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="foot-in">
+    <nav class="foot-nav" aria-label="사이트 정보">
+      <a href="/">홈</a>
+      <a href="/apps.html">전체 앱</a>
+      <a href="/log.html">작업일지</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
+      <a href="/faq.html">자주 묻는 질문</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms.html">이용약관</a>
+      <a class="support" href="https://buymeacoffee.com/beingwell" target="_blank" rel="noopener noreferrer">☕ 후원하기</a>
+    </nav>
+    <p class="foot-copy"><b>DecisionMaker · 1인 개발자 작업실</b><br>
+    모든 작품은 회원가입·결제 없이 무료로 이용할 수 있습니다.<br>
+    © 2026 DecisionMaker. All rights reserved.</p>
+  </div>
+</footer>
+
+<script defer src="/site-track.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var MIN = 12, SPARE = 3, REC = MIN + SPARE, DAYS = 14;
+  var CHECKINS = [1, 4, 7, 10, 14];
+  var STORE_CALC = 'dm_playtest_calc_v1';
+  var STORE_CK = 'dm_playtest_ck_v1';
+  var STORE_DRAFT = 'dm_playtest_draft_v1';
+  var DRAFT_IDS = ['dAppName', 'dType', 'dAudience', 'dInstalls', 'dValue', 'dRecruit', 'dUsage', 'dMatch', 'dUpdates', 'dFeedback', 'dChanges', 'dReady'];
+  var CK_IDS = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'c10', 'c11', 'c12', 'c13', 'c14'];
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+  var MON_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+  function $(id) { return document.getElementById(id); }
+  function on(el, ev, fn) { if (el) el.addEventListener(ev, fn); }
+  function load(key, fb) {
+    try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fb; } catch (e) { return fb; }
+  }
+  function save(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
+
+  /* ── 날짜: YYYY-MM-DD 문자열을 UTC 정오 기준으로 다룬다 ── */
+  function todayStr() {
+    try {
+      var parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+      var o = {};
+      parts.forEach(function (p) { o[p.type] = p.value; });
+      if (o.year && o.month && o.day) return o.year + '-' + o.month + '-' + o.day;
+    } catch (e) {}
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function parseYMD(s) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return null;
+    var p = s.split('-'), y = +p[0], m = +p[1], d = +p[2];
+    var t = Date.UTC(y, m - 1, d, 12);
+    var c = new Date(t);
+    if (c.getUTCFullYear() !== y || c.getUTCMonth() !== m - 1 || c.getUTCDate() !== d) return null;
+    return t;
+  }
+  function ymdFromT(t) {
+    var d = new Date(t);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+  }
+  function addDays(s, n) { var t = parseYMD(s); return t === null ? null : ymdFromT(t + n * 86400000); }
+  function diffDays(from, to) { var a = parseYMD(from), b = parseYMD(to); return (a === null || b === null) ? null : Math.round((b - a) / 86400000); }
+  function fmtKo(s) { var t = parseYMD(s); if (t === null) return ''; var d = new Date(t); return d.getUTCFullYear() + '년 ' + (d.getUTCMonth() + 1) + '월 ' + d.getUTCDate() + '일 (' + WD[d.getUTCDay()] + ')'; }
+  function fmtEn(s) { var t = parseYMD(s); if (t === null) return ''; var d = new Date(t); return MON_EN[d.getUTCMonth()] + ' ' + d.getUTCDate() + ', ' + d.getUTCFullYear(); }
+
+  /* ── 계산기 상태 ───────────────────────────────────── */
+  var calc = { start: '', count: 12 };
+  var savedCalc = load(STORE_CALC, null);
+  if (savedCalc && typeof savedCalc === 'object') {
+    if (typeof savedCalc.start === 'string') calc.start = savedCalc.start;
+    if (typeof savedCalc.count === 'number' && isFinite(savedCalc.count)) calc.count = clamp(Math.round(savedCalc.count), 0, 99);
+  }
+  if (parseYMD(calc.start) === null) calc.start = todayStr();
+
+  var startEl = $('startDate'), cntEl = $('optIn');
+  if (startEl) startEl.value = calc.start;
+  if (cntEl) cntEl.value = calc.count;
+
+  function persistCalc() { save(STORE_CALC, { start: calc.start, count: calc.count }); }
+
+  function renderChecklistDatesEmpty() {
+    var ol = $('checkinList');
+    if (!ol) return;
+    ol.textContent = '';
+    var li = document.createElement('li');
+    li.className = 'pt-ci-empty';
+    li.textContent = '12명이 채워지면 1·4·7·10·14일 체크인 날짜가 여기에 표시됩니다.';
+    ol.appendChild(li);
+  }
+
+  function renderCheckinDates(start, today) {
+    var ol = $('checkinList');
+    if (!ol) return;
+    ol.textContent = '';
+    CHECKINS.forEach(function (d) {
+      var date = addDays(start, d - 1);
+      var li = document.createElement('li');
+      var day = document.createElement('span');
+      day.className = 'pt-ci-day';
+      day.textContent = d + '일차' + (d === 1 ? ' · 시작일' : '');
+      var dt = document.createElement('span');
+      dt.className = 'pt-ci-date';
+      dt.textContent = fmtKo(date);
+      var st = document.createElement('span');
+      var past = date < today, isToday = date === today;
+      st.className = 'pt-ci-state ' + (past ? 'is-past' : (isToday ? 'is-today' : 'is-future'));
+      st.textContent = past ? '지남' : (isToday ? '오늘' : '예정');
+      li.appendChild(day); li.appendChild(dt); li.appendChild(st);
+      ol.appendChild(li);
+    });
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function renderCalc() {
+    var out = $('calcOut');
+    if (!out) return;
+    var today = todayStr();
+    var start = calc.start, count = calc.count;
+    var hasStart = parseYMD(start) !== null;
+
+    out.textContent = '';
+
+    /* 큰 결과 카드 */
+    var big = el('div', 'pt-big');
+    var bigK = el('p', 'pt-big-k', '프로덕션 신청 가능 예상일');
+    var bigV = el('p', 'pt-big-v', '');
+    bigV.id = 'applyDate';
+    var bigD = el('p', 'pt-big-d');
+    var dday = el('span', 'pt-dday', 'D-0');
+    dday.id = 'dday';
+    var ddayNote = el('span', '', '');
+    ddayNote.id = 'ddayNote';
+    bigD.appendChild(dday); bigD.appendChild(ddayNote);
+    big.appendChild(bigK); big.appendChild(bigV); big.appendChild(bigD);
+
+    /* 통계 2칸 */
+    var grid = el('div', 'pt-grid');
+    var s1 = el('div', 'pt-stat');
+    s1.appendChild(el('p', 'pt-stat-k', '14일 진행'));
+    var progText = el('p', 'pt-stat-v', '14일 중 0일 경과');
+    progText.id = 'progressText';
+    var bar = el('div', 'pt-bar'); bar.setAttribute('aria-hidden', 'true');
+    var barIn = el('span', ''); barIn.id = 'progressBar';
+    bar.appendChild(barIn);
+    s1.appendChild(progText); s1.appendChild(bar);
+
+    var s2 = el('div', 'pt-stat');
+    s2.appendChild(el('p', 'pt-stat-k', '테스터 · 최소 12명 · 권장 15명'));
+    var testerText = el('p', 'pt-stat-v', '현재 ' + count + '명');
+    testerText.id = 'testerText';
+    var testerNote = el('p', 'pt-stat-s', '');
+    testerNote.id = 'testerNote';
+    s2.appendChild(testerText); s2.appendChild(testerNote);
+
+    grid.appendChild(s1); grid.appendChild(s2);
+
+    /* 체크인 날짜 */
+    var ci = el('div', 'pt-checkins');
+    ci.appendChild(el('p', 'pt-stat-k', '중간 체크인 권장일 (1 · 4 · 7 · 10 · 14일차)'));
+    var ol = el('ol', ''); ol.id = 'checkinList';
+    ci.appendChild(ol);
+
+    out.appendChild(big); out.appendChild(grid); out.appendChild(ci);
+
+    /* 테스터 안내 */
+    testerText.textContent = '현재 ' + count + '명 · 최소 ' + MIN + '명 · 권장 ' + REC + '명';
+    if (count < MIN) {
+      testerNote.textContent = '12명까지 ' + (MIN - count) + '명 부족합니다. 예비 3명까지 고려하면 ' + (REC - count) + '명을 더 모으세요.';
+    } else if (count < REC) {
+      testerNote.textContent = '예비 ' + (REC - count) + '명 더 모으면 권장 15명입니다. 이탈자가 나와도 최소 12명을 유지할 수 있습니다.';
+    } else {
+      testerNote.textContent = '권장 인원(15명)을 채웠습니다. 이탈자가 나와도 최소 12명을 유지할 수 있습니다.';
+    }
+
+    /* 12명 미달 */
+    if (count < MIN) {
+      bigK.textContent = '14일 카운트 시작 전';
+      bigV.textContent = '테스터 ' + (MIN - count) + '명 부족';
+      dday.textContent = '대기';
+      dday.className = 'pt-dday is-wait';
+      ddayNote.textContent = '12명이 채워진 날이 시작일입니다. 오늘 12명을 채우면 ' + fmtKo(addDays(today, DAYS)) + '부터 신청할 수 있어요.';
+      progText.textContent = '14일 중 0일 경과';
+      barIn.style.width = '0%';
+      renderChecklistDatesEmpty();
+      return;
+    }
+
+    /* 12명 이상인데 시작일이 없는 경우 */
+    if (!hasStart) {
+      bigK.textContent = '프로덕션 신청 가능 예상일';
+      bigV.textContent = '시작일을 입력해 주세요';
+      dday.textContent = '—';
+      dday.className = 'pt-dday is-wait';
+      ddayNote.textContent = '시작일은 12명째 테스터가 옵트인한 날입니다.';
+      progText.textContent = '14일 중 0일 경과';
+      barIn.style.width = '0%';
+      renderChecklistDatesEmpty();
+      return;
+    }
+
+    var applyDate = addDays(start, DAYS);
+    var ddayNum = diffDays(today, applyDate);
+    var elapsed = diffDays(start, today);
+    var completed = clamp(elapsed, 0, DAYS);
+    var lastDay = addDays(start, DAYS - 1);
+    var dayNo = elapsed + 1;
+
+    bigK.textContent = '프로덕션 신청 가능 예상일';
+    bigV.textContent = fmtKo(applyDate);
+
+    if (ddayNum > 0) {
+      dday.textContent = 'D-' + ddayNum;
+      dday.className = 'pt-dday is-wait';
+      if (elapsed < 0) {
+        ddayNote.textContent = '시작일(' + fmtKo(start) + ')부터 1일차가 셉니다. 14일이 끝나는 ' + fmtKo(lastDay) + ' 다음 날이 신청 가능일입니다.';
+      } else {
+        ddayNote.textContent = fmtKo(start) + ' 시작 기준 14일이 끝나는 ' + fmtKo(lastDay) + ' 다음 날입니다.';
+      }
+    } else if (ddayNum === 0) {
+      dday.textContent = 'D-DAY';
+      dday.className = 'pt-dday is-go';
+      ddayNote.textContent = '오늘부터 프로덕션 신청이 가능합니다. 신청 전 12명이 계속 옵트인 상태인지 확인하세요.';
+    } else {
+      dday.textContent = 'D+' + (-ddayNum);
+      dday.className = 'pt-dday is-over';
+      ddayNote.textContent = '신청 가능일이 ' + (-ddayNum) + '일 지났습니다. 12명이 계속 옵트인 상태인지 확인하고 신청하세요.';
+    }
+
+    if (elapsed < 0) {
+      progText.textContent = '14일 중 0일 경과 · 시작일 전';
+    } else if (elapsed < DAYS) {
+      progText.textContent = '14일 중 ' + completed + '일 경과 · ' + dayNo + '일차';
+    } else {
+      progText.textContent = '14일 중 14일 경과 · 14일 충족';
+    }
+    barIn.style.width = Math.round(completed / DAYS * 100) + '%';
+
+    renderCheckinDates(start, today);
+  }
+
+  function setCount(n) {
+    calc.count = clamp(n, 0, 99);
+    if (cntEl) cntEl.value = calc.count;
+    persistCalc();
+    renderCalc();
+    renderDraft();
+  }
+
+  on(startEl, 'input', function () { calc.start = startEl.value; persistCalc(); renderCalc(); renderDraft(); });
+  on(startEl, 'change', function () { calc.start = startEl.value; persistCalc(); renderCalc(); renderDraft(); });
+  on(cntEl, 'input', function () {
+    var v = parseInt(cntEl.value, 10);
+    if (isFinite(v)) { calc.count = clamp(v, 0, 99); persistCalc(); renderCalc(); renderDraft(); }
+  });
+  on(cntEl, 'change', function () {
+    var v = parseInt(cntEl.value, 10);
+    setCount(isFinite(v) ? v : calc.count);
+  });
+  on($('cntDown'), 'click', function () { setCount(calc.count - 1); });
+  on($('cntUp'), 'click', function () { setCount(calc.count + 1); });
+
+  /* ── 체크리스트 ───────────────────────────────────── */
+  var ckState = load(STORE_CK, {});
+  if (!ckState || typeof ckState !== 'object') ckState = {};
+
+  function ckBoxes() { return Array.prototype.slice.call(document.querySelectorAll('input[data-ck]')); }
+
+  function renderCkProgress() {
+    var boxes = ckBoxes();
+    var done = 0;
+    boxes.forEach(function (b) {
+      var onNow = !!ckState[b.getAttribute('data-ck')];
+      b.checked = onNow;
+      var li = b.closest ? b.closest('li') : null;
+      if (li) li.classList.toggle('is-done', onNow);
+      if (onNow) done++;
+    });
+    var txt = $('ckProgressText'), bar = $('ckBar');
+    if (txt) txt.textContent = done + ' / ' + boxes.length + ' 완료';
+    if (bar) bar.style.width = (boxes.length ? Math.round(done / boxes.length * 100) : 0) + '%';
+  }
+
+  ckBoxes().forEach(function (b) {
+    on(b, 'change', function () {
+      var id = b.getAttribute('data-ck');
+      if (b.checked) ckState[id] = true; else delete ckState[id];
+      save(STORE_CK, ckState);
+      renderCkProgress();
+    });
+  });
+  on($('ckReset'), 'click', function () {
+    ckState = {};
+    save(STORE_CK, ckState);
+    renderCkProgress();
+  });
+
+  /* ── 신청서 초안 ──────────────────────────────────── */
+  var draftState = load(STORE_DRAFT, {});
+  if (!draftState || typeof draftState !== 'object') draftState = {};
+  var lang = (draftState.__lang === 'en') ? 'en' : 'ko';
+
+  DRAFT_IDS.forEach(function (id) {
+    var elx = $(id);
+    if (!elx) return;
+    if (typeof draftState[id] === 'string' && id !== 'dUpdates') elx.value = draftState[id];
+    else if (id === 'dUpdates' && typeof draftState[id] === 'string' && draftState[id] !== '') elx.value = draftState[id];
+  });
+
+  function persistDraft() {
+    var o = { __lang: lang };
+    DRAFT_IDS.forEach(function (id) { var elx = $(id); if (elx) o[id] = elx.value; });
+    save(STORE_DRAFT, o);
+  }
+  function fv(id) { var elx = $(id); return elx ? String(elx.value == null ? '' : elx.value).trim() : ''; }
+  function lines(txt) {
+    return String(txt || '').split(/\r?\n/).map(function (s) { return s.trim(); }).filter(function (s) { return s.length > 0; });
+  }
+
+  var MAPS = {
+    ko: {
+      type: { app: '앱', game: '게임' },
+      installs: { under1k: '1,000회 미만', '1k10k': '1,000~10,000회', '10k100k': '10,000~100,000회', '100k1m': '100,000~1,000,000회', over1m: '1,000,000회 이상' },
+      recruit: { easy: '쉬웠어요', normal: '보통이었어요', hard: '어려웠어요' },
+      usage: { all: '모든 기능을 써 봤어요', main: '주요 기능을 써 봤어요', some: '일부 기능만 써 봤어요', unknown: '잘 모르겠어요' },
+      match: { yes: '비슷했어요', partly: '일부 달랐어요', unknown: '판단하기 어려워요' }
+    },
+    en: {
+      type: { app: 'App', game: 'Game' },
+      installs: { under1k: 'Under 1,000', '1k10k': '1,000–10,000', '10k100k': '10,000–100,000', '100k1m': '100,000–1,000,000', over1m: 'Over 1,000,000' },
+      recruit: { easy: 'Easy', normal: 'Moderate', hard: 'Difficult' },
+      usage: { all: 'Testers used all app features.', main: 'Testers used the main features.', some: 'Testers used some features.', unknown: 'Not sure which features testers used.' },
+      match: { yes: 'Yes, tester usage matched expected production user behavior.', partly: 'Partly — some differences were observed.', unknown: 'Not sure yet.' }
+    }
+  };
+  function pick(map, id) { var elx = $(id); var k = elx ? elx.value : ''; return map[k] || (elx && elx.options && elx.options[elx.selectedIndex] ? elx.options[elx.selectedIndex].textContent : ''); }
+
+  function buildDraft() {
+    var langIsEn = lang === 'en';
+    var M = MAPS[lang];
+    var appName = fv('dAppName');
+    var typeTxt = pick(M.type, 'dType');
+    var audience = fv('dAudience');
+    var installs = pick(M.installs, 'dInstalls');
+    var valueTxt = fv('dValue');
+    var recruit = pick(M.recruit, 'dRecruit');
+    var usage = pick(M.usage, 'dUsage');
+    var match = pick(M.match, 'dMatch');
+    var updatesN = parseInt(fv('dUpdates'), 10);
+    if (!isFinite(updatesN) || updatesN < 0) updatesN = 0;
+    var fb = lines(fv('dFeedback')), ch = lines(fv('dChanges'));
+    var ready = fv('dReady');
+
+    var hasPeriod = parseYMD(calc.start) !== null && calc.count >= MIN;
+    var fbBlock = fb.length
+      ? fb.map(function (t, i) { return '    ' + (i + 1) + '. ' + t; }).join('\n')
+      : (langIsEn ? '    1. [Write the feedback you received from testers, one per line]' : '    1. [테스터에게 받은 의견을 한 줄씩 적어 주세요]');
+    var chBlock = ch.length
+      ? ch.map(function (t) { return '  - ' + t; }).join('\n')
+      : (langIsEn ? '  - [Describe what you changed based on tester feedback]' : '  - [피드백을 반영해 바꾼 내용을 적어 주세요]');
+
+    if (langIsEn) {
+      var periodEn = hasPeriod
+        ? 'Starting ' + fmtEn(calc.start) + ', at least 12 testers stayed opted in to the closed test continuously for 14 days.'
+        : 'At least 12 testers stayed opted in to the closed test continuously for 14 days from the test start date.';
+      var updEn = updatesN > 0 ? 'A total of ' + updatesN + ' updates were released during the closed test.' : 'Update history: [list the updates you released during the test]';
+      return [
+        '1. About your closed test',
+        '',
+        '- Recruiting testers',
+        '  - Difficulty: ' + recruit,
+        '  - Method: I shared the closed test with friends and developer communities, recruited 15 testers (12 minimum plus 3 backups for dropouts), and asked at least 12 of them to stay opted in continuously for 14 days.',
+        '',
+        '- Tester engagement',
+        '  - ' + periodEn,
+        '  - Tester usage: ' + usage,
+        '  - Compared with expected production users: ' + match,
+        '',
+        '- Feedback received and how it was collected',
+        '  - Collection: Play Console testing feedback, email, and messaging.',
+        '  - Feedback:',
+        fbBlock,
+        '',
+        '2. About your app/game',
+        '',
+        '  - Type: ' + typeTxt,
+        '  - Name: ' + (appName || '[App or game name]'),
+        '  - Target audience: ' + (audience || '[Describe the target audience]'),
+        '  - Value proposition / what makes it unique: ' + (valueTxt || '[Describe how your app provides value to users, or what makes your game unique]'),
+        '  - Estimated first-year installs: ' + installs,
+        '',
+        '3. About your production readiness',
+        '',
+        '- Changes made based on closed test feedback',
+        '  - ' + updEn,
+        chBlock,
+        '',
+        '- How I determined the app/game was ready for production',
+        '  - ' + (ready || '[Describe how you confirmed the app/game was ready for production]')
+      ].join('\n');
+    }
+
+    var periodKo = hasPeriod
+      ? fmtKo(calc.start) + '부터 14일 동안 최소 12명의 테스터가 비공개 테스트에 연속으로 옵트인했습니다.'
+      : '테스트 시작일부터 14일 동안 최소 12명의 테스터가 비공개 테스트에 연속으로 옵트인했습니다.';
+    var updKo = updatesN > 0 ? '테스트 기간 중 총 ' + updatesN + '회 업데이트했습니다.' : '테스트 기간 중 업데이트 이력: [배포한 업데이트를 적어 주세요]';
+
+    return [
+      '1. 테스트 소개 (About your closed test)',
+      '',
+      '· 테스터 모집',
+      '  - 모집 난이도: ' + recruit,
+      '  - 모집 방법: 지인과 개발자 커뮤니티에 비공개 테스트를 공유했습니다. 이탈에 대비해 예비 3명을 포함해 15명을 모집했고, 최소 12명이 14일 동안 연속으로 옵트인하도록 안내했습니다.',
+      '',
+      '· 테스터 참여',
+      '  - ' + periodKo,
+      '  - 테스터 사용 방식: ' + usage,
+      '  - 예상 이용자와 비교: ' + match,
+      '',
+      '· 받은 피드백과 수집 방법',
+      '  - 수집 방법: Play Console 테스트 피드백, 이메일, 메신저로 의견을 받았습니다.',
+      '  - 받은 피드백:',
+      fbBlock,
+      '',
+      '2. 앱/게임 소개 (About your app/game)',
+      '',
+      '  - 유형: ' + typeTxt,
+      '  - 이름: ' + (appName || '[앱 이름]'),
+      '  - 주요 이용자: ' + (audience || '[주요 이용자를 적어 주세요]'),
+      '  - 가치 제안·특징: ' + (valueTxt || '[앱이 사용자에게 주는 가치, 게임의 독창성을 적어 주세요]'),
+      '  - 첫해 예상 설치 범위: ' + installs,
+      '',
+      '3. 출시 준비 (About your production readiness)',
+      '',
+      '· 피드백을 반영한 변경 사항',
+      '  - ' + updKo,
+      chBlock,
+      '',
+      '· 출시 준비가 되었다고 판단한 근거',
+      '  - ' + (ready || '[출시 준비가 되었다고 판단한 근거를 적어 주세요]')
+    ].join('\n');
+  }
+
+  var draftText = '';
+  function renderDraft() {
+    draftText = buildDraft();
+    var out = $('draftOut');
+    if (out) out.textContent = draftText;
+    var ko = $('langKo'), en = $('langEn');
+    if (ko) ko.setAttribute('aria-pressed', lang === 'ko' ? 'true' : 'false');
+    if (en) en.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+  }
+
+  DRAFT_IDS.forEach(function (id) {
+    var elx = $(id);
+    if (!elx) return;
+    on(elx, 'input', function () { persistDraft(); renderDraft(); });
+    on(elx, 'change', function () { persistDraft(); renderDraft(); });
+  });
+  on($('langKo'), 'click', function () { lang = 'ko'; persistDraft(); renderDraft(); });
+  on($('langEn'), 'click', function () { lang = 'en'; persistDraft(); renderDraft(); });
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function showCopyResult(ok) {
+    var status = $('copyStatus'), btn = $('copyDraft');
+    if (status) status.textContent = ok
+      ? (lang === 'en' ? 'The draft was copied to your clipboard. Paste it into Play Console.' : '답변 초안을 클립보드에 복사했습니다. Play Console에 붙여넣으세요.')
+      : (lang === 'en' ? 'Copy was blocked. Select the draft below and copy it manually.' : '브라우저가 복사를 막았습니다. 아래 초안을 길게 눌러 직접 복사해 주세요.');
+    if (btn && ok) {
+      btn.classList.add('is-done');
+      var prev = btn.getAttribute('data-label') || btn.textContent;
+      btn.setAttribute('data-label', prev);
+      btn.textContent = lang === 'en' ? 'Copied ✓' : '복사됨 ✓';
+      window.setTimeout(function () { btn.classList.remove('is-done'); btn.textContent = lang === 'en' ? 'Copy draft' : '답변 초안 복사'; }, 1800);
+    }
+  }
+  on($('copyDraft'), 'click', function () {
+    if (lang === 'en') $('copyDraft').textContent = 'Copy draft';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(draftText).then(function () { showCopyResult(true); }, function () { showCopyResult(legacyCopy(draftText)); });
+    } else {
+      showCopyResult(legacyCopy(draftText));
+    }
+  });
+
+  /* ── 시작 ─────────────────────────────────────────── */
+  renderCalc();
+  renderCkProgress();
+  renderDraft();
+})();
+</script>
+</body>
+</html>
