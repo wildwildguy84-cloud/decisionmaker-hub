@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>If You Were Born in Korea — Your Korean Name &amp; Parallel Life | DecisionMaker</title>
+<title>Korea Map, Korea FAQ &amp; Stay Guide | DecisionMaker</title>
 <meta name="description" content="Type your name and birthday and get the life you would have lived if you were born in Korea — a brush-written Korean name, 12 zodiac ink art matched to your birth element, and a completely unhinged parallel timeline. Free, no sign-up, 30 seconds.">
 <meta name="author" content="DecisionMaker">
 <link rel="canonical" href="https://decisionmaker.kr/en/">
@@ -120,6 +120,18 @@
 }
 .en-coffee .en-btn:hover{background:#7a271d}
 
+
+.en-visitor{max-width:var(--max);margin:22px auto 0;padding:0 20px}
+.en-map-card{display:block;background:var(--navy);color:#fff;border-radius:var(--radius-lg);padding:28px 30px;box-shadow:var(--shadow)}
+.en-map-card .kick{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+.en-map-card h1{margin:8px 0 0;font-size:clamp(28px,4vw,44px);line-height:1.1}
+.en-map-card p{margin:10px 0 0;font-size:15.5px;line-height:1.65;opacity:.92;max-width:640px}
+.en-map-card .go{display:inline-block;margin-top:16px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.en-small{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.en-small a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm)}
+.en-small b{display:block;color:var(--navy);font-size:16px}
+.en-small span{display:block;margin-top:6px;color:var(--muted);font-size:13.5px;line-height:1.6}
+@media(max-width:700px){.en-visitor{padding:0 16px}.en-map-card{padding:22px 20px}.en-small{grid-template-columns:1fr}}
 @media(max-width:860px){
   .en-poster img{aspect-ratio:16/9;object-position:20% 50%}
   .en-poster .en-copy{
@@ -151,20 +163,34 @@
 
 <nav class="gnb" aria-label="Main menu">
   <div class="gnb-in">
-    <a href="/en/" aria-current="page">Home</a>
-    <a href="/k-life/">K-Life</a>
-    <a href="/korea/">Korea</a>
-    <a href="/privacy.html">Privacy</a>
+    <a href="/korea/map/">Map</a>
+    <a href="/korea/">Korea FAQ</a>
+    <a href="/korea/stay/">Stay</a>
+    <a href="/k-life/">Name</a>
     <a class="en-lang" href="https://decisionmaker.kr/" hreflang="ko" lang="ko">🇰🇷 한국어</a>
   </div>
 </nav>
 
-<div class="en-poster-wrap">
+<section class="en-visitor" aria-label="Korea visitor services">
+  <a class="en-map-card" href="/korea/map/">
+    <span class="kick">Start here</span>
+    <h1>Explore Korea on One Map</h1>
+    <p>12 festivals, 6 mountains and 5 places on one interactive map — the fastest way to see where to go.</p>
+    <span class="go">Open Korea Map &rarr;</span>
+  </a>
+  <div class="en-small">
+    <a href="/korea/"><b>Korea FAQ</b><span>Real questions about life and travel in Korea, answered by a Seoul local.</span></a>
+    <a href="/korea/stay/"><b>Stay</b><span>Where to stay in Korea, by purpose, region and season.</span></a>
+    <a href="/k-life/"><b>Name</b><span>Your Korean name and the parallel life you never lived.</span></a>
+  </div>
+</section>
+
+<div class="en-poster-wrap" id="name">
   <figure class="en-poster">
     <img src="/k-life-cover.webp" width="1368" height="622" fetchpriority="high" decoding="async" alt="A Korean ink-wash painting: a tiger seated on a rock beside a pine tree, misty mountains and a pale moon behind it.">
     <div class="en-copy">
       <p class="en-kicker">A free web toy from Seoul</p>
-      <h1>If You Were Born in Korea</h1>
+      <h2 style="margin:10px 0 0;font-family:'KLSerif',Georgia,serif;font-size:clamp(27px,3.5vw,46px);line-height:1.06;font-weight:400;color:#1e1b19">If You Were Born in Korea</h2>
       <p class="en-one">Discover the life you would have lived if you were born in Korea.</p>
       <a class="en-cta" href="/k-life/">Find Your Korean Name &amp; Parallel Life <span aria-hidden="true">&rarr;</span></a>
       <p class="en-fine">Free &middot; No sign-up &middot; About 30 seconds</p>
@@ -196,7 +222,7 @@
       </li>
     </ul>
 
-    <p class="en-more">Traveling in Korea? <a href="/korea/">Korea, Answered</a> — five real r/koreatravel questions, answered by a Seoul local and checked against official sources. Planning a race? <a href="/korea/marathon-guide-2027/">Running a Marathon in Korea in 2027</a> — the entry guide for runners coming from abroad. Want the whole country at a glance? <a href="/korea/map/">Explore Korea on One Map</a> — 12 festivals, 6 mountains and 5 places on one interactive map.</p>
+    <p class="en-more">Traveling in Korea? <a href="/korea/">Korea FAQ</a> — five real r/koreatravel questions, answered by a Seoul local and checked against official sources. Planning a race? <a href="/korea/marathon-guide-2027/">Running a Marathon in Korea in 2027</a> — the entry guide for runners coming from abroad. Want the whole country at a glance? <a href="/korea/map/">Explore Korea on One Map</a> — 12 festivals, 6 mountains and 5 places on one interactive map.</p>
   </section>
 
   <section class="en-behind" id="behind">
@@ -215,8 +241,8 @@
 <footer class="site-footer">
   <div class="foot-in">
     <nav class="foot-nav" aria-label="Site information">
-      <a href="/k-life/">K-Life</a>
-      <a href="/korea/">Korea Q&amp;A</a>
+      <a href="/k-life/">Name</a>
+      <a href="/korea/">Korea FAQ</a>
       <a href="/korea/marathon-guide-2027/">2027 Marathon Guide</a>
       <a href="/korea/map/">Korea Map</a>
       <a href="/privacy.html">Privacy</a>
