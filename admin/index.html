@@ -39,6 +39,14 @@ ul{margin:8px 0;padding-left:18px}li{margin:5px 0;word-break:break-word}
 <a href="https://analytics.google.com/" target="_blank" rel="noopener">GA4</a> ·
 <a href="https://clarity.microsoft.com/" target="_blank" rel="noopener">Clarity</a>에서 봐요.</p></section>
 
+<section id="tik-country" hidden>
+<h2>국가별 콘텐츠 관심도 (TIK)</h2>
+<p class="muted">국가별 페이지 조회수입니다. 방문자 수(실인원)가 아니며, 기능 적용 이후 집계만 표시합니다. 국가 위치는 대략적입니다.</p>
+<div class="row"><label for="tik-period">기간</label><select id="tik-period" style="width:auto"><option value="7">최근 7일</option><option value="30">최근 30일</option></select><label for="tik-region">국가·지역</label><select id="tik-region" style="flex:1;min-width:120px"><option value="">전체</option></select></div>
+<p id="tik-stat-status" class="muted" aria-live="polite">불러오는 중…</p><div class="cards" id="tik-stat-totals"></div>
+<h3 style="font-size:15px">국가별 조회수</h3><ol id="tik-stat-countries"></ol>
+<h3 style="font-size:15px">인기 페이지</h3><ol id="tik-stat-pages"></ol>
+</section>
 <section><h2>최근 회원</h2><ul id="members"><li class="muted">—</li></ul></section>
 
 <section><h2>문의 (광고 / 접수)</h2><button id="load-inq">불러오기</button><ul id="inq"></ul></section>
@@ -61,6 +69,58 @@ const dayKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMont
 $('send').onclick=async()=>{const{error}=await supabase.auth.signInWithOtp({email:$('email').value,options:{emailRedirectTo:location.href}});$('who').textContent=error?error.message:'링크 보냈어요. 메일 확인해주세요.'};
 
 let session=null, isAdmin=false;
+let tikRows=[],tikRequest=0;
+const tikNames=typeof Intl.DisplayNames==='function'?new Intl.DisplayNames(['ko'],{type:'region'}):null;
+const tikName=code=>code==='XX'?'미확인':(tikNames?.of(code)||code)+' ('+code+')';
+const tikSort=map=>[...map].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+const tikCount=n=>Number(n).toLocaleString('ko-KR');
+function tikList(id,items,formatter){
+ const target=$(id);target.replaceChildren();
+ if(!items.length){const li=document.createElement('li');li.className='muted';li.textContent='아직 집계된 조회가 없어요.';target.append(li);return}
+ for(const item of items){const li=document.createElement('li');formatter(li,item);target.append(li)}
+}
+function renderTik(){
+ const countries=new Map(),pages=new Map(),country=$('tik-region').value;
+ for(const {country:c,path,views} of tikRows){
+  countries.set(c,(countries.get(c)||0)+views);
+  if(!country||country===c)pages.set(path,(pages.get(path)||0)+views);
+ }
+ const count=[...pages.values()].reduce((a,b)=>a+b,0);
+ $('tik-stat-totals').replaceChildren();
+ for(const [n,label] of [[count,country?tikName(country)+' 조회수':'전체 조회수'],[pages.size,'조회된 페이지'],[countries.size,'국가·지역']]){
+  const card=document.createElement('div');card.className='card';const b=document.createElement('b'),s=document.createElement('span');
+  b.textContent=tikCount(n);s.textContent=label;card.append(b,s);$('tik-stat-totals').append(card);
+ }
+ tikList('tik-stat-countries',tikSort(countries).slice(0,15),(li,[c,n])=>{const b=document.createElement('button');b.className='ghost';b.style.padding='4px 8px';b.textContent=tikName(c)+' · '+tikCount(n);b.onclick=()=>{$('tik-region').value=c;renderTik()};li.append(b)});
+ tikList('tik-stat-pages',tikSort(pages).slice(0,20),(li,[path,n])=>{const a=document.createElement('a');a.textContent=path;a.href='https://troubleinkorea.com'+path;a.target='_blank';a.rel='noopener noreferrer';li.append(a,document.createTextNode(' · '+tikCount(n)))});
+}
+async function loadCountryStats(){
+ if(!isAdmin)return;
+ $('tik-country').hidden=false;
+ const request=++tikRequest, days=$('tik-period').value;
+ $('tik-stat-status').textContent='불러오는 중…';
+ try{
+  const {data}=await supabase.auth.getSession();if(!data.session)throw Error('session');
+  const res=await fetch('https://troubleinkorea.com/api/tik-stats/report?days='+days,{headers:{Authorization:'Bearer '+data.session.access_token},credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(20000)});
+  if(!res.ok)throw Error('report');
+  const result=await res.json();if(request!==tikRequest)return;
+  tikRows=(result.rows||[]).filter(r=>/^[A-Z]{2}$/.test(r.country)&&/^\/[a-z0-9\/-]*(?:\.html)?$/.test(r.path)&&Number.isSafeInteger(Number(r.views))&&Number(r.views)>0).map(r=>({...r,views:Number(r.views)}));
+  const current=$('tik-region').value;
+  $('tik-region').replaceChildren(new Option('전체',''));
+  const byCountry=new Map();for(const r of tikRows)byCountry.set(r.country,(byCountry.get(r.country)||0)+r.views);
+  for(const [c] of tikSort(byCountry))$('tik-region').append(new Option(tikName(c),c));
+  if(byCountry.has(current))$('tik-region').value=current;
+  $('tik-stat-status').textContent=result.from+' ~ '+result.to+' (한국시간 기준)'+(tikRows.length?'':' · 아직 집계된 조회가 없어요.');
+  renderTik();
+ }catch{
+  if(request!==tikRequest)return;
+  tikRows=[];$('tik-region').replaceChildren(new Option('전체',''));renderTik();
+  $('tik-stat-status').textContent='국가별 집계를 불러오지 못했어요. 로그인과 연결 상태를 확인하고 새로고침해 주세요.';
+ }
+}
+$('tik-period').onchange=loadCountryStats;
+$('tik-region').onchange=renderTik;
+
 async function count(table,filter){
   let q=supabase.from(table).select('*',{count:'exact',head:true});
   if(filter)q=filter(q);
@@ -120,7 +180,7 @@ async function init(){
     $('role-sql').textContent=`update public.profiles set role='admin' where email='${session.user.email}';`;
     $('role-warn').hidden=false;
   }
-  await loadDashboard();await loadLists();await loadInquiries();
+  await loadDashboard();await loadLists();await loadInquiries();if(isAdmin)loadCountryStats();
 }
 async function loadInquiries(){
   const{data,error}=await supabase.from('inquiries').select('*').order('created_at',{ascending:false}).limit(50);
@@ -128,7 +188,7 @@ async function loadInquiries(){
     :(data||[]).map(r=>`<li>[${esc(r.type)}/${esc(r.status)}] ${esc(r.email)} — ${esc(r.message)} <span class="muted">(${esc((r.created_at||'').slice(0,16).replace('T',' '))})</span></li>`).join('')||'<li class="muted">아직 없음'+(isAdmin?'':' (관리자 권한이 있어야 보여요)')+'</li>';
 }
 $('load-inq').onclick=loadInquiries;
-$('refresh').onclick=()=>{loadDashboard();loadLists();loadInquiries()};
+$('refresh').onclick=()=>{loadDashboard();loadLists();loadInquiries();loadCountryStats()};
 $('post').onclick=async()=>{let image_url=null;const f=$('img').files[0];
  if(f){const path=Date.now()+'-'+f.name;const{error}=await supabase.storage.from('post-images').upload(path,f);
   if(error){$('msg').textContent=error.message;return}
