@@ -182,13 +182,23 @@
   }
 
   /* ── 페이지뷰 ─────────────────────────────────────── */
-  var lastLogged = "";
+  var lastLogged = "", aggregateSeen=false;
+  var AGGREGATE_PAGES=new Set(["/","/apps.html","/hero/","/jelly/","/saju/","/oracle/","/dart100/","/k-life/","/playtest/","/log.html","/log/free-business-email-setup-cloudflare-resend.html","/log/indie-game-release-registration-rating-checklist.html","/log/jelly-battle-v130-worldmap-boss-valkyrie.html","/log/jelly-battle-v127-candy-world.html","/log/saju-140-compat-oracle-45.html","/log/whatever-dinner-qa-1737.html","/log/jelly-battle-7-updates.html","/log/whatever-dinner-64-hd-vote.html","/log/jelly-battle-4themes-sandpit-valkyrie.html","/log/jelly-battle-v06-valkyrie-pvp.html","/log/jelly-battle-3d-gummy-cube.html","/log/hero-vs-villain-40-originals.html","/log/jelly-battle-one-day-build.html","/log/ideal-type-vol1-assets-121.html","/log/game-platforms-compare-5.html","/log/monetization-prologue-ai-cost.html","/about.html","/faq.html","/log/past-life-vol1-birth.html","/log/fortune-2560-paths-v11.html","/log/past-life-v21-user-feedback.html","/log/k-life-minhwa-reddit.html","/log/career-compass-vol2-domain-dns-search.html","/log/ecommerce-return-cs-claim-defense.html","/log/past-life-vol2-tarot-49.html","/log/jjanwang-2nd-first-income.html","/log/ai-team-settok-division-of-labor.html","/log/ecommerce-detail-page-5-steps.html","/log/ecommerce-settlement-and-fees.html","/log/career-compass-vol1-netlify.html","/log/ecommerce-order-to-settlement-terms.html","/log/why-i-became-indie-dev.html","/terms.html","/contact.html","/apps/pastlife.html","/apps/career.html","/apps/idealtype.html","/apps/fortune.html","/apps/k-life.html","/apps/hero-vs-villain.html","/log/career-32-types-4096-combinations.html","/log/ideal-type-schedule-to-conversation.html","/log/jelly-battle-toss-miniapp-preparation.html","/log/layout-framework-five-templates.html"]);
+  function trackDailyAggregate(){
+    if(aggregateSeen||shouldSkip()||!["decisionmaker.kr","www.decisionmaker.kr"].includes(location.hostname))return;
+    var p=(location.pathname||"/").replace(/\/index\.html$/,"/");
+    if(!AGGREGATE_PAGES.has(p)&&AGGREGATE_PAGES.has(p+"/"))p+="/";
+    if(!AGGREGATE_PAGES.has(p))return;
+    aggregateSeen=true;
+    fetch("https://troubleinkorea.com/api/tik-stats/record-dm",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path:p}),keepalive:true,mode:"cors",credentials:"omit",cache:"no-store",referrerPolicy:"no-referrer"}).catch(function(){});
+  }
   function trackPageview(force) {
     if (shouldSkip()) return;
     var info = pageInfo();
     var key = info.page + "|" + info.path;
     if (!force && key === lastLogged) return;   // 같은 화면에서 두 번 세지 않는다
     lastLogged = key;
+    try { trackDailyAggregate(); } catch(e) {}
 
     var vp = viewport();
     send({

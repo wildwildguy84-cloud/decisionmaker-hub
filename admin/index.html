@@ -20,6 +20,7 @@ ul{margin:8px 0;padding-left:18px}li{margin:5px 0;word-break:break-word}
 .warn{background:#fdf3e0;border-color:#ecd9ac}.warn code{display:block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0;word-break:break-all;font-size:13px}
 .muted{color:var(--muted);font-size:13px}a{color:var(--navy)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media(max-width:560px){#site-summary.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#site-summary .card{padding:10px;overflow-wrap:anywhere}#site-summary .card span{font-size:12px}.row label{font-size:13px}#tik-country .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
 <h1>관리자</h1><p class="sub">디시전메이커 · 외국인 서비스(TIK) <a href="https://troubleinkorea.com/">troubleinkorea.com</a> · <a href="https://decisionmaker.kr/">메인</a></p>
 
@@ -28,21 +29,22 @@ ul{margin:8px 0;padding-left:18px}li{margin:5px 0;word-break:break-word}
 <p id="who" class="muted">확인 중…</p></section>
 
 <section id="role-warn" class="warn" hidden><h2>⚠ 아직 관리자 권한이 없어요</h2>
-<p>로그인은 됐는데 관리자 권한이 아니라 문의·포스팅·지표가 안 보여요. Supabase SQL Editor에서 아래 한 줄만 Run 해주세요.</p>
-<code id="role-sql"></code></section>
+<p>로그인은 성공했지만 아직 관리자 권한이 없습니다. 사이트 소유자가 Supabase 관리자 콘솔에서 권한을 확인해야 합니다.</p>
+<code id="role-sql" hidden></code></section>
 
-<section><h2>유입 지표 <button id="refresh" class="ghost" style="float:right;padding:6px 12px">새로고침</button></h2>
+<section><h2>기존 통합 유입 지표 (사이트 구분 없음) <button id="refresh" class="ghost" style="float:right;padding:6px 12px">새로고침</button></h2>
 <div class="cards" id="cards"><div class="card"><b>…</b><span>불러오는 중</span></div></div>
 <div id="chart"></div>
 <div id="top" class="muted"></div>
-<p class="muted">방문 기록은 메인·외국인 페이지 기준(익명, 경로·유입처만). 전체 사이트 트래픽은
+<p class="muted">기존 기록은 사이트별 분리가 보장되지 않으므로 참고용으로만 표시합니다. 사이트별 새 집계는 아래에서 확인하세요. 전체 사이트 트래픽은
 <a href="https://analytics.google.com/" target="_blank" rel="noopener">GA4</a> ·
 <a href="https://clarity.microsoft.com/" target="_blank" rel="noopener">Clarity</a>에서 봐요.</p></section>
 
 <section id="tik-country" hidden>
-<h2>국가별 콘텐츠 관심도 (TIK)</h2>
+<h2>사이트별 조회수 · 국가별 콘텐츠 관심도</h2>
 <p class="muted">국가별 페이지 조회수입니다. 방문자 수(실인원)가 아니며, 기능 적용 이후 집계만 표시합니다. 국가 위치는 대략적입니다.</p>
-<div class="row"><label for="tik-period">기간</label><select id="tik-period" style="width:auto"><option value="7">최근 7일</option><option value="30">최근 30일</option></select><label for="tik-region">국가·지역</label><select id="tik-region" style="flex:1;min-width:120px"><option value="">전체</option></select></div>
+<div id="site-summary" class="cards" style="margin-bottom:12px"></div>
+<div class="row"><label for="site-choice">사이트</label><select id="site-choice" style="width:auto"><option value="dm">DecisionMaker</option><option value="tik">Trouble in Korea</option></select><label for="tik-period">기간</label><select id="tik-period" style="width:auto"><option value="7">최근 7일</option><option value="30">최근 30일</option></select><label for="tik-region">국가·지역</label><select id="tik-region" style="flex:1;min-width:120px"><option value="">전체</option></select></div>
 <p id="tik-stat-status" class="muted" aria-live="polite">불러오는 중…</p><div class="cards" id="tik-stat-totals"></div>
 <h3 style="font-size:15px">국가별 조회수</h3><ol id="tik-stat-countries"></ol>
 <h3 style="font-size:15px">인기 페이지</h3><ol id="tik-stat-pages"></ol>
@@ -66,10 +68,11 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dayKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 
-$('send').onclick=async()=>{const{error}=await supabase.auth.signInWithOtp({email:$('email').value,options:{emailRedirectTo:location.href}});$('who').textContent=error?error.message:'링크 보냈어요. 메일 확인해주세요.'};
+$('send').onclick=async()=>{const{error}=await supabase.auth.signInWithOtp({email:$('email').value,options:{emailRedirectTo:location.origin+'/admin/'}});$('who').textContent=error?error.message:'링크 보냈어요. 메일 확인해주세요.'};
 
 let session=null, isAdmin=false;
 let tikRows=[],tikRequest=0;
+const siteHosts={dm:'https://decisionmaker.kr',tik:'https://troubleinkorea.com'},siteLabels={dm:'DecisionMaker',tik:'Trouble in Korea'};
 const tikNames=typeof Intl.DisplayNames==='function'?new Intl.DisplayNames(['ko'],{type:'region'}):null;
 const tikName=code=>code==='XX'?'미확인':(tikNames?.of(code)||code)+' ('+code+')';
 const tikSort=map=>[...map].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
@@ -92,7 +95,7 @@ function renderTik(){
   b.textContent=tikCount(n);s.textContent=label;card.append(b,s);$('tik-stat-totals').append(card);
  }
  tikList('tik-stat-countries',tikSort(countries).slice(0,15),(li,[c,n])=>{const b=document.createElement('button');b.className='ghost';b.style.padding='4px 8px';b.textContent=tikName(c)+' · '+tikCount(n);b.onclick=()=>{$('tik-region').value=c;renderTik()};li.append(b)});
- tikList('tik-stat-pages',tikSort(pages).slice(0,20),(li,[path,n])=>{const a=document.createElement('a');a.textContent=path;a.href='https://troubleinkorea.com'+path;a.target='_blank';a.rel='noopener noreferrer';li.append(a,document.createTextNode(' · '+tikCount(n)))});
+ tikList('tik-stat-pages',tikSort(pages).slice(0,20),(li,[path,n])=>{const a=document.createElement('a');a.textContent=path;a.href=siteHosts[$('site-choice').value]+path;a.target='_blank';a.rel='noopener noreferrer';li.append(a,document.createTextNode(' · '+tikCount(n)))});
 }
 async function loadCountryStats(){
  if(!isAdmin)return;
@@ -101,9 +104,15 @@ async function loadCountryStats(){
  $('tik-stat-status').textContent='불러오는 중…';
  try{
   const {data}=await supabase.auth.getSession();if(!data.session)throw Error('session');
-  const res=await fetch('https://troubleinkorea.com/api/tik-stats/report?days='+days,{headers:{Authorization:'Bearer '+data.session.access_token},credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(20000)});
-  if(!res.ok)throw Error('report');
-  const result=await res.json();if(request!==tikRequest)return;
+  const site=$('site-choice').value;
+  async function report(s){
+   const res=await fetch('https://troubleinkorea.com/api/tik-stats/report?site='+s+'&days='+days,{headers:{Authorization:'Bearer '+data.session.access_token},credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(20000)});
+   if(!res.ok)throw Error('report');const result=await res.json();if(result.site!==s||!result.totals)throw Error('invalid report');return result;
+  }
+  const reports=await Promise.allSettled(['dm','tik'].map(report));if(request!==tikRequest)return;
+  $('site-summary').replaceChildren();
+  reports.forEach((r,i)=>{const card=document.createElement('div');card.className='card';const title=document.createElement('b'),line=document.createElement('span');title.style.fontSize='17px';title.textContent=siteLabels[i?'tik':'dm'];line.textContent=r.status==='fulfilled'?'오늘 '+tikCount(r.value.totals.today)+' · 7일 '+tikCount(r.value.totals.seven)+' · 30일 '+tikCount(r.value.totals.thirty):'집계 연결 오류';card.append(title,line);$('site-summary').append(card)});
+  const selected=reports[site==='dm'?0:1];if(selected.status!=='fulfilled')throw Error('selected report unavailable');const result=selected.value;
   tikRows=(result.rows||[]).filter(r=>/^[A-Z]{2}$/.test(r.country)&&/^\/[a-z0-9\/-]*(?:\.html)?$/.test(r.path)&&Number.isSafeInteger(Number(r.views))&&Number(r.views)>0).map(r=>({...r,views:Number(r.views)}));
   const current=$('tik-region').value;
   $('tik-region').replaceChildren(new Option('전체',''));
@@ -118,6 +127,7 @@ async function loadCountryStats(){
   $('tik-stat-status').textContent='국가별 집계를 불러오지 못했어요. 로그인과 연결 상태를 확인하고 새로고침해 주세요.';
  }
 }
+$('site-choice').onchange=()=>{tikRows=[];$('tik-region').value='';renderTik();loadCountryStats()};
 $('tik-period').onchange=loadCountryStats;
 $('tik-region').onchange=renderTik;
 
@@ -139,7 +149,7 @@ async function loadDashboard(){
     count('inquiries'),count('posts'),count('comments'),count('survey_saves')]);
   const card=(v,label)=>`<div class="card"><b>${v==null?'—':v}</b><span>${label}</span></div>`;
   $('cards').innerHTML =
-    card(viewsToday,'오늘 방문')+card(views7,'7일 방문')+card(views30,'30일 방문')+
+    card(viewsToday,'오늘 조회')+card(views7,'7일 조회')+card(views30,'30일 조회')+
     card(isAdmin?members:null,'회원')+card(isAdmin?members7:null,'7일 신규 회원')+
     card(isAdmin?inquiries:null,'문의')+card(posts,'포스팅')+card(comments,'댓글')+card(saves,'설문 저장(내 것)');
   if(views30==null){
@@ -177,7 +187,7 @@ async function init(){
   const{data:prof}=await supabase.from('profiles').select('role').eq('user_id',session.user.id).maybeSingle();
   isAdmin=prof?.role==='admin';
   if(!isAdmin){
-    $('role-sql').textContent=`update public.profiles set role='admin' where email='${session.user.email}';`;
+    $('role-sql').textContent='';
     $('role-warn').hidden=false;
   }
   await loadDashboard();await loadLists();await loadInquiries();if(isAdmin)loadCountryStats();
