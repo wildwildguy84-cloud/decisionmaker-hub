@@ -52,6 +52,7 @@
 <!-- v1.3.0-s1 (2026-12-28): Step 1 — 홈 스와이프 카드(승인 2안: 도전↔AI 스와이프 · PvP:2인 2:1 분할 · 스킨 꾸미기 56px) + 아래→위(1→100) 꼬불꼬불 모험 월드맵(zone-*.webp 5장) -->
 <!-- v1.3.0-s2 (2026-12-28): Step 2 — 홈 스킨 버튼을 PvP·2인 아래로 · 스테이지 테마는 보드 안쪽에만(theme-art 4장) · 보스 등장 컷인(cutin 5장 · 대사 0) -->
 <!-- v1.3.0-s3 (2026-12-28): Step 3 — 5보스=5아이템(냠냠·번개·상어·폭탄·발키리 · 미사일 제거) · 각 보스는 자기 아이템만 · 도전 모드 노템 + 실패 시 광고 보고 아이템 받아 재도전(window.__rewardedAdHook) -->
+<!-- v1.3.1 (2026-12-30): 캔디 월드 v7.1 A안 — 딸기크림·바닐라 체크보드 + 캔디섬/바위/보물상자 지형(기본 스킨 peach · 크림맵만 · 규칙 무변경) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
@@ -3706,6 +3707,49 @@ html[data-skin] #app[data-theme] .cell.tapcopy.tapgold::before{display:none}
   .item .icnt{min-width:16px;height:16px;font-size:9px;top:3px;right:3px}
 }
 
+
+/* ══════════════════════════════════════════════════════════════════════════
+   v1.3.1 (2026-12-30) — 캔디 월드 v7.1 A안: 딸기크림·바닐라 체크보드 필드 + 캔디섬·바위·보물상자
+   · 적용 범위: 기본 배경 스킨(html[data-skin="peach"] · candy-world-e) + 크림맵(#app[data-theme="cream"])만.
+     JS(tfSync)가 #board에 .tf-on 클래스를 붙인 판에서만 동작 — 다른 배경 스킨·얼음/사막/불/복합 테마·
+     튜토리얼은 기존 스타일 그대로(변경 0).
+   · 바닥은 #tfField SVG(딸기크림 #FFF6EA · 바닐라 #FFD9CC 연속 체크보드 · 코코아 틴트 격자 = fill, stroke 0),
+     칸은 배경만 비우고 착수 점(12~14px 반투명 원)만 남긴다. 게임 규칙·클릭/터치 판정 무변경.
+   ══════════════════════════════════════════════════════════════════════════ */
+html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on{
+  background:linear-gradient(180deg,#FFF7EC 0%,#FDEADB 55%,#F9D3BC 100%);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.94),inset 0 -5px 9px -5px rgba(190,110,80,.34),0 0 0 1px rgba(205,135,108,.30),0 20px 32px -18px rgba(126,68,42,.52),0 10px 20px -12px rgba(255,170,140,.46);
+  border-radius:22px;
+}
+html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on::before,
+html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on::after{display:none;content:none}
+html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on .tf-field{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
+/* 칸: 바닥·지형은 #tfField SVG가 그리므로 배경·그림자 제거(벽 칸 포함) */
+html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on .cell,
+html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on .cell.alt,
+html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on .cell.wall,
+html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on .cell.alt.wall{background:none;box-shadow:none}
+html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on .cell.wall::after{display:none;content:none}
+/* 착수 가능 칸 = 바닥색 그대로 + 작고 은은한 반투명 점 하나 (기존 민트 구슬 대체 · 클릭/터치 판정 그대로) */
+html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on .cell.tapcopy,
+html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on .cell.alt.tapcopy,
+html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.tapgold,
+html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.hintbest,
+html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.tapgold.hintbest{background:none;box-shadow:none;animation:none}
+html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on .cell.tapcopy::after,
+html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.tapgold::after,
+html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.hintbest::after,
+html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.tapgold.hintbest::after{
+  content:"";position:absolute;left:50%;top:50%;
+  width:clamp(12px,calc(var(--cs)*.18),14px);height:clamp(12px,calc(var(--cs)*.18),14px);
+  transform:translate(-50%,-50%);border-radius:50%;border:0;pointer-events:none;
+  background:rgba(126,62,52,.34);box-shadow:0 0 0 1.5px rgba(255,252,244,.58);
+  animation:jDotBreathe 2.8s ease-in-out infinite;
+}
+/* 황금 젤리 흡수 칸 = 같은 크기의 반투명 앰버 점 */
+html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.tapgold::after{background:rgba(214,132,16,.44);box-shadow:0 0 0 1.5px rgba(255,246,214,.62)}
+/* 추천 칸(힌트) = 같은 점 + 기존 금빛 후광(--mt-hint-halo) 유지 */
+
 </style>
 </head>
 <body>
@@ -4239,6 +4283,7 @@ function applySkin(id, silent){
   try { localStorage.setItem(SKIN_KEY, id); } catch (e) {}
   syncSkinButtons();
   if (!silent) { try { if (sfx && sfx.sel) sfx.sel(); } catch (e) {} }
+  tfSync();                        /* v1.3.1: 배경 스킨 변경 → 캔디 필드 on/off */
 }
 document.addEventListener('click', function(e){
   var t = e.target && e.target.closest ? e.target.closest('#titleScreen [data-skinpick]') : null;
@@ -6990,6 +7035,7 @@ function fit(){
   if(activeItem && (sharkCell || yumCell || boltCell || bombCell || valkCell)) updateClasses();
   if(mode === 'stage' && bossPos) renderBoss();
   if(tutOn()) tutUpdateSpot();
+  tfSync();                        /* v1.3.1: 캔디 월드 v7.1 A안 필드 재정렬(보드 크기·테마·스킨) */
 }
 
 /* ─────────────────────────── effects ─────────────────────────── */
@@ -13023,6 +13069,172 @@ function smBuildMap(){
   };
 })();
 
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   v1.3.1 (2026-12-30) — 캔디 월드 v7.1 A안: 딸기크림·바닐라 체크보드 필드 + 지형(캔디섬·바위·보물상자)
+   · 적용: 기본 배경 스킨(html[data-skin="peach"] · candy-world-e) + 크림맵(theme === 'cream')만.
+     다른 배경 스킨 · 얼음/사막/불/복합 테마 · 튜토리얼은 기존 스타일 그대로(변경 0).
+   · 게임 규칙 · 밸런스 · MAP_ROWS · 벽 판정(WALL) 무변경 — 순수 비주얼 레이어(pointer-events:none).
+   · 벽('#') 2열×4행(2×4 · 8칸) 세로 연결 블록 → terrain-island.webp 1장
+       폭 100% · 높이 89.9%(= 세로 배율 1.13) · 아래 정렬 bottom 10px(위 여백 ~30px) · 실루엣 그림자 #6B3328
+   · 그 외 벽 칸 → terrain-boulder.webp · 하단 모서리(r7c0·r7c5) 1칸 벽 → terrain-chest.webp(순수 비주얼 · 착수 불가 그대로)
+   · 외곽선 stroke 0 · 지형 clip-path 0(보드 라운드 컷 clipPath 1개) · 흐림 CSS 필터 0(feGaussianBlur 2개는 실루엣 그림자용)
+   ═══════════════════════════════════════════════════════════════════════════ */
+var TF_V = '20261230-v71';
+var TF_IMG = { island:'assets/terrain-island.webp?v=' + TF_V, boulder:'assets/terrain-boulder.webp?v=' + TF_V, chest:'assets/terrain-chest.webp?v=' + TF_V };
+var TF_ASPECT = 919 / 441;            /* terrain-island.webp h/w = 2.08390 */
+var TF_VSCALE = 1.13;                 /* 세로 배율 → 높이 = 폭 × aspect × 1.13 = 블록 높이의 89.9% */
+var TF_BOTTOM_INSET = 10;             /* 아래 정렬 bottom 10 css px */
+var TF_SHADOW = '#6B3328';            /* 코코아 실루엣 그림자 */
+
+function tfOn(){
+  return !!(bd && !tutOn() && theme === 'cream' && appEl && appEl.dataset.theme === 'cream'
+            && document.documentElement.getAttribute('data-skin') === 'peach');
+}
+function tfN(v){ return Math.round(v * 100) / 100; }
+
+/* 벽('#') 연결 성분(4방향) → 2열×4행 블록(섬) / 하단 모서리 1칸(보물상자) / 나머지(바위) */
+function tfTerrainOf(){
+  var seen = {}, comps = [], r, c;
+  for(r = 0; r < ROWS; r++) for(c = 0; c < COLS; c++){
+    if(bd[r][c] !== WALL || seen[r + ',' + c]) continue;
+    var stack = [[r, c]], comp = []; seen[r + ',' + c] = 1;
+    while(stack.length){
+      var p = stack.pop(); comp.push(p);
+      var nb = [[p[0] - 1, p[1]], [p[0] + 1, p[1]], [p[0], p[1] - 1], [p[0], p[1] + 1]];
+      for(var k = 0; k < 4; k++){
+        var nr = nb[k][0], nc = nb[k][1];
+        if(nr < 0 || nr >= ROWS || nc < 0 || nc >= COLS) continue;
+        if(bd[nr][nc] === WALL && !seen[nr + ',' + nc]){ seen[nr + ',' + nc] = 1; stack.push([nr, nc]); }
+      }
+    }
+    comps.push(comp);
+  }
+  var islands = [], boulders = [], chests = [];
+  for(var i = 0; i < comps.length; i++){
+    var cp = comps[i], rmin = ROWS, rmax = -1, cmin = COLS, cmax = -1;
+    for(var j = 0; j < cp.length; j++){
+      rmin = Math.min(rmin, cp[j][0]); rmax = Math.max(rmax, cp[j][0]);
+      cmin = Math.min(cmin, cp[j][1]); cmax = Math.max(cmax, cp[j][1]);
+    }
+    if(rmax - rmin === 3 && cmax - cmin === 1 && cp.length === 8){
+      islands.push({ r0: rmin, c0: cmin, r1: rmax, c1: cmax });        /* 2×4 세로 블록 → 캔디섬 1장 */
+      continue;
+    }
+    for(var q = 0; q < cp.length; q++){
+      var rr = cp[q][0], cc = cp[q][1];
+      if(cp.length === 1 && rr === ROWS - 1 && (cc === 0 || cc === COLS - 1)) chests.push([rr, cc]);   /* 하단 모서리 1칸 → 보물상자 */
+      else boulders.push([rr, cc]);
+    }
+  }
+  return { islands: islands, boulders: boulders, chests: chests };
+}
+
+function tfClear(){
+  var old = document.getElementById('tfField'); if(old) old.remove();
+  if(board) board.classList.remove('tf-on');
+  window.__tfInfo = { active: false };
+}
+
+function tfSync(){
+  var old = document.getElementById('tfField'); if(old) old.remove();
+  if(!tfOn()){ if(board) board.classList.remove('tf-on'); window.__tfInfo = { active: false }; return; }
+  var BW = board.clientWidth, BH = board.clientHeight;
+  if(!BW || !BH || !cells[0] || !cells[0][0]) return;
+  var c00 = cells[0][0], c01 = cells[0][1], c10 = cells[1][0];
+  var x0 = c00.offsetLeft, y0 = c00.offsetTop, cw = c00.offsetWidth, ch = c00.offsetHeight;
+  var gx = c01.offsetLeft - (x0 + cw), gy = c10.offsetTop - (y0 + ch);
+  var px = cw + gx, py = ch + gy, rr, cc;
+  function R(r, c){ return { l: x0 + c * px, t: y0 + r * py, w: cw, h: ch }; }
+
+  var ter = tfTerrainOf();
+  var s = '';
+  s += '<svg id="tfField" class="tf-field" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + BW + ' ' + BH + '" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true">';
+  s += '<defs>'
+     + '<clipPath id="tfClip"><rect x="0" y="0" width="' + BW + '" height="' + BH + '" rx="22"/></clipPath>'
+     + '<filter id="tfB2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>'
+     + '<filter id="tfShFar" x="-35%" y="-25%" width="170%" height="160%" color-interpolation-filters="sRGB">'
+       + '<feFlood flood-color="' + TF_SHADOW + '" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in" result="sil"/>'
+       + '<feGaussianBlur in="sil" stdDeviation="6.2" result="b"/><feComponentTransfer in="b"><feFuncA type="linear" slope="0.38"/></feComponentTransfer>'
+     + '</filter>'
+     + '<filter id="tfShNear" x="-25%" y="-20%" width="150%" height="150%" color-interpolation-filters="sRGB">'
+       + '<feFlood flood-color="' + TF_SHADOW + '" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in" result="sil"/>'
+       + '<feGaussianBlur in="sil" stdDeviation="2.4" result="b"/><feComponentTransfer in="b"><feFuncA type="linear" slope="0.50"/></feComponentTransfer>'
+     + '</filter>'
+     + '<linearGradient id="tfTint" x1="0" y1="0" x2="0" y2="1">'
+       + '<stop offset="0" stop-color="#FFFFFF" stop-opacity=".34"/><stop offset=".15" stop-color="#FFFFFF" stop-opacity=".10"/>'
+       + '<stop offset=".55" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#C46A4A" stop-opacity=".10"/></linearGradient>'
+     + '<radialGradient id="tfSun" cx=".2" cy="0" r=".75">'
+       + '<stop offset="0" stop-color="#FFFDF4" stop-opacity=".40"/><stop offset=".45" stop-color="#FFFDF4" stop-opacity=".10"/>'
+       + '<stop offset="1" stop-color="#FFFDF4" stop-opacity="0"/></radialGradient>'
+     + '</defs>';
+  s += '<g clip-path="url(#tfClip)">';
+
+  /* ── 필드: 딸기크림(#FFF6EA) · 바닐라(#FFD9CC) 연속 체크보드 + 코코아 틴트 격자(fill 1px) + 위/아래 틴트 ── */
+  s += '<rect x="0" y="0" width="' + BW + '" height="' + BH + '" fill="#FFF6EA"/>';
+  for(rr = 0; rr < ROWS; rr++) for(cc = 0; cc < COLS; cc++){
+    if((rr + cc) % 2 === 0) continue;
+    var sx = x0 + cc * px + cw / 2 - px / 2, sy = y0 + rr * py + ch / 2 - py / 2;
+    if(cc === 0) sx -= 1.5;
+    s += '<rect x="' + tfN(sx) + '" y="' + tfN(sy) + '" width="' + tfN(px + (cc === 0 ? 1.5 : 0) + (cc === COLS - 1 ? 1.5 : 0)) + '" height="' + tfN(py) + '" fill="#FFD9CC"/>';
+  }
+  s += '<rect x="0" y="0" width="' + BW + '" height="' + BH + '" fill="url(#tfTint)"/>';
+  s += '<rect x="0" y="0" width="' + BW + '" height="' + BH + '" fill="url(#tfSun)"/>';
+  s += '<g fill="#C4786A" opacity="0.08">';
+  for(rr = 1; rr < ROWS; rr++) s += '<rect x="' + tfN(x0 - 1) + '" y="' + tfN(y0 + rr * py - gy / 2 - 0.5) + '" width="' + tfN(6 * px - gx + 2) + '" height="1"/>';
+  for(cc = 1; cc < COLS; cc++) s += '<rect x="' + tfN(x0 + cc * px - gx / 2 - 0.5) + '" y="' + tfN(y0 - 1) + '" width="1" height="' + tfN(8 * py - gy + 2) + '"/>';
+  s += '</g>';
+
+  /* ── 지형 ① 캔디섬 (2×4 블록 · 폭 100% · 세로 1.13 · 아래 정렬 10px · 실루엣 그림자 2겹) ── */
+  var geoIsl = [];
+  for(var ii = 0; ii < ter.islands.length; ii++){
+    var ib = ter.islands[ii], a = R(ib.r0, ib.c0), b = R(ib.r1, ib.c1);
+    var u = { l: a.l, t: a.t, b: b.t + b.h, w: b.l + b.w - a.l, h: b.t + b.h - a.t };
+    var iw = u.w, ih = iw * TF_ASPECT * TF_VSCALE, ix = u.l;
+    /* 짧은 화면(360×640 등 셀이 정사각에 가까운 보드)에서 꼭대기가 블록 위로 넘치지 않게 세로만 맞춘다:
+       위 여백 최소 7%(≥8px) 확보 · 가로 폭 100% · 아래 정렬 10px 유지. 540×960·390×844는 원래 값 그대로(A안). */
+    var ihMax = u.h - TF_BOTTOM_INSET - Math.max(8, u.h * 0.07);
+    if(ih > ihMax) ih = ihMax;
+    var iy = u.b - TF_BOTTOM_INSET - ih;
+    geoIsl.push({ r0: ib.r0, c0: ib.c0, r1: ib.r1, c1: ib.c1, block: { l: u.l, t: u.t, w: u.w, h: u.h }, island: { x: ix, y: iy, w: iw, h: ih }, effVScale: Math.round(ih / (iw * TF_ASPECT) * 1000) / 1000 });
+    s += '<g class="tf-island">'
+       + '<image href="' + TF_IMG.island + '" x="' + tfN(ix) + '" y="' + tfN(iy + 6.5) + '" width="' + tfN(iw) + '" height="' + tfN(ih) + '" preserveAspectRatio="none" filter="url(#tfShFar)"/>'
+       + '<image href="' + TF_IMG.island + '" x="' + tfN(ix) + '" y="' + tfN(iy + 2.2) + '" width="' + tfN(iw) + '" height="' + tfN(ih) + '" preserveAspectRatio="none" filter="url(#tfShNear)"/>'
+       + '<image class="tf-art" href="' + TF_IMG.island + '" x="' + tfN(ix) + '" y="' + tfN(iy) + '" width="' + tfN(iw) + '" height="' + tfN(ih) + '" preserveAspectRatio="none"/>'
+       + '</g>';
+  }
+  /* ── 지형 ② 캔디 바위 (그 외 벽 칸) ── */
+  for(var bi = 0; bi < ter.boulders.length; bi++){
+    var bc = R(ter.boulders[bi][0], ter.boulders[bi][1]);
+    var bw = bc.w * 0.986, bh = bc.h * 0.955;
+    var bx = bc.l + (bc.w - bw) / 2, by = bc.t + (bc.h - bh) / 2 + 0.5;
+    s += '<g class="tf-boulder">'
+       + '<ellipse cx="' + tfN(bc.l + bc.w / 2) + '" cy="' + tfN(bc.t + bc.h - 5.4) + '" rx="' + tfN(bc.w * 0.43) + '" ry="' + tfN(bc.h * 0.085) + '" fill="' + TF_SHADOW + '" opacity=".24" filter="url(#tfB2)"/>'
+       + '<image href="' + TF_IMG.boulder + '" x="' + tfN(bx) + '" y="' + tfN(by) + '" width="' + tfN(bw) + '" height="' + tfN(bh) + '" preserveAspectRatio="none"/>'
+       + '</g>';
+  }
+  /* ── 지형 ③ 캔디 보물상자 (하단 모서리 r7c0·r7c5 1칸 벽 · 순수 비주얼) ── */
+  for(var ci = 0; ci < ter.chests.length; ci++){
+    var kc = R(ter.chests[ci][0], ter.chests[ci][1]);
+    var kw = kc.w * 0.986, kh = kw * (208 / 213);
+    var kx = kc.l + (kc.w - kw) / 2, ky = kc.t + kc.h - kh - 6.0;
+    var spx = kx + kw * 0.86, spy = ky + kh * 0.04;
+    s += '<g class="tf-chest">'
+       + '<ellipse cx="' + tfN(kc.l + kc.w / 2) + '" cy="' + tfN(kc.t + kc.h - 6.0) + '" rx="' + tfN(kc.w * 0.37) + '" ry="' + tfN(kc.h * 0.060) + '" fill="' + TF_SHADOW + '" opacity=".24" filter="url(#tfB2)"/>'
+       + '<image href="' + TF_IMG.chest + '" x="' + tfN(kx) + '" y="' + tfN(ky) + '" width="' + tfN(kw) + '" height="' + tfN(kh) + '" preserveAspectRatio="none"/>'
+       + '<path d="M' + tfN(spx) + ' ' + tfN(spy - 5.2) + ' L' + tfN(spx + 1.5) + ' ' + tfN(spy - 1.5) + ' L' + tfN(spx + 5.2) + ' ' + tfN(spy) + ' L' + tfN(spx + 1.5) + ' ' + tfN(spy + 1.5) + ' L' + tfN(spx) + ' ' + tfN(spy + 5.2) + ' L' + tfN(spx - 1.5) + ' ' + tfN(spy + 1.5) + ' L' + tfN(spx - 5.2) + ' ' + tfN(spy) + ' L' + tfN(spx - 1.5) + ' ' + tfN(spy - 1.5) + ' Z" fill="#FFFFFF" opacity=".95"/>'
+       + '<circle cx="' + tfN(spx + 7.2) + '" cy="' + tfN(spy + 6.2) + '" r="1.7" fill="#FFFFFF" opacity=".85"/>'
+       + '</g>';
+  }
+  s += '</g></svg>';
+
+  board.insertAdjacentHTML('beforeend', s);
+  board.classList.add('tf-on');
+  window.__tfInfo = {
+    active: true, board: { BW: BW, BH: BH }, cell: { x0: x0, y0: y0, cw: cw, ch: ch, gx: gx, gy: gy },
+    islands: geoIsl, boulders: ter.boulders, chests: ter.chests, walls: ter.islands.length * 8 + ter.boulders.length + ter.chests.length
+  };
+}
 
 Array.prototype.forEach.call(diffEl ? diffEl.children : [], function(x){
   x.classList.toggle('on', x.dataset.d === difficulty);
