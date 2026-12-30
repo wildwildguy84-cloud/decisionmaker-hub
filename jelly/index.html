@@ -53,6 +53,7 @@
 <!-- v1.3.0-s2 (2026-12-28): Step 2 — 홈 스킨 버튼을 PvP·2인 아래로 · 스테이지 테마는 보드 안쪽에만(theme-art 4장) · 보스 등장 컷인(cutin 5장 · 대사 0) -->
 <!-- v1.3.0-s3 (2026-12-28): Step 3 — 5보스=5아이템(냠냠·번개·상어·폭탄·발키리 · 미사일 제거) · 각 보스는 자기 아이템만 · 도전 모드 노템 + 실패 시 광고 보고 아이템 받아 재도전(window.__rewardedAdHook) -->
 <!-- v1.3.1 (2026-12-30): 캔디 월드 v7.1 A안 — 딸기크림·바닐라 체크보드 + 캔디섬/바위/보물상자 지형(기본 스킨 peach · 크림맵만 · 규칙 무변경) -->
+<!-- v1.3.2 (2026-12-30 시안): 캔디 월드 v7.1 A안 전 스킨 확장 — 스킨 5종(peach·honey·matcha·berry·night) 크림맵 체크보드 + 지형 · 규칙 무변경 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
@@ -3709,45 +3710,126 @@ html[data-skin] #app[data-theme] .cell.tapcopy.tapgold::before{display:none}
 
 
 /* ══════════════════════════════════════════════════════════════════════════
-   v1.3.1 (2026-12-30) — 캔디 월드 v7.1 A안: 딸기크림·바닐라 체크보드 필드 + 캔디섬·바위·보물상자
-   · 적용 범위: 기본 배경 스킨(html[data-skin="peach"] · candy-world-e) + 크림맵(#app[data-theme="cream"])만.
-     JS(tfSync)가 #board에 .tf-on 클래스를 붙인 판에서만 동작 — 다른 배경 스킨·얼음/사막/불/복합 테마·
-     튜토리얼은 기존 스타일 그대로(변경 0).
-   · 바닥은 #tfField SVG(딸기크림 #FFF6EA · 바닐라 #FFD9CC 연속 체크보드 · 코코아 틴트 격자 = fill, stroke 0),
-     칸은 배경만 비우고 착수 점(12~14px 반투명 원)만 남긴다. 게임 규칙·클릭/터치 판정 무변경.
+   v1.3.2 (2026-12-30) — 캔디 월드 v7.1 A안 전 스킨 확장: 체크보드 필드 + 캔디섬·바위·보물상자 (스킨 5종)
+   · 적용 범위: 배경 스킨 5종(peach · honey · matcha · berry · night) + 크림맵(#app[data-theme="cream"])만.
+     JS(tfSync)가 #board에 .tf-on 클래스를 붙인 판에서만 동작 — 얼음/사막/불/복합 테마·튜토리얼은 기존 스타일 그대로.
+   · 스킨별 팔레트(--tf-*): 체크 2톤 · 격자 · 착수 점 · 보드 트레이 · 지형 실루엣 그림자(JS가 읽어 SVG에 반영)
+   · 칸 배경·그림자 제거, 착수 점(12~14px 반투명 원)만 남김 — 규칙·판정 무변경 · stroke 0 · 지형 clip-path 0.
    ══════════════════════════════════════════════════════════════════════════ */
-html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on{
-  background:linear-gradient(180deg,#FFF7EC 0%,#FDEADB 55%,#F9D3BC 100%);
-  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.94),inset 0 -5px 9px -5px rgba(190,110,80,.34),0 0 0 1px rgba(205,135,108,.30),0 20px 32px -18px rgba(126,68,42,.52),0 10px 20px -12px rgba(255,170,140,.46);
+/* ── 스킨별 팔레트 ── */
+html[data-skin]{                /* 🍑 피치 (기본 · v1.3.1 그대로) */
+  --tf-a:#FFF6EA; --tf-b:#FFD9CC;
+  --tf-grid:#C4786A; --tf-grid-op:.08;
+  --tf-shadow:#6B3328;
+  --tf-hi:#FFFFFF; --tf-hi-op:.34; --tf-hi-op2:.10;
+  --tf-lo:#C46A4A; --tf-lo-op:.10;
+  --tf-sun:#FFFDF4; --tf-sun-op:.40; --tf-sun-op2:.10;
+  --tf-dot:rgba(126,62,52,.34);
+  --tf-dot-sh:0 0 0 1.5px rgba(255,252,244,.58);
+  --tf-gold:rgba(214,132,16,.44);
+  --tf-gold-sh:0 0 0 1.5px rgba(255,246,214,.62);
+  --tf-art-filter:none;
+  --tf-board-bg:linear-gradient(180deg,#FFF7EC 0%,#FDEADB 55%,#F9D3BC 100%);
+  --tf-board-sh:inset 0 1.5px 0 rgba(255,255,255,.94),inset 0 -5px 9px -5px rgba(190,110,80,.34),0 0 0 1px rgba(205,135,108,.30),0 20px 32px -18px rgba(126,68,42,.52),0 10px 20px -12px rgba(255,170,140,.46);
+}
+html[data-skin="honey"]{        /* 🍯 허니 크림 — 허니버터/바닐라 체크 · 앰버 격자 · 따뜻한 브라운 점 */
+  --tf-a:#FFF9E6; --tf-b:#F7E3A8;
+  --tf-grid:#C28A38; --tf-grid-op:.09;
+  --tf-shadow:#77461A;
+  --tf-hi:#FFFDF2; --tf-hi-op:.34; --tf-hi-op2:.10;
+  --tf-lo:#C8862E; --tf-lo-op:.10;
+  --tf-sun:#FFF9DC; --tf-sun-op:.40; --tf-sun-op2:.10;
+  --tf-dot:rgba(140,84,24,.38);
+  --tf-dot-sh:0 0 0 1.5px rgba(255,250,232,.60);
+  --tf-gold:rgba(222,140,14,.46);
+  --tf-gold-sh:0 0 0 1.5px rgba(255,244,204,.64);
+  --tf-art-filter:none;
+  --tf-board-bg:linear-gradient(180deg,#FFFBF0 0%,#FBF1D6 55%,#F4DDA6 100%);
+  --tf-board-sh:inset 0 1.5px 0 rgba(255,255,250,.94),inset 0 -5px 9px -5px rgba(170,120,40,.32),0 0 0 1px rgba(200,160,84,.30),0 20px 32px -18px rgba(116,72,20,.52),0 10px 20px -12px rgba(250,198,104,.46);
+}
+html[data-skin="matcha"]{       /* 🍵 말차 크림 — 말차민트/크림 체크 · 딥그린 격자 · 올리브/세이지 점 */
+  --tf-a:#F4FBF0; --tf-b:#DCECD3;
+  --tf-grid:#4E7A4A; --tf-grid-op:.08;
+  --tf-shadow:#2E4A2A;
+  --tf-hi:#FBFFF2; --tf-hi-op:.32; --tf-hi-op2:.08;
+  --tf-lo:#5E8A4A; --tf-lo-op:.10;
+  --tf-sun:#F4FFE2; --tf-sun-op:.34; --tf-sun-op2:.08;
+  --tf-dot:rgba(70,108,66,.36);
+  --tf-dot-sh:0 0 0 1.5px rgba(248,255,240,.58);
+  --tf-gold:rgba(200,146,20,.46);
+  --tf-gold-sh:0 0 0 1.5px rgba(250,255,226,.62);
+  --tf-art-filter:saturate(.94);
+  --tf-board-bg:linear-gradient(180deg,#F7FCF3 0%,#E7F3DD 55%,#D2E5C2 100%);
+  --tf-board-sh:inset 0 1.5px 0 rgba(255,255,252,.94),inset 0 -5px 9px -5px rgba(90,130,70,.32),0 0 0 1px rgba(126,166,108,.30),0 20px 32px -18px rgba(60,96,48,.52),0 10px 20px -12px rgba(170,220,150,.46);
+}
+html[data-skin="berry"]{        /* 🫐 베리 라벤더 — 베리밀크/라즈베리 체크 · 로즈 격자 · 딥베리 점 */
+  --tf-a:#FFF3F6; --tf-b:#F9D2DF;
+  --tf-grid:#C4547E; --tf-grid-op:.08;
+  --tf-shadow:#6A2148;
+  --tf-hi:#FFF9FC; --tf-hi-op:.34; --tf-hi-op2:.10;
+  --tf-lo:#B4487A; --tf-lo-op:.10;
+  --tf-sun:#FFF1F8; --tf-sun-op:.40; --tf-sun-op2:.10;
+  --tf-dot:rgba(140,44,92,.36);
+  --tf-dot-sh:0 0 0 1.5px rgba(255,246,250,.60);
+  --tf-gold:rgba(214,132,16,.46);
+  --tf-gold-sh:0 0 0 1.5px rgba(255,246,220,.62);
+  --tf-art-filter:none;
+  --tf-board-bg:linear-gradient(180deg,#FFF8FB 0%,#FBE4ED 55%,#F4C7D9 100%);
+  --tf-board-sh:inset 0 1.5px 0 rgba(255,255,255,.94),inset 0 -5px 9px -5px rgba(180,80,120,.32),0 0 0 1px rgba(212,130,162,.30),0 20px 32px -18px rgba(126,40,84,.52),0 10px 20px -12px rgba(250,170,202,.46);
+}
+html[data-skin="night"]{        /* 🌙 스타라이트 캔디 — 다크 벨벳 퍼플 체크 · 라벤더 격자 · 밝은 라벤더/크림 점 */
+  --tf-a:#3E3362; --tf-b:#2B2244;
+  --tf-grid:#D2BEFF; --tf-grid-op:.07;
+  --tf-shadow:#160E28;
+  --tf-hi:#CFC2FF; --tf-hi-op:.10; --tf-hi-op2:.04;
+  --tf-lo:#0A0618; --tf-lo-op:.20;
+  --tf-sun:#CFC2FF; --tf-sun-op:.14; --tf-sun-op2:.05;
+  --tf-dot:rgba(238,228,255,.42);
+  --tf-dot-sh:0 0 0 1.5px rgba(206,188,255,.34),0 0 7px rgba(180,160,255,.20);
+  --tf-gold:rgba(255,204,96,.52);
+  --tf-gold-sh:0 0 0 1.5px rgba(255,232,180,.42),0 0 8px rgba(255,200,96,.28);
+  --tf-art-filter:brightness(.86) saturate(.88);
+  --tf-board-bg:linear-gradient(180deg,#3C3160 0%,#2C2346 55%,#211936 100%);
+  --tf-board-sh:inset 0 1.5px 0 rgba(230,214,255,.30),inset 0 -6px 12px -6px rgba(6,4,18,.60),0 0 0 1px rgba(170,148,232,.28),0 20px 32px -18px rgba(6,4,18,.78),0 10px 22px -12px rgba(132,106,224,.40);
+}
+
+/* ── 보드 트레이 ── */
+html[data-skin] #app[data-theme="cream"] .board.tf-on{
+  background:var(--tf-board-bg);
+  box-shadow:var(--tf-board-sh);
   border-radius:22px;
 }
-html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on::before,
-html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on::after{display:none;content:none}
-html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on .tf-field{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
+html[data-skin] #app[data-theme="cream"] .board.tf-on::before,
+html[data-skin] #app[data-theme="cream"] .board.tf-on::after{display:none;content:none}
+html[data-skin] #app[data-theme="cream"] .board.tf-on .tf-field{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
+/* 3D 지형(섬·바위·상자) 톤 보정 — night는 밝기를 살짝 눌러 어두운 밤하늘에 녹인다 */
+html[data-skin] #app[data-theme="cream"] .board.tf-on #tfField .tf-art,
+html[data-skin] #app[data-theme="cream"] .board.tf-on #tfField .tf-boulder image,
+html[data-skin] #app[data-theme="cream"] .board.tf-on #tfField .tf-chest image{filter:var(--tf-art-filter)}
 /* 칸: 바닥·지형은 #tfField SVG가 그리므로 배경·그림자 제거(벽 칸 포함) */
-html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on .cell,
-html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on .cell.alt,
-html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on .cell.wall,
-html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on .cell.alt.wall{background:none;box-shadow:none}
-html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on .cell.wall::after{display:none;content:none}
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell,
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.alt,
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.wall,
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.alt.wall{background:none;box-shadow:none}
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.wall::after{display:none;content:none}
 /* 착수 가능 칸 = 바닥색 그대로 + 작고 은은한 반투명 점 하나 (기존 민트 구슬 대체 · 클릭/터치 판정 그대로) */
-html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on .cell.tapcopy,
-html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on .cell.alt.tapcopy,
-html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.tapgold,
-html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.hintbest,
-html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.tapgold.hintbest{background:none;box-shadow:none;animation:none}
-html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on .cell.tapcopy::after,
-html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.tapgold::after,
-html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.hintbest::after,
-html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.tapgold.hintbest::after{
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.tapcopy,
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.alt.tapcopy,
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.tapgold,
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.hintbest,
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.tapgold.hintbest{background:none;box-shadow:none;animation:none}
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.tapcopy::after,
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.tapgold::after,
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.hintbest::after,
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.tapgold.hintbest::after{
   content:"";position:absolute;left:50%;top:50%;
   width:clamp(12px,calc(var(--cs)*.18),14px);height:clamp(12px,calc(var(--cs)*.18),14px);
   transform:translate(-50%,-50%);border-radius:50%;border:0;pointer-events:none;
-  background:rgba(126,62,52,.34);box-shadow:0 0 0 1.5px rgba(255,252,244,.58);
+  background:var(--tf-dot);box-shadow:var(--tf-dot-sh);
   animation:jDotBreathe 2.8s ease-in-out infinite;
 }
 /* 황금 젤리 흡수 칸 = 같은 크기의 반투명 앰버 점 */
-html[data-skin="peach"] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.tapgold::after{background:rgba(214,132,16,.44);box-shadow:0 0 0 1.5px rgba(255,246,214,.62)}
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.tapgold::after{background:var(--tf-gold);box-shadow:var(--tf-gold-sh)}
 /* 추천 칸(힌트) = 같은 점 + 기존 금빛 후광(--mt-hint-halo) 유지 */
 
 </style>
@@ -13071,27 +13153,44 @@ function smBuildMap(){
 
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   v1.3.1 (2026-12-30) — 캔디 월드 v7.1 A안: 딸기크림·바닐라 체크보드 필드 + 지형(캔디섬·바위·보물상자)
-   · 적용: 기본 배경 스킨(html[data-skin="peach"] · candy-world-e) + 크림맵(theme === 'cream')만.
-     다른 배경 스킨 · 얼음/사막/불/복합 테마 · 튜토리얼은 기존 스타일 그대로(변경 0).
+   v1.3.2 (2026-12-30) — 캔디 월드 v7.1 A안 전 스킨 확장: 체크보드 필드 + 지형(캔디섬·바위·보물상자)
+   · 적용: 배경 스킨 5종(peach · honey · matcha · berry · night) + 크림맵(theme === 'cream')만.
+     얼음/사막/불/복합 테마 · 튜토리얼은 기존 스타일 그대로(변경 0).
+   · 색은 CSS 커스텀 프로퍼티(--tf-*)에서 스킨별로 읽는다(v132_css.css 팔레트).
    · 게임 규칙 · 밸런스 · MAP_ROWS · 벽 판정(WALL) 무변경 — 순수 비주얼 레이어(pointer-events:none).
    · 벽('#') 2열×4행(2×4 · 8칸) 세로 연결 블록 → terrain-island.webp 1장
-       폭 100% · 높이 89.9%(= 세로 배율 1.13) · 아래 정렬 bottom 10px(위 여백 ~30px) · 실루엣 그림자 #6B3328
+       폭 100% · 높이 89.9%(= 세로 배율 1.13) · 아래 정렬 bottom 10px(위 여백 ~30px) · 실루엣 그림자 --tf-shadow
    · 그 외 벽 칸 → terrain-boulder.webp · 하단 모서리(r7c0·r7c5) 1칸 벽 → terrain-chest.webp(순수 비주얼 · 착수 불가 그대로)
    · 외곽선 stroke 0 · 지형 clip-path 0(보드 라운드 컷 clipPath 1개) · 흐림 CSS 필터 0(feGaussianBlur 2개는 실루엣 그림자용)
    ═══════════════════════════════════════════════════════════════════════════ */
-var TF_V = '20261230-v71';
+var TF_V = '20261230-v132';
 var TF_IMG = { island:'assets/terrain-island.webp?v=' + TF_V, boulder:'assets/terrain-boulder.webp?v=' + TF_V, chest:'assets/terrain-chest.webp?v=' + TF_V };
 var TF_ASPECT = 919 / 441;            /* terrain-island.webp h/w = 2.08390 */
 var TF_VSCALE = 1.13;                 /* 세로 배율 → 높이 = 폭 × aspect × 1.13 = 블록 높이의 89.9% */
 var TF_BOTTOM_INSET = 10;             /* 아래 정렬 bottom 10 css px */
-var TF_SHADOW = '#6B3328';            /* 코코아 실루엣 그림자 */
+var TF_SKINS = { peach:1, honey:1, matcha:1, berry:1, night:1 };
 
+function tfSkin(){ return document.documentElement.getAttribute('data-skin') || 'peach'; }
 function tfOn(){
   return !!(bd && !tutOn() && theme === 'cream' && appEl && appEl.dataset.theme === 'cream'
-            && document.documentElement.getAttribute('data-skin') === 'peach');
+            && TF_SKINS[tfSkin()]);
 }
 function tfN(v){ return Math.round(v * 100) / 100; }
+
+/* 스킨 팔레트 — v132_css.css 의 html[data-skin] 커스텀 프로퍼티(상속 → board) */
+function tfPal(){
+  var cs = getComputedStyle(board);
+  function v(n, d){ var x = (cs.getPropertyValue(n) || '').trim(); return x || d; }
+  function f(n, d){ var x = parseFloat(v(n, '')); return isNaN(x) ? d : x; }
+  return {
+    a: v('--tf-a', '#FFF6EA'), b: v('--tf-b', '#FFD9CC'),
+    grid: v('--tf-grid', '#C4786A'), gridOp: f('--tf-grid-op', .08),
+    shadow: v('--tf-shadow', '#6B3328'),
+    hi: v('--tf-hi', '#FFFFFF'), hiOp: f('--tf-hi-op', .34), hiOp2: f('--tf-hi-op2', .10),
+    lo: v('--tf-lo', '#C46A4A'), loOp: f('--tf-lo-op', .10),
+    sun: v('--tf-sun', '#FFFDF4'), sunOp: f('--tf-sun-op', .40), sunOp2: f('--tf-sun-op2', .10)
+  };
+}
 
 /* 벽('#') 연결 성분(4방향) → 2열×4행 블록(섬) / 하단 모서리 1칸(보물상자) / 나머지(바위) */
 function tfTerrainOf(){
@@ -13146,41 +13245,42 @@ function tfSync(){
   var gx = c01.offsetLeft - (x0 + cw), gy = c10.offsetTop - (y0 + ch);
   var px = cw + gx, py = ch + gy, rr, cc;
   function R(r, c){ return { l: x0 + c * px, t: y0 + r * py, w: cw, h: ch }; }
+  var sk = tfSkin(), pal = tfPal();
 
   var ter = tfTerrainOf();
   var s = '';
-  s += '<svg id="tfField" class="tf-field" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + BW + ' ' + BH + '" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true">';
+  s += '<svg id="tfField" class="tf-field" data-skin="' + sk + '" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + BW + ' ' + BH + '" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true">';
   s += '<defs>'
      + '<clipPath id="tfClip"><rect x="0" y="0" width="' + BW + '" height="' + BH + '" rx="22"/></clipPath>'
      + '<filter id="tfB2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>'
      + '<filter id="tfShFar" x="-35%" y="-25%" width="170%" height="160%" color-interpolation-filters="sRGB">'
-       + '<feFlood flood-color="' + TF_SHADOW + '" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in" result="sil"/>'
+       + '<feFlood flood-color="' + pal.shadow + '" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in" result="sil"/>'
        + '<feGaussianBlur in="sil" stdDeviation="6.2" result="b"/><feComponentTransfer in="b"><feFuncA type="linear" slope="0.38"/></feComponentTransfer>'
      + '</filter>'
      + '<filter id="tfShNear" x="-25%" y="-20%" width="150%" height="150%" color-interpolation-filters="sRGB">'
-       + '<feFlood flood-color="' + TF_SHADOW + '" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in" result="sil"/>'
+       + '<feFlood flood-color="' + pal.shadow + '" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in" result="sil"/>'
        + '<feGaussianBlur in="sil" stdDeviation="2.4" result="b"/><feComponentTransfer in="b"><feFuncA type="linear" slope="0.50"/></feComponentTransfer>'
      + '</filter>'
      + '<linearGradient id="tfTint" x1="0" y1="0" x2="0" y2="1">'
-       + '<stop offset="0" stop-color="#FFFFFF" stop-opacity=".34"/><stop offset=".15" stop-color="#FFFFFF" stop-opacity=".10"/>'
-       + '<stop offset=".55" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#C46A4A" stop-opacity=".10"/></linearGradient>'
+       + '<stop offset="0" stop-color="' + pal.hi + '" stop-opacity="' + pal.hiOp + '"/><stop offset=".15" stop-color="' + pal.hi + '" stop-opacity="' + pal.hiOp2 + '"/>'
+       + '<stop offset=".55" stop-color="' + pal.hi + '" stop-opacity="0"/><stop offset="1" stop-color="' + pal.lo + '" stop-opacity="' + pal.loOp + '"/></linearGradient>'
      + '<radialGradient id="tfSun" cx=".2" cy="0" r=".75">'
-       + '<stop offset="0" stop-color="#FFFDF4" stop-opacity=".40"/><stop offset=".45" stop-color="#FFFDF4" stop-opacity=".10"/>'
-       + '<stop offset="1" stop-color="#FFFDF4" stop-opacity="0"/></radialGradient>'
+       + '<stop offset="0" stop-color="' + pal.sun + '" stop-opacity="' + pal.sunOp + '"/><stop offset=".45" stop-color="' + pal.sun + '" stop-opacity="' + pal.sunOp2 + '"/>'
+       + '<stop offset="1" stop-color="' + pal.sun + '" stop-opacity="0"/></radialGradient>'
      + '</defs>';
   s += '<g clip-path="url(#tfClip)">';
 
-  /* ── 필드: 딸기크림(#FFF6EA) · 바닐라(#FFD9CC) 연속 체크보드 + 코코아 틴트 격자(fill 1px) + 위/아래 틴트 ── */
-  s += '<rect x="0" y="0" width="' + BW + '" height="' + BH + '" fill="#FFF6EA"/>';
+  /* ── 필드: 스킨 2톤 연속 체크보드 + 틴트 격자(fill 1px) + 위/아래 틴트 ── */
+  s += '<rect x="0" y="0" width="' + BW + '" height="' + BH + '" fill="' + pal.a + '"/>';
   for(rr = 0; rr < ROWS; rr++) for(cc = 0; cc < COLS; cc++){
     if((rr + cc) % 2 === 0) continue;
     var sx = x0 + cc * px + cw / 2 - px / 2, sy = y0 + rr * py + ch / 2 - py / 2;
     if(cc === 0) sx -= 1.5;
-    s += '<rect x="' + tfN(sx) + '" y="' + tfN(sy) + '" width="' + tfN(px + (cc === 0 ? 1.5 : 0) + (cc === COLS - 1 ? 1.5 : 0)) + '" height="' + tfN(py) + '" fill="#FFD9CC"/>';
+    s += '<rect x="' + tfN(sx) + '" y="' + tfN(sy) + '" width="' + tfN(px + (cc === 0 ? 1.5 : 0) + (cc === COLS - 1 ? 1.5 : 0)) + '" height="' + tfN(py) + '" fill="' + pal.b + '"/>';
   }
   s += '<rect x="0" y="0" width="' + BW + '" height="' + BH + '" fill="url(#tfTint)"/>';
   s += '<rect x="0" y="0" width="' + BW + '" height="' + BH + '" fill="url(#tfSun)"/>';
-  s += '<g fill="#C4786A" opacity="0.08">';
+  s += '<g fill="' + pal.grid + '" opacity="' + pal.gridOp + '">';
   for(rr = 1; rr < ROWS; rr++) s += '<rect x="' + tfN(x0 - 1) + '" y="' + tfN(y0 + rr * py - gy / 2 - 0.5) + '" width="' + tfN(6 * px - gx + 2) + '" height="1"/>';
   for(cc = 1; cc < COLS; cc++) s += '<rect x="' + tfN(x0 + cc * px - gx / 2 - 0.5) + '" y="' + tfN(y0 - 1) + '" width="1" height="' + tfN(8 * py - gy + 2) + '"/>';
   s += '</g>';
@@ -13209,7 +13309,7 @@ function tfSync(){
     var bw = bc.w * 0.986, bh = bc.h * 0.955;
     var bx = bc.l + (bc.w - bw) / 2, by = bc.t + (bc.h - bh) / 2 + 0.5;
     s += '<g class="tf-boulder">'
-       + '<ellipse cx="' + tfN(bc.l + bc.w / 2) + '" cy="' + tfN(bc.t + bc.h - 5.4) + '" rx="' + tfN(bc.w * 0.43) + '" ry="' + tfN(bc.h * 0.085) + '" fill="' + TF_SHADOW + '" opacity=".24" filter="url(#tfB2)"/>'
+       + '<ellipse cx="' + tfN(bc.l + bc.w / 2) + '" cy="' + tfN(bc.t + bc.h - 5.4) + '" rx="' + tfN(bc.w * 0.43) + '" ry="' + tfN(bc.h * 0.085) + '" fill="' + pal.shadow + '" opacity=".24" filter="url(#tfB2)"/>'
        + '<image href="' + TF_IMG.boulder + '" x="' + tfN(bx) + '" y="' + tfN(by) + '" width="' + tfN(bw) + '" height="' + tfN(bh) + '" preserveAspectRatio="none"/>'
        + '</g>';
   }
@@ -13220,7 +13320,7 @@ function tfSync(){
     var kx = kc.l + (kc.w - kw) / 2, ky = kc.t + kc.h - kh - 6.0;
     var spx = kx + kw * 0.86, spy = ky + kh * 0.04;
     s += '<g class="tf-chest">'
-       + '<ellipse cx="' + tfN(kc.l + kc.w / 2) + '" cy="' + tfN(kc.t + kc.h - 6.0) + '" rx="' + tfN(kc.w * 0.37) + '" ry="' + tfN(kc.h * 0.060) + '" fill="' + TF_SHADOW + '" opacity=".24" filter="url(#tfB2)"/>'
+       + '<ellipse cx="' + tfN(kc.l + kc.w / 2) + '" cy="' + tfN(kc.t + kc.h - 6.0) + '" rx="' + tfN(kc.w * 0.37) + '" ry="' + tfN(kc.h * 0.060) + '" fill="' + pal.shadow + '" opacity=".24" filter="url(#tfB2)"/>'
        + '<image href="' + TF_IMG.chest + '" x="' + tfN(kx) + '" y="' + tfN(ky) + '" width="' + tfN(kw) + '" height="' + tfN(kh) + '" preserveAspectRatio="none"/>'
        + '<path d="M' + tfN(spx) + ' ' + tfN(spy - 5.2) + ' L' + tfN(spx + 1.5) + ' ' + tfN(spy - 1.5) + ' L' + tfN(spx + 5.2) + ' ' + tfN(spy) + ' L' + tfN(spx + 1.5) + ' ' + tfN(spy + 1.5) + ' L' + tfN(spx) + ' ' + tfN(spy + 5.2) + ' L' + tfN(spx - 1.5) + ' ' + tfN(spy + 1.5) + ' L' + tfN(spx - 5.2) + ' ' + tfN(spy) + ' L' + tfN(spx - 1.5) + ' ' + tfN(spy - 1.5) + ' Z" fill="#FFFFFF" opacity=".95"/>'
        + '<circle cx="' + tfN(spx + 7.2) + '" cy="' + tfN(spy + 6.2) + '" r="1.7" fill="#FFFFFF" opacity=".85"/>'
@@ -13231,10 +13331,11 @@ function tfSync(){
   board.insertAdjacentHTML('beforeend', s);
   board.classList.add('tf-on');
   window.__tfInfo = {
-    active: true, board: { BW: BW, BH: BH }, cell: { x0: x0, y0: y0, cw: cw, ch: ch, gx: gx, gy: gy },
+    active: true, skin: sk, pal: pal, board: { BW: BW, BH: BH }, cell: { x0: x0, y0: y0, cw: cw, ch: ch, gx: gx, gy: gy },
     islands: geoIsl, boulders: ter.boulders, chests: ter.chests, walls: ter.islands.length * 8 + ter.boulders.length + ter.chests.length
   };
 }
+
 
 Array.prototype.forEach.call(diffEl ? diffEl.children : [], function(x){
   x.classList.toggle('on', x.dataset.d === difficulty);
