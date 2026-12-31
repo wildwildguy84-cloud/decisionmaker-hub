@@ -183,14 +183,27 @@
 
   /* ── 페이지뷰 ─────────────────────────────────────── */
   var lastLogged = "", aggregateSeen=false;
-  var AGGREGATE_PAGES=new Set(["/","/apps.html","/hero/","/jelly/","/saju/","/oracle/","/dart100/","/k-life/","/playtest/","/log.html","/log/free-business-email-setup-cloudflare-resend.html","/log/indie-game-release-registration-rating-checklist.html","/log/jelly-battle-v130-worldmap-boss-valkyrie.html","/log/jelly-battle-v127-candy-world.html","/log/saju-140-compat-oracle-45.html","/log/whatever-dinner-qa-1737.html","/log/jelly-battle-7-updates.html","/log/whatever-dinner-64-hd-vote.html","/log/jelly-battle-4themes-sandpit-valkyrie.html","/log/jelly-battle-v06-valkyrie-pvp.html","/log/jelly-battle-3d-gummy-cube.html","/log/hero-vs-villain-40-originals.html","/log/jelly-battle-one-day-build.html","/log/ideal-type-vol1-assets-121.html","/log/game-platforms-compare-5.html","/log/monetization-prologue-ai-cost.html","/about.html","/faq.html","/log/past-life-vol1-birth.html","/log/fortune-2560-paths-v11.html","/log/past-life-v21-user-feedback.html","/log/k-life-minhwa-reddit.html","/log/career-compass-vol2-domain-dns-search.html","/log/ecommerce-return-cs-claim-defense.html","/log/past-life-vol2-tarot-49.html","/log/jjanwang-2nd-first-income.html","/log/ai-team-settok-division-of-labor.html","/log/ecommerce-detail-page-5-steps.html","/log/ecommerce-settlement-and-fees.html","/log/career-compass-vol1-netlify.html","/log/ecommerce-order-to-settlement-terms.html","/log/why-i-became-indie-dev.html","/terms.html","/contact.html","/apps/pastlife.html","/apps/career.html","/apps/idealtype.html","/apps/fortune.html","/apps/k-life.html","/apps/hero-vs-villain.html","/log/career-32-types-4096-combinations.html","/log/ideal-type-schedule-to-conversation.html","/log/jelly-battle-toss-miniapp-preparation.html","/log/layout-framework-five-templates.html"]);
+  var AGGREGATE_PAGES=new Set(["/","/apps.html","/hero/","/jelly/","/saju/","/oracle/","/dart100/","/k-life/","/playtest/","/log.html","/log/free-business-email-setup-cloudflare-resend.html","/log/indie-game-release-registration-rating-checklist.html","/log/jelly-battle-v130-worldmap-boss-valkyrie.html","/log/jelly-battle-v127-candy-world.html","/log/saju-140-compat-oracle-45.html","/log/whatever-dinner-qa-1737.html","/log/jelly-battle-7-updates.html","/log/whatever-dinner-64-hd-vote.html","/log/jelly-battle-4themes-sandpit-valkyrie.html","/log/jelly-battle-v06-valkyrie-pvp.html","/log/jelly-battle-3d-gummy-cube.html","/log/hero-vs-villain-40-originals.html","/log/jelly-battle-one-day-build.html","/log/ideal-type-vol1-assets-121.html","/log/game-platforms-compare-5.html","/log/monetization-prologue-ai-cost.html","/about.html","/faq.html","/log/past-life-vol1-birth.html","/log/fortune-2560-paths-v11.html","/log/past-life-v21-user-feedback.html","/log/k-life-minhwa-reddit.html","/log/career-compass-vol2-domain-dns-search.html","/log/ecommerce-return-cs-claim-defense.html","/log/past-life-vol2-tarot-49.html","/log/jjanwang-2nd-first-income.html","/log/ai-team-settok-division-of-labor.html","/log/ecommerce-detail-page-5-steps.html","/log/ecommerce-settlement-and-fees.html","/log/career-compass-vol1-netlify.html","/log/ecommerce-order-to-settlement-terms.html","/log/why-i-became-indie-dev.html","/terms.html","/contact.html","/apps/pastlife.html","/apps/career.html","/apps/idealtype.html","/apps/fortune.html","/apps/k-life.html","/apps/hero-vs-villain.html","/log/career-32-types-4096-combinations.html","/log/ideal-type-schedule-to-conversation.html","/log/jelly-battle-toss-miniapp-preparation.html","/log/layout-framework-five-templates.html","/log/jelly-battle-v132-terrain-all-skins.html"]);
+  // Only the last eligible public page and local time are kept in this tab, not an ID.
+  function flowPayload(path,allowed){
+   var body={path:path},key='dm_tik_flow_v1',now=Date.now(),today=new Date(now+9*3600000).toISOString().slice(0,10);
+   try{
+    var previous=JSON.parse(sessionStorage.getItem(key)||'null');
+    if(previous&&typeof previous.at==='number'&&now>=previous.at&&now-previous.at<1800000&&allowed.has(previous.path)&&[today,new Date(now+9*3600000-86400000).toISOString().slice(0,10)].includes(previous.day)){
+     body.prev=previous.path;body.prevDay=previous.day;
+    }
+    sessionStorage.setItem(key,JSON.stringify({path:path,day:today,at:now}));body.flow=1;
+   }catch(_){body={path:path};}
+   return body;
+  }
   function trackDailyAggregate(){
-    if(aggregateSeen||shouldSkip()||!["decisionmaker.kr","www.decisionmaker.kr"].includes(location.hostname))return;
+    if(shouldSkip()){try{sessionStorage.removeItem('dm_tik_flow_v1')}catch(_){}return;}
+    if(aggregateSeen||!["decisionmaker.kr","www.decisionmaker.kr"].includes(location.hostname))return;
     var p=(location.pathname||"/").replace(/\/index\.html$/,"/");
     if(!AGGREGATE_PAGES.has(p)&&AGGREGATE_PAGES.has(p+"/"))p+="/";
     if(!AGGREGATE_PAGES.has(p))return;
     aggregateSeen=true;
-    fetch("https://troubleinkorea.com/api/tik-stats/record-dm",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path:p}),keepalive:true,mode:"cors",credentials:"omit",cache:"no-store",referrerPolicy:"no-referrer"}).catch(function(){});
+    fetch("https://troubleinkorea.com/api/tik-stats/record-dm",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(flowPayload(p,AGGREGATE_PAGES)),keepalive:true,mode:"cors",credentials:"omit",cache:"no-store",referrerPolicy:"no-referrer"}).catch(function(){});
   }
   function trackPageview(force) {
     if (shouldSkip()) return;
