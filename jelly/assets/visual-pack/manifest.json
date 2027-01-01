@@ -6,7 +6,7 @@
   "worlds": {
     "cream": {
       "background": "../candy-world-e.webp",
-      "tile": null,
+      "tile": "cream-tile.webp",
       "dot": "peach-dot.webp",
       "wall": "cream-wall.webp",
       "island": "cream-island.webp",
@@ -17,7 +17,8 @@
       "ridge-z": "cream-ridge-z.webp",
       "ridge-ne": "cream-ridge-ne.webp",
       "ridge-sw": "cream-ridge-sw.webp",
-      "chestStatus": "reserved; never displayed as terrain or reward"
+      "chestStatus": "reserved; never displayed as terrain or reward",
+      "altTile": "cream-alt-tile.webp"
     },
     "ice": {
       "background": "../theme-art-ice.webp",
@@ -65,7 +66,7 @@
       "chestStatus": "reserved; never displayed as terrain or reward"
     },
     "mix": {
-      "background": "../theme-art-mix.webp",
+      "background": "mix-background.webp",
       "tile": "mix-tile.webp",
       "dot": "berry-dot.webp",
       "wall": "mix-wall.webp",
@@ -128,6 +129,14 @@
       "bytes": 5714
     },
     {
+      "path": "cream-alt-tile.webp",
+      "role": "tile",
+      "width": 128,
+      "height": 160,
+      "bytes": 6376,
+      "alpha": true
+    },
+    {
       "path": "cream-chest.webp",
       "role": "chest",
       "width": 160,
@@ -140,6 +149,49 @@
       "width": 256,
       "height": 534,
       "bytes": 54722
+    },
+    {
+      "path": "cream-lake-ne.webp",
+      "role": "lake-ne",
+      "width": 256,
+      "height": 256,
+      "bytes": 27018
+    },
+    {
+      "path": "cream-lake-sw.webp",
+      "role": "lake-sw",
+      "width": 256,
+      "height": 256,
+      "bytes": 26712
+    },
+    {
+      "path": "cream-ridge-ne.webp",
+      "role": "ridge-ne",
+      "width": 320,
+      "height": 320,
+      "bytes": 34886
+    },
+    {
+      "path": "cream-ridge-sw.webp",
+      "role": "ridge-sw",
+      "width": 320,
+      "height": 320,
+      "bytes": 35478
+    },
+    {
+      "path": "cream-ridge-z.webp",
+      "role": "ridge-z",
+      "width": 320,
+      "height": 320,
+      "bytes": 34618
+    },
+    {
+      "path": "cream-tile.webp",
+      "role": "tile",
+      "width": 128,
+      "height": 160,
+      "bytes": 5860,
+      "alpha": true
     },
     {
       "path": "cream-wall.webp",
@@ -170,6 +222,41 @@
       "bytes": 55012
     },
     {
+      "path": "desert-lake-ne.webp",
+      "role": "lake-ne",
+      "width": 256,
+      "height": 256,
+      "bytes": 27332
+    },
+    {
+      "path": "desert-lake-sw.webp",
+      "role": "lake-sw",
+      "width": 256,
+      "height": 256,
+      "bytes": 28778
+    },
+    {
+      "path": "desert-ridge-ne.webp",
+      "role": "ridge-ne",
+      "width": 320,
+      "height": 320,
+      "bytes": 32298
+    },
+    {
+      "path": "desert-ridge-sw.webp",
+      "role": "ridge-sw",
+      "width": 320,
+      "height": 320,
+      "bytes": 33282
+    },
+    {
+      "path": "desert-ridge-z.webp",
+      "role": "ridge-z",
+      "width": 320,
+      "height": 320,
+      "bytes": 36012
+    },
+    {
       "path": "desert-tile.webp",
       "role": "tile",
       "width": 128,
@@ -195,7 +282,8 @@
       "role": "dot",
       "width": 64,
       "height": 64,
-      "bytes": 2516
+      "bytes": 1924,
+      "alpha": true
     },
     {
       "path": "fire-island.webp",
@@ -203,6 +291,41 @@
       "width": 256,
       "height": 534,
       "bytes": 52508
+    },
+    {
+      "path": "fire-lake-ne.webp",
+      "role": "lake-ne",
+      "width": 256,
+      "height": 256,
+      "bytes": 25384
+    },
+    {
+      "path": "fire-lake-sw.webp",
+      "role": "lake-sw",
+      "width": 256,
+      "height": 256,
+      "bytes": 25904
+    },
+    {
+      "path": "fire-ridge-ne.webp",
+      "role": "ridge-ne",
+      "width": 320,
+      "height": 320,
+      "bytes": 30650
+    },
+    {
+      "path": "fire-ridge-sw.webp",
+      "role": "ridge-sw",
+      "width": 320,
+      "height": 320,
+      "bytes": 31314
+    },
+    {
+      "path": "fire-ridge-z.webp",
+      "role": "ridge-z",
+      "width": 320,
+      "height": 320,
+      "bytes": 33354
     },
     {
       "path": "fire-tile.webp",
@@ -268,6 +391,41 @@
       "bytes": 66350
     },
     {
+      "path": "ice-lake-ne.webp",
+      "role": "lake-ne",
+      "width": 256,
+      "height": 256,
+      "bytes": 29836
+    },
+    {
+      "path": "ice-lake-sw.webp",
+      "role": "lake-sw",
+      "width": 256,
+      "height": 256,
+      "bytes": 30708
+    },
+    {
+      "path": "ice-ridge-ne.webp",
+      "role": "ridge-ne",
+      "width": 320,
+      "height": 320,
+      "bytes": 37982
+    },
+    {
+      "path": "ice-ridge-sw.webp",
+      "role": "ridge-sw",
+      "width": 320,
+      "height": 320,
+      "bytes": 36220
+    },
+    {
+      "path": "ice-ridge-z.webp",
+      "role": "ridge-z",
+      "width": 320,
+      "height": 320,
+      "bytes": 39552
+    },
+    {
       "path": "ice-tile.webp",
       "role": "tile",
       "width": 128,
@@ -294,6 +452,14 @@
       "width": 128,
       "height": 160,
       "bytes": 5902
+    },
+    {
+      "path": "mix-background.webp",
+      "role": "background",
+      "width": 780,
+      "height": 1520,
+      "bytes": 14064,
+      "alpha": false
     },
     {
       "path": "mix-chest.webp",
@@ -329,6 +495,41 @@
       "width": 256,
       "height": 534,
       "bytes": 60544
+    },
+    {
+      "path": "mix-lake-ne.webp",
+      "role": "lake-ne",
+      "width": 256,
+      "height": 256,
+      "bytes": 28642
+    },
+    {
+      "path": "mix-lake-sw.webp",
+      "role": "lake-sw",
+      "width": 256,
+      "height": 256,
+      "bytes": 27964
+    },
+    {
+      "path": "mix-ridge-ne.webp",
+      "role": "ridge-ne",
+      "width": 320,
+      "height": 320,
+      "bytes": 37292
+    },
+    {
+      "path": "mix-ridge-sw.webp",
+      "role": "ridge-sw",
+      "width": 320,
+      "height": 320,
+      "bytes": 35186
+    },
+    {
+      "path": "mix-ridge-z.webp",
+      "role": "ridge-z",
+      "width": 320,
+      "height": 320,
+      "bytes": 36886
     },
     {
       "path": "mix-tile.webp",
@@ -371,181 +572,6 @@
       "width": 128,
       "height": 160,
       "bytes": 5768
-    },
-    {
-      "path": "cream-lake-ne.webp",
-      "role": "lake-ne",
-      "width": 256,
-      "height": 256,
-      "bytes": 27018
-    },
-    {
-      "path": "ice-lake-ne.webp",
-      "role": "lake-ne",
-      "width": 256,
-      "height": 256,
-      "bytes": 29836
-    },
-    {
-      "path": "desert-lake-ne.webp",
-      "role": "lake-ne",
-      "width": 256,
-      "height": 256,
-      "bytes": 27332
-    },
-    {
-      "path": "fire-lake-ne.webp",
-      "role": "lake-ne",
-      "width": 256,
-      "height": 256,
-      "bytes": 25384
-    },
-    {
-      "path": "mix-lake-ne.webp",
-      "role": "lake-ne",
-      "width": 256,
-      "height": 256,
-      "bytes": 28642
-    },
-    {
-      "path": "cream-lake-sw.webp",
-      "role": "lake-sw",
-      "width": 256,
-      "height": 256,
-      "bytes": 26712
-    },
-    {
-      "path": "ice-lake-sw.webp",
-      "role": "lake-sw",
-      "width": 256,
-      "height": 256,
-      "bytes": 30708
-    },
-    {
-      "path": "desert-lake-sw.webp",
-      "role": "lake-sw",
-      "width": 256,
-      "height": 256,
-      "bytes": 28778
-    },
-    {
-      "path": "fire-lake-sw.webp",
-      "role": "lake-sw",
-      "width": 256,
-      "height": 256,
-      "bytes": 25904
-    },
-    {
-      "path": "mix-lake-sw.webp",
-      "role": "lake-sw",
-      "width": 256,
-      "height": 256,
-      "bytes": 27964
-    },
-    {
-      "path": "cream-ridge-z.webp",
-      "role": "ridge-z",
-      "width": 320,
-      "height": 320,
-      "bytes": 34618
-    },
-    {
-      "path": "ice-ridge-z.webp",
-      "role": "ridge-z",
-      "width": 320,
-      "height": 320,
-      "bytes": 39552
-    },
-    {
-      "path": "desert-ridge-z.webp",
-      "role": "ridge-z",
-      "width": 320,
-      "height": 320,
-      "bytes": 36012
-    },
-    {
-      "path": "fire-ridge-z.webp",
-      "role": "ridge-z",
-      "width": 320,
-      "height": 320,
-      "bytes": 33354
-    },
-    {
-      "path": "mix-ridge-z.webp",
-      "role": "ridge-z",
-      "width": 320,
-      "height": 320,
-      "bytes": 36886
-    },
-    {
-      "path": "cream-ridge-ne.webp",
-      "role": "ridge-ne",
-      "width": 320,
-      "height": 320,
-      "bytes": 34886
-    },
-    {
-      "path": "ice-ridge-ne.webp",
-      "role": "ridge-ne",
-      "width": 320,
-      "height": 320,
-      "bytes": 37982
-    },
-    {
-      "path": "desert-ridge-ne.webp",
-      "role": "ridge-ne",
-      "width": 320,
-      "height": 320,
-      "bytes": 32298
-    },
-    {
-      "path": "fire-ridge-ne.webp",
-      "role": "ridge-ne",
-      "width": 320,
-      "height": 320,
-      "bytes": 30650
-    },
-    {
-      "path": "mix-ridge-ne.webp",
-      "role": "ridge-ne",
-      "width": 320,
-      "height": 320,
-      "bytes": 37292
-    },
-    {
-      "path": "cream-ridge-sw.webp",
-      "role": "ridge-sw",
-      "width": 320,
-      "height": 320,
-      "bytes": 35478
-    },
-    {
-      "path": "ice-ridge-sw.webp",
-      "role": "ridge-sw",
-      "width": 320,
-      "height": 320,
-      "bytes": 36220
-    },
-    {
-      "path": "desert-ridge-sw.webp",
-      "role": "ridge-sw",
-      "width": 320,
-      "height": 320,
-      "bytes": 33282
-    },
-    {
-      "path": "fire-ridge-sw.webp",
-      "role": "ridge-sw",
-      "width": 320,
-      "height": 320,
-      "bytes": 31314
-    },
-    {
-      "path": "mix-ridge-sw.webp",
-      "role": "ridge-sw",
-      "width": 320,
-      "height": 320,
-      "bytes": 35186
     }
   ],
   "shields": {
@@ -574,5 +600,6 @@
     "ice-dot.webp",
     "mix-dot.webp"
   ],
-  "terrainPolicy": "WALL only. No playable board tile beneath any obstacle; no chest or reward behavior. Exact 2x4 islands, 2x2 three-cell lakes, 3x3 five-cell elbow/zigzag ridges; other wall cells rock. All artwork clipped to existing blocked cells. No change to board topology."
+  "terrainPolicy": "WALL only. No playable board tile beneath any obstacle; no chest or reward behavior. Exact 2x4 islands, 2x2 three-cell lakes, 3x3 five-cell elbow/zigzag ridges; other wall cells rock. All artwork clipped to existing blocked cells. No change to board topology.",
+  "stageVisualFeedback": "Cream vanilla/pink checker uses 3D separate slabs; lava normal dot uses ivory-mint; sky backdrop is reduced contrast and clean. No rule change."
 }

@@ -1,6 +1,6 @@
 /* Jelly visual pack v1. Asset mapping; no gameplay logic. */
 #app[data-theme="cream"]{--jd-wall:url("cream-wall.webp");}
-#app[data-visual-mode="stage"][data-theme="cream"]{--jd-bg:url("../candy-world-e.webp");--jd-tile:none;--jd-dot:url("peach-dot.webp");--jd-plate:#fff1df;}
+#app[data-visual-mode="stage"][data-theme="cream"]{--jd-bg:url("../candy-world-e.webp");--jd-tile:url("cream-tile.webp");--jd-alt-tile:url("cream-alt-tile.webp");--jd-dot:url("peach-dot.webp");--jd-plate:#fff1df;}
 #app[data-theme="ice"]{--jd-wall:url("ice-wall.webp");}
 #app[data-visual-mode="stage"][data-theme="ice"]{--jd-bg:url("../theme-art-ice.webp");--jd-tile:url("ice-tile.webp");--jd-dot:url("matcha-dot.webp");--jd-plate:#88b8d0;}
 #app[data-theme="desert"]{--jd-wall:url("desert-wall.webp");}
@@ -8,7 +8,7 @@
 #app[data-theme="fire"]{--jd-wall:url("fire-wall.webp");}
 #app[data-visual-mode="stage"][data-theme="fire"]{--jd-bg:url("../theme-art-fire.webp");--jd-tile:url("fire-tile.webp");--jd-dot:url("fire-dot.webp");--jd-plate:#463335;}
 #app[data-theme="mix"]{--jd-wall:url("mix-wall.webp");}
-#app[data-visual-mode="stage"][data-theme="mix"]{--jd-bg:url("../theme-art-mix.webp");--jd-tile:url("mix-tile.webp");--jd-dot:url("berry-dot.webp");--jd-plate:#a08fc6;}
+#app[data-visual-mode="stage"][data-theme="mix"]{--jd-bg:url("mix-background.webp");--jd-tile:url("mix-tile.webp");--jd-dot:url("berry-dot.webp");--jd-plate:#a08fc6;}
 html[data-skin="peach"] #app[data-visual-mode="vs"]{--jd-bg:url("../candy-world-e.webp");--jd-tile:url("peach-tile.webp");--jd-dot:url("peach-dot.webp");--jd-plate:#f3c3b4;}
 html[data-skin="honey"] #app[data-visual-mode="vs"]{--jd-bg:url("../candy-world-d.webp");--jd-tile:url("honey-tile.webp");--jd-dot:url("honey-dot.webp");--jd-plate:#bf8a36;}
 html[data-skin="matcha"] #app[data-visual-mode="vs"]{--jd-bg:url("../candy-world-matcha.webp");--jd-tile:url("matcha-tile.webp");--jd-dot:url("matcha-dot.webp");--jd-plate:#668b56;}
@@ -76,7 +76,7 @@ html[data-skin] #app[data-theme="mix"] .jelly.ice .iceimg{filter:drop-shadow(0 2
 }
 /* Tutorial keeps original visual cues; visual-mode adapter removes premium attribute during tutorial. */
 
-html[data-skin] #app[data-visual-mode="stage"][data-theme="cream"] .board:not(.tf-on) .cell.alt:not(.wall){background:var(--sk-cell-alt-bg)}
+html[data-skin] #app[data-visual-mode="stage"][data-theme="cream"] .board:not(.tf-on) .cell.alt{--jd-tile:var(--jd-alt-tile)}
 
 /* The board is transparent underneath ALL terrain, so rock is scenery rather than an item. */
 html[data-skin] #app[data-visual-mode][data-theme] .board:not(.tf-on),
@@ -90,11 +90,5 @@ html[data-skin] #app[data-visual-mode][data-theme] .board:not(.tf-on) .cell.wall
 }
 html[data-skin] #app[data-visual-mode][data-theme] .board .cell.wall::after{
  inset:0;
-}
-html[data-skin] #app[data-visual-mode="stage"][data-theme="cream"] .board:not(.tf-on) .cell:not(.wall,.tapgold,.sp-center,.vk-center,.aim-sh,.aim-vk,.aim-bomb,.aim-yum,.aim-bolt,.ai-src,.ai-dst,.icehit){
- border-radius:4px;background:#fff9ee;box-shadow:none
-}
-html[data-skin] #app[data-visual-mode="stage"][data-theme="cream"] .board:not(.tf-on) .cell.alt:not(.wall,.tapgold,.sp-center,.vk-center,.aim-sh,.aim-vk,.aim-bomb,.aim-yum,.aim-bolt,.ai-src,.ai-dst,.icehit){
- background:#f9dfd2;
 }
 #app[data-visual-mode] .board .jd-terrain-layer svg{position:absolute;pointer-events:none;overflow:hidden;filter:drop-shadow(0 2px 2px rgba(36,24,44,.20))}
