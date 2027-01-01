@@ -54,6 +54,7 @@
 <!-- v1.3.0-s3 (2026-12-28): Step 3 — 5보스=5아이템(냠냠·번개·상어·폭탄·발키리 · 미사일 제거) · 각 보스는 자기 아이템만 · 도전 모드 노템 + 실패 시 광고 보고 아이템 받아 재도전(window.__rewardedAdHook) -->
 <!-- v1.3.1 (2026-12-30): 캔디 월드 v7.1 A안 — 딸기크림·바닐라 체크보드 + 캔디섬/바위/보물상자 지형(기본 스킨 peach · 크림맵만 · 규칙 무변경) -->
 <!-- v1.3.2 (2026-12-30 시안): 캔디 월드 v7.1 A안 전 스킨 확장 — 스킨 5종(peach·honey·matcha·berry·night) 크림맵 체크보드 + 지형 · 규칙 무변경 -->
+<!-- v1.3.4 (2027-01-01): 오라이버 첫 통과자 hoon0223 피드백 반영 — 착수 가능 칸 고대비 강조(5종 스킨) + 스테이지 1 첫 수 안내 칩 + 홈 하단 조용한 텍스트 링크 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
@@ -3154,15 +3155,18 @@ html[data-skin] #app[data-theme] .cell.tapcopy.tapgold::before{display:none}
   box-shadow:0 2px 0 rgba(196,160,130,.55),inset 0 1px 0 rgba(255,255,255,.95);
   -webkit-tap-highlight-color:transparent;transition:transform .1s ease}
 .hs-link:active{transform:scale(.97)}
-.hs-privacy{align-self:center;display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 14px;border-radius:999px;
-  font-size:11.5px;font-weight:700;color:#7A5A4E;text-decoration:none;letter-spacing:-.1px;background:rgba(255,251,245,.90)}
-
 /* v1.3.3 (2027-01-01) 💌 테스터 감사 명단 — 하단 링크(개인정보 옆 같은 44px 줄) + 바텀시트 모달 */
-.hs-foot{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}
-.hs-credit{align-self:center;display:inline-flex;align-items:center;justify-content:center;gap:4px;height:44px;padding:0 13px;border:0;border-radius:999px;
-  font-family:inherit;font-size:11.5px;font-weight:700;color:#7A5A4E;letter-spacing:-.1px;white-space:nowrap;cursor:pointer;
-  background:rgba(255,251,245,.90);-webkit-tap-highlight-color:transparent;transition:transform .1s ease}
-.hs-credit:active{transform:translateY(1px)}
+/* v1.3.4 (2027-01-01) 사용자 지시 "다른 버튼 위로 보이지 않게해" — 두 링크는 카드·pill 배경/테두리/그림자 없이
+   아주 작고 차분한 텍스트 링크 한 줄(가운데 · 구분). 높이는 기존 44px 탭 영역 그대로 → 홈 높이 증가 0px */
+.hs-foot{display:flex;align-items:center;justify-content:center;gap:0;min-width:0;height:44px}
+.hs-foot-sep{flex:0 0 auto;margin:0 2px;font-size:12px;line-height:1;color:rgba(122,90,78,.46);pointer-events:none;-webkit-user-select:none;user-select:none}
+.hs-privacy,.hs-credit{align-self:center;display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 7px;border:0;border-radius:0;
+  font-family:inherit;font-size:12px;font-weight:400;line-height:1;color:rgba(122,90,78,.86);text-decoration:none;letter-spacing:-.1px;white-space:nowrap;
+  background:transparent;box-shadow:none;-webkit-tap-highlight-color:transparent}
+.hs-credit{cursor:pointer}
+.hs-privacy:active,.hs-credit:active{opacity:.6}
+html[data-skin="night"] .hs-foot-sep{color:rgba(255,236,214,.42)}
+html[data-skin="night"] .hs-privacy,html[data-skin="night"] .hs-credit{color:rgba(255,236,214,.80)}
 .hs-credit:focus-visible,.hs-privacy:focus-visible,.crd-x:focus-visible,.crd-close:focus-visible{outline:3px solid #FF9A3C;outline-offset:2px}
 .crd{position:fixed;inset:0;z-index:72;display:flex;align-items:flex-end;justify-content:center;
   padding-top:calc(var(--dm-hb-h) + var(--dm-hb-safe))}
@@ -3879,6 +3883,103 @@ html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.tapgold.hint
 /* 황금 젤리 흡수 칸 = 같은 크기의 반투명 앰버 점 */
 html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.tapgold::after{background:var(--tf-gold);box-shadow:var(--tf-gold-sh)}
 /* 추천 칸(힌트) = 같은 점 + 기존 금빛 후광(--mt-hint-halo) 유지 */
+
+/* ══════════════════════════════════════════════════════════════════════════
+   v1.3.4 (2027-01-01) — 오라이버 첫 통과자 hoon0223 피드백 2건 반영
+   ① 착수 가능 칸 고대비 강조 (크림맵 캔디월드 tf-on · 스킨 5종 모두)
+      · 밝은 스킨(피치·허니·말차·베리) = 진한 블루 링 / 밤 스킨(스타라이트) = 밝은 시안 링
+      · 선명한 테두리 링(바깥 링 + 안쪽 흰 헤어라인) + 밝은 블루 채움 + 은은한 글로우 + 부드러운 펄스
+      · 펄스는 transform/opacity 애니메이션만(GPU) · backdrop-filter 0 · 규칙·판정·지형·기존 UI 무변경
+      · 황금 흡수 칸(tapgold)은 앰버 점 유지 · 추천 칸(hintbest)은 흰빛 후광으로 펄스
+   ② 스테이지 1 첫 수 안내 — 시작 직후 첫 착수 전까지 상단 배너가 파란 안내 칩(.banner.s1-guide)으로 한 줄 표시
+   ══════════════════════════════════════════════════════════════════════════ */
+html[data-skin]{
+  --v134-ring:#0F6BF0; --v134-in:#FFFFFF;
+  --v134-fa:rgba(198,235,255,.74); --v134-fb:rgba(104,174,255,.52);
+  --v134-glow:rgba(18,108,255,.46);
+  --v134-dot-hi:#FFFFFF; --v134-dot-mid:#D6EEFF; --v134-dot-lo:#6FB2FF; --v134-dot-rim:#0E5FD8;
+}
+html[data-skin="night"]{
+  --v134-ring:#8FE8FF; --v134-in:#FFFFFF;
+  --v134-fa:rgba(122,192,255,.54); --v134-fb:rgba(66,122,255,.46);
+  --v134-glow:rgba(104,198,255,.64);
+  --v134-dot-hi:#FFFFFF; --v134-dot-mid:#C8EEFF; --v134-dot-lo:#55B8FF; --v134-dot-rim:#082A66;
+}
+
+/* ①-a 착수 가능 칸: 밝은 블루 채움 + 고대비 링 + 글로우 (링·점 펄스는 ::before/::after가 담당 → 칸 크기 고정) */
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.tapcopy,
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.alt.tapcopy,
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.tapgold,
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.hintbest,
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.tapgold.hintbest{
+  background:linear-gradient(180deg,var(--v134-fa) 0%,var(--v134-fb) 100%);
+  box-shadow:inset 0 0 0 calc(var(--cs)*.062) var(--v134-ring),
+             inset 0 0 0 calc(var(--cs)*.062 + 1.6px) var(--v134-in),
+             0 0 calc(var(--cs)*.26) 0 var(--v134-glow);
+  z-index:2;
+}
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.hintbest,
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.tapgold.hintbest{z-index:4}
+/* ①-a2 추천 칸(hintbest)은 같은 링을 한 겹 더 굵게 + 바깥 흰 테두리로 '여기부터'를 표시 */
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.hintbest,
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.tapgold.hintbest{
+  box-shadow:inset 0 0 0 calc(var(--cs)*.085) var(--v134-ring),
+             inset 0 0 0 calc(var(--cs)*.085 + 1.6px) var(--v134-in),
+             0 0 0 2px rgba(255,255,255,.92),
+             0 0 calc(var(--cs)*.40) 2px var(--v134-glow);
+}
+
+/* ①-b 링 펄스: 흰 링이 부드럽게 밝아졌다 흐려짐 (추천 칸 hintbest는 ①-c 후광이 펄스 담당 → 제외) */
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.tapcopy::before,
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.alt.tapcopy::before,
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.tapgold::before{
+  content:"";display:block;position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;
+  box-shadow:inset 0 0 0 calc(var(--cs)*.062) rgba(255,255,255,.96);
+  opacity:.2;animation:v134RingFlash 1.5s ease-in-out infinite;
+}
+@keyframes v134RingFlash{0%,100%{opacity:.12;transform:scale(.975)}50%{opacity:.92;transform:scale(1.015)}}
+
+/* ①-c 추천 칸(hintbest) 후광: 파란 타일 톤의 밝은 흰빛 후광 (기존 jHintHalo 펄스 유지) */
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.hintbest::before,
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.tapgold.hintbest::before{
+  background:radial-gradient(circle, rgba(255,255,255,.94) 0%, rgba(214,240,255,.52) 42%, rgba(214,240,255,0) 70%);
+}
+
+/* ①-d 가운데 착수 점: 흰 광택 구슬로 키워 탭 지점을 한눈에 (황금 흡수 칸은 앰버 점 유지) */
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.tapcopy::after,
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.alt.tapcopy::after,
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.hintbest::after{
+  width:clamp(16px,calc(var(--cs)*.25),20px);height:clamp(16px,calc(var(--cs)*.25),20px);
+  background:radial-gradient(circle at 34% 26%, var(--v134-dot-hi) 0%, var(--v134-dot-mid) 48%, var(--v134-dot-lo) 100%);
+  box-shadow:0 0 0 2px var(--v134-dot-rim), 0 1px 3px rgba(6,36,96,.35), 0 0 8px 1px var(--v134-glow);
+  animation:jDotBreathe 1.5s ease-in-out infinite;
+}
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.tapgold::after,
+html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.tapgold.hintbest::after{
+  width:clamp(16px,calc(var(--cs)*.25),20px);height:clamp(16px,calc(var(--cs)*.25),20px);
+  animation:jDotBreathe 1.7s ease-in-out infinite;
+}
+
+/* ② 스테이지 1 첫 수 안내 칩 — 시작 직후 첫 착수 전까지 상단 배너 자리에 한 줄 (첫 수를 두면 사라짐) */
+html[data-skin] #app[data-theme] .banner.s1-guide{
+  background:linear-gradient(180deg,#3E9BFF 0%,#1567EA 100%);
+  box-shadow:0 0 0 1.5px rgba(255,255,255,.95), 0 0 0 3px rgba(20,110,255,.42), 0 8px 18px -6px rgba(14,80,200,.62);
+  animation:v134GuideBob 1.1s ease-in-out infinite;
+}
+@keyframes v134GuideBob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-3px)}}
+html[data-skin] #app[data-theme] .banner.s1-guide .dot{background:#FFFFFF;box-shadow:0 0 0 2.5px rgba(255,255,255,.35);animation:v134GuideDot 1.1s ease-in-out infinite}
+@keyframes v134GuideDot{0%,100%{opacity:.55}50%{opacity:1}}
+html[data-skin] #app[data-theme] .banner.s1-guide #statusText{color:#FFFFFF;font-weight:800;font-size:12.5px;text-shadow:0 1px 1px rgba(6,40,110,.4)}
+
+@media (prefers-reduced-motion: reduce){
+  html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.tapcopy,
+  html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.alt.tapcopy,
+  html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.tapgold,
+  html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.hintbest,
+  html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.tapcopy.tapgold.hintbest,
+  html[data-skin] #app[data-theme="cream"] .board.tf-on .cell.tapcopy::before,
+  html[data-skin] #app[data-theme] .banner.s1-guide{animation:none!important}
+}
 
 </style>
 </head>
@@ -7051,6 +7152,7 @@ function setStatus(txt, aiTurn, pv){
   statusEl.classList.toggle('ai-t', !!aiTurn);
   statusEl.classList.toggle('pv', !!pv);
   statusEl.classList.toggle('quiet', isQuietStatus(txt));
+  statusEl.classList.toggle('s1-guide', txt === GUIDE_S1_FIRST);   /* v1.3.4: 스테이지 1 첫 수 안내 칩 */
 }
 function setLast(html, warn){
   lastText.innerHTML = html || '';
@@ -7069,6 +7171,8 @@ function attackLine(who, res){
 }
 
 var GUIDE_PLACE = '밝게 표시된 칸 탭해서 착수';
+/* v1.3.4: 스테이지 1 첫 수 안내 — 시작 직후 첫 착수 전까지만 보이는 한 줄 안내 칩(첫 수를 두면 사라짐) */
+var GUIDE_S1_FIRST = '👇 반짝이는 칸을 탭해서 착수!';
 var GUIDE_SHARK_IDLE = '🦈 밝게 표시된 칸 탭';
 var GUIDE_SHARK_PICK = '🦈 방향 화살표 탭';
 var blockedShown = false;
@@ -7134,6 +7238,12 @@ function guideForTurn(){
     }else{
       setStatus(GUIDE_SHARK_IDLE, false, false);
     }
+    return;
+  }
+  /* v1.3.4: 스테이지 1 첫 수 안내 — 시작 직후~첫 착수 전까지만 한 줄 안내 칩 표시(첫 수를 두면 바로 사라짐) */
+  if(mode === 'stage' && stageNo === 1 && moves === 0 && !tutOn() && !pvpOn()){
+    blockedShown = false;
+    setStatus(GUIDE_S1_FIRST, false, false);
     return;
   }
   var bidG = blockedItemId();
@@ -12252,6 +12362,7 @@ if(window.ResizeObserver){ new ResizeObserver(fit).observe(bwrap); }
       + '</div>'
       + '<div class="hs-foot">'
       + '<button type="button" class="hs-credit" id="hsCreditBtn" aria-haspopup="dialog" aria-controls="crdSheet">💌 테스터 감사 명단</button>'
+      + '<span class="hs-foot-sep" aria-hidden="true">·</span>'
       + '<a class="hs-privacy" href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a>'
       + '</div>';
   }
