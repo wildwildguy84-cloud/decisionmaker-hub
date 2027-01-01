@@ -1,0 +1,100 @@
+/* Jelly visual pack v1. Asset mapping; no gameplay logic. */
+#app[data-theme="cream"]{--jd-wall:url("cream-wall.webp");}
+#app[data-visual-mode="stage"][data-theme="cream"]{--jd-bg:url("../candy-world-e.webp");--jd-tile:none;--jd-dot:url("peach-dot.webp");--jd-plate:#fff1df;}
+#app[data-theme="ice"]{--jd-wall:url("ice-wall.webp");}
+#app[data-visual-mode="stage"][data-theme="ice"]{--jd-bg:url("../theme-art-ice.webp");--jd-tile:url("ice-tile.webp");--jd-dot:url("matcha-dot.webp");--jd-plate:#88b8d0;}
+#app[data-theme="desert"]{--jd-wall:url("desert-wall.webp");}
+#app[data-visual-mode="stage"][data-theme="desert"]{--jd-bg:url("../theme-art-desert.webp");--jd-tile:url("desert-tile.webp");--jd-dot:url("honey-dot.webp");--jd-plate:#b28b55;}
+#app[data-theme="fire"]{--jd-wall:url("fire-wall.webp");}
+#app[data-visual-mode="stage"][data-theme="fire"]{--jd-bg:url("../theme-art-fire.webp");--jd-tile:url("fire-tile.webp");--jd-dot:url("fire-dot.webp");--jd-plate:#463335;}
+#app[data-theme="mix"]{--jd-wall:url("mix-wall.webp");}
+#app[data-visual-mode="stage"][data-theme="mix"]{--jd-bg:url("../theme-art-mix.webp");--jd-tile:url("mix-tile.webp");--jd-dot:url("berry-dot.webp");--jd-plate:#a08fc6;}
+html[data-skin="peach"] #app[data-visual-mode="vs"]{--jd-bg:url("../candy-world-e.webp");--jd-tile:url("peach-tile.webp");--jd-dot:url("peach-dot.webp");--jd-plate:#f3c3b4;}
+html[data-skin="honey"] #app[data-visual-mode="vs"]{--jd-bg:url("../candy-world-d.webp");--jd-tile:url("honey-tile.webp");--jd-dot:url("honey-dot.webp");--jd-plate:#bf8a36;}
+html[data-skin="matcha"] #app[data-visual-mode="vs"]{--jd-bg:url("../candy-world-matcha.webp");--jd-tile:url("matcha-tile.webp");--jd-dot:url("matcha-dot.webp");--jd-plate:#668b56;}
+html[data-skin="berry"] #app[data-visual-mode="vs"]{--jd-bg:url("../candy-world-berry.webp");--jd-tile:url("berry-tile.webp");--jd-dot:url("berry-dot.webp");--jd-plate:#a68cbf;}
+html[data-skin="night"] #app[data-visual-mode="vs"]{--jd-bg:url("../candy-world-night.webp");--jd-tile:url("night-tile.webp");--jd-dot:url("night-dot.webp");--jd-plate:#201c40;}
+
+/* Stage mode uses map background, versus uses selected skin; native HUD remains readable. */
+html[data-skin] #app[data-visual-mode][data-theme]{
+ background:var(--jd-bg) center center / cover no-repeat,var(--jd-plate);
+}
+html[data-skin] #app[data-visual-mode="stage"]:not([data-theme="cream"]){
+ background-size:100% 100%;
+}
+html[data-skin] #app[data-visual-mode][data-theme] .board:not(.tf-on){
+ background:var(--jd-plate);box-shadow:0 3px 8px rgba(30,20,35,.28);
+}
+html[data-skin] #app[data-visual-mode][data-theme] .board:not(.tf-on)::before{
+ background:var(--jd-plate);box-shadow:none;
+}
+html[data-skin] #app[data-visual-mode][data-theme] .board:not(.tf-on)::after{
+ display:none;
+}
+/* Ordinary playable surfaces only; existing item targeting / hit / last-move effects retain precedence. */
+html[data-skin] #app[data-visual-mode][data-theme] .board:not(.tf-on) .cell:not(.wall):not(.sp-center,.vk-center,.aim-sh,.aim-bomb,.aim-vk,.aim-yum,.aim-bolt,.aim-path-sh,.picktarget,.yum-center,.bolt-center,.vktarget,.ai-src,.ai-dst,.icehit,.struck,.boom,.bombhit,.tapgold),
+html[data-skin] #app[data-visual-mode][data-theme] .board:not(.tf-on) .cell.alt:not(.wall):not(.sp-center,.vk-center,.aim-sh,.aim-bomb,.aim-vk,.aim-yum,.aim-bolt,.aim-path-sh,.picktarget,.yum-center,.bolt-center,.vktarget,.ai-src,.ai-dst,.icehit,.struck,.boom,.bombhit,.tapgold){
+ background:var(--jd-tile) center/100% 100% no-repeat,var(--sk-cell-bg);
+ box-shadow:none;
+}
+html[data-skin] #app[data-visual-mode][data-theme] .board:not(.tf-on) .cell.wall{
+ background:var(--jd-tile) center/100% 100% no-repeat,var(--sk-wall-bg);
+ box-shadow:none;
+}
+html[data-skin] #app[data-visual-mode][data-theme] .board:not(.tf-on) .cell.wall::after{
+ content:"";position:absolute;inset:3%;background:var(--jd-wall) center/contain no-repeat;
+ box-shadow:none;border:0;pointer-events:none;
+}
+/* Exact existing blocked terrain components: 2x4 islands and single corner chests. */
+#app[data-visual-mode] .board .jd-terrain-layer{position:absolute;inset:0;pointer-events:none;z-index:3}
+#app[data-visual-mode] .board .jd-terrain-layer img{position:absolute;object-fit:contain;pointer-events:none;user-select:none;filter:drop-shadow(0 2px 2px rgba(44,28,40,.24))}
+html[data-skin] #app[data-visual-mode][data-theme] .board .cell.wall.jd-structure::after{display:none}
+/* Normal move hints use only a candy bead (existing gold-special and item previews remain). */
+html[data-skin] #app[data-visual-mode][data-theme] .board:not(.tf-on) .cell.tapcopy:not(.tapgold,.sp-center,.vk-center,.aim-sh,.aim-bomb,.aim-vk,.aim-path-sh){box-shadow:none;animation:none}
+
+html[data-skin] #app[data-visual-mode][data-theme] .board.tf-on .cell.tapcopy:not(.tapgold,.sp-center,.vk-center,.aim-sh,.aim-path-sh,.aim-vk){
+ background:none;box-shadow:none;animation:none;
+}
+html[data-skin] #app[data-visual-mode][data-theme] .board .cell.tapcopy:not(.tapgold,.sp-center,.vk-center,.aim-sh,.aim-path-sh,.aim-vk)::before{
+ display:none;content:none;animation:none;
+}
+html[data-skin] #app[data-visual-mode][data-theme] .board .cell.tapcopy:not(.tapgold,.sp-center,.vk-center,.aim-sh,.aim-path-sh,.aim-vk)::after{
+ content:"";position:absolute;display:block;left:50%;top:50%;right:auto;bottom:auto;margin:0;
+ width:clamp(17px,calc(var(--cs)*.28),21px);height:clamp(17px,calc(var(--cs)*.28),21px);
+ border-radius:50%;border:0;transform:translate(-50%,-50%);pointer-events:none;
+ background:var(--jd-dot) center/contain no-repeat;box-shadow:none;
+ animation:jDotBreathe 1.5s ease-in-out infinite;
+}
+html[data-skin] #app[data-visual-mode][data-theme] .board .cell.tapcopy.hintbest:not(.tapgold,.sp-center,.vk-center)::after{
+ animation:jDotBreathe .95s ease-in-out infinite;
+}
+/* Protect the game-semantic neutral-gold highlight. Sky protected gold has its own intact/cracked sprite. */
+html[data-skin] #app[data-theme="mix"] .jelly.ice .goldcube{display:none}
+html[data-skin] #app[data-theme="mix"] .jelly.ice .iceimg{filter:drop-shadow(0 2px 3px rgba(88,59,132,.32))}
+@media(prefers-reduced-motion:reduce){
+ html[data-skin] #app[data-visual-mode][data-theme] .board .cell.tapcopy::after{animation:none}
+}
+/* Tutorial keeps original visual cues; visual-mode adapter removes premium attribute during tutorial. */
+
+html[data-skin] #app[data-visual-mode="stage"][data-theme="cream"] .board:not(.tf-on) .cell.alt:not(.wall){background:var(--sk-cell-alt-bg)}
+
+/* The board is transparent underneath ALL terrain, so rock is scenery rather than an item. */
+html[data-skin] #app[data-visual-mode][data-theme] .board:not(.tf-on),
+html[data-skin] #app[data-visual-mode][data-theme] .board:not(.tf-on)::before{
+ background:transparent;box-shadow:none;
+}
+html[data-skin] #app[data-visual-mode][data-theme] .board:not(.tf-on) .cell.wall,
+html[data-skin] #app[data-visual-mode][data-theme] .board:not(.tf-on) .cell.alt.wall,
+html[data-skin] #app[data-visual-mode][data-theme] .board:not(.tf-on) .cell.wall.jd-structure{
+ background:none;box-shadow:none;border:0;
+}
+html[data-skin] #app[data-visual-mode][data-theme] .board .cell.wall::after{
+ inset:0;
+}
+html[data-skin] #app[data-visual-mode="stage"][data-theme="cream"] .board:not(.tf-on) .cell:not(.wall,.tapgold,.sp-center,.vk-center,.aim-sh,.aim-vk,.aim-bomb,.aim-yum,.aim-bolt,.ai-src,.ai-dst,.icehit){
+ border-radius:4px;background:#fff9ee;box-shadow:none
+}
+html[data-skin] #app[data-visual-mode="stage"][data-theme="cream"] .board:not(.tf-on) .cell.alt:not(.wall,.tapgold,.sp-center,.vk-center,.aim-sh,.aim-vk,.aim-bomb,.aim-yum,.aim-bolt,.ai-src,.ai-dst,.icehit){
+ background:#f9dfd2;
+}
+#app[data-visual-mode] .board .jd-terrain-layer svg{position:absolute;pointer-events:none;overflow:hidden;filter:drop-shadow(0 2px 2px rgba(36,24,44,.20))}
