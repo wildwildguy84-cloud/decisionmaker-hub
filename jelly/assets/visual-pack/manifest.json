@@ -282,7 +282,7 @@
       "role": "dot",
       "width": 64,
       "height": 64,
-      "bytes": 1924,
+      "bytes": 1846,
       "alpha": true
     },
     {
@@ -458,7 +458,7 @@
       "role": "background",
       "width": 780,
       "height": 1520,
-      "bytes": 14064,
+      "bytes": 35644,
       "alpha": false
     },
     {
@@ -601,5 +601,5 @@
     "mix-dot.webp"
   ],
   "terrainPolicy": "WALL only. No playable board tile beneath any obstacle; no chest or reward behavior. Exact 2x4 islands, 2x2 three-cell lakes, 3x3 five-cell elbow/zigzag ridges; other wall cells rock. All artwork clipped to existing blocked cells. No change to board topology.",
-  "stageVisualFeedback": "Cream vanilla/pink checker uses 3D separate slabs; lava normal dot uses ivory-mint; sky backdrop is reduced contrast and clean. No rule change."
+  "stageVisualFeedback": "Cream vanilla/pink 3D checker approved. Fire uses warm ivory-peach move marker, sky has an airy balanced floating-island background. Artwork only; no rule change."
 }
