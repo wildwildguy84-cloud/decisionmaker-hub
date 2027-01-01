@@ -59,7 +59,7 @@ html[data-skin] #app[data-visual-mode][data-theme] .board .cell.tapcopy:not(.tap
  display:none;content:none;animation:none;
 }
 html[data-skin] #app[data-visual-mode][data-theme] .board .cell.tapcopy:not(.tapgold,.sp-center,.vk-center,.aim-sh,.aim-path-sh,.aim-vk)::after{
- content:"";position:absolute;display:block;left:50%;top:50%;right:auto;bottom:auto;margin:0;
+ content:"";position:absolute;display:block;left:50%;top:var(--jd-dot-y,38%);right:auto;bottom:auto;margin:0;
  width:clamp(17px,calc(var(--cs)*.28),21px);height:clamp(17px,calc(var(--cs)*.28),21px);
  border-radius:50%;border:0;transform:translate(-50%,-50%);pointer-events:none;
  background:var(--jd-dot) center/contain no-repeat;box-shadow:none;
