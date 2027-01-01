@@ -3988,6 +3988,8 @@ html[data-skin] #app[data-theme] .banner.s1-guide #statusText{color:#FFFFFF;font
 }
 
 </style>
+<link rel="stylesheet" href="assets/visual-pack/visual-pack.css">
+<script src="assets/visual-pack/visual-pack.js"></script>
 </head>
 <body>
 <nav class="dm-hubbar" id="dmHubbar" aria-label="DecisionMaker 공통 상단바">
@@ -4396,7 +4398,7 @@ function spriteOfJelly(p){
   return p === ME ? ps.me : ps.opp;
 }
 function jellyImgHTML(p){
-  if(isGold(p)) return goldCubeHTML() + (isIce(p) ? '<img class="iceimg" src="' + (p === ICE2 ? SPRITES.iceIntact : SPRITES.iceCracked) + '" width="128" height="128" alt="" decoding="async" draggable="false">' : '');
+  if(isGold(p)) return goldCubeHTML() + (isIce(p) ? '<img class="iceimg" src="' + (theme === 'mix' ? ('assets/visual-pack/mix-' + (p === ICE2 ? 'intact' : 'cracked') + '.webp') : (p === ICE2 ? SPRITES.iceIntact : SPRITES.iceCracked)) + '" width="128" height="128" alt="" decoding="async" draggable="false">' : '');
   return '<img class="jimg" src="' + spriteOfJelly(p) + '" width="128" height="128" alt="" decoding="async" draggable="false">';
 }
 function setJellySprite(j, p){
@@ -4520,13 +4522,24 @@ function syncSkinButtons(){
   }
   syncSkinUi();
 }
+/* Visual-mode adapter: selected skin is persisted; stages display fixed peach HUD + map art. */
+function syncVisualPack(){
+  if(!appEl) return;
+  var training = typeof tutOn === 'function' && tutOn();
+  var playing = !titleVisible && !training;
+  var fixed = playing && mode === 'stage';
+  var effective = fixed ? 'peach' : skin;
+  document.documentElement.setAttribute('data-skin', effective);
+  appEl.setAttribute('data-skin', effective);
+  if(playing) appEl.dataset.visualMode = fixed ? 'stage' : 'vs';
+  else delete appEl.dataset.visualMode;
+}
 function applySkin(id, silent){
   var ok = false;
   for (var i = 0; i < SKINS.length; i++) { if (SKINS[i].id === id) ok = true; }
   if (!ok) return;
   skin = id;
-  try { document.documentElement.setAttribute('data-skin', id); } catch (e) {}
-  try { if (appEl) appEl.setAttribute('data-skin', id); } catch (e) {}
+  syncVisualPack();
   try { localStorage.setItem(SKIN_KEY, id); } catch (e) {}
   syncSkinButtons();
   if (!silent) { try { if (sfx && sfx.sel) sfx.sel(); } catch (e) {} }
@@ -5951,6 +5964,7 @@ function themeInfo(id){ return THEMES[id] || THEMES.cream; }
 function updateThemeUI(){
   var th = themeInfo(theme);
   if(appEl) appEl.dataset.theme = theme;
+  syncVisualPack();
   var label = th.emoji + ' ' + th.short;
   var bs = document.getElementById('themeBadgeS'), bv = document.getElementById('themeBadgeV');
   if(bs){ bs.hidden = false; bs.className = 'thb ' + theme; bs.textContent = label; }
@@ -8549,6 +8563,7 @@ function showTitleScreen(){
   closeSheet();
   if(emojiPick) emojiPickToggle(false);
   titleVisible = true;
+  syncVisualPack();
   if(titleScreen) titleScreen.hidden = false;
   if(appEl){
     appEl.setAttribute('aria-hidden', 'true');
@@ -9893,6 +9908,7 @@ function startStage(n){
 }
 
 function syncModeUI(){
+  syncVisualPack();
   var isStage = (mode === 'stage');
   var tutNow = tutOn();
   if(modeTabs){
@@ -13421,7 +13437,7 @@ function smBuildMap(){
    · 외곽선 stroke 0 · 지형 clip-path 0(보드 라운드 컷 clipPath 1개) · 흐림 CSS 필터 0(feGaussianBlur 2개는 실루엣 그림자용)
    ═══════════════════════════════════════════════════════════════════════════ */
 var TF_V = '20261230-v132';
-var TF_IMG = { island:'assets/terrain-island.webp?v=' + TF_V, boulder:'assets/terrain-boulder.webp?v=' + TF_V, chest:'assets/terrain-chest.webp?v=' + TF_V };
+var TF_IMG = { island:'assets/visual-pack/cream-island.webp', boulder:'assets/visual-pack/cream-wall.webp', chest:'assets/visual-pack/cream-chest.webp' };
 var TF_ASPECT = 919 / 441;            /* terrain-island.webp h/w = 2.08390 */
 var TF_VSCALE = 1.13;                 /* 세로 배율 → 높이 = 폭 × aspect × 1.13 = 블록 높이의 89.9% */
 var TF_BOTTOM_INSET = 10;             /* 아래 정렬 bottom 10 css px */
@@ -13429,7 +13445,7 @@ var TF_SKINS = { peach:1, honey:1, matcha:1, berry:1, night:1 };
 
 function tfSkin(){ return document.documentElement.getAttribute('data-skin') || 'peach'; }
 function tfOn(){
-  return !!(bd && !tutOn() && theme === 'cream' && appEl && appEl.dataset.theme === 'cream'
+  return !!(appEl && !appEl.dataset.visualMode && bd && !tutOn() && theme === 'cream' && appEl && appEl.dataset.theme === 'cream'
             && TF_SKINS[tfSkin()]);
 }
 function tfN(v){ return Math.round(v * 100) / 100; }
@@ -13492,9 +13508,48 @@ function tfClear(){
   window.__tfInfo = { active: false };
 }
 
+function clearPackTerrain(){
+  var old = board && board.querySelector('.jd-terrain-layer');
+  if(old) old.remove();
+  if(board) Array.prototype.forEach.call(board.querySelectorAll('.jd-structure'),function(c){c.classList.remove('jd-structure');});
+}
+function syncPackTerrain(){
+  clearPackTerrain();
+  if(!board || !appEl || !appEl.dataset.visualMode || !bd || !cells[0] || !cells[0][0] || !window.JellyVisualPack)return;
+  var groups=window.JellyVisualPack.classify(bd,WALL);
+  var themeId=/^(cream|ice|desert|fire|mix)$/.test(theme)?theme:'cream';
+  var layer=document.createElement('div');layer.className='jd-terrain-layer';layer.setAttribute('aria-hidden','true');board.appendChild(layer);
+  var ns='http://www.w3.org/2000/svg';
+  function svg(tag,attrs){var el=document.createElementNS(ns,tag);Object.keys(attrs).forEach(function(k){el.setAttribute(k,String(attrs[k]));});return el;}
+  groups.forEach(function(g,i){
+    var a=cells[g.r0][g.c0],b=cells[g.r1][g.c1],x=a.offsetLeft,y=a.offsetTop,w=b.offsetLeft+b.offsetWidth-x,h=b.offsetTop+b.offsetHeight-y;
+    if(w<=0||h<=0)return;
+    var path='assets/visual-pack/'+themeId+'-'+g.kind+'.webp';
+    var preload=new Image();
+    preload.onload=function(){
+      if(!layer.isConnected)return;
+      var clipId='jd-clip-'+i,root=svg('svg',{viewBox:'0 0 '+w+' '+h,width:w,height:h});
+      root.style.left=x+'px';root.style.top=y+'px';root.style.width=w+'px';root.style.height=h+'px';
+      var defs=svg('defs',{}),clip=svg('clipPath',{id:clipId});
+      g.cells.forEach(function(p){
+        var c=cells[p[0]][p[1]];
+        clip.appendChild(svg('rect',{x:c.offsetLeft-x-2,y:c.offsetTop-y-2,width:c.offsetWidth+4,height:c.offsetHeight+4}));
+      });
+      defs.appendChild(clip);root.appendChild(defs);
+      var iw=w,ih=h,iy=0;
+      if(g.kind==='island'){iw=w-3;ih=Math.min(iw*2.084*1.13,h-12);iy=h-7-ih;}
+      var art=svg('image',{href:path,x:(w-iw)/2,y:iy,width:iw,height:ih,preserveAspectRatio:'none'});
+      if(g.mirror)art.setAttribute('transform','translate('+w+',0) scale(-1,1)');
+      var clipped=svg('g',{'clip-path':'url(#'+clipId+')'});clipped.appendChild(art);root.appendChild(clipped);layer.appendChild(root);
+      g.cells.forEach(function(p){if(bd[p[0]][p[1]]===WALL)cells[p[0]][p[1]].classList.add('jd-structure');});
+    };
+    preload.src=path;
+  });
+}
 function tfSync(){
+  clearPackTerrain();
   var old = document.getElementById('tfField'); if(old) old.remove();
-  if(!tfOn()){ if(board) board.classList.remove('tf-on'); window.__tfInfo = { active: false }; return; }
+  if(!tfOn()){ if(board) board.classList.remove('tf-on'); window.__tfInfo = { active: false }; syncPackTerrain(); return; }
   var BW = board.clientWidth, BH = board.clientHeight;
   if(!BW || !BH || !cells[0] || !cells[0][0]) return;
   var c00 = cells[0][0], c01 = cells[0][1], c10 = cells[1][0];
