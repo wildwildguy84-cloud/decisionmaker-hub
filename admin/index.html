@@ -78,7 +78,14 @@ section{background:#fff;border-color:#e1e5ec;border-radius:16px}
 <h3 style="font-size:15px">국가별 조회수</h3><div id="tik-stat-countries" class="metric-chart" role="list"></div>
 <h3 style="font-size:15px">인기 페이지</h3><div id="tik-stat-pages" class="metric-chart" role="list"></div>
 <h3 style="font-size:15px">페이지별 추정 이탈</h3><p class="chart-note">같은 탭에서 30분 이내 다음 집계 대상 페이지로 이동한 기록이 없는 조회를 추정합니다. 새 탭·브라우저 종료·네트워크·뒤로가기 등에 따라 차이가 나고, 오늘의 진행 중인 조회도 포함될 수 있습니다. 개별 방문자나 실제 이탈 세션 수가 아닙니다. 기능 적용 전 기록은 소급하지 않습니다.</p><div id="tik-exit-summary" class="metric-sample"></div><div id="tik-exit" class="metric-chart" role="list"></div>
-</section><section id="legacy"><details id="legacy-detail"><summary>기존 통합 지표 (참고용)</summary><div class="row"><button id="refresh" class="ghost">새로고침</button></div>
+</section>
+<section id="tik-type-feedback" hidden><h2>한국 여행 성향 테스트 · 결과 만족도</h2>
+<p class="muted">선택한 기간의 응답 건수입니다. 중복 응답 가능성이 있으므로 방문자 수나 고유 응답자 수가 아닙니다. 국가 필터와 무관한 TIK 전체 집계이며, 테스트 결과에서 평가를 제출한 경우만 포함합니다.</p>
+<p id="tik-type-feedback-status" class="muted" role="status" aria-live="polite"></p>
+<div id="tik-type-feedback-cards" class="cards"></div>
+<h3 style="font-size:15px">유형별 응답 및 만족률</h3><div id="tik-type-feedback-types" class="metric-chart" role="list"></div>
+</section>
+<section id="legacy"><details id="legacy-detail"><summary>기존 통합 지표 (참고용)</summary><div class="row"><button id="refresh" class="ghost">새로고침</button></div>
 <div class="cards" id="cards"><div class="card"><b>…</b><span>불러오는 중</span></div></div>
 <div id="chart"></div>
 <div id="top" class="muted"></div>
@@ -171,8 +178,65 @@ function renderTik(){
  metricChart('tik-stat-pages',tikSort(pages).slice(0,20).map(([path,n])=>({path,n,label:pageTitle(site,path),href:siteHosts[site]+path})));
  renderTrend();renderExits(country,site);
 }
+// TIK quiz feedback is a distinct aggregate of submitted ratings, not unique people.
+const TIK_TYPE_LABELS=Object.freeze({food:'먹거리 탐정',pop:'K-컬처 탐험가',history:'시간 여행자',slow:'느긋한 풍경 여행자',design:'디자인 헌터'});
+let tikTypeFeedbackRequest=0,tikTypeFeedbackAbort=null;
+function resetTikTypeFeedback(){
+  tikTypeFeedbackRequest++;
+  if(tikTypeFeedbackAbort){tikTypeFeedbackAbort.abort();tikTypeFeedbackAbort=null;}
+  $('tik-type-feedback').hidden=true;
+  $('tik-type-feedback-status').textContent='';
+  $('tik-type-feedback-cards').replaceChildren();
+  $('tik-type-feedback-types').replaceChildren();
+}
+const tikTypeFeedbackRatio=(yes,total)=>total?Math.round(1000*yes/total)/10:null;
+function validateTikTypeFeedback(result,days){
+  const validCount=n=>typeof n==='number'&&Number.isSafeInteger(n)&&n>=0;
+  const validDate=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v+'T00:00:00Z'))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v;
+  const validRow=v=>v&&validCount(v.yes)&&validCount(v.no)&&validCount(v.total)&&Number.isSafeInteger(v.yes+v.no)&&v.total===v.yes+v.no&&v.likeRate===tikTypeFeedbackRatio(v.yes,v.total);
+  if(!result||result.ok!==true||result.metric!=='submitted_ratings_not_unique_visitors'||result.days!==Number(days)||!validDate(result.from)||!validDate(result.to)||(Date.parse(result.to+'T00:00:00Z')-Date.parse(result.from+'T00:00:00Z'))/86400000!==Number(days)-1||!validRow(result)||!result.byType||typeof result.byType!=='object'||Array.isArray(result.byType))throw Error('feedback response');
+  const keys=Object.keys(TIK_TYPE_LABELS);if(Object.keys(result.byType).length!==keys.length||!keys.every(k=>Object.hasOwn(result.byType,k)&&validRow(result.byType[k])))throw Error('feedback types');
+  const sum=keys.reduce((v,k)=>({yes:v.yes+result.byType[k].yes,no:v.no+result.byType[k].no}),{yes:0,no:0});
+  if(sum.yes!==result.yes||sum.no!==result.no)throw Error('feedback sums');
+  return result;
+}
+function renderTikTypeFeedback(result){
+  const cards=$('tik-type-feedback-cards');cards.replaceChildren();
+  const rate=result.total?result.likeRate.toLocaleString('ko-KR',{maximumFractionDigits:1})+'%':'—';
+  for(const [value,label] of [[tikCount(result.total)+'건','평가 제출'],[tikCount(result.yes)+'건','마음에 들어요'],[tikCount(result.no)+'건','아쉬워요'],[rate,'결과 만족률']]){
+    const card=document.createElement('div'),b=document.createElement('b'),span=document.createElement('span');
+    card.className='card';b.textContent=value;span.textContent=label;card.append(b,span);cards.append(card);
+  }
+  $('tik-type-feedback-status').textContent=result.from+' ~ '+result.to+' (한국시간 기준)'+(result.total?'':' · 제출된 평가가 아직 없어요.');
+  metricChart('tik-type-feedback-types',Object.entries(TIK_TYPE_LABELS).map(([key,label])=>{
+    const item=result.byType[key];
+    return {label,n:item.likeRate??0,value:item.total?('좋아요 '+tikCount(item.yes)+' · 아쉬움 '+tikCount(item.no)+' · '+item.likeRate.toLocaleString('ko-KR',{maximumFractionDigits:1})+'%'):'응답 없음'};
+  }),{max:100,color:'country'});
+}
+async function loadTikTypeFeedback(){
+  resetTikTypeFeedback();
+  if(!isAdmin||activePanel!=='traffic'||$('site-choice').value!=='tik')return;
+  const days=$('tik-period').value;if(!['1','7','30'].includes(days))return;
+  const request=tikTypeFeedbackRequest,epoch=authEpoch,uid=adminUserId;
+  const current=()=>isAdmin&&adminUserId===uid&&authEpoch===epoch&&tikTypeFeedbackRequest===request&&activePanel==='traffic'&&$('site-choice').value==='tik'&&$('tik-period').value===days;
+  $('tik-type-feedback').hidden=false;$('tik-type-feedback-status').textContent='평가 집계를 불러오는 중…';
+  const controller=new AbortController();tikTypeFeedbackAbort=controller;const deadline=setTimeout(()=>controller.abort(),20000);
+  try{
+    const {data,error}=await supabase.auth.getSession();
+    if(!current())return;
+    if(error||!data?.session?.access_token||data.session.user?.id!==uid)throw Error('feedback session');
+    const res=await fetch('https://troubleinkorea.com/api/tik-stats/korea-type-feedback-report?days='+days,{headers:{Authorization:'Bearer '+data.session.access_token},credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:controller.signal});
+    if(!current())return;
+    if(!res.ok)throw Error('feedback HTTP');const result=validateTikTypeFeedback(await res.json(),days);
+    if(current())renderTikTypeFeedback(result);
+  }catch{
+    if(current()){$('tik-type-feedback-status').textContent='평가 집계를 불러오지 못했어요. 로그인·연결 상태를 확인하고 새로고침해 주세요.';$('tik-type-feedback-cards').replaceChildren();$('tik-type-feedback-types').replaceChildren();}
+  }finally{clearTimeout(deadline);if(tikTypeFeedbackAbort===controller)tikTypeFeedbackAbort=null;}
+}
+
 async function loadCountryStats(){
  if(!isAdmin)return;
+ void loadTikTypeFeedback();
  const request=++tikRequest, epoch=authEpoch, days=$('tik-period').value;
  $('tik-stat-status').textContent='불러오는 중…';tikRows=[];tikDaily=[];tikFlow=null;tikTo='';renderTik();
  try{
@@ -351,6 +415,7 @@ $('member-back').onclick=()=>loadMembers();
 $('inq-status').onchange=()=>{inquiryPage=0;loadInquiries()};$('inq-prev').onclick=()=>{if(isAdmin&&inquiryPage>0){inquiryPage--;loadInquiries()}};$('inq-next').onclick=()=>{if(isAdmin&&!$('inq-next').disabled){inquiryPage++;loadInquiries()}};
 $('posts-refresh').onclick=loadPosts;
 function clearPrivate(){
+ resetTikTypeFeedback();
  isAdmin=false;adminUserId=null;authEpoch++;tikRequest++;tikRows=[];tikDaily=[];tikFlow=null;tikTo='';$('admin-app').hidden=true;$('account').textContent='';
  memberRequest++;detailRequest++;inquiryRequest++;postRequest++;summaryRequest++;selectedMember=null;memberPage=0;inquiryPage=0;memberQuery='';for(const id of ['cards','chart','top','site-summary','tik-stat-totals','tik-stat-countries','tik-stat-pages','tik-daily','tik-exit-summary','tik-exit','members','inq','posts','comments','member-counts','member-profile','member-history-counts','member-comments','member-inquiries','member-services','member-login','inquiry-counts','post-counts','member-list-status','inq-list-status'])$(id).replaceChildren();for(const id of ['nav-members','nav-inquiries','nav-posts'])$(id).textContent='—';$('member-search').value='';$('inq-status').value='';$('member-detail').hidden=true;
  $('tik-stat-status').textContent='불러오는 중…';$('tik-region').replaceChildren(new Option('전체',''));
@@ -358,7 +423,7 @@ function clearPrivate(){
 }
 function selectPanel(name,{scroll=true}={}){
  if(!isAdmin)return;
- activePanel=name;document.querySelectorAll('[data-panel]').forEach(b=>{const selected=b.dataset.panel===name;b.setAttribute('aria-selected',String(selected));$('panel-'+b.dataset.panel).hidden=!selected});
+ activePanel=name;if(name!=='traffic')resetTikTypeFeedback();document.querySelectorAll('[data-panel]').forEach(b=>{const selected=b.dataset.panel===name;b.setAttribute('aria-selected',String(selected));$('panel-'+b.dataset.panel).hidden=!selected});
  if(scroll)window.scrollTo(0,0);
  if(name==='traffic')loadCountryStats();else if(name==='members')loadMembers();else if(name==='inquiries')loadInquiries();else if(name==='posts')loadPosts();
 }
