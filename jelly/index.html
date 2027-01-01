@@ -54,6 +54,7 @@
 <!-- v1.3.0-s3 (2026-12-28): Step 3 — 5보스=5아이템(냠냠·번개·상어·폭탄·발키리 · 미사일 제거) · 각 보스는 자기 아이템만 · 도전 모드 노템 + 실패 시 광고 보고 아이템 받아 재도전(window.__rewardedAdHook) -->
 <!-- v1.3.1 (2026-12-30): 캔디 월드 v7.1 A안 — 딸기크림·바닐라 체크보드 + 캔디섬/바위/보물상자 지형(기본 스킨 peach · 크림맵만 · 규칙 무변경) -->
 <!-- v1.3.2 (2026-12-30 시안): 캔디 월드 v7.1 A안 전 스킨 확장 — 스킨 5종(peach·honey·matcha·berry·night) 크림맵 체크보드 + 지형 · 규칙 무변경 -->
+<!-- v1.3.5 (2027-01-01): 5종 잠금 조건 표시 + 탭 안내, 감사 명단 2번째 테스터 등재. 게임 규칙 불변. -->
 <!-- v1.3.4 (2027-01-01): 오라이버 첫 통과자 hoon0223 피드백 반영 — 착수 가능 칸 고대비 강조(5종 스킨) + 스테이지 1 첫 수 안내 칩 + 홈 하단 조용한 텍스트 링크 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3155,6 +3156,11 @@ html[data-skin] #app[data-theme] .cell.tapcopy.tapgold::before{display:none}
   box-shadow:0 2px 0 rgba(196,160,130,.55),inset 0 1px 0 rgba(255,255,255,.95);
   -webkit-tap-highlight-color:transparent;transition:transform .1s ease}
 .hs-link:active{transform:scale(.97)}
+/* v1.3.5 (2027-01-01) 오라이버: 잠금 조건을 하단 5개 아이템에서 바로 확인. */
+html[data-skin] #app .item.off .isub small{font-size:clamp(9px,2.6vw,11px);color:#58496c;letter-spacing:-.45px;overflow:visible;white-space:nowrap}
+html[data-skin="night"] #app .item.off .isub small{color:#f3dcff}
+html[data-skin] #app .item.off{cursor:pointer}
+.crd-card+.crd-card{margin-top:14px}
 /* v1.3.3 (2027-01-01) 💌 테스터 감사 명단 — 하단 링크(개인정보 옆 같은 44px 줄) + 바텀시트 모달 */
 /* v1.3.4 (2027-01-01) 사용자 지시 "다른 버튼 위로 보이지 않게해" — 두 링크는 카드·pill 배경/테두리/그림자 없이
    아주 작고 차분한 텍스트 링크 한 줄(가운데 · 구분). 높이는 기존 44px 탭 영역 그대로 → 홈 높이 증가 0px */
@@ -4288,6 +4294,16 @@ var ITEMS = {
 var ITEM_IDS = ['yum', 'bolt', 'shark', 'bomb', 'valkyrie'];   /* 하단 아이템 바 순서 = 보스 해금 순서 */
 var GAUGE_GOAL = 5;                          /* flip opponent jellies 5 → 1 random item */
 var ITEM_UNLOCK_STAGE = { yum:20, bolt:40, shark:60, bomb:80, valkyrie:100 };   /* 해당 보스를 깨면 해금 */
+/* Progression lock and challenge-mode restriction are different states. */
+function itemLockInfo(id){
+  var level=ITEM_UNLOCK_STAGE[id], it=ITEMS[id];
+  if(!level || !it) return {label:'🔒',message:'잠긴 아이템이에요'};
+  if(tutOn()) return {label:'🔒',message:'튜토리얼에서는 지정된 아이템만 사용해요'};
+  var cleared=stageStars[level]>0;
+  if(mode==='stage' && cleared) return {label:'도전 제한',message:it.name+' 해금 완료 · 대전에서 사용'};
+  if(mode==='stage'||!cleared) return {label:'🔒 '+level+'단계',message:it.name+' · '+level+'단계 보스 클리어 → 대전 해금'};
+  return {label:'🔒',message:it.name+' · 현재 사용할 수 없어요'};
+}
 var BOSS_ITEM = { king:'yum', bolt:'bolt', sharkking:'shark', bomber:'bomb', final:'valkyrie' };   /* 각 보스가 쓰는 전용 아이템 1종 */
 var BOSS_ITEM_EVERY = { king:8, bolt:8, sharkking:5, bomber:10, final:12 };   /* v1.3.0-s3 최종 지시: 보스는 본인 아이템만·횟수 제한 없이(재고 누적 상한 없음) 쿨다운마다 반복 사용 */
 var BOLT_CHAIN_MAX = 3;                      /* 번개 체인라이트닝 최대 연속 3개 */
@@ -6570,10 +6586,15 @@ function updateItemUI(){
       if(itemCntEl[id]) itemCntEl[id].textContent = '×0';
       if(itemBarEl[id]) itemBarEl[id].style.width = '0%';
       /* 잠김 = 🔒 (진행도 해금 전 · 도전 모드 노템) */
-      if(itemSubEl[id]) itemSubEl[id].textContent = '🔒';
+      var lockInfo=itemLockInfo(id);
+      if(itemSubEl[id]) itemSubEl[id].textContent=lockInfo.label;
+      btn.title=lockInfo.message;
+      btn.setAttribute('aria-label',lockInfo.message);
       continue;
     }
     btn.classList.remove('off');
+    btn.removeAttribute('title');
+    btn.removeAttribute('aria-label');
     var isOn = activeItem === id;
     var isBlocked = blockedId === id;
     var usable = idle && visN > 0 && !isOn && canNow && !isBlocked;
@@ -6655,17 +6676,20 @@ function updateItemUI(){
 }
 
 function toggleItem(id){
-  if(over || busy || !(P2_ON || turn === ME) || !bd) return;
-  var LP = localP();
-  if(tutOn() && !(tut.step === 2 && tut.phase === 'item' && id === TUT_REWARD)){ tutNudge(); return; }
-  var it = ITEMS[id];
+  if(over || !bd) return;
+  var it=ITEMS[id];
   if(!it) return;
-  if(!itemUnlocked(id)){
+  // Locked item information is read-only, including while the opponent is playing.
+  // Tutorial control remains unchanged.
+  if(!tutOn() && !itemUnlocked(id)){
     sfx.nope();
-    if(mode === 'stage' && !tutOn()) toast('🔒 도전 모드는 노템! 실패하면 광고로 1개 획득');
-    else toast('🔒 아직 잠긴 아이템이에요 · 보스를 깨면 해금!');
+    toast(itemLockInfo(id).message);
     return;
   }
+  if(busy || !(P2_ON || turn === ME)) return;
+  var LP = localP();
+  if(tutOn() && !(tut.step === 2 && tut.phase === 'item' && id === TUT_REWARD)){ tutNudge(); return; }
+  if(!itemUnlocked(id)){ sfx.nope(); toast(itemLockInfo(id).message); return; }
   hideBlockedHelp();
   hintClear();
   if(activeItem === id){
@@ -12587,7 +12611,9 @@ if(window.ResizeObserver){ new ResizeObserver(fit).observe(bwrap); }
   'use strict';
   var CREDITS = [
     { no: 1, nick: 'hoon0223', badge: '원년 테스터 #1', badgeEn: 'Founding Tester', date: '2027-01-01',
-      msg: '첫 번째로 플레이해 주시고 소중한 피드백을 남겨 주셔서 감사합니다. 착수 가능 칸 강조·스테이지 1 첫 수 안내 개선에 우선 반영합니다.' }
+      msg: '첫 번째로 플레이해 주시고 소중한 피드백을 남겨 주셔서 감사합니다. 착수 가능 칸 강조·스테이지 1 첫 수 안내 개선에 우선 반영합니다.' },
+    { no: 2, nick: '동글이의동그란세상', badge: '원년 테스터 #2', badgeEn: 'Founding Tester', date: '2027-01-01',
+      msg: '1·2단계 플레이와 꼼꼼한 피드백 감사합니다. 잠긴 아이템 5종의 보스 해금 조건을 아이템 바에 표시하고, 누르면 해금 조건을 확인할 수 있도록 개선했습니다.' }
   ];
   var crdEl = null;
   function esc(s){
