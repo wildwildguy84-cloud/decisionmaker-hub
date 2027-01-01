@@ -3157,6 +3157,54 @@ html[data-skin] #app[data-theme] .cell.tapcopy.tapgold::before{display:none}
 .hs-privacy{align-self:center;display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 14px;border-radius:999px;
   font-size:11.5px;font-weight:700;color:#7A5A4E;text-decoration:none;letter-spacing:-.1px;background:rgba(255,251,245,.90)}
 
+/* v1.3.3 (2027-01-01) 💌 테스터 감사 명단 — 하단 링크(개인정보 옆 같은 44px 줄) + 바텀시트 모달 */
+.hs-foot{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}
+.hs-credit{align-self:center;display:inline-flex;align-items:center;justify-content:center;gap:4px;height:44px;padding:0 13px;border:0;border-radius:999px;
+  font-family:inherit;font-size:11.5px;font-weight:700;color:#7A5A4E;letter-spacing:-.1px;white-space:nowrap;cursor:pointer;
+  background:rgba(255,251,245,.90);-webkit-tap-highlight-color:transparent;transition:transform .1s ease}
+.hs-credit:active{transform:translateY(1px)}
+.hs-credit:focus-visible,.hs-privacy:focus-visible,.crd-x:focus-visible,.crd-close:focus-visible{outline:3px solid #FF9A3C;outline-offset:2px}
+.crd{position:fixed;inset:0;z-index:72;display:flex;align-items:flex-end;justify-content:center;
+  padding-top:calc(var(--dm-hb-h) + var(--dm-hb-safe))}
+.crd[hidden]{display:none!important}
+.crd-scrim{position:absolute;inset:0;background:rgba(52,30,20,.46)}
+.crd-sheet{position:relative;width:min(100%,470px);max-height:100%;border-radius:30px 30px 0 0;display:flex;flex-direction:column;
+  padding:8px 16px calc(14px + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(180deg,#FFFDF9 0%,#FFF6EA 100%);
+  box-shadow:0 -12px 34px -14px rgba(70,40,20,.5),inset 0 2px 0 rgba(255,255,255,.9);
+  animation:crdIn .22s cubic-bezier(.2,1.2,.4,1)}
+@keyframes crdIn{0%{transform:translateY(40px);opacity:.4}100%{transform:none;opacity:1}}
+.crd-handle{flex:0 0 auto;width:44px;height:5px;border-radius:99px;background:#E9D6C0;margin:2px auto 6px}
+.crd-head{flex:0 0 auto;display:flex;align-items:center;gap:8px;height:44px}
+.crd-title{flex:1;display:flex;align-items:center;gap:7px;font-size:21px;color:#4A2E26;line-height:1;letter-spacing:-.3px}
+.crd-x{width:44px;height:44px;border:0;border-radius:50%;cursor:pointer;font-family:inherit;font-size:17px;line-height:1;color:#8A6A58;
+  background:#F6E9D8;box-shadow:0 2px 0 #E3CFB8;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.crd-x:active{transform:translateY(1px)}
+.crd-body{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-top:8px}
+.crd-card{position:relative;border-radius:24px;padding:18px 16px 18px;text-align:center;
+  background:linear-gradient(180deg,#FFFFFF 0%,#FFF3E3 100%);
+  box-shadow:0 3px 0 #E8D2B9,0 10px 16px -12px rgba(120,72,44,.42),inset 0 1px 0 rgba(255,255,255,.95)}
+.crd-badge{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 14px;border-radius:99px;
+  font-size:15px;line-height:1;color:#4A2400;letter-spacing:-.2px;white-space:nowrap;
+  background:linear-gradient(180deg,#FFE56B 0%,#FFC33D 34%,#FF9A2B 100%);
+  box-shadow:0 3px 0 #C26A0C,inset 0 1px 0 rgba(255,255,255,.72)}
+.crd-badge-en{display:block;margin-top:7px;font-size:11.5px;font-weight:700;color:#A8897A;letter-spacing:.4px}
+.crd-nick{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px}
+.crd-ava{flex:0 0 auto;width:52px;height:52px;border-radius:18px;display:grid;place-items:center;font-size:27px;line-height:1;
+  background:linear-gradient(180deg,#FFFDF8,#FFEACB);box-shadow:0 2px 0 rgba(190,130,60,.35),inset 0 1px 0 #FFF}
+.crd-nick b{font-weight:400;font-size:28px;line-height:1;color:#4A2E26;letter-spacing:-.4px;word-break:break-all}
+.crd-date{display:inline-flex;align-items:center;gap:5px;margin-top:9px;height:28px;padding:0 12px;border-radius:99px;
+  font-size:12.5px;font-weight:700;color:#7A4E22;background:rgba(255,255,255,.80);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 1px 0 rgba(180,120,70,.24)}
+.crd-msg{margin:12px 0 0;font-size:14.5px;line-height:1.55;color:#5A3E36;letter-spacing:-.2px;word-break:keep-all}
+.crd-foot{flex:0 0 auto;margin-top:12px}
+.crd-close{width:100%;height:56px;border:0;border-radius:20px;cursor:pointer;font-family:inherit;font-size:19px;color:#4A2400;letter-spacing:-.1px;
+  background:linear-gradient(180deg,#FFB55F 0%,#FF8A2B 100%);
+  box-shadow:0 4px 0 #D06A14,0 12px 20px -10px rgba(255,130,40,.7),inset 0 1px 0 rgba(255,255,255,.45);-webkit-tap-highlight-color:transparent}
+.crd-close:active{transform:translateY(2px);box-shadow:0 2px 0 #D06A14}
+@media (max-height:700px){
+  .hs-credit,.hs-privacy{height:44px}
+}
+
 /* 세로 간격 (2안) */
 #hsRoot .hs-skin{margin-top:2px}
 #hsRoot .hs-split{margin-top:7px}
@@ -12202,7 +12250,10 @@ if(window.ResizeObserver){ new ResizeObserver(fit).observe(bwrap); }
       + '<a class="hs-link" href="https://decisionmaker.kr/">🏠 DecisionMaker 홈</a>'
       + '<a class="hs-link" href="https://decisionmaker.kr/apps.html">🎮 다른 게임 보기</a>'
       + '</div>'
-      + '<a class="hs-privacy" href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a>';
+      + '<div class="hs-foot">'
+      + '<button type="button" class="hs-credit" id="hsCreditBtn" aria-haspopup="dialog" aria-controls="crdSheet">💌 테스터 감사 명단</button>'
+      + '<a class="hs-privacy" href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a>'
+      + '</div>';
   }
 
   var order = ['ai', 'stage', 'ai', 'stage'];
@@ -12414,6 +12465,75 @@ if(window.ResizeObserver){ new ResizeObserver(fit).observe(bwrap); }
   });
   window.addEventListener('resize', function(){ measure(); syncActive(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ measure(); syncActive(); });
+})();
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   v1.3.3 (2027-01-01) 💌 테스터 감사 명단 — 홈 하단 작은 링크 → 바텀시트 모달
+   · 오라이버 캠페인 첫 통과자 hoon0223님 단독 등재(증빙 조건: 다른 유저 정보 미노출)
+   · 새 이미지 0장 · 기존 게임 로직/스킨/지형 무변경
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function(){
+  'use strict';
+  var CREDITS = [
+    { no: 1, nick: 'hoon0223', badge: '원년 테스터 #1', badgeEn: 'Founding Tester', date: '2027-01-01',
+      msg: '첫 번째로 플레이해 주시고 소중한 피드백을 남겨 주셔서 감사합니다. 착수 가능 칸 강조·스테이지 1 첫 수 안내 개선에 우선 반영합니다.' }
+  ];
+  var crdEl = null;
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function buildCredits(){
+    if (crdEl) return crdEl;
+    var items = '';
+    for (var i = 0; i < CREDITS.length; i++){
+      var c = CREDITS[i];
+      items += '<div class="crd-card" data-credit="' + esc(c.nick) + '">'
+        + '<span class="crd-badge"><span aria-hidden="true">🏅</span>' + esc(c.badge) + '</span>'
+        + '<span class="crd-badge-en">' + esc(c.badgeEn) + '</span>'
+        + '<div class="crd-nick"><span class="crd-ava" aria-hidden="true">🍬</span><b>' + esc(c.nick) + '</b></div>'
+        + '<span class="crd-date"><span aria-hidden="true">📅</span>' + esc(c.date) + '</span>'
+        + '<p class="crd-msg">' + esc(c.msg) + '</p>'
+        + '</div>';
+    }
+    var wrap = document.createElement('div');
+    wrap.className = 'crd'; wrap.id = 'crdSheet'; wrap.hidden = true;
+    wrap.innerHTML = ''
+      + '<div class="crd-scrim" id="crdScrim"></div>'
+      + '<div class="crd-sheet" role="dialog" aria-modal="true" aria-labelledby="crdTitle">'
+      +   '<div class="crd-handle" aria-hidden="true"></div>'
+      +   '<div class="crd-head"><div class="crd-title" id="crdTitle"><span aria-hidden="true">💌</span>테스터 감사 명단</div>'
+      +     '<button type="button" class="crd-x" id="crdCloseX" aria-label="닫기">✕</button></div>'
+      +   '<div class="crd-body">' + items + '</div>'
+      +   '<div class="crd-foot"><button type="button" class="crd-close" id="crdClose">닫기</button></div>'
+      + '</div>';
+    document.body.appendChild(wrap);
+    crdEl = wrap;
+    document.getElementById('crdScrim').addEventListener('click', closeCredits);
+    document.getElementById('crdCloseX').addEventListener('click', closeCredits);
+    document.getElementById('crdClose').addEventListener('click', closeCredits);
+    return wrap;
+  }
+  function openCredits(){
+    buildCredits();
+    crdEl.hidden = false;
+    try { if (sfx && sfx.sel) sfx.sel(); } catch (e) {}
+    var cb = document.getElementById('crdClose');
+    if (cb && cb.focus) { try { cb.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function closeCredits(){
+    if (crdEl) crdEl.hidden = true;
+    var b = document.getElementById('hsCreditBtn');
+    if (b && b.focus) { try { b.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('#hsCreditBtn') : null;
+    if (b){ e.preventDefault(); openCredits(); }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && crdEl && !crdEl.hidden) closeCredits();
+  });
 })();
 
 /* ── ② 🗺️ 아래→위(1→100) 꼬불꼬불 모험 월드맵 ──
