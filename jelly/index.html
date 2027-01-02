@@ -57,6 +57,7 @@
 <!-- v1.3.5 (2027-01-01): 5종 잠금 조건 표시 + 탭 안내, 감사 명단 2번째 테스터 등재. 게임 규칙 불변. -->
 <!-- v1.3.4 (2027-01-01): 오라이버 첫 통과자 hoon0223 피드백 반영 — 착수 가능 칸 고대비 강조(5종 스킨) + 스테이지 1 첫 수 안내 칩 + 홈 하단 조용한 텍스트 링크 -->
 <!-- v1.3.7 (2027-01-02): ① AI 착수 조준(ai-src/ai-dst)·얼음 타격 등 오버레이 칸 3D 타일 깜빡임 수정(visual-pack.css · 캐시 키 tilefix) ② 도전 모드 AI 패스 시 남은 내 착수 칸 자동 마무리 애니메이션 -->
+<!-- v1.3.8 (2027-01-02): 도전 모드에서 AI가 자기 수로 스스로 막힌 뒤 내 차례가 된 순간에도 「AI 패스 · 자동 마무리」 실행(advanceTurnCore next===ME 경로 + startStage 안전망) · 자동 마무리 시작 시 상태 칩과 토스트 겹침 정리 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
@@ -8409,11 +8410,15 @@ function playGainTierFx(res, who){
 function toast(txt, gold){
   toastEl.textContent = txt;
   toastEl.classList.toggle('gold', !!gold);
-  /* sit over the status strip instead of the board's top row, so no jelly gets covered */
+  /* sit over the status strip instead of the board's top row, so no jelly gets covered.
+     v1.3.8: 상태 칩(.banner:not(.quiet))이 떠 있을 땐 칩 바로 아래로 살짝 내려 —
+     자동 마무리 시작 직후 '✨ 자동 마무리…' 칩 뒤에 토스트가 가려지며 겹치던 현상 정리 */
   try{
     var srT = statusEl.getBoundingClientRect(), brT = bwrap.getBoundingClientRect();
     var thT = toastEl.offsetHeight || 28;
-    toastEl.style.top = Math.round(srT.top - brT.top + srT.height / 2 - thT / 2) + 'px';
+    var chipUp = !statusEl.classList.contains('quiet');
+    var tTop = chipUp ? (srT.bottom - brT.top + 5) : (srT.top - brT.top + srT.height / 2 - thT / 2);
+    toastEl.style.top = Math.round(tTop) + 'px';
   }catch(e){}
   toastEl.classList.remove('show');
   void toastEl.offsetWidth;
@@ -9352,9 +9357,9 @@ function advanceTurnCore(){
          한 칸씩 애니메이션으로 톡톡 채운 뒤 finishStage()로 정상 종료한다.
          (마무리 도중 AI가 다시 살아나 둘 곳이 생기면 autoFinishStep()이 정상 AI 턴으로 넘긴다.) */
       if(next === AI && legalPlacements(bd, ME).length > 0){
-        toast('AI 패스 · 자동 마무리', true);
         sfx.pass();
         startAutoFinish({side: ME});
+        toast('AI 패스 · 자동 마무리', true);      /* v1.3.8: 상태 칩이 뜬 뒤 토스트 → 칩 아래로 겹침 없이 배치 */
         return;
       }
       /* Player has no + cell and no immediate item to break through, while AI can still place:
@@ -9394,6 +9399,17 @@ function advanceTurnCore(){
     offerBlockedBreakthrough();
     hintArm(HINT_IDLE_MS);
     if(pvpOn()){ pvpStopClock(); pvpBeginMyTurn(); }
+    /* v1.3.8: 도전 모드에서 AI가 완전히 막혀(착수·보스 아이템·충전 예정까지 전부 0) 더는 한 수도 둘 수 없고
+       내가 채울 + 칸이 남아 있으면, AI가 자기 수로 스스로 막힌 뒤 내 차례가 된 순간에도
+       v1.3.7 「AI 패스 · 자동 마무리」로 남은 칸을 한 칸씩 채운 뒤 정상 종료한다.
+       (v1.3.7은 next===AI 경로만 처리해서, AI가 자기 마지막 수로 막히면 내 차례에서 멈춰 있었다.
+        마무리 도중 AI가 다시 둘 곳이 생기면 autoFinishStep()이 정상 AI 턴으로 인계한다.) */
+    if(mode === 'stage' && stageCfg && actionsAfterCharge(bd, AI).length === 0 && legalPlacements(bd, ME).length > 0){
+      sfx.pass();
+      startAutoFinish({side: ME});
+      toast('AI 패스 · 자동 마무리', true);
+      return;
+    }
   }else{
     setStatus(spawnTxt || 'AI 차례…', true);
     statusEl.classList.toggle('yum', false);
@@ -9966,6 +9982,13 @@ function startStage(n){
     biv = window.__BossIntro.play({ boss: bs0.id, stage: n, name: bs0.name, onDone: function(){ try { sfx.start(); } catch(e){} } });
   }
   if (!biv) sfx.start();
+  /* v1.3.8: 시작 보드부터 AI가 완전히 막혀 있고 내가 채울 + 칸이 남아 있으면 바로 「AI 패스 · 자동 마무리」.
+     (1~100 시작 보드는 전수 확인 결과 모두 양쪽 착수 칸이 있고, 보스 컷인이 떠 있을 땐 건너뛴다 — 미래 보드 안전망) */
+  if(mode === 'stage' && stageCfg && !biv && actionsAfterCharge(bd, AI).length === 0 && legalPlacements(bd, ME).length > 0){
+    sfx.pass();
+    startAutoFinish({side: ME});
+    toast('AI 패스 · 자동 마무리', true);
+  }
 }
 
 function syncModeUI(){
