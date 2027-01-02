@@ -56,6 +56,7 @@
 <!-- v1.3.2 (2026-12-30 시안): 캔디 월드 v7.1 A안 전 스킨 확장 — 스킨 5종(peach·honey·matcha·berry·night) 크림맵 체크보드 + 지형 · 규칙 무변경 -->
 <!-- v1.3.5 (2027-01-01): 5종 잠금 조건 표시 + 탭 안내, 감사 명단 2번째 테스터 등재. 게임 규칙 불변. -->
 <!-- v1.3.4 (2027-01-01): 오라이버 첫 통과자 hoon0223 피드백 반영 — 착수 가능 칸 고대비 강조(5종 스킨) + 스테이지 1 첫 수 안내 칩 + 홈 하단 조용한 텍스트 링크 -->
+<!-- v1.3.7 (2027-01-02): ① AI 착수 조준(ai-src/ai-dst)·얼음 타격 등 오버레이 칸 3D 타일 깜빡임 수정(visual-pack.css · 캐시 키 tilefix) ② 도전 모드 AI 패스 시 남은 내 착수 칸 자동 마무리 애니메이션 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
@@ -3988,7 +3989,7 @@ html[data-skin] #app[data-theme] .banner.s1-guide #statusText{color:#FFFFFF;font
 }
 
 </style>
-<link rel="stylesheet" href="assets/visual-pack/visual-pack.css?v=20270102-dot38">
+<link rel="stylesheet" href="assets/visual-pack/visual-pack.css?v=20270102-tilefix">
 <script src="assets/visual-pack/visual-pack.js"></script>
 </head>
 <body>
@@ -8600,45 +8601,95 @@ function cancelAutoFinish(){
   hideBlockedHelp();
   if(appEl) appEl.dataset.autoFinish = '0';
 }
-function bestAutoPlacement(){
+function bestAutoPlacement(p){
   if(!bd) return null;
-  var acts = legalPlacements(bd, AI);
+  p = (p === ME) ? ME : AI;
+  var acts = legalPlacements(bd, p);
   if(!acts.length) return null;
   var best = null, bestS = -1e18;
   for(var i=0;i<acts.length;i++){
-    var sc = scoreAction(bd, AI, acts[i]);
+    var sc = scoreAction(bd, p, acts[i]);
     if(sc && sc.s > bestS){ bestS = sc.s; best = acts[i]; }
   }
   return best || acts[0];
 }
-function doAutoPlace(a){
+function doAutoPlace(a, p){
+  p = (p === ME) ? ME : AI;
   var res = applyAction(bd, a);
   if(!res) return null;
   bd = res.board;
   lastMove = {r: res.r, c: res.c};
-  scAi += res.gain;
-  if(res.captured && res.captured.length) nAi += res.captured.length;
+  if(p === ME){
+    scMe += res.gain;
+    if(res.captured && res.captured.length) nMe += res.captured.length;
+  }else{
+    scAi += res.gain;
+    if(res.captured && res.captured.length) nAi += res.captured.length;
+  }
   var wipeGoal = (mode === 'stage' && stageCfg && stageCfg.goal.type === 'wipe');
-  var sv = wipeGoal ? {revived:null, bonus:0} : settleAfter(bd, AI);
-  if(sv.bonus) scAi += sv.bonus;
+  var sv = wipeGoal ? {revived:null, bonus:0} : settleAfter(bd, p);
+  if(sv.bonus){ if(p === ME) scMe += sv.bonus; else scAi += sv.bonus; }
   if(mode === 'stage' && stageRule && !ruleRevealed) revealRule();
   render(animKeysOf(res));
   flashHits(res, res.r, res.c);
   burst(res.r, res.c, true);
   tone(740 + (autoFinish ? (autoFinish.steps % 5) * 55 : 0), .05, 'triangle', 0, .075);
-  setLast(attackLine('AI', res));
-  if(sv.revived) reviveNote(sv.revived, AI, false);
+  setLast(attackLine(p === ME ? (P2_ON ? 'P1' : '나') : 'AI', res));
+  if(sv.revived) reviveNote(sv.revived, p, false);
   moves++;
   return res;
 }
 function autoFinishStep(){
   if(!autoFinish) return;
   var token = autoFinish.token;
+  var side = (autoFinish.side === ME) ? ME : AI;
   if(token !== gameToken || over){ cancelAutoFinish(); return; }
   var endNow = (mode === 'stage') ? stageEndCheck() : endReason(bd, moves);
   if(endNow){
     cancelAutoFinish();
     if(mode === 'stage') finishStage(); else finish();
+    return;
+  }
+  if(side === ME){
+    /* v1.3.7: 도전 모드 AI 패스 뒤 내 쪽 남은 착수 칸 자동 마무리 — 한 칸씩 55ms 간격으로 톡톡 채운다.
+       도중 AI가 다시 살아나 둘 곳(legalPlacements(AI) > 0)이 생기면 자동 마무리를 멈추고
+       그 순간 정상 AI 턴으로 넘긴다 — 무한루프·잘못된 종료 방지. */
+    if(mode !== 'stage'){ cancelAutoFinish(); return; }
+    if(legalPlacements(bd, AI).length > 0){
+      cancelAutoFinish();
+      busy = false;
+      turn = ME;
+      advanceTurn();
+      return;
+    }
+    var aMe = bestAutoPlacement(ME);
+    if(!aMe){
+      cancelAutoFinish();
+      busy = true;
+      finishStage();
+      return;
+    }
+    autoFinish.steps++;
+    var resMe = doAutoPlace(aMe, ME);
+    if(!resMe || autoFinish.steps > ROWS * COLS + 8){
+      cancelAutoFinish();
+      busy = true;
+      finishStage();
+      return;
+    }
+    if(stageEndCheck()){
+      cancelAutoFinish();
+      finishStage();
+      return;
+    }
+    if(legalPlacements(bd, AI).length > 0){
+      cancelAutoFinish();
+      busy = false;
+      turn = ME;
+      advanceTurn();
+      return;
+    }
+    autoFinish.timer = setTimeout(autoFinishStep, REDUCE_MOTION ? 90 : 55);
     return;
   }
   /* A wipe-out revive can hand the player a new + cell; then it is a real turn again. */
@@ -8692,7 +8743,7 @@ function startAutoFinish(opt){
   hideBlockedHelp();
   busy = true;
   sharkCell = null; previewDir = null; activeItem = null; bombCell = null; valkCell = null; yumCell = null; boltCell = null; boltChain = null;
-  autoFinish = {token: gameToken, timer: null, steps: 0, ignoreItems: !!(opt && opt.ignoreItems)};
+  autoFinish = {token: gameToken, timer: null, steps: 0, ignoreItems: !!(opt && opt.ignoreItems), side: (opt && opt.side === ME) ? ME : AI};
   if(appEl) appEl.dataset.autoFinish = '1';
   updateClasses();
   statusEl.classList.remove('pv', 'blocked', 'yum', 'bolt', 'bomb', 'valkyrie', 'rescue');
@@ -8775,7 +8826,7 @@ function skipBlockedFinish(){
   sfx.sel();
   hideBlockedHelp();
   activeItem = null; sharkCell = null; previewDir = null; bombCell = null; valkCell = null; yumCell = null; boltCell = null; boltChain = null;
-  startAutoFinish({ignoreItems: true});
+  startAutoFinish({ignoreItems: true, side: AI});
 }
 
 function clearBoardVisuals(){
@@ -9296,10 +9347,20 @@ function advanceTurnCore(){
           return;
         }
       }
+      /* v1.3.7: AI가 막혀 패스하는 차례인데 내 쪽에 둘 수 있는 + 칸이 남아 있으면 →
+         플레이어가 빈칸을 일일이 탭하지 않도록 「AI 패스 · 자동 마무리」로 남은 착수 칸을
+         한 칸씩 애니메이션으로 톡톡 채운 뒤 finishStage()로 정상 종료한다.
+         (마무리 도중 AI가 다시 살아나 둘 곳이 생기면 autoFinishStep()이 정상 AI 턴으로 넘긴다.) */
+      if(next === AI && legalPlacements(bd, ME).length > 0){
+        toast('AI 패스 · 자동 마무리', true);
+        sfx.pass();
+        startAutoFinish({side: ME});
+        return;
+      }
       /* Player has no + cell and no immediate item to break through, while AI can still place:
          cascade the remaining AI + placements quickly instead of passing turn after turn. */
       if(next === ME && legalPlacements(bd, AI).length > 0){
-        startAutoFinish();
+        startAutoFinish({side: AI});
         return;
       }
       toast(next === AI ? 'AI 패스' : '내 패스');

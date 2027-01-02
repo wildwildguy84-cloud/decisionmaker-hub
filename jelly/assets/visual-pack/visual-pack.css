@@ -37,6 +37,14 @@ html[data-skin] #app[data-visual-mode][data-theme] .board:not(.tf-on) .cell.alt:
  background:var(--jd-tile) center/100% 100% no-repeat,var(--sk-cell-bg);
  box-shadow:none;
 }
+/* v1.3.6-1: AI aim (ai-src/ai-dst) · ice hit · item aim/hit overlays only draw a ring/glow (box-shadow) or a badge (::after).
+   They stay excluded above so their own ring survives; restore the 3D tile underneath so the cell does not read as a
+   blank hole while the overlay is on (AI aim lasts 640ms, so both cells blink off and back at every AI place). */
+html[data-skin] #app[data-visual-mode][data-theme] .board:not(.tf-on) .cell:not(.wall):is(.ai-src,.ai-dst,.icehit,.struck,.boom,.bombhit,.aim-sh,.aim-bomb,.aim-vk,.aim-yum,.aim-bolt,.aim-path-sh,.picktarget,.yum-center,.bolt-center,.vktarget),
+html[data-skin] #app[data-visual-mode][data-theme] .board:not(.tf-on) .cell.alt:not(.wall):is(.ai-src,.ai-dst,.icehit,.struck,.boom,.bombhit,.aim-sh,.aim-bomb,.aim-vk,.aim-yum,.aim-bolt,.aim-path-sh,.picktarget,.yum-center,.bolt-center,.vktarget){
+ background:var(--jd-tile) center/100% 100% no-repeat,var(--sk-cell-bg);
+ box-shadow:none;
+}
 html[data-skin] #app[data-visual-mode][data-theme] .board:not(.tf-on) .cell.wall{
  background:var(--jd-tile) center/100% 100% no-repeat,var(--sk-wall-bg);
  box-shadow:none;
